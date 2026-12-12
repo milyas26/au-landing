@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+// Static export: the landing page is plain HTML/CSS/JS in `out/`, so it can be
+// served from Cloudflare (hubbit.city) without a Node server.
+// cacheComponents and partialPrefetching are not supported with `output: "export"`.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
   turbopack: {
     rules: {
       "*.css": {

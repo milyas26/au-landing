@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "au-studio-landing",
+  "compatibility_date": "2026-12-12",
+  "routes": [
+    { "pattern": "hubbit.city", "custom_domain": true },
+    { "pattern": "www.hubbit.city", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  // Static export from `next build` (output: "export").
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
