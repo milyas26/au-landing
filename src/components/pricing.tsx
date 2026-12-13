@@ -42,13 +42,13 @@ const passes: {
   },
   {
     name: "Tahunan",
-    price: "Rp249.000",
+    price: "Rp299.000",
     days: "365 hari",
     note: "Semua aplikasi selama setahun penuh.",
     apps: ["messages", "instagram", "x", "telegram", "line", "facebook"],
     more: "dan semua aplikasi lain",
-    // 249.000 / 12 = 20.750; Pro for 12 months = 408.800 with the first-month discount, so 39% less.
-    best: "Setara Rp20.800 per bulan, hemat hampir 40% dibanding Pro bulanan.",
+    // 299.000 / 12 = 24.917; Pro for 12 months = 408.800 with the first-month discount, so 27% less.
+    best: "Setara Rp24.900 per bulan, hemat lebih dari 25% dibanding Pro bulanan.",
   },
 ];
 
