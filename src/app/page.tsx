@@ -90,15 +90,15 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Ceritaku disimpan di mana?",
-    a: "Tanpa login, proyek tersimpan di browser yang kamu pakai. Setelah masuk dengan Google, proyek ikut tersimpan di server AU Studio, jadi bisa dibuka dari perangkat lain. Proyek juga bisa diekspor dan diimpor sebagai file JSON.",
+    a: "Tanpa login, workspace tersimpan di browser yang kamu pakai. Setelah masuk dengan Google, workspace ikut tersimpan di server AU Studio, jadi bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
   },
   {
     q: "Gratis nggak?",
-    a: "Akun gratis bisa pakai aplikasi bawaan iPhone (Messages, Telepon, FaceTime, Safari, Foto, Catatan, layar kunci, notifikasi) dan WhatsApp, untuk maksimal 2 proyek. Akun baru dapat 7 hari Pro tanpa kartu. Paket berbayar dibayar sekali, tidak memperpanjang otomatis.",
+    a: "Akun gratis bisa pakai aplikasi bawaan iPhone (Messages, Telepon, FaceTime, Safari, Foto, Catatan, layar kunci, notifikasi) dan WhatsApp, untuk maksimal 2 workspace. Akun baru dapat 7 hari Pro tanpa kartu. Paket berbayar dibayar sekali, tidak memperpanjang otomatis.",
   },
   {
     q: "Kalau masa Pro habis, ceritaku hilang?",
-    a: "Nggak. Semua proyek tetap ada dan bisa dibuka. Blok dari aplikasi berbayar tetap kelihatan tapi terkunci untuk diedit, sementara preview dan unduhan PNG tetap jalan.",
+    a: "Nggak. Semua workspace tetap ada dan bisa dibuka. Blok dari aplikasi berbayar tetap kelihatan tapi terkunci untuk diedit, sementara preview dan unduhan PNG tetap jalan.",
   },
   {
     q: "Bisa dipakai di HP?",
@@ -237,7 +237,7 @@ export default function Home() {
             </div>
             <StudioDemo />
             <p className="mt-4 text-center text-sm font-medium text-muted-foreground">
-              Cuplikan proyek contoh <b className="text-foreground">“Unit Sebelah”</b>, yang langsung terbuka saat kamu pertama masuk ke studio.
+              Cuplikan workspace contoh <b className="text-foreground">“Unit Sebelah”</b>, yang langsung terbuka saat kamu pertama masuk ke studio.
             </p>
           </div>
         </section>
@@ -251,7 +251,7 @@ export default function Home() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               Salah alamat di aplikasi ojek, pengakuan di grup Facebook, follow balik di Instagram. Untuk aplikasi yang punya dua versi,
-              seperti Gojek atau Grab, tinggal pilih satu per proyek.
+              seperti Gojek atau Grab, tinggal pilih satu per workspace.
             </p>
           </div>
 
@@ -299,7 +299,7 @@ export default function Home() {
               {/* Project */}
               <article className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-[linear-gradient(150deg,oklch(0.55_0.18_268),oklch(0.66_0.19_28))] p-7 text-white md:col-span-2 md:row-span-2">
                 <div>
-                  <h3 className="text-sm font-bold opacity-90">Proyek</h3>
+                  <h3 className="text-sm font-bold opacity-90">Workspace</h3>
                   <p className="mt-2 text-lg leading-snug font-semibold">Satu AU dengan judul, sampul, genre, dan tokohnya sendiri.</p>
                 </div>
                 <div className="mt-10 rounded-2xl bg-white/15 p-5">
@@ -373,7 +373,7 @@ export default function Home() {
               {[
                 ["📸", "Unduh PNG", "Setiap layar, siap diunggah ke X atau Instagram."],
                 ["▶️", "Mode Preview", "Cerita diputar blok demi blok, seperti yang dilihat pembaca."],
-                ["💾", "Ekspor JSON", "Simpan salinan proyek, impor lagi kapan saja."],
+                ["💾", "Ekspor JSON", "Simpan salinan workspace, impor lagi kapan saja."],
               ].map(([emoji, title, text]) => (
                 <li key={title} className="flex gap-3 rounded-2xl bg-background p-4">
                   <span aria-hidden className="text-2xl">
