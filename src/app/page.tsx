@@ -16,9 +16,9 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
     apps: [
       { id: "messages", name: "iMessage" },
       { id: "phone", name: "Telepon", free: true },
-      { id: "facetime", name: "FaceTime", free: true },
-      { id: "safari", name: "Safari", free: true },
-      { id: "photos", name: "Foto", free: true },
+      { id: "facetime", name: "FaceTime" },
+      { id: "safari", name: "Safari" },
+      { id: "photos", name: "Foto" },
       { id: "notes", name: "Catatan", free: true },
       { id: "lock", name: "Layar kunci", free: true },
       { id: "notification", name: "Notifikasi", free: true },
@@ -100,7 +100,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Gratisnya beneran selamanya?",
-    a: "Iya, bukan masa coba. WhatsApp dan aplikasi bawaan iPhone (Telepon, FaceTime, Safari, Foto, Catatan, Kalender, Pengingat, Jam, Cuaca, Memo Suara, Peta, layar kunci, notifikasi) bisa dipakai tanpa bayar, untuk maksimal 2 workspace. Aplikasi lain seperti iMessage, Instagram, X, dan TikTok ada di paket berbayar yang dibayar sekali, tanpa perpanjangan otomatis. Akun baru bisa mencoba semuanya selama 7 hari.",
+    a: "Iya, bukan masa coba. WhatsApp, Telepon, Catatan, Kalender, Pengingat, Jam, Kamera, Cuaca, Peta, Memo Suara, Pengaturan, layar kunci, dan notifikasi bisa dipakai tanpa bayar, untuk maksimal 2 workspace. Aplikasi lain seperti iMessage, FaceTime, Safari, Foto, Instagram, X, dan TikTok ada di paket berbayar yang dibayar sekali, tanpa perpanjangan otomatis. Akun baru bisa mencoba semuanya selama 7 hari.",
   },
   {
     q: "Kalau masa Pro habis, ceritaku hilang?",
@@ -173,7 +173,7 @@ export default function Home() {
             </a>
           </div>
           <p className="mt-4 text-sm font-medium text-muted-foreground">
-            <b className="text-foreground">Gratis selamanya</b> untuk WhatsApp dan aplikasi bawaan iPhone · Masuk pakai akun Google
+            <b className="text-foreground">Gratis selamanya</b> untuk WhatsApp dan aplikasi dasar iPhone · Masuk pakai akun Google
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Contoh aplikasi yang bisa disimulasikan">

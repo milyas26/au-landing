@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Syarat & Ketentuan"
-      updated="13 Desember 2026"
+      updated="14 Desember 2026"
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
@@ -73,13 +73,13 @@ export default function TermsPage() {
       <h2>5. Paket dan pembayaran</h2>
       <ul>
         <li>
-          Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp dan aplikasi bawaan iPhone seperti Telepon,
-          FaceTime, Safari, Foto, dan Catatan, dengan batas jumlah workspace.
+          Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp dan aplikasi dasar iPhone seperti Telepon,
+          Catatan, Kalender, dan Jam, dengan batas jumlah workspace.
         </li>
         <li>Akun baru mendapat masa coba Pro selama 7 hari tanpa kartu.</li>
         <li>
           Paket berbayar dibayar sekali untuk masa tertentu dan <b>tidak diperpanjang otomatis</b>. Harga dan isi paket tertera di halaman
-          Harga di dalam app saat kamu membeli.
+          Harga di dalam app saat kamu membeli. Diskon bulan pertama berlaku untuk pembelian pertama Plus dan pembelian pertama Pro di tiap akun.
         </li>
         <li>Pembayaran diproses oleh Duitku. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
         <li>

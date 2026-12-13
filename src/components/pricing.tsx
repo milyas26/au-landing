@@ -7,12 +7,14 @@ import { APP_URL } from "@/components/site-footer";
  * Change them there first, then here.
  */
 
-const freeApps: AppIconId[] = ["whatsapp", "phone", "facetime", "safari", "photos", "notes", "calendar", "reminders", "clock", "weather", "voicememos", "maps", "lock", "notification"];
+const freeApps: AppIconId[] = ["whatsapp", "phone", "notes", "lock", "notification", "calendar", "reminders", "clock", "camera", "weather", "maps", "voicememos", "settings"];
 
 /* Each paid plan is a one-time pass, so they are drawn as tickets, not as a subscription table. */
 const passes: {
   name: string;
   price: string;
+  /** Normal price, when `price` is a first-purchase offer. */
+  full?: string;
   days: string;
   note: string;
   apps: AppIconId[];
@@ -22,27 +24,31 @@ const passes: {
   {
     name: "Plus",
     price: "Rp19.900",
+    full: "Rp24.900",
     days: "30 hari",
-    note: "Tambah iMessage, Mail, dan media sosial utama.",
-    apps: ["messages", "mail", "instagram", "x", "tiktok", "threads"],
+    note: "Tambah iMessage, FaceTime, Safari, Foto, Mail, dan media sosial utama.",
+    apps: ["messages", "facetime", "safari", "photos", "mail", "instagram", "x", "tiktok", "threads"],
+    best: "Diskon bulan pertama. Pembelian berikutnya Rp24.900.",
   },
   {
     name: "Pro",
-    price: "Rp34.900",
+    price: "Rp24.900",
+    full: "Rp34.900",
     days: "30 hari",
     note: "Semua aplikasi, termasuk aplikasi yang ditambahkan nanti.",
     apps: ["telegram", "line", "kakaotalk", "discord", "facebook", "youtube", "ride", "dating"],
     more: "+8 lagi",
+    best: "Diskon bulan pertama. Pembelian berikutnya Rp34.900.",
   },
   {
     name: "Tahunan",
-    price: "Rp199.000",
+    price: "Rp249.000",
     days: "365 hari",
     note: "Semua aplikasi selama setahun penuh.",
     apps: ["messages", "instagram", "x", "telegram", "line", "facebook"],
     more: "dan semua aplikasi lain",
-    // 199.000 / 12 = 16.583; Pro for 12 months = 418.800.
-    best: "Setara Rp16.600 per bulan, kurang dari separuh harga Pro bulanan.",
+    // 249.000 / 12 = 20.750; Pro for 12 months = 408.800 with the first-month discount, so 39% less.
+    best: "Setara Rp20.800 per bulan, hemat hampir 40% dibanding Pro bulanan.",
   },
 ];
 
@@ -64,7 +70,7 @@ export function Pricing() {
           <span className="text-2xl font-extrabold text-[oklch(0.48_0.17_28)]">selamanya</span>
         </p>
         <p className="mt-3 text-lg leading-relaxed">
-          Bukan masa coba. WhatsApp dan aplikasi bawaan iPhone bisa kamu pakai tanpa bayar, kapan pun, untuk 2 workspace.
+          Bukan masa coba. WhatsApp, Telepon, Catatan, dan aplikasi dasar iPhone lain bisa kamu pakai tanpa bayar, kapan pun, untuk 2 workspace.
         </p>
         <ul className="mt-6 flex flex-wrap gap-2" aria-label="Aplikasi gratis">
           {freeApps.map((id) => (
@@ -114,7 +120,10 @@ export function Pricing() {
             <div className="relative flex shrink-0 flex-row items-center justify-between gap-1 border-t-2 border-dashed border-border bg-brand-soft px-5 py-4 sm:w-44 sm:flex-col sm:items-start sm:justify-center sm:border-t-0 sm:border-l-2 sm:px-6">
               <span aria-hidden className="absolute -top-3 -left-3 size-6 rounded-full bg-background" />
               <span aria-hidden className="absolute -top-3 -right-3 size-6 rounded-full bg-background sm:top-auto sm:right-auto sm:-bottom-3 sm:-left-3" />
-              <span className="text-2xl font-extrabold tracking-tight">{p.price}</span>
+              <span className="flex flex-wrap items-baseline gap-x-2">
+                {p.full && <s className="text-sm font-semibold text-muted-foreground">{p.full}</s>}
+                <span className="text-2xl font-extrabold tracking-tight">{p.price}</span>
+              </span>
               <span className="text-sm font-semibold text-muted-foreground">sekali bayar · {p.days}</span>
             </div>
           </article>

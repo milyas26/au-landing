@@ -216,7 +216,7 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
 const problems: { q: string; a: React.ReactNode }[] = [
   {
     q: "Blokku terkunci dan tidak bisa diedit",
-    a: "Aplikasi blok itu ada di paket Plus atau Pro, dan masa paketmu sudah habis. Bloknya tetap tampil di simulator dan tetap bisa diunduh. Blok WhatsApp dan aplikasi bawaan iPhone yang gratis tetap bisa diedit.",
+    a: "Aplikasi blok itu ada di paket Plus atau Pro, dan masa paketmu sudah habis. Bloknya tetap tampil di simulator dan tetap bisa diunduh. Blok WhatsApp, Telepon, Catatan, dan aplikasi gratis lain tetap bisa diedit.",
   },
   {
     q: "Workspace demo tidak bisa diubah",
