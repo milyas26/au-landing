@@ -221,7 +221,7 @@ try {
       await sleep(30);
     }
     await s.zoom(null, 1, { wait: false });
-    await s.click(button("Unduh semua gambar"));
+    await s.click(button(/^Unduh semua gambar/));
     await sleep(600);
   });
 } catch (error) {

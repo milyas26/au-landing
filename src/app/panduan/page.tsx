@@ -202,7 +202,7 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
         title: "Unduh satu bab sekaligus",
         text: (
           <>
-            Buka <b>Preview</b> untuk membaca satu bab dari awal sampai akhir. Kalau sudah pas, klik ikon unduh untuk menyimpan semua gambarnya.
+            Buka <b>Preview</b> untuk membaca satu bab dari awal sampai akhir. Kalau sudah pas, klik ikon unduh. Semua gambarnya tersimpan dalam satu file ZIP.
           </>
         ),
         tip: "Narasi tampil sebagai teks di antara gambar, jadi tidak ikut terunduh. Salin ke caption atau utasmu.",
