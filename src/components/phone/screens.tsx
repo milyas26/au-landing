@@ -25,7 +25,7 @@ const lockNotifications: { app: AppIconId; title: string; body: string; time: st
 export function LockScreen({ shown }: { shown: number }) {
   return (
     <div className="absolute inset-0 text-white" style={{ background: "url(/demo/wallKinanLock.jpg) center / cover #1b1a22" }}>
-      <StatusBar tone="light" left="AU Cell" />
+      <StatusBar tone="light" left="Hubbit Cell" />
       <div className="absolute inset-x-0 top-[62px] flex flex-col items-center">
         <svg width="16" height="20" viewBox="0 0 16 20" aria-hidden className="mb-[6px] opacity-90" fill="currentColor">
           <path d="M3 8V5.5a5 5 0 0 1 10 0V8h.5A2.5 2.5 0 0 1 16 10.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 0 17.5v-7A2.5 2.5 0 0 1 2.5 8H3Zm2 0h6V5.5a3 3 0 0 0-6 0V8Z" />
