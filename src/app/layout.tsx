@@ -9,11 +9,11 @@ const serif = Fraunces({ subsets: ["latin"], style: ["italic"], variable: "--fon
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hubbit.city"),
-  title: "AU Studio: tulis cerita AU dengan simulator iPhone",
+  title: "AU Studio by Hubbit: tulis cerita AU dengan simulator iPhone",
   description:
     "Susun tokoh, bab, dan adegan cerita AU, lalu lihat hasilnya sebagai chat, unggahan, dan layar iPhone yang bisa diunduh sebagai PNG.",
   openGraph: {
-    title: "AU Studio",
+    title: "AU Studio by Hubbit",
     description: "Studio menulis cerita AU dengan editor di kiri dan simulator iPhone di kanan.",
     url: "https://hubbit.city",
     locale: "id_ID",

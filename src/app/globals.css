@@ -12,7 +12,7 @@
   --surface: oklch(1 0 0);
   --muted-foreground: oklch(0.47 0.03 275);
   --border: oklch(0.9 0.015 85);
-  --brand: oklch(0.53 0.2 268);
+  --brand: #3a57cf; /* logo blue */
   --brand-foreground: oklch(0.99 0 0);
   --brand-soft: oklch(0.94 0.04 268);
   --coral: oklch(0.6 0.19 28);

@@ -110,6 +110,23 @@ const faqs: { q: string; a: string }[] = [
   },
 ];
 
+/* The user's logo (brand/logo-sheet.webp): logomark image plus live wordmark text. */
+function Logo() {
+  return (
+    <span className="flex items-center gap-2">
+      {/* Plain <img>: static export has no image optimiser, and the PNG is already sized. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logomark.png" alt="" width={32} height={32} className="size-8" />
+      <span className="leading-none">
+        <span className="block text-[17px] font-extrabold tracking-tight">
+          <span className="text-brand">AU</span> <span className="text-foreground">Studio</span>
+        </span>
+        <span className="block text-[11px] font-semibold text-muted-foreground">by Hubbit</span>
+      </span>
+    </span>
+  );
+}
+
 /* Identity motif: the key phrase of each heading sits in a chat bubble. */
 function Bubble({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "coral" }) {
   return (
@@ -148,8 +165,8 @@ export default function Home() {
           className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-border bg-surface/95 pr-2 pl-5 shadow-card"
           aria-label="Utama"
         >
-          <a href="#" className="text-lg font-extrabold tracking-tight">
-            <span className="text-brand">AU</span> Studio
+          <a href="#" aria-label="AU Studio by Hubbit, ke atas">
+            <Logo />
           </a>
           <div className="flex items-center gap-1">
             {[
@@ -432,9 +449,7 @@ export default function Home() {
       </main>
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm font-medium text-muted-foreground">
-        <span>
-          <span className="font-extrabold text-brand">AU</span> <span className="font-extrabold text-foreground">Studio</span>
-        </span>
+        <Logo />
         <a href={APP_URL} className="flex min-h-11 items-center hover:text-brand">
           app.hubbit.city
         </a>
