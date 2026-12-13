@@ -1,10 +1,10 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
+import { Logo } from "@/components/logo";
+import { APP_URL, SiteFooter } from "@/components/site-footer";
 import { StudioDemo } from "@/components/studio-demo";
 
-const APP_URL = "https://app.hubbit.city";
-
-/* The simulator's apps, grouped. `free` = usable on a free account (pricing decided Dec 2026). */
+/* The simulator's apps, grouped. `free` = free forever (mirrors APP_TIERS in app/src/features/account/plans.ts). */
 type App = { id: AppIconId; name: string; free?: boolean };
 const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = [
   {
@@ -12,7 +12,7 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
     note: "Layar yang ada di ponsel setiap tokoh.",
     tint: "bg-[oklch(0.95_0.03_268)]",
     apps: [
-      { id: "messages", name: "Messages", free: true },
+      { id: "messages", name: "iMessage" },
       { id: "phone", name: "Telepon", free: true },
       { id: "facetime", name: "FaceTime", free: true },
       { id: "safari", name: "Safari", free: true },
@@ -21,15 +21,15 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
       { id: "lock", name: "Layar kunci", free: true },
       { id: "notification", name: "Notifikasi", free: true },
       { id: "mail", name: "Mail" },
-      { id: "camera", name: "Kamera" },
-      { id: "calendar", name: "Kalender" },
-      { id: "reminders", name: "Pengingat" },
-      { id: "clock", name: "Jam" },
-      { id: "weather", name: "Cuaca" },
-      { id: "voicememos", name: "Memo Suara" },
-      { id: "maps", name: "Peta" },
+      { id: "camera", name: "Kamera", free: true },
+      { id: "calendar", name: "Kalender", free: true },
+      { id: "reminders", name: "Pengingat", free: true },
+      { id: "clock", name: "Jam", free: true },
+      { id: "weather", name: "Cuaca", free: true },
+      { id: "voicememos", name: "Memo Suara", free: true },
+      { id: "maps", name: "Peta", free: true },
       { id: "music", name: "Musik" },
-      { id: "settings", name: "Pengaturan" },
+      { id: "settings", name: "Pengaturan", free: true },
     ],
   },
   {
@@ -89,12 +89,16 @@ const faqs: { q: string; a: string }[] = [
     a: "Bisa! Setiap layar di simulator bisa diunduh sebagai PNG, ukurannya bisa dipilih. Ada juga mode Preview yang memutar cerita blok demi blok, persis seperti yang dilihat pembaca.",
   },
   {
-    q: "Ceritaku disimpan di mana?",
-    a: "Tanpa login, workspace tersimpan di browser yang kamu pakai. Setelah masuk dengan Google, workspace ikut tersimpan di server AU Studio, jadi bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
+    q: "Harus login dulu?",
+    a: "Untuk melihat-lihat workspace demo, nggak perlu. Workspace demo hanya bisa dibaca, di-preview, dan diunduh gambarnya. Untuk menulis ceritamu sendiri, masuk dengan akun Google dulu, lalu buat workspace baru.",
   },
   {
-    q: "Gratis nggak?",
-    a: "Akun gratis bisa pakai aplikasi bawaan iPhone (Messages, Telepon, FaceTime, Safari, Foto, Catatan, layar kunci, notifikasi) dan WhatsApp, untuk maksimal 2 workspace. Akun baru dapat 7 hari Pro tanpa kartu. Paket berbayar dibayar sekali, tidak memperpanjang otomatis.",
+    q: "Ceritaku disimpan di mana?",
+    a: "Di browser yang kamu pakai, dan otomatis tersinkron ke server AU Studio selama kamu masuk dengan Google, jadi bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
+  },
+  {
+    q: "Gratisnya beneran selamanya?",
+    a: "Iya, bukan masa coba. WhatsApp dan aplikasi bawaan iPhone (Telepon, FaceTime, Safari, Foto, Catatan, Kalender, Pengingat, Jam, Cuaca, Memo Suara, Peta, layar kunci, notifikasi) bisa dipakai tanpa bayar, untuk maksimal 2 workspace. Aplikasi lain seperti iMessage, Instagram, X, dan TikTok ada di paket berbayar yang dibayar sekali, tanpa perpanjangan otomatis. Akun baru bisa mencoba semuanya selama 7 hari.",
   },
   {
     q: "Kalau masa Pro habis, ceritaku hilang?",
@@ -109,23 +113,6 @@ const faqs: { q: string; a: string }[] = [
     a: "Setiap akun punya kode sendiri. Akun baru yang memasukkan kode teman di halaman akun dapat masa Pro 14 hari, bukan 7.",
   },
 ];
-
-/* The user's logo (brand/logo-sheet.webp): logomark image plus live wordmark text. */
-function Logo() {
-  return (
-    <span className="flex items-center gap-2">
-      {/* Plain <img>: static export has no image optimiser, and the PNG is already sized. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logomark.png" alt="" width={32} height={32} className="size-8" />
-      <span className="leading-none">
-        <span className="block text-[17px] font-extrabold tracking-tight">
-          <span className="text-brand">AU</span> <span className="text-foreground">Studio</span>
-        </span>
-        <span className="block text-[11px] font-semibold text-muted-foreground">by Hubbit</span>
-      </span>
-    </span>
-  );
-}
 
 /* Identity motif: the key phrase of each heading sits in a chat bubble. */
 function Bubble({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "coral" }) {
@@ -217,7 +204,9 @@ export default function Home() {
               Coba demonya
             </a>
           </div>
-          <p className="mt-4 text-sm font-medium text-muted-foreground">Masuk pakai akun Google · 7 hari pertama semua aplikasi terbuka</p>
+          <p className="mt-4 text-sm font-medium text-muted-foreground">
+            <b className="text-foreground">Gratis selamanya</b> untuk WhatsApp dan aplikasi bawaan iPhone · Masuk pakai akun Google
+          </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Contoh aplikasi yang bisa disimulasikan">
             {(["whatsapp", "instagram", "x", "tiktok", "messages", "line", "threads", "telegram", "facetime", "dating"] as AppIconId[]).map(
@@ -272,7 +261,26 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          {/* The free plan is the offer (decided Dec 2026): no prices on the landing, "free forever" carries the message. */}
+          <div className="mt-12 flex flex-col gap-5 rounded-[28px] border-2 border-coral bg-coral-soft p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex shrink-0 -space-x-3" aria-hidden>
+              {(["whatsapp", "phone", "safari", "photos", "maps"] as AppIconId[]).map((id) => (
+                <span key={id} className="rounded-[14px] ring-3 ring-coral-soft">
+                  <AppIcon app={id} size={52} />
+                </span>
+              ))}
+            </div>
+            <div>
+              <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">Gratis selamanya.</p>
+              <p className="mt-2 text-lg leading-relaxed">
+                Bukan masa coba. WhatsApp dan aplikasi bawaan iPhone yang bertanda{" "}
+                <span className="rounded-full bg-coral px-1.5 py-px align-middle text-xs font-bold text-white">Gratis</span> bisa kamu pakai
+                tanpa bayar, kapan pun. Aplikasi lain terbuka di paket berbayar, dan semuanya bisa kamu coba selama 7 hari pertama.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
             {appGroups.map((g, gi) => (
               <div key={g.title} className={`rounded-[28px] p-6 sm:p-7 ${g.tint} ${gi === 0 ? "md:col-span-2" : ""}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -448,12 +456,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-6 text-sm font-medium text-muted-foreground">
-        <Logo />
-        <a href={APP_URL} className="flex min-h-11 items-center hover:text-brand">
-          app.hubbit.city
-        </a>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
