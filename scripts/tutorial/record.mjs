@@ -2,6 +2,7 @@
  * Records the clips on /panduan into public/panduan/.
  *
  *   npm run tutorial                  all clips (the app must run on localhost:3000)
+ *   ONLY=12-preview npm run tutorial  save just one clip
  *   APP_URL=http://… npm run tutorial another address
  *
  * The clips are one continuous session, in the order a new writer works, so
@@ -13,12 +14,14 @@ import { fileURLToPath } from "node:url";
 import { openStudio, sleep } from "./recorder.mjs";
 
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
+const ONLY = process.env.ONLY;
 const OUT = fileURLToPath(new URL("../../public/panduan", import.meta.url));
 const photo = (path) => fileURLToPath(new URL(`../../../app/public/demo/${path}.jpg`, import.meta.url));
 
 const s = await openStudio(APP_URL);
 const { page } = s;
-const clip = (name, run) => s.clip(OUT, name, run);
+// Every step still runs, since each clip needs the ones before it; only the named one is saved.
+const clip = (name, run) => (!ONLY || name === ONLY ? s.clip(OUT, name, run) : run());
 const button = (name, exact = true) => page.getByRole("button", { name, exact });
 const nav = (name) => page.getByLabel("Bagian editor").getByRole("button", { name });
 const option = (name) => page.getByRole("option", { name });
@@ -211,7 +214,11 @@ try {
   });
 
   await clip("12-preview", async () => {
-    await s.click(page.getByRole("radio", { name: "Preview" }));
+    const preview = button("Preview");
+    await s.zoom(preview, 1.6, { dx: 60, dy: 130, wait: false });
+    await s.click(preview);
+    await sleep(300);
+    await s.click(page.getByRole("menuitem", { name: /^Satu bab/ }));
     await page.locator("figure img").first().waitFor();
     await s.zoom(page.locator("figure").first(), 1.3, { wait: false });
     await sleep(700);

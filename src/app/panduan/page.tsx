@@ -198,15 +198,16 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
       },
       {
         clip: "12-preview",
-        seconds: 6,
+        seconds: 7,
         title: "Unduh satu bab sekaligus",
         text: (
           <>
-            Buka <b>Preview</b> untuk membaca satu bab dari awal sampai akhir. Kalau sudah pas, klik ikon unduh. Semua gambarnya tersimpan dalam satu file ZIP.
+            Klik <b>Preview</b>, lalu pilih <b>Satu bab</b> untuk membacanya dari awal sampai akhir. Pilih <b>Scene ini saja</b> kalau cuma
+            perlu satu scene. Kalau sudah pas, klik ikon unduh, dan semua gambarnya tersimpan dalam satu file ZIP.
           </>
         ),
         tip: "Narasi tampil sebagai teks di antara gambar, jadi tidak ikut terunduh. Salin ke caption atau utasmu.",
-        shows: "Preview bab terbuka berisi gambar chat dan narasi, lalu semua gambar diunduh.",
+        shows: "Satu bab dipilih di menu Preview. Hasilnya berisi gambar chat dan narasi, lalu semua gambar diunduh.",
       },
     ],
   },
