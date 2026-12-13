@@ -1,7 +1,8 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
-import { Logo } from "@/components/logo";
+import { Pricing } from "@/components/pricing";
 import { APP_URL, SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
 
 /* The simulator's apps, grouped. `free` = free forever (mirrors APP_TIERS in app/src/features/account/plans.ts). */
@@ -76,11 +77,11 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
 ];
 
 /* Decorative notifications around the hero demo, lines from the demo story. */
-const floating: { app: AppIconId; title: string; body: string; className: string; delay: number }[] = [
-  { app: "instagram", title: "Instagram", body: "bagasmahendra mulai mengikuti Anda", className: "-left-60 top-20 -rotate-3", delay: 300 },
+const floating: { app: AppIconId; title: string; body: string; avatar?: string; className: string; delay: number }[] = [
+  { app: "instagram", title: "Instagram", body: "bagasmahendra mulai mengikuti Anda", avatar: "/demo/avBagas.jpg", className: "-left-60 top-20 -rotate-3", delay: 300 },
   { app: "calendar", title: "Kickoff Tim Desain", body: "09.00 · Zoom. Kamera on ya 🙏", className: "-left-64 bottom-36 rotate-2", delay: 700 },
-  { app: "dating", title: "Tinder", body: "Kamu dan Bagas saling suka!", className: "-right-60 top-12 rotate-3", delay: 500 },
-  { app: "threads", title: "Threads", body: "rerewijaya membalas: aku tahu kenapa 😌", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
+  { app: "dating", title: "Tinder", body: "Kamu dan Bagas saling suka!", avatar: "/demo/avBagas.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
+  { app: "threads", title: "Threads", body: "rerewijaya membalas: aku tahu kenapa 😌", avatar: "/demo/avRere.jpg", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
 ];
 
 const faqs: { q: string; a: string }[] = [
@@ -147,37 +148,15 @@ export default function Home() {
         Lewati ke isi
       </a>
 
-      <header className="sticky top-0 z-40 px-3 pt-3">
-        <nav
-          className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-border bg-surface/95 pr-2 pl-5 shadow-card"
-          aria-label="Utama"
-        >
-          <a href="#" aria-label="AU Studio by Hubbit, ke atas">
-            <Logo />
-          </a>
-          <div className="flex items-center gap-1">
-            {[
-              ["#demo", "Demo"],
-              ["#aplikasi", "Aplikasi"],
-              ["#tanya", "Tanya jawab"],
-            ].map(([href, label]) => (
-              <a
-                key={href}
-                href={href}
-                className="hidden min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-brand-soft hover:text-brand sm:flex"
-              >
-                {label}
-              </a>
-            ))}
-            <a
-              href={APP_URL}
-              className="ml-1 flex min-h-11 items-center rounded-xl bg-brand px-4 text-sm font-bold text-brand-foreground hover:bg-[oklch(0.47_0.2_268)]"
-            >
-              Buka studio
-            </a>
-          </div>
-        </nav>
-      </header>
+      <SiteHeader
+        home="top"
+        links={[
+          ["#demo", "Demo"],
+          ["#aplikasi", "Aplikasi"],
+          ["#harga", "Harga"],
+          ["#tanya", "Tanya jawab"],
+        ]}
+      />
 
       <main id="isi">
         {/* Hero */}
@@ -223,7 +202,7 @@ export default function Home() {
         <section id="demo" className="relative mt-14 px-3 sm:px-5">
           <div
             aria-hidden
-            className="absolute inset-x-0 top-24 bottom-0 -z-10 bg-[linear-gradient(180deg,oklch(0.93_0.05_268),oklch(0.94_0.05_25))] [clip-path:polygon(0_6%,100%_0,100%_100%,0_100%)]"
+            className="absolute inset-x-0 top-24 bottom-0 -z-10 bg-brand-soft [clip-path:polygon(0_6%,100%_0,100%_100%,0_100%)]"
           />
           <div className="relative mx-auto max-w-4xl pb-20">
             <div aria-hidden className="hidden min-[1400px]:block">
@@ -233,7 +212,17 @@ export default function Home() {
                   className={`pop-in absolute z-10 flex w-56 items-center gap-3 rounded-2xl border border-border bg-surface/95 p-3 text-left shadow-float ${n.className}`}
                   style={{ animationDelay: `${n.delay}ms` }}
                 >
-                  <AppIcon app={n.app} size={36} />
+                  {n.avatar ? (
+                    <span className="relative shrink-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
+                      <img src={n.avatar} alt="" className="size-9 rounded-full object-cover" />
+                      <span className="absolute -right-1 -bottom-1">
+                        <AppIcon app={n.app} size={16} />
+                      </span>
+                    </span>
+                  ) : (
+                    <AppIcon app={n.app} size={36} />
+                  )}
                   <span className="min-w-0">
                     <span className="block text-xs font-bold">{n.title}</span>
                     <span className="block text-[13px] leading-snug text-muted-foreground">{n.body}</span>
@@ -261,26 +250,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* The free plan is the offer (decided Dec 2026): no prices on the landing, "free forever" carries the message. */}
-          <div className="mt-12 flex flex-col gap-5 rounded-[28px] border-2 border-coral bg-coral-soft p-6 sm:flex-row sm:items-center sm:p-8">
-            <div className="flex shrink-0 -space-x-3" aria-hidden>
-              {(["whatsapp", "phone", "safari", "photos", "maps"] as AppIconId[]).map((id) => (
-                <span key={id} className="rounded-[14px] ring-3 ring-coral-soft">
-                  <AppIcon app={id} size={52} />
-                </span>
-              ))}
-            </div>
-            <div>
-              <p className="text-3xl font-extrabold tracking-tight sm:text-4xl">Gratis selamanya.</p>
-              <p className="mt-2 text-lg leading-relaxed">
-                Bukan masa coba. WhatsApp dan aplikasi bawaan iPhone yang bertanda{" "}
-                <span className="rounded-full bg-coral px-1.5 py-px align-middle text-xs font-bold text-white">Gratis</span> bisa kamu pakai
-                tanpa bayar, kapan pun. Aplikasi lain terbuka di paket berbayar, dan semuanya bisa kamu coba selama 7 hari pertama.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
             {appGroups.map((g, gi) => (
               <div key={g.title} className={`rounded-[28px] p-6 sm:p-7 ${g.tint} ${gi === 0 ? "md:col-span-2" : ""}`}>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -322,18 +292,21 @@ export default function Home() {
 
             <div className="mt-12 grid gap-4 md:grid-cols-6">
               {/* Project */}
-              <article className="flex flex-col justify-between overflow-hidden rounded-[28px] bg-[linear-gradient(150deg,oklch(0.55_0.18_268),oklch(0.66_0.19_28))] p-7 text-white md:col-span-2 md:row-span-2">
-                <div>
-                  <h3 className="text-sm font-bold opacity-90">Workspace</h3>
-                  <p className="mt-2 text-lg leading-snug font-semibold">Satu AU dengan judul, sampul, genre, dan tokohnya sendiri.</p>
-                </div>
-                <div className="mt-10 rounded-2xl bg-white/15 p-5">
-                  <p className="font-serif text-3xl italic">Unit Sebelah</p>
-                  <p className="mt-2 text-sm opacity-90">Satu salah ketik, satu martabak, dua unit bersebelahan.</p>
-                  <p className="mt-4 flex flex-wrap gap-1.5 text-xs font-bold">
-                    <span className="rounded-full bg-white/25 px-2.5 py-1">3 bab</span>
-                    <span className="rounded-full bg-white/25 px-2.5 py-1">8 adegan</span>
-                  </p>
+              <article className="flex flex-col rounded-[28px] border border-border bg-background p-7 md:col-span-2 md:row-span-2">
+                <h3 className="text-sm font-bold text-brand">Workspace</h3>
+                <p className="mt-2 text-lg leading-snug font-semibold">Satu AU dengan judul, sampul, genre, dan tokohnya sendiri.</p>
+                <div className="mt-6 overflow-hidden rounded-2xl bg-surface shadow-card md:mt-auto">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
+                  <img src="/demo/cover.jpg" alt="Sampul Unit Sebelah: pintu unit 1207 dan 1208 dengan kantong martabak di antaranya" className="aspect-[16/9] w-full object-cover" />
+                  <div className="p-4">
+                    <p className="font-serif text-2xl italic">Unit Sebelah</p>
+                    <p className="text-xs text-muted-foreground">Romcom · Office AU · Neighbours</p>
+                    <p className="mt-3 flex flex-wrap gap-1.5 text-xs font-bold">
+                      <span className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">3 bab</span>
+                      <span className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">8 adegan</span>
+                      <span className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">11 tokoh</span>
+                    </p>
+                  </div>
                 </div>
               </article>
 
@@ -362,13 +335,12 @@ export default function Home() {
                 <p className="mt-2 font-semibold leading-snug">Isi nama, username, foto, dan nomor fiktif sekali. Dipakai di semua aplikasi.</p>
                 <ul className="mt-5 flex flex-col gap-2">
                   {[
-                    { initials: "KP", name: "Kinanti Prameswari", handle: "@kinanprameswari", bg: "oklch(0.88 0.08 20)" },
-                    { initials: "BM", name: "Bagas Mahendra", handle: "@bagasmahendra", bg: "oklch(0.88 0.07 250)" },
+                    { photo: "/demo/avKinan.jpg", name: "Kinanti Prameswari", handle: "@kinanprameswari" },
+                    { photo: "/demo/avBagas.jpg", name: "Bagas Mahendra", handle: "@bagasmahendra" },
                   ].map((c) => (
                     <li key={c.handle} className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 shadow-card">
-                      <span aria-hidden className="grid size-9 place-items-center rounded-full text-xs font-bold" style={{ background: c.bg }}>
-                        {c.initials}
-                      </span>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
+                      <img src={c.photo} alt="" className="size-9 rounded-full object-cover" />
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-bold">{c.name}</span>
                         <span className="block text-xs text-muted-foreground">{c.handle}</span>
@@ -414,6 +386,20 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Pricing: free first and biggest; paid plans as one-time passes. */}
+        <section id="harga" className="mx-auto max-w-6xl px-5 py-24">
+          <div className="max-w-3xl">
+            <StoryTime time="07.45">Kinan berangkat kerja dengan GoRide.</StoryTime>
+            <h2 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
+              Mulai gratis, <Bubble tone="coral">bayar kalau perlu.</Bubble>
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Tanpa langganan. Aplikasi gratis tetap gratis selamanya, dan paket berbayar dibayar sekali untuk masa tertentu.
+            </p>
+          </div>
+          <Pricing />
+        </section>
+
         {/* FAQ as a chat: the question is the reader's bubble, the answer replies. */}
         <section id="tanya" className="mx-auto max-w-3xl px-5 py-24">
           <h2 className="text-center text-4xl font-extrabold tracking-tight sm:text-5xl">
@@ -442,16 +428,20 @@ export default function Home() {
 
         {/* Closing */}
         <section className="px-3 pb-6 sm:px-5">
-          <div className="mx-auto max-w-6xl overflow-hidden rounded-[36px] bg-[linear-gradient(120deg,oklch(0.53_0.2_268),oklch(0.62_0.2_330)_60%,oklch(0.66_0.19_28))] px-7 py-16 text-white sm:px-14 sm:py-20">
-            <p className="max-w-3xl font-serif text-3xl leading-snug text-balance italic sm:text-4xl">
-              Satu salah ketik, satu martabak, dua unit bersebelahan. Ceritamu juga cukup dimulai dari satu layar.
-            </p>
-            <a
-              href={APP_URL}
-              className="mt-9 inline-flex min-h-13 items-center rounded-2xl bg-white px-6 text-lg font-bold text-brand transition-transform hover:-translate-y-0.5"
-            >
-              Tulis adegan pertamamu
-            </a>
+          <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[36px] bg-[oklch(0.23_0.035_275)] text-white md:grid-cols-[1.1fr_1fr]">
+            <div className="px-7 py-14 sm:px-14 sm:py-20">
+              <p className="max-w-xl font-serif text-3xl leading-snug text-balance italic sm:text-4xl">
+                Satu salah ketik, satu martabak, dua unit bersebelahan. Ceritamu juga cukup dimulai dari satu layar.
+              </p>
+              <a
+                href={APP_URL}
+                className="mt-9 inline-flex min-h-13 items-center rounded-2xl bg-coral px-6 text-lg font-bold text-white transition-transform hover:-translate-y-0.5"
+              >
+                Tulis adegan pertamamu
+              </a>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
+            <img src="/demo/cover.jpg" alt="" className="h-64 w-full object-cover md:h-full" />
           </div>
         </section>
       </main>

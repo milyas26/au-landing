@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./logo";
+import { SiteHeader } from "./site-header";
 import { legalPages, SiteFooter } from "./site-footer";
 
 /*
@@ -20,19 +20,7 @@ export function LegalPage({
 }) {
   return (
     <>
-      <header className="sticky top-0 z-40 px-3 pt-3">
-        <nav
-          className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-4 rounded-2xl border border-border bg-surface/95 pr-2 pl-5 shadow-card"
-          aria-label="Utama"
-        >
-          <Link href="/" aria-label="AU Studio by Hubbit, ke beranda">
-            <Logo />
-          </Link>
-          <Link href="/" className="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-muted-foreground hover:bg-brand-soft hover:text-brand">
-            Ke beranda
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader home="page" links={[["/", "Beranda"]]} />
 
       <main id="isi" className="mx-auto max-w-3xl px-5 pt-12 pb-20">
         <nav aria-label="Dokumen hukum" className="flex flex-wrap gap-2">
