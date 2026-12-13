@@ -48,7 +48,7 @@ const passes: {
     apps: ["messages", "instagram", "x", "telegram", "line", "facebook"],
     more: "dan semua aplikasi lain",
     // 299.000 / 12 = 24.917; Pro for 12 months = 408.800 with the first-month discount, so 27% less.
-    best: "Setara Rp24.900 per bulan, hemat lebih dari 25% dibanding Pro bulanan.",
+    best: "Setara Rp24.900 per bulan, lebih hemat dibanding Pro bulanan.",
   },
 ];
 
