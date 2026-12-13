@@ -1,5 +1,6 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
+import { Bubble } from "@/components/bubble";
 import { Pricing } from "@/components/pricing";
 import { APP_URL, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -115,19 +116,6 @@ const faqs: { q: string; a: string }[] = [
   },
 ];
 
-/* Identity motif: the key phrase of each heading sits in a chat bubble. */
-function Bubble({ children, tone = "brand" }: { children: React.ReactNode; tone?: "brand" | "coral" }) {
-  return (
-    <span
-      className={`mx-0.5 inline-block -rotate-2 rounded-[0.45em] rounded-bl-[0.1em] px-[0.3em] pb-[0.08em] text-white ${
-        tone === "brand" ? "bg-brand" : "bg-coral"
-      }`}
-    >
-      {children}
-    </span>
-  );
-}
-
 /* A story timestamp with a line from the demo story, as the studio's timeline shows it. */
 function StoryTime({ time, children }: { time: string; children: React.ReactNode }) {
   return (
@@ -153,6 +141,7 @@ export default function Home() {
         links={[
           ["#demo", "Demo"],
           ["#aplikasi", "Aplikasi"],
+          ["/panduan", "Panduan"],
           ["#harga", "Harga"],
           ["#tanya", "Tanya jawab"],
         ]}

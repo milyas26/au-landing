@@ -17,6 +17,9 @@ export function SiteFooter() {
         <Logo />
       </Link>
       <nav aria-label="Tautan bawah" className="flex flex-wrap items-center gap-x-5">
+        <Link href="/panduan" className="flex min-h-11 items-center hover:text-brand">
+          Panduan
+        </Link>
         {legalPages.map((p) => (
           <Link key={p.href} href={p.href} className="flex min-h-11 items-center hover:text-brand">
             {p.label}
