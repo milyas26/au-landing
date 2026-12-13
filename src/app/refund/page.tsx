@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage, Todo } from "@/components/legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Kebijakan Refund · AU Studio by Hubbit",
@@ -47,7 +47,7 @@ export default function RefundPage() {
       <h2>4. Cara mengajukan</h2>
       <ol>
         <li>
-          Kirim email ke <Todo>email kontak</Todo> dari alamat email akun AU Studio-mu, paling lambat 7 hari setelah pembayaran.
+          Kirim email ke <a href="mailto:hubbit.city@gmail.com">hubbit.city@gmail.com</a> dari alamat email akun AU Studio-mu, paling lambat 7 hari setelah pembayaran.
         </li>
         <li>Sertakan nama paket, tanggal pembayaran, nomor pesanan atau bukti bayar dari Duitku, dan alasan pengajuan.</li>
         <li>Kami memeriksa dan membalas dalam 3 hari kerja.</li>

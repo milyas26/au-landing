@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPage, Todo } from "@/components/legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan · AU Studio by Hubbit",
@@ -16,7 +16,7 @@ export default function TermsPage() {
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
-          <Todo>nama penyelenggara</Todo>. Dengan masuk atau memakai AU Studio, kamu menyetujui syarat di bawah.
+          Hubbit. Dengan masuk atau memakai AU Studio, kamu menyetujui syarat di bawah.
         </p>
       }
     >
@@ -119,7 +119,7 @@ export default function TermsPage() {
 
       <h2>10. Hukum dan kontak</h2>
       <p>
-        Syarat ini tunduk pada hukum Republik Indonesia. Pertanyaan tentang syarat ini bisa dikirim ke <Todo>email kontak</Todo>.
+        Syarat ini tunduk pada hukum Republik Indonesia. Pertanyaan tentang syarat ini bisa dikirim ke <a href="mailto:hubbit.city@gmail.com">hubbit.city@gmail.com</a>.
       </p>
     </LegalPage>
   );

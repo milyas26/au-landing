@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LegalPage, Todo } from "@/components/legal-page";
+import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi · AU Studio by Hubbit",
@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       intro={
         <p>
           Halaman ini menjelaskan data yang dikumpulkan AU Studio, untuk apa data itu dipakai, dan pilihan yang kamu punya. Pengendali data
-          adalah <Todo>nama penyelenggara</Todo>. Kebijakan ini disusun mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+          adalah Hubbit. Kebijakan ini disusun mengikuti UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.
         </p>
       }
     >
@@ -80,7 +80,7 @@ export default function PrivacyPage() {
           masuk lagi memakai akun Google yang sama.
         </li>
         <li>
-          Untuk penghapusan permanen, kirim permintaan ke <Todo>email kontak</Todo> dari alamat email akunmu.
+          Untuk penghapusan permanen, kirim permintaan ke <a href="mailto:hubbit.city@gmail.com">hubbit.city@gmail.com</a> dari alamat email akunmu.
         </li>
         <li>Catatan pembayaran dapat disimpan lebih lama bila diwajibkan aturan perpajakan atau akuntansi.</li>
       </ul>
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
         <li>menarik persetujuan dengan berhenti memakai dan menghapus akun.</li>
       </ul>
       <p>
-        Ajukan permintaan ke <Todo>email kontak</Todo>. Kami membalas paling lambat 3 x 24 jam sesuai UU PDP.
+        Ajukan permintaan ke <a href="mailto:hubbit.city@gmail.com">hubbit.city@gmail.com</a>. Kami membalas paling lambat 3 x 24 jam sesuai UU PDP.
       </p>
 
       <h2>7. Keamanan</h2>

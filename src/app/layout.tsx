@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { ScrollToTop } from "@/components/scroll-to-top";
 import "./globals.css";
 
 // Plus Jakarta Sans: drawn for Jakarta, friendly and round, fits an Indonesian writing community.
@@ -25,8 +26,11 @@ export const viewport: Viewport = { themeColor: "#fbf7ef" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${sans.variable} ${serif.variable}`}>
-      <body className="min-h-screen">{children}</body>
+    <html lang="id" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable}`}>
+      <body className="min-h-screen">
+        <ScrollToTop />
+        {children}
+      </body>
     </html>
   );
 }

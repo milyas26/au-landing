@@ -57,7 +57,3 @@ export function LegalPage({
   );
 }
 
-/* Facts the owner still has to supply. Visible on purpose, so a draft can't ship looking final. */
-export function Todo({ children }: { children: React.ReactNode }) {
-  return <mark className="rounded bg-coral-soft px-1 font-semibold text-[oklch(0.48_0.17_28)]">[{children}]</mark>;
-}
