@@ -182,6 +182,19 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
         </>
       );
       break;
+    case "gmail":
+      // Gmail: own drawing of the four-colour "M" envelope on white.
+      bg = "#fff";
+      glyph = (
+        <g strokeLinejoin="round">
+          <path d="M20 36v34a4 4 0 0 0 4 4h9V44z" fill="#4285F4" />
+          <path d="M80 36v34a4 4 0 0 1-4 4h-9V44z" fill="#34A853" />
+          <path d="M67 44v30h0V44l13-8V31c0-5-5.6-7.8-9.6-4.8L67 29z" fill="#FBBC04" />
+          <path d="M33 44V29l17 12.8L67 29v15L50 56.8z" fill="#EA4335" />
+          <path d="M20 31v5l13 8V29l-3.4-2.6C25.6 23.2 20 26 20 31z" fill="#C5221F" />
+        </g>
+      );
+      break;
     case "notes":
       defs = lin("band", "#FFE27A", "#FFC928");
       bg = "#fff";

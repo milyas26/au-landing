@@ -38,6 +38,7 @@ export type AppIconId =
   | "facetime"
   | "photos"
   | "mail"
+  | "gmail"
   | "notes"
   | "bca"
   | "ovo"
@@ -86,6 +87,7 @@ export const appIconLabels: Record<AppIconId, string> = {
   facetime: "FaceTime",
   photos: "Foto",
   mail: "Mail",
+  gmail: "Gmail",
   notes: "Catatan",
   bca: "myBCA",
   ovo: "OVO",

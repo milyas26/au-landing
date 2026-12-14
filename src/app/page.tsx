@@ -63,6 +63,7 @@ const appGroups: { title: string; apps: App[] }[] = [
     apps: [
       { id: "ride", name: "Gojek / Grab" },
       { id: "shop", name: "Shopee" },
+      { id: "gmail", name: "Gmail" },
       { id: "dating", name: "Bumble / Tinder" },
       { id: "meet", name: "Zoom" },
       { id: "music", name: "Spotify" },
