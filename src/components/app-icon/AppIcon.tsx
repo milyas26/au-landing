@@ -430,20 +430,19 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       break;
     case "dating":
     case "tinder":
-      // Tinder: own drawing of a white flame on a pink-to-orange gradient.
-      defs = lin("bg", "#FD297B", "#FF655B", 135);
-      bg = url("bg");
-      glyph = <path d="M48 18c3 11-3 17-8 23-5 6-11 12-11 22 0 12 9 20 21 20s21-8 21-21c0-9-4-15-8-20 0 6-3 10-7 11 2-10-2-26-8-35z" fill="#fff" />;
+      // Tinder: own drawing of the 2026 icon, a lavender-white flame on red.
+      bg = "#CC140A";
+      glyph = <path d="M49 13C64 22 77 38 77 58c0 16-12 27-27 27S23 74 23 59c0-11 6-20 14-25-1 4 0 7 1 10 9-1 14-7 14-15 0-5-1-11-3-16z" fill="#F2E6F0" />;
       break;
     case "bumble":
-      // Bumble: own drawing of a hexagon with stripes on yellow.
-      bg = "#FFC629";
+      // Bumble: own drawing of the black hexagon with three bars on yellow.
+      bg = "#FEDB5B";
       glyph = (
         <>
-          <path d="M37 24h26l13 26-13 26H37L24 50z" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="round" />
-          {[40, 50, 60].map((y, i) => (
-            <rect key={y} x={i === 1 ? 37 : 40} y={y - 2.5} width={i === 1 ? 26 : 20} height="5" rx="2.5" fill="#fff" />
-          ))}
+          <path d="M31 20h38l17 30-17 30H31L14 50z" fill="#202020" stroke="#202020" strokeWidth="6" strokeLinejoin="round" />
+          <rect x="36" y="30" width="27" height="9.5" rx="4.7" fill="#FEDB5B" />
+          <rect x="27" y="45" width="46" height="9.5" rx="4.7" fill="#FEDB5B" />
+          <rect x="41" y="60.5" width="17.5" height="9.5" rx="4.7" fill="#FEDB5B" />
         </>
       );
       break;
