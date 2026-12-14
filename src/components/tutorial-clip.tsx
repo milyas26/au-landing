@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  * read moves. It never starts by itself for people who prefer reduced motion,
  * and the pause button holds until it is pressed again.
  */
-export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: string; label: string; seconds: number; dir?: string }) {
+export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: string; label: string; seconds?: number; dir?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -66,7 +66,7 @@ export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: 
       />
       <figcaption className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
         <span className="mr-auto tabular-nums" role="status">
-          {failed ? "Video gagal dimuat. Gambar di atas menunjukkan hasil akhirnya." : `${seconds} detik, tanpa suara`}
+          {failed ? "Video gagal dimuat. Gambar di atas menunjukkan hasil akhirnya." : seconds ? `${seconds} detik, tanpa suara` : null}
         </span>
         {!failed && (
           <>

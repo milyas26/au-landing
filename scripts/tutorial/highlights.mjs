@@ -1,11 +1,13 @@
 /*
- * Records the short clips for the landing's "see it work" section into public/sorotan/:
- * adding a new block, and inserting one between two blocks.
+ * Records the clip for the landing's "see it work" section into public/sorotan/demo-blok.mp4:
+ * one scene written from empty, block by block, with each block's content filled in
+ * (narration, a WhatsApp chat with a photo, an Instagram post, a notification, a BCA receipt).
  *
  *   npm run highlights            (the app must run on localhost:3000)
  *   APP_URL=http://… npm run highlights
  *
- * A small story is set up off camera first, so both clips start from a scene that already has blocks.
+ * The workspace, characters and photos are set up off camera first. The section menu is
+ * collapsed and the scene list kept narrow, so the block editor gets the room.
  */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,18 +16,28 @@ import { openStudio, sleep } from "./recorder.mjs";
 
 const APP_URL = process.env.APP_URL ?? "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../../public/sorotan", import.meta.url));
+const photo = (path) => fileURLToPath(new URL(`../../../app/public/demo/${path}.jpg`, import.meta.url));
 
 const s = await openStudio(APP_URL);
 const { page } = s;
 const button = (name, exact = true) => page.getByRole("button", { name, exact });
 const nav = (name) => page.getByLabel("Bagian editor").getByRole("button", { name });
-const message = (i) => page.getByLabel("Isi pesan").nth(i);
-/** Camera centre that leaves out the menu on the left. */
-const EDITOR_AND_PHONE = { x: 768, y: 420 };
+const option = (name) => page.getByRole("option", { name, exact: true });
+/** The block being written: the last one in the scene. */
+const block = () => page.locator("[data-block-id]").last();
+/** A field of the open block, by its label. */
+const field = (label) => block().locator("label", { hasText: label }).locator("xpath=..").locator("input, textarea, button[role=combobox]").first();
+const message = (i) => block().getByLabel("Isi pesan").nth(i);
+/** Camera centre that keeps the block editor and the phone in view. */
+const EDITOR_AND_PHONE = { x: 720, y: 430 };
 
 try {
-  // Off camera: a workspace, one more character, and a scene with a chat and a narration.
+  // Off camera: the menu collapsed, a workspace, two characters with photos, and the scene's pictures.
   await button("Masuk").waitFor();
+  await page.evaluate(() => {
+    localStorage.setItem("au-studio:nav-expanded", "0");
+    localStorage.setItem("au-studio:panel:outline", "180");
+  });
   await s.signIn(APP_URL);
   await page.keyboard.press("Meta+0");
   await button("Workspace baru").click();
@@ -35,68 +47,89 @@ try {
   await button("Karakter baru").click();
   await page.keyboard.type("Kinanti Prameswari");
   await button("Buat karakter").click();
+  await upload(page.getByRole("button", { name: /^Foto profil utama Kinan/ }), photo("avatars/avKinan"));
   await button("Tambah karakter").click();
   await page.keyboard.type("Bagas Mahendra");
   await button("Buat karakter").click();
+  await upload(page.getByRole("button", { name: /^Foto profil utama Bagas/ }), photo("avatars/avBagas"));
+  await nav("Aset").click();
+  const chooser = page.waitForEvent("filechooser");
+  await button("Unggah").first().click();
+  await (await chooser).setFiles(["imgMartabak", "imgMartabakStory"].map((f) => photo(`photos/${f}`)));
   await nav("Cerita").click();
   await page.getByText("Scene 1", { exact: true }).first().click();
   await page.getByLabel("Judul scene").fill("Martabak jam sebelas");
-  await sleep(600);
+  await page.mouse.move(700, 300);
+  // Let the upload notice go away.
+  await sleep(5500);
 
-  await button("Tambah blok", false).first().click();
-  await page.keyboard.type("whats");
-  await page.getByRole("menuitem", { name: /^WhatsApp/ }).first().click();
-  await button("Tambah peserta").click();
-  await page.getByRole("option", { name: "Bagas" }).click();
-  for (const [i, text] of ["Permisi, ini Kinan unit 1207?", "Iya. Martabak kamu nyasar ke sini 😅"].entries()) {
-    await button("Tambah pesan").click();
-    await message(i).fill(text);
-  }
-  await page.keyboard.press("ControlOrMeta+k");
-  await page.keyboard.type("narasi");
-  await page.keyboard.press("Enter");
-  await page.locator("[data-block-id] textarea").last().fill("Dua ketukan. Pintu 1208 terbuka.");
-  await collapse();
-  await clearMenuSearch();
-  await sleep(1200);
-
-  await s.clip(OUT, "tambah-blok", async () => {
-    const add = button("Tambah blok", false).last();
-    await s.zoom(add, 1.5, { dx: 120, dy: -120 });
-    await s.click(add);
-    await sleep(400);
-    await s.type("insta", 90);
-    const item = page.getByRole("menuitem", { name: /^Post Instagram/ }).first();
-    await s.zoom(item, 1.6, { dy: -40, wait: false });
-    await s.click(item);
-    await s.zoom(EDITOR_AND_PHONE, 1.2);
-    await sleep(1400);
-  });
-
-  // Close the new block so the list shows its rows again.
-  await collapse();
-  await clearMenuSearch();
-  await sleep(800);
-
-  await s.clip(OUT, "sisip-blok", async () => {
-    // The "+" between two blocks shows while the pointer is over the upper one.
-    const first = page.locator("[data-block-id]").first();
-    await s.zoom(first, 1.6, { dy: 40 });
-    await s.move(first, { x: 0.5, y: 0.9 });
+  await s.clip(OUT, "demo-blok", async () => {
+    // 1. Narration to open the scene.
+    const first = button("Tambah blok", false).first();
+    await s.zoom(first, 1.5, { dy: 40 });
+    await click(first);
     await sleep(300);
-    const insert = page.getByLabel("Sisipkan blok di sini").first();
-    await s.click(insert);
-    await sleep(400);
-    await s.type("notif", 90);
-    const item = page.getByRole("menuitem", { name: /^Notifikasi/ }).first();
-    await s.zoom(item, 1.5, { dy: -40, wait: false });
-    await s.click(item);
-    // Its text, so the new notification shows up on the phone.
-    const body = page.locator("[data-block-id] textarea").first();
+    await s.type("narasi", 70);
+    await click(page.getByRole("menuitem", { name: /Narasi/ }).first());
     await s.zoom(EDITOR_AND_PHONE, 1.2, { wait: false });
-    await s.click(body);
-    await s.type("Martabaknya masih anget, Kak 🙏", 40);
-    await sleep(1400);
+    await click(block().locator("textarea").last());
+    await s.type("Jam sebelas malam. Martabak pesanan Kinan belum juga datang.", 28);
+    await sleep(900);
+
+    // 2. A WhatsApp chat, with a photo from the library.
+    await addBlock("whats", /^WhatsApp/);
+    await click(button("Tambah peserta"));
+    await click(page.getByRole("option", { name: "Bagas" }));
+    await click(button("Tambah pesan"));
+    await click(message(0));
+    await s.type("Permisi, ini Kinan unit 1207?", 28);
+    await page.keyboard.press("ControlOrMeta+Enter");
+    await sleep(250);
+    await click(message(1));
+    await s.type("Iya, siapa ya?", 28);
+    await page.keyboard.press("ControlOrMeta+Enter");
+    await sleep(300);
+    await click(block().getByLabel("Jenis pesan").nth(2));
+    await click(option("Foto"));
+    await pickPhoto(block().getByRole("button", { name: "Pilih gambar" }).last(), "imgMartabak");
+    await click(message(2));
+    await s.type("Martabak kamu nyasar ke 1208 😅", 28);
+    await sleep(1200);
+
+    // 3. An Instagram post with a photo and a caption.
+    await addBlock("insta", /^Post Instagram/);
+    await pickPhoto(block().getByRole("button", { name: "Pilih gambar" }).first(), "imgMartabakStory");
+    const caption = block().getByPlaceholder(/Tulis caption/);
+    await click(caption);
+    await s.type("diselamatkan tetangga 1208 🙏", 30);
+    await sleep(1200);
+
+    // 4. A notification from Bagas.
+    await addBlock("notif", /^Notifikasi/);
+    await click(field("Dari karakter"));
+    await click(option("Bagas Mahendra"));
+    await click(field("Isi"));
+    await s.type("Btw ongkirnya tadi aku yang bayar ya 😌", 28);
+    // The banner only peeks for a moment: the lock screen keeps it, text and all.
+    await click(page.getByRole("button", { name: "Kunci layar" }));
+    await s.zoom(page.locator(".sim-root"), 1.3, { wait: false });
+    await sleep(2200);
+
+    // 5. Kinan pays it back: a BCA transfer receipt.
+    await addBlock("bukti", /Bukti pembayaran/);
+    await click(field("Pengirim"));
+    await click(option("Kinanti Prameswari"));
+    await click(field("Penerima (karakter)"));
+    await click(option("Bagas Mahendra"));
+    const amount = field("Nominal");
+    await click(amount);
+    await page.keyboard.press("ControlOrMeta+a");
+    await s.type("15000", 60);
+    await click(field("Berita"));
+    await s.type("ganti ongkir martabak", 28);
+    await s.zoom(page.locator(".sim-root"), 1.35, { wait: false });
+    await s.move(page.locator(".sim-root"), { x: 1.1, y: 0.5 });
+    await sleep(2600);
   });
 } catch (error) {
   const path = join(tmpdir(), "highlights-error.png");
@@ -107,18 +140,61 @@ try {
   await s.browser.close();
 }
 
-/** Close the open block (its header toggles it), so the scene shows one row per block. */
-async function collapse() {
-  const open = page.locator('[data-block-id] button[aria-expanded="true"]');
-  if (await open.count()) await open.first().click();
+/** Close the open block, then add the next one from the menu by typing its name. */
+async function addBlock(query, name) {
+  const open = page.locator('[data-block-id] button[aria-expanded="true"]').first();
+  if (await open.count()) {
+    await show(open);
+    await click(open);
+  }
+  const add = button("Tambah blok", false).last();
+  await show(add);
+  await s.zoom(add, 1.3, { dx: 160, dy: -60, wait: false });
+  await click(add);
+  await sleep(200);
+  // The menu keeps its last search.
+  await page.keyboard.press("ControlOrMeta+a");
+  await s.type(query, 70);
+  await click(page.getByRole("menuitem", { name }).first());
+  await sleep(300);
+  await show(block().locator("button[aria-expanded]").first(), "start");
+  await s.zoom(EDITOR_AND_PHONE, 1.2, { wait: false });
 }
 
-/** The block menu keeps its last search; empty it off camera so a clip starts with a clean field. */
-async function clearMenuSearch() {
-  await page.keyboard.press("ControlOrMeta+k");
+/** Open a picture field and choose one of the workspace's photos. */
+async function pickPhoto(picker, name) {
+  await show(picker);
+  await click(picker);
+  await click(page.getByRole("img", { name, exact: true }).first());
   await sleep(200);
-  await page.keyboard.press("ControlOrMeta+a");
-  await page.keyboard.press("Backspace");
+  if (await page.getByText("Pustaka aset").isVisible()) await page.keyboard.press("Escape");
+  await sleep(400);
+}
+
+/** Click like a person, scrolling the element into view first. */
+async function click(target, at) {
+  if (target.boundingBox) await show(target);
+  await s.click(target, at);
+}
+
+/** Scroll the scene smoothly until the element is in view. */
+async function show(locator, block = "center") {
+  await locator.waitFor();
+  const moved = await locator.evaluate((el, block) => {
+    const r = el.getBoundingClientRect();
+    if (r.top > 110 && r.bottom < innerHeight - 40) return false;
+    el.scrollIntoView({ behavior: "smooth", block });
+    return true;
+  }, block);
+  if (moved) await sleep(650);
+}
+
+async function upload(picker, file) {
+  await picker.click();
+  const chooser = page.waitForEvent("filechooser");
+  await button("Unggah").click();
+  await (await chooser).setFiles(file);
+  await sleep(500);
   await page.keyboard.press("Escape");
   await sleep(300);
 }

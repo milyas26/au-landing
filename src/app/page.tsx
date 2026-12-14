@@ -10,11 +10,9 @@ import { TutorialClip } from "@/components/tutorial-clip";
 
 /* Every app the simulator has (simAppIds in app/src/types/story.ts), grouped. Names follow appIconLabels. */
 type App = { id: AppIconId; name: string };
-const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = [
+const appGroups: { title: string; apps: App[] }[] = [
   {
     title: "Bawaan iPhone",
-    note: "Layar yang ada di ponsel setiap tokoh.",
-    tint: "bg-[oklch(0.95_0.03_268)]",
     apps: [
       { id: "messages", name: "iMessage" },
       { id: "phone", name: "Telepon" },
@@ -37,8 +35,6 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
   },
   {
     title: "Chat",
-    note: "Pribadi, grup, telepon, pesan suara.",
-    tint: "bg-[oklch(0.95_0.04_150)]",
     apps: [
       { id: "whatsapp", name: "WhatsApp" },
       { id: "telegram", name: "Telegram" },
@@ -51,8 +47,6 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
   },
   {
     title: "Media sosial",
-    note: "Unggahan, story, komentar, balasan.",
-    tint: "bg-[oklch(0.95_0.035_350)]",
     apps: [
       { id: "instagram", name: "Instagram" },
       { id: "x", name: "X" },
@@ -66,8 +60,6 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
   },
   {
     title: "Sehari-hari",
-    note: "Yang sering jadi pemicu plot.",
-    tint: "bg-[oklch(0.96_0.04_80)]",
     apps: [
       { id: "ride", name: "Gojek / Grab" },
       { id: "shop", name: "Shopee" },
@@ -79,8 +71,6 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
   },
   {
     title: "Bank & dompet digital",
-    note: "Saldo, transfer, dan bukti bayar.",
-    tint: "bg-[oklch(0.95_0.035_200)]",
     apps: [
       { id: "bca", name: "myBCA" },
       { id: "ovo", name: "OVO" },
@@ -88,6 +78,20 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
     ],
   },
 ];
+
+/* The apps most stories lean on, shown large; the rest show as a wall of small icons. */
+const featuredApps: (App & { use: string })[] = [
+  { id: "whatsapp", name: "WhatsApp", use: "Chat pribadi dan grup, voice note, status." },
+  { id: "instagram", name: "Instagram", use: "Post, story, DM, dan kolom komentar." },
+  { id: "x", name: "X", use: "Tweet, utas, quote, dan trending." },
+  { id: "messages", name: "iMessage", use: "Bubble biru, reaksi, pesan dibatalkan." },
+  { id: "tiktok", name: "TikTok", use: "Video FYP dan komentar yang ramai." },
+  { id: "phone", name: "Telepon", use: "Panggilan masuk, tak terjawab, riwayat." },
+  { id: "lock", name: "Layar kunci", use: "Notifikasi yang bikin deg-degan." },
+  { id: "bca", name: "myBCA", use: "Saldo, transfer, dan bukti bayar." },
+];
+const allApps = appGroups.flatMap((g) => g.apps);
+const otherApps = allApps.filter((a) => !featuredApps.some((f) => f.id === a.id));
 
 /* Decorative notifications around the hero demo, lines from the demo story. */
 const floating: { app: AppIconId; title: string; body: string; avatar?: string; className: string; delay: number }[] = [
@@ -288,36 +292,40 @@ export default function Home() {
               Rekaman asli, <Bubble>bukan mockup.</Bubble>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Dua gerakan yang paling sering dipakai saat menulis, direkam langsung dari studio. Layar di ponsel ikut berubah begitu bloknya
-              masuk.
+              Satu adegan ditulis dari kosong, direkam langsung dari studio. Tiap blok diisi lengkap, fotonya diambil dari pustaka aset, dan
+              layar ponsel ikut berubah begitu bloknya masuk.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {[
-              {
-                name: "tambah-blok",
-                seconds: 7,
-                title: "Tambah blok baru",
-                text: "Klik Tambah blok, ketik nama aplikasinya, lalu pilih. Bloknya masuk di akhir adegan.",
-              },
-              {
-                name: "sisip-blok",
-                seconds: 10,
-                title: "Sisipkan di antara dua blok",
-                text: "Arahkan kursor ke antara dua blok, klik tanda +, lalu pilih bloknya. Urutan cerita ikut menyesuaikan.",
-              },
-            ].map((c) => (
-              <article key={c.name} className="overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
-                <div className="overflow-hidden rounded-[20px] border border-border">
-                  <TutorialClip dir="sorotan" name={c.name} label={c.title} seconds={c.seconds} />
-                </div>
-                <div className="px-3 pt-4 pb-2">
-                  <h3 className="text-lg font-extrabold">{c.title}</h3>
-                  <p className="mt-1 leading-relaxed text-muted-foreground">{c.text}</p>
-                </div>
-              </article>
-            ))}
-          </div>
+          <article className="mt-10 overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
+            <div className="overflow-hidden rounded-[20px] border border-border">
+              <TutorialClip dir="sorotan" name="demo-blok" label="Menulis satu adegan: narasi, WhatsApp, Instagram, notifikasi, dan bukti transfer BCA" />
+            </div>
+            <div className="grid gap-5 px-3 pt-4 pb-2 md:grid-cols-[1fr_1.4fr] md:items-start">
+              <div>
+                <h3 className="text-lg font-extrabold">Satu adegan, lima blok</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  Klik Tambah blok, ketik nama aplikasinya, lalu isi kontennya. Urutan blok jadi urutan yang dilihat pembaca.
+                </p>
+              </div>
+              <ol className="grid gap-2 text-sm sm:grid-cols-2">
+                {[
+                  ["Narasi", "Pembuka adegan, tampil di layar penuh."],
+                  ["WhatsApp", "Chat dua arah, lengkap dengan foto."],
+                  ["Post Instagram", "Foto dari pustaka dan caption."],
+                  ["Notifikasi", "Masuk sebagai banner, tetap ada di layar kunci."],
+                  ["Bukti pembayaran BCA", "Transfer antar karakter, dengan watermark simulasi."],
+                ].map(([title, body], i) => (
+                  <li key={title} className="flex gap-2.5 rounded-2xl bg-background px-3 py-2.5">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white tabular-nums">{i + 1}</span>
+                    <span className="min-w-0">
+                      <span className="block font-bold">{title}</span>
+                      <span className="block leading-snug text-muted-foreground">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </article>
         </section>
 
         {/* Apps as home-screen folders. */}
@@ -333,25 +341,44 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {appGroups.map((g, gi) => (
-              <div key={g.title} className={`rounded-[28px] p-6 sm:p-7 ${g.tint} ${gi === 0 ? "md:col-span-2" : ""}`}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-xl font-extrabold">{g.title}</h3>
-                  <p className="text-sm font-medium text-muted-foreground">{g.note}</p>
-                </div>
-                <ul className={`mt-6 grid grid-cols-4 gap-x-2 gap-y-5 sm:grid-cols-5 ${gi === 0 ? "lg:grid-cols-9" : ""}`}>
-                  {g.apps.map((a) => (
-                    <li key={a.name} className="group flex flex-col items-center gap-1.5 text-center">
-                      <span className="relative transition-transform group-hover:-translate-y-1">
-                        <AppIcon app={a.id} size={56} />
-                      </span>
-                      <span className="text-xs leading-tight font-semibold">{a.name}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {featuredApps.map((a) => (
+              <li key={a.id} className="group flex flex-col gap-3 rounded-3xl border border-border bg-surface p-4 shadow-card sm:p-5">
+                <span className="transition-transform group-hover:-translate-y-1">
+                  <AppIcon app={a.id} size={52} />
+                </span>
+                <span>
+                  <span className="block font-extrabold">{a.name}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-muted-foreground">{a.use}</span>
+                </span>
+              </li>
             ))}
+          </ul>
+
+          <div className="mt-4 grid gap-8 rounded-[28px] bg-brand-soft p-6 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+            <div>
+              <p className="text-5xl font-extrabold tracking-tight tabular-nums sm:text-6xl">
+                +{otherApps.length} <span className="text-2xl sm:text-3xl">aplikasi lain</span>
+              </p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">
+                Total {allApps.length} aplikasi siap dipakai, dari LINE dan Discord sampai Gojek, Spotify, dan GoPay. Semuanya sudah ada di
+                ponsel setiap tokoh.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+                {appGroups.map((g) => (
+                  <li key={g.title} className="rounded-full bg-surface px-3 py-1.5">
+                    {g.title} <span className="text-muted-foreground tabular-nums">{g.apps.length}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul aria-label="Aplikasi lainnya" className="grid grid-cols-6 place-items-center gap-2 md:grid-cols-11 md:gap-2.5">
+              {otherApps.map((a) => (
+                <li key={a.id} className="transition-transform hover:-translate-y-1">
+                  <AppIcon app={a.id} size={40} title={a.name} />
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
