@@ -149,18 +149,24 @@ export function DriverChat({ shown, typing }: { shown: number; typing: boolean }
       </div>
 
       {/* Anchored to the bottom, like a chat scrolled to its newest message. */}
-      <ol className="flex flex-1 flex-col justify-end gap-[6px] overflow-hidden px-3 pt-2 pb-3">
+      {/* Rows laid out like the app's KitMessage: photo on a run's first message, a 78% column, time under its last. */}
+      <ol className="flex flex-1 flex-col justify-end overflow-hidden px-3 pt-2 pb-3">
         {visible.map((m, i) => {
           const out = m.from === "me";
+          const prev = visible[i - 1];
           const next = visible[i + 1];
-          const lastOfGroup = !next || next.from !== m.from;
+          const first = !prev || prev.from !== m.from;
+          const last = !next || next.from !== m.from;
           return (
-            <li key={m.id} className={`phone-pop flex items-end gap-2 ${out ? "flex-row-reverse" : ""}`}>
-              {!out && (lastOfGroup ? <Avatar src="/demo/avJoko.jpg" size={28} /> : <span className="w-[28px] shrink-0" />)}
-              <span className={`flex max-w-[75%] flex-col ${out ? "items-end" : "items-start"}`}>
-                <DriverBubble m={m} out={out} />
-                {lastOfGroup && (
-                  <span className="mt-[2px] px-1 text-[10px] tabular-nums" style={{ color: "rgba(0,0,0,0.45)" }}>
+            <li key={m.id} className={`phone-pop flex items-end gap-2 ${out ? "justify-end" : "justify-start"} ${first ? "mt-[10px]" : "mt-[3px]"}`}>
+              {!out && <span className="w-[34px] shrink-0 self-start">{first && <Avatar src="/demo/avJoko.jpg" size={34} />}</span>}
+              <span className={`flex max-w-[78%] flex-col ${out ? "items-end" : "items-start"}`}>
+                {/* min-w-0: a long one-line reply quote truncates instead of stretching the bubble. */}
+                <span className="relative min-w-0 max-w-full">
+                  <DriverBubble m={m} out={out} />
+                </span>
+                {last && (
+                  <span className="mt-[2px] px-1 text-[11px] tabular-nums" style={{ color: LABEL2 }}>
                     {m.time}
                   </span>
                 )}
@@ -219,7 +225,7 @@ function DriverBubble({ m, out }: { m: DriverMessage; out: boolean }) {
     return (
       <span className="block w-[220px] overflow-hidden" style={style}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
-        <img src={m.src} alt="Martabak di depan pintu 1208" className="block h-[200px] w-full object-cover" />
+        <img src={m.src} alt="Martabak di depan pintu 1208" className="block max-h-[300px] w-full object-cover" />
         <span className="block px-3 py-2 text-[15px] leading-[20px]">{m.text}</span>
       </span>
     );
