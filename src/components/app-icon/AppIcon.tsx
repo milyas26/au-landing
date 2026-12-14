@@ -105,20 +105,9 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       break;
     }
     case "threads":
-      bg = "#0b0b0c";
-      // An original "@"-like spiral: an open ring that curls into a smaller loop.
-      glyph = (
-        <>
-          <path
-            d="M63 64c-4 5-9.6 8-16 8-12.7 0-21-9.6-21-22s8.7-22 22-22c12 0 20 7.6 21.4 18.6.9 6.8-.6 13.4-5.6 15.4-4.2 1.7-8.2-1-8.2-6.4V44"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="7"
-            strokeLinecap="round"
-          />
-          <circle cx="47.5" cy="50" r="8.6" fill="none" stroke="#fff" strokeWidth="6.5" />
-        </>
-      );
+      // Threads: its "@"-like mark, white on black.
+      bg = "#000";
+      glyph = <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z" fill="#fff" transform="translate(20.5 19.5) scale(2.45)" />;
       break;
     case "safari":
       defs = (
@@ -246,14 +235,14 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "line":
-      // Own drawing: a rounded chat bubble with a small "L" (not LINE's logo).
-      defs = lin("bg", "#2BD46B", "#06B14A");
-      bg = url("bg");
+      // LINE: a white speech bubble carrying the green "LINE" wordmark.
+      bg = "#06C755";
       glyph = (
         <>
-          <path d="M50 22c-17.7 0-32 11.4-32 25.5 0 12.7 11.6 23.2 26.8 25.2l-1.6 8.3c-.3 1.5 1.3 2.6 2.6 1.7 7-4.9 17.8-12.6 23.7-18.6C76.1 59.3 82 53.8 82 47.5 82 33.4 67.7 22 50 22z" fill="#fff" />
-          <path d="M40 38v19h14" fill="none" stroke="#06B14A" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="62" cy="52" r="4" fill="#06B14A" />
+          <path d="M50 18.5c-20.4 0-37 13.1-37 29.3 0 14.5 13.2 26.6 31 28.9 1.2.3 2.8.8 3.2 1.8.4.9.3 2.3.1 3.2l-.5 3.1c-.2.9-.7 3.6 3.2 2 3.9-1.7 21.1-12.4 28.8-21.3C84 58.9 87 53.6 87 47.8c0-16.2-16.6-29.3-37-29.3z" fill="#fff" />
+          <text x="50" y="55" textAnchor="middle" fontSize="19" fontWeight="900" letterSpacing="0.2" fill="#06C755" fontFamily="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+            LINE
+          </text>
         </>
       );
       break;
@@ -279,15 +268,9 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "assistant":
-      // ChatGPT: own drawing of an interlaced six-petal knot, black on white (the App Store icon).
+      // ChatGPT: OpenAI's knot, black on white (the App Store icon).
       bg = "#fff";
-      glyph = (
-        <g fill="none" stroke="#000" strokeWidth="4.5" strokeLinejoin="round">
-          {[0, 60, 120, 180, 240, 300].map((a) => (
-            <rect key={a} x="40" y="18" width="20" height="34" rx="10" transform={`rotate(${a} 50 50)`} />
-          ))}
-        </g>
-      );
+      glyph = <path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z" fill="#000" transform="translate(20 20) scale(2.5)" />;
       break;
     case "maps":
       // Own drawing: a folded map with a pin.
@@ -399,12 +382,12 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       break;
     case "ride":
     case "gojek":
-      // Gojek: own drawing of a ring with a dot on green.
+      // Gojek: the "Solv" mark, a ring around a dot whose stroke trails off at the bottom left, white on green.
       bg = "#00AA13";
       glyph = (
         <>
-          <circle cx="50" cy="50" r="22" fill="none" stroke="#fff" strokeWidth="10" />
-          <circle cx="50" cy="50" r="6" fill="#fff" />
+          <path d="M37.5 70.5A23 23 0 1 1 50 74H31" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="50" cy="51" r="7.5" fill="#fff" />
         </>
       );
       break;
@@ -420,12 +403,14 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "ovo":
-      // OVO: own drawing of a white wordmark on purple.
-      bg = "#4C3494";
+      // OVO: the geometric wordmark (two rings and a V), white on purple.
+      bg = "#4C2A86";
       glyph = (
-        <text x="50" y="61" textAnchor="middle" fontSize="31" fontWeight="800" letterSpacing="0.5" fill="#fff" fontFamily="-apple-system, system-ui, sans-serif">
-          OVO
-        </text>
+        <g fill="none" stroke="#fff" strokeWidth="6.5">
+          <circle cx="25" cy="50" r="10.5" />
+          <path d="M37.5 39 50 61.5 62.5 39" strokeLinejoin="round" strokeLinecap="round" />
+          <circle cx="75" cy="50" r="10.5" />
+        </g>
       );
       break;
     case "gopay":
@@ -450,13 +435,14 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "shop":
-      // Shopee: own drawing of a bag with an "S".
-      bg = "#EE4D2D";
+      // Shopee: the white bag (flaring towards the bottom, thin handle) with its orange "S".
+      defs = lin("bg", "#F8532D", "#E8402A");
+      bg = url("bg");
       glyph = (
         <>
-          <path d="M24 36h52l-3.5 40a4 4 0 0 1-4 3.6H31.5a4 4 0 0 1-4-3.6z" fill="#fff" />
-          <path d="M39 36v-3a11 11 0 0 1 22 0v3" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-          <text x="50" y="69" textAnchor="middle" fontSize="27" fontWeight="800" fill="#EE4D2D" fontFamily="-apple-system, system-ui, sans-serif">S</text>
+          <path d="M38 35v-2.5a12 12 0 0 1 24 0V35" fill="none" stroke="#fff" strokeWidth="4.6" strokeLinecap="round" />
+          <path d="M26.5 35h47a3 3 0 0 1 3 2.8l2.6 37.4a5.5 5.5 0 0 1-5.5 5.8H26.4a5.5 5.5 0 0 1-5.5-5.8l2.6-37.4a3 3 0 0 1 3-2.8z" fill="#fff" />
+          <path d="M58.5 47.5c-2-2.4-5.1-3.7-8.6-3.7-4.7 0-8.2 2.6-8.2 6.4 0 8.4 17.6 5 17.6 13.4 0 4-3.8 6.8-9.1 6.8-4 0-7.4-1.6-9.7-4.4" fill="none" stroke="#EE4D2D" strokeWidth="5" strokeLinecap="round" />
         </>
       );
       break;
