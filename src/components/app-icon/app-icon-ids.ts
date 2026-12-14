@@ -39,6 +39,9 @@ export type AppIconId =
   | "photos"
   | "mail"
   | "notes"
+  | "bca"
+  | "ovo"
+  | "gopay"
   | "settings"
   | "camera"
   | "lock"
@@ -68,7 +71,7 @@ export const appIconLabels: Record<AppIconId, string> = {
   calendar: "Kalender",
   clock: "Jam",
   weather: "Cuaca",
-  voicememos: "Rekaman Suara",
+  voicememos: "Memo Suara",
   maps: "Peta",
   assistant: "ChatGPT",
   kakaotalk: "KakaoTalk",
@@ -84,6 +87,9 @@ export const appIconLabels: Record<AppIconId, string> = {
   photos: "Foto",
   mail: "Mail",
   notes: "Catatan",
+  bca: "myBCA",
+  ovo: "OVO",
+  gopay: "GoPay",
   settings: "Pengaturan",
   camera: "Kamera",
   lock: "Layar kunci",

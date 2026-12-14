@@ -44,8 +44,8 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
         title: "Masuk pakai akun Google",
         text: (
           <>
-            Buka studio, klik <b>Masuk</b> di kanan atas, lalu <b>Lanjutkan dengan Google</b>. Akun baru langsung dapat Pro gratis 7 hari,
-            tanpa kartu.
+            Buka studio, klik <b>Masuk</b> di kanan atas, lalu <b>Lanjutkan dengan Google</b>. Selama masa prelaunch, semua
+            fitur gratis.
           </>
         ),
         tip: "Mau lihat-lihat dulu? Workspace demo “Unit Sebelah” terbuka tanpa akun, tapi hanya untuk dibaca.",
@@ -60,7 +60,7 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
             Satu workspace untuk satu judul AU. Klik <b>Workspace baru</b>, isi judul dan genre, lalu klik <b>Buat workspace</b>.
           </>
         ),
-        tip: "Akun Free bisa menyimpan 2 workspace.",
+        tip: "Selama prelaunch, jumlah workspace tidak dibatasi.",
         shows: "Judul Martabak Nyasar dan genre diketik, lalu workspace baru terbuka.",
       },
       {
@@ -133,7 +133,7 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
         text: (
           <>
             Satu blok adalah satu layar: chat, unggahan, telepon, notifikasi. Klik <b>Tambah blok</b>, ketik nama aplikasinya, lalu pilih.
-            Contoh ini memakai WhatsApp karena gratis selamanya.
+            Contoh ini memakai WhatsApp.
           </>
         ),
         tip: (
@@ -221,10 +221,6 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
 ];
 
 const problems: { q: string; a: React.ReactNode }[] = [
-  {
-    q: "Blokku terkunci dan tidak bisa diedit",
-    a: "Aplikasi blok itu ada di paket Plus atau Pro, dan masa paketmu sudah habis. Bloknya tetap tampil di simulator dan tetap bisa diunduh. Blok WhatsApp, Telepon, Catatan, dan aplikasi gratis lain tetap bisa diedit.",
-  },
   {
     q: "Workspace demo tidak bisa diubah",
     a: "Memang hanya untuk dibaca. Buat workspace baru (langkah 2) untuk menulis ceritamu sendiri.",

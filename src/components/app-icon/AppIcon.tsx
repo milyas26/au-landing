@@ -84,10 +84,12 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
     case "x":
       bg = "#0b0b0c";
       glyph = (
-        <>
-          <path d="M27 24h12l34 52H61z" fill="#fff" />
-          <path d="M71 24 31 76" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-        </>
+        <path
+          transform="translate(20 20) scale(2.5)"
+          d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.6L11 14.9l-6 6.8H1.7l7.7-8.8L1.3 2.3h6.8l4.7 6.2zM17.1 19.8h1.8L7.1 4.1H5.1z"
+          fill="#fff"
+          fillRule="evenodd"
+        />
       );
       break;
     case "tiktok": {
@@ -256,33 +258,31 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "messenger":
-      // Own drawing: gradient bubble with a lightning-like zigzag.
-      defs = lin("bg", "#FF6AA8", "#3C7BFF", 135);
+      // Own drawing: a blue bubble with a white zigzag on white (the App Store icon is blue only; the pink and purple are older).
+      defs = lin("bg", "#2D9BFF", "#2F5BF0", 160);
       bg = "#fff";
       glyph = (
         <>
-          <path d="M50 18c-18.6 0-33 13.6-33 32 0 9.6 4 18 10.4 23.7V84l10-5.5c3.9 1.1 8.1 1.7 12.6 1.7 18.6 0 33-13.6 33-32S68.6 18 50 18z" fill={url("bg")} />
-          <path d="m30 57 14-15 8 7 15-8-14 15-8-7z" fill="#fff" />
+          <path d="M50 14c-20 0-36 14.6-36 34 0 10.4 4.5 19.4 11.7 25.6V87l10.6-5.8c4.2 1.2 8.7 1.8 13.7 1.8 20 0 36-14.6 36-34S70 14 50 14z" fill={url("bg")} />
+          <path d="m28 57 15-16 9 8 16-8-15 16-9-8z" fill="#fff" />
         </>
       );
       break;
     case "kakaotalk":
-      // Own drawing: dark bubble with three dots on yellow (not Kakao's logo).
+      // Own drawing: a dark bubble with "TALK" on yellow, like the App Store icon (not Kakao's logo file).
       bg = "#FEE500";
       glyph = (
         <>
-          <path d="M50 22c-18.8 0-34 11.6-34 26 0 9.3 6.4 17.5 16 22.1l-3.4 11.4c-.3 1 .8 1.8 1.6 1.2l13.4-8.9c2.1.2 4.2.2 6.4.2 18.8 0 34-11.6 34-26S68.8 22 50 22z" fill="#3B1E1E" />
-          {[38, 50, 62].map((x) => (
-            <circle key={x} cx={x} cy="48" r="4" fill="#FEE500" />
-          ))}
+          <path d="M50 20c-21 0-38 13-38 29 0 10.4 7.2 19.5 18 24.6l-3.8 12.7c-.3 1.1.9 2 1.8 1.3l14.9-9.9c2.4.3 4.7.4 7.1.4 21 0 38-13 38-29S71 20 50 20z" fill="#3B1E1E" />
+          <text x="50" y="57" textAnchor="middle" fontSize="25" fontWeight="900" letterSpacing="0.5" fill="#FEE500" fontFamily="-apple-system, system-ui, sans-serif">TALK</text>
         </>
       );
       break;
     case "assistant":
-      // ChatGPT: own drawing of an interlaced six-petal knot on black.
-      bg = "#000";
+      // ChatGPT: own drawing of an interlaced six-petal knot, black on white (the App Store icon).
+      bg = "#fff";
       glyph = (
-        <g fill="none" stroke="#fff" strokeWidth="4.5" strokeLinejoin="round">
+        <g fill="none" stroke="#000" strokeWidth="4.5" strokeLinejoin="round">
           {[0, 60, 120, 180, 240, 300].map((a) => (
             <rect key={a} x="40" y="18" width="20" height="34" rx="10" transform={`rotate(${a} 50 50)`} />
           ))}
@@ -371,15 +371,15 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "music":
-      // Spotify: own drawing of three sound arcs on a green disc.
+      // Spotify: own drawing of three sound arcs on a green disc (the disc fills most of the black tile, like the App Store icon).
       bg = "#121212";
       glyph = (
-        <>
+        <g transform="translate(50 50) scale(1.18) translate(-50 -50)">
           <circle cx="50" cy="50" r="32" fill="#1ED760" />
           <path d="M31 40c13-4 27-3 39 4" fill="none" stroke="#121212" strokeWidth="6" strokeLinecap="round" />
           <path d="M33 51c11-3 22-2 32 3.5" fill="none" stroke="#121212" strokeWidth="5" strokeLinecap="round" />
           <path d="M35 61c8.5-2 17-1.5 25 2.5" fill="none" stroke="#121212" strokeWidth="4" strokeLinecap="round" />
-        </>
+        </g>
       );
       break;
     case "youtube":
@@ -405,6 +405,38 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
         <>
           <circle cx="50" cy="50" r="22" fill="none" stroke="#fff" strokeWidth="10" />
           <circle cx="50" cy="50" r="6" fill="#fff" />
+        </>
+      );
+      break;
+    case "bca":
+      // myBCA: own drawing of a "my" + bold "BCA" wordmark on blue.
+      defs = lin("bg", "#2A86E0", "#0A4FA8");
+      bg = url("bg");
+      glyph = (
+        <text x="50" y="59" textAnchor="middle" fill="#fff" fontFamily="-apple-system, system-ui, sans-serif" letterSpacing="-0.5">
+          <tspan fontSize="20" fontWeight="600">my</tspan>
+          <tspan fontSize="25" fontWeight="900" fontStyle="italic">BCA</tspan>
+        </text>
+      );
+      break;
+    case "ovo":
+      // OVO: own drawing of a white wordmark on purple.
+      bg = "#4C3494";
+      glyph = (
+        <text x="50" y="61" textAnchor="middle" fontSize="31" fontWeight="800" letterSpacing="0.5" fill="#fff" fontFamily="-apple-system, system-ui, sans-serif">
+          OVO
+        </text>
+      );
+      break;
+    case "gopay":
+      // GoPay: own drawing of a wallet on light blue.
+      bg = "#00AED6";
+      glyph = (
+        <>
+          <rect x="22" y="32" width="56" height="40" rx="9" fill="#fff" />
+          <path d="M30 32l26-10a5 5 0 0 1 6 3l2 7z" fill="#fff" opacity=".75" />
+          <rect x="54" y="45" width="24" height="14" rx="7" fill="#00AED6" />
+          <circle cx="62" cy="52" r="3.2" fill="#fff" />
         </>
       );
       break;
@@ -447,13 +479,13 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "meet":
-      // Zoom: own drawing of a video camera on blue.
-      bg = "#0B5CFF";
+      // Zoom: own drawing of a white "zoom" wordmark on blue (the Zoom Workplace icon).
+      defs = lin("bg", "#2D8CFF", "#0B5CFF", 160);
+      bg = url("bg");
       glyph = (
-        <>
-          <rect x="18" y="34" width="44" height="32" rx="9" fill="#fff" />
-          <path d="m65 45 15-10v30L65 55z" fill="#fff" />
-        </>
+        <text x="50" y="59" textAnchor="middle" fontSize="27" fontWeight="800" letterSpacing="-1" fill="#fff" fontFamily="-apple-system, system-ui, sans-serif">
+          zoom
+        </text>
       );
       break;
     case "pinterest":

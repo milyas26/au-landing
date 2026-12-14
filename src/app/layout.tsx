@@ -13,12 +13,12 @@ export const metadata: Metadata = {
   // Keywords people actually type (Google id-ID autocomplete, Dec 2026): "aplikasi bikin au chat", "fake chat untuk au".
   title: "AU Studio: Aplikasi Bikin AU Chat & Fake Chat iPhone, Gratis",
   description:
-    "Aplikasi bikin AU chat di browser: fake chat WhatsApp, iMessage, DM Instagram, tweet, dan layar kunci iPhone, siap diunduh untuk thread X atau TikTok. Mulai gratis.",
+    "Aplikasi bikin AU chat di browser: fake chat WhatsApp, iMessage, DM Instagram, tweet, dan layar kunci iPhone, siap diunduh untuk thread X atau TikTok. Gratis selama prelaunch.",
   applicationName: "AU Studio",
   openGraph: {
     siteName: "AU Studio by Hubbit",
     title: "AU Studio: aplikasi bikin AU chat dengan simulator iPhone",
-    description: "Tulis AU lewat layar ponsel tokohnya: chat WhatsApp, iMessage, Instagram, X, dan puluhan aplikasi lain. Mulai gratis.",
+    description: "Tulis AU lewat layar ponsel tokohnya: chat WhatsApp, iMessage, Instagram, X, dan puluhan aplikasi lain. Gratis selama prelaunch.",
     url: "/",
     locale: "id_ID",
     type: "website",

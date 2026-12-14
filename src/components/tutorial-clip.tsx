@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
  * read moves. It never starts by itself for people who prefer reduced motion,
  * and the pause button holds until it is pressed again.
  */
-export function TutorialClip({ name, label, seconds }: { name: string; label: string; seconds: number }) {
+export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: string; label: string; seconds: number; dir?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -50,8 +50,8 @@ export function TutorialClip({ name, label, seconds }: { name: string; label: st
     <figure>
       <video
         ref={ref}
-        src={`/panduan/${name}.mp4`}
-        poster={`/panduan/${name}.webp`}
+        src={`/${dir}/${name}.mp4`}
+        poster={`/${dir}/${name}.webp`}
         width={1280}
         height={800}
         muted

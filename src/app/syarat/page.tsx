@@ -75,6 +75,10 @@ export default function TermsPage() {
       <h2>5. Paket dan pembayaran</h2>
       <ul>
         <li>
+          <b>Masa prelaunch:</b> sampai peluncuran resmi, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace. Ketentuan
+          paket di bawah berlaku setelah prelaunch berakhir.
+        </li>
+        <li>
           Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp dan aplikasi dasar iPhone seperti Telepon,
           Catatan, Kalender, dan Jam, dengan batas jumlah workspace.
         </li>

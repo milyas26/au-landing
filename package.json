@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "tutorial": "node scripts/tutorial/record.mjs",
-    "deploy": "next build && wrangler deploy"
+    "deploy": "next build && wrangler deploy",
+    "highlights": "node scripts/tutorial/highlights.mjs"
   },
   "dependencies": {
     "next": "16.5.1",

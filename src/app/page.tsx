@@ -6,9 +6,10 @@ import { Pricing } from "@/components/pricing";
 import { APP_URL, CONTACT, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
+import { TutorialClip } from "@/components/tutorial-clip";
 
-/* The simulator's apps, grouped. `free` = free forever (mirrors APP_TIERS in app/src/features/account/plans.ts). */
-type App = { id: AppIconId; name: string; free?: boolean };
+/* Every app the simulator has (simAppIds in app/src/types/story.ts), grouped. Names follow appIconLabels. */
+type App = { id: AppIconId; name: string };
 const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = [
   {
     title: "Bawaan iPhone",
@@ -16,23 +17,22 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
     tint: "bg-[oklch(0.95_0.03_268)]",
     apps: [
       { id: "messages", name: "iMessage" },
-      { id: "phone", name: "Telepon", free: true },
+      { id: "phone", name: "Telepon" },
       { id: "facetime", name: "FaceTime" },
       { id: "safari", name: "Safari" },
       { id: "photos", name: "Foto" },
-      { id: "notes", name: "Catatan", free: true },
-      { id: "lock", name: "Layar kunci", free: true },
-      { id: "notification", name: "Notifikasi", free: true },
+      { id: "notes", name: "Catatan" },
+      { id: "lock", name: "Layar kunci" },
+      { id: "notification", name: "Notifikasi" },
       { id: "mail", name: "Mail" },
-      { id: "camera", name: "Kamera", free: true },
-      { id: "calendar", name: "Kalender", free: true },
-      { id: "reminders", name: "Pengingat", free: true },
-      { id: "clock", name: "Jam", free: true },
-      { id: "weather", name: "Cuaca", free: true },
-      { id: "voicememos", name: "Memo Suara", free: true },
-      { id: "maps", name: "Peta", free: true },
-      { id: "music", name: "Musik" },
-      { id: "settings", name: "Pengaturan", free: true },
+      { id: "camera", name: "Kamera" },
+      { id: "calendar", name: "Kalender" },
+      { id: "reminders", name: "Pengingat" },
+      { id: "clock", name: "Jam" },
+      { id: "weather", name: "Cuaca" },
+      { id: "voicememos", name: "Memo Suara" },
+      { id: "maps", name: "Peta" },
+      { id: "settings", name: "Pengaturan" },
     ],
   },
   {
@@ -40,7 +40,7 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
     note: "Pribadi, grup, telepon, pesan suara.",
     tint: "bg-[oklch(0.95_0.04_150)]",
     apps: [
-      { id: "whatsapp", name: "WhatsApp", free: true },
+      { id: "whatsapp", name: "WhatsApp" },
       { id: "telegram", name: "Telegram" },
       { id: "line", name: "LINE" },
       { id: "kakaotalk", name: "KakaoTalk" },
@@ -73,7 +73,18 @@ const appGroups: { title: string; note: string; tint: string; apps: App[] }[] = 
       { id: "shop", name: "Shopee" },
       { id: "dating", name: "Tinder / Bumble" },
       { id: "meet", name: "Zoom" },
-      { id: "assistant", name: "Asisten AI" },
+      { id: "music", name: "Spotify" },
+      { id: "assistant", name: "ChatGPT" },
+    ],
+  },
+  {
+    title: "Bank & dompet digital",
+    note: "Saldo, transfer, dan bukti bayar.",
+    tint: "bg-[oklch(0.95_0.035_200)]",
+    apps: [
+      { id: "bca", name: "myBCA" },
+      { id: "ovo", name: "OVO" },
+      { id: "gopay", name: "GoPay" },
     ],
   },
 ];
@@ -100,20 +111,16 @@ const faqs: { q: string; a: string }[] = [
     a: "Di browser yang kamu pakai, dan otomatis tersinkron ke server AU Studio selama kamu masuk dengan Google, jadi bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
   },
   {
-    q: "Gratisnya beneran selamanya?",
-    a: "Iya, bukan masa coba. WhatsApp, Telepon, Catatan, Kalender, Pengingat, Jam, Kamera, Cuaca, Peta, Memo Suara, Pengaturan, layar kunci, dan notifikasi bisa dipakai tanpa bayar, untuk maksimal 2 workspace. Aplikasi lain seperti iMessage, FaceTime, Safari, Foto, Instagram, X, dan TikTok ada di paket berbayar yang dibayar sekali, tanpa perpanjangan otomatis. Akun baru bisa mencoba semuanya selama 7 hari.",
+    q: "Gratis nggak?",
+    a: "Gratis. AU Studio sedang dalam masa prelaunch: semua aplikasi dan fitur bisa dipakai semua akun tanpa bayar, tanpa batas workspace, sampai peluncuran resmi. Tanggal peluncurannya belum ditentukan. Kalau nanti ada paket berbayar, informasinya akan diumumkan di halaman ini.",
   },
   {
-    q: "Kalau masa Pro habis, ceritaku hilang?",
-    a: "Nggak. Semua workspace tetap ada dan bisa dibuka. Blok dari aplikasi berbayar tetap kelihatan tapi terkunci untuk diedit, sementara preview dan unduhan PNG tetap jalan.",
+    q: "Kalau prelaunch selesai, ceritaku hilang?",
+    a: "Nggak. Semua workspace yang kamu tulis tetap tersimpan di akunmu dan tetap bisa dibuka, di-preview, dan diunduh.",
   },
   {
     q: "Bisa dipakai di HP?",
     a: "AU Studio dibuat untuk laptop atau komputer, karena editor dan simulator tampil berdampingan. Di layar kecil, menulisnya jadi kurang nyaman.",
-  },
-  {
-    q: "Kode referral buat apa?",
-    a: "Setiap akun punya kode sendiri. Akun baru yang memasukkan kode teman di halaman akun dapat masa Pro 14 hari, bukan 7.",
   },
 ];
 
@@ -163,7 +170,7 @@ const jsonLd = {
       inLanguage: "id-ID",
       description:
         "Aplikasi bikin AU (alternate universe) di browser: editor cerita dengan tokoh, bab, dan adegan, plus simulator iPhone yang menampilkan chat WhatsApp, iMessage, Instagram, X, dan aplikasi lain sebagai gambar PNG.",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", description: "Gratis selamanya untuk WhatsApp, Telepon, Catatan, dan aplikasi dasar iPhone" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", description: "Semua fitur gratis selama masa prelaunch" },
       publisher: { "@id": "https://hubbit.city/#hubbit" },
     },
     {
@@ -221,7 +228,7 @@ export default function Home() {
             </a>
           </div>
           <p className="mt-4 text-sm font-medium text-muted-foreground">
-            <b className="text-foreground">Gratis selamanya</b> untuk WhatsApp dan aplikasi dasar iPhone · Masuk pakai akun Google
+            <b className="text-foreground">Semua fitur gratis selama prelaunch</b> · Masuk pakai akun Google
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Contoh aplikasi yang bisa disimulasikan">
@@ -274,6 +281,45 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Real screen recordings of the studio (scripts/tutorial/highlights.mjs), not mockups. */}
+        <section id="rekaman" className="mx-auto max-w-6xl px-5 pt-24">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
+              Rekaman asli, <Bubble>bukan mockup.</Bubble>
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Dua gerakan yang paling sering dipakai saat menulis, direkam langsung dari studio. Layar di ponsel ikut berubah begitu bloknya
+              masuk.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                name: "tambah-blok",
+                seconds: 7,
+                title: "Tambah blok baru",
+                text: "Klik Tambah blok, ketik nama aplikasinya, lalu pilih. Bloknya masuk di akhir adegan.",
+              },
+              {
+                name: "sisip-blok",
+                seconds: 10,
+                title: "Sisipkan di antara dua blok",
+                text: "Arahkan kursor ke antara dua blok, klik tanda +, lalu pilih bloknya. Urutan cerita ikut menyesuaikan.",
+              },
+            ].map((c) => (
+              <article key={c.name} className="overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
+                <div className="overflow-hidden rounded-[20px] border border-border">
+                  <TutorialClip dir="sorotan" name={c.name} label={c.title} seconds={c.seconds} />
+                </div>
+                <div className="px-3 pt-4 pb-2">
+                  <h3 className="text-lg font-extrabold">{c.title}</h3>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{c.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* Apps as home-screen folders. */}
         <section id="aplikasi" className="mx-auto max-w-6xl px-5 py-24">
           <div className="max-w-3xl">
@@ -299,11 +345,6 @@ export default function Home() {
                     <li key={a.name} className="group flex flex-col items-center gap-1.5 text-center">
                       <span className="relative transition-transform group-hover:-translate-y-1">
                         <AppIcon app={a.id} size={56} />
-                        {a.free && (
-                          <span className="absolute -top-1.5 -right-2 rounded-full bg-coral px-1.5 py-px text-[10px] font-bold text-white ring-2 ring-white">
-                            Gratis
-                          </span>
-                        )}
                       </span>
                       <span className="text-xs leading-tight font-semibold">{a.name}</span>
                     </li>
@@ -423,15 +464,15 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Pricing: free first and biggest; paid plans as one-time passes. */}
+        {/* Prelaunch (decided 2026-12-14): everything is free until launch, so this section says that instead of listing prices. */}
         <section id="harga" className="mx-auto max-w-6xl px-5 py-24">
           <div className="max-w-3xl">
             <StoryTime time="07.45">Kinan berangkat kerja dengan GoRide.</StoryTime>
             <h2 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
-              Mulai gratis, <Bubble tone="coral">bayar kalau perlu.</Bubble>
+              Semuanya gratis <Bubble tone="coral">selama prelaunch.</Bubble>
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Tanpa langganan. Aplikasi gratis tetap gratis selamanya, dan paket berbayar dibayar sekali untuk masa tertentu.
+              AU Studio sedang dalam masa prelaunch. Selama itu, semua aplikasi dan fitur terbuka untuk semua akun, sampai peluncuran resmi.
             </p>
           </div>
           <Pricing />

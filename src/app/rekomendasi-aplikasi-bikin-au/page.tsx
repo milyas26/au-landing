@@ -28,7 +28,7 @@ const tools: { name: string; href: string; platform: string; fit: string; note: 
     href: APP_URL,
     platform: "Web (laptop)",
     fit: "AU panjang dengan banyak tokoh dan banyak aplikasi",
-    note: "Bahasa Indonesia. Gratis selamanya untuk WhatsApp dan aplikasi dasar iPhone; aplikasi lain berbayar sekali.",
+    note: "Bahasa Indonesia. Semua aplikasi dan fitur gratis selama masa prelaunch.",
   },
   {
     name: "FauxChat",
@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: "Ada aplikasi fake chat untuk AU yang gratis?",
-    a: "Ada. AU Studio gratis selamanya untuk WhatsApp, Telepon, Catatan, dan aplikasi dasar iPhone lainnya. TryMyPost dan fakedetail gratis tanpa daftar. FauxChat dan Faker 2 gratis dengan pembelian dalam aplikasi.",
+    a: "Ada. Selama masa prelaunch, semua aplikasi dan fitur AU Studio gratis. TryMyPost dan fakedetail gratis tanpa daftar. FauxChat dan Faker 2 gratis dengan pembelian dalam aplikasi.",
   },
   {
     q: "Bisa bikin AU chat di Android?",
@@ -115,8 +115,8 @@ export default function ComparisonPage() {
       jsonLd={jsonLd}
       answer={
         <p>
-          <b>Jawaban singkat:</b> untuk AU chat berbahasa Indonesia dengan banyak tokoh dan aplikasi, pakai <b>AU Studio</b> (web, gratis untuk
-          WhatsApp dan aplikasi dasar iPhone). Untuk satu layar chat cepat, generator web seperti <b>TryMyPost</b> atau <b>fakedetail</b> sudah
+          <b>Jawaban singkat:</b> untuk AU chat berbahasa Indonesia dengan banyak tokoh dan aplikasi, pakai <b>AU Studio</b> (web, semua fitur gratis selama
+          masa prelaunch). Untuk satu layar chat cepat, generator web seperti <b>TryMyPost</b> atau <b>fakedetail</b> sudah
           cukup. Kalau menulis di iPhone dan nyaman dengan bahasa Inggris, coba <b>FauxChat</b>.
         </p>
       }
@@ -186,7 +186,7 @@ export default function ComparisonPage() {
       <ul>
         <li>Lebih dari 30 aplikasi tiruan: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Tinder/Bumble, dan lainnya.</li>
         <li>Mode Preview memutar cerita blok demi blok; unduh PNG dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita.</li>
-        <li>Gratis selamanya untuk WhatsApp, Telepon, Catatan, dan aplikasi dasar iPhone lainnya, maksimal 2 workspace. Aplikasi lain lewat paket sekali bayar tanpa perpanjangan otomatis.</li>
+        <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace, sampai peluncuran resmi.</li>
         <li>
           <b>Kekurangan:</b> paling nyaman di laptop, kurang enak di layar HP. Belum ada ekspor video langsung; untuk TikTok, rekam layar mode
           Preview.

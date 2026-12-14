@@ -13,7 +13,7 @@ export default function RefundPage() {
   return (
     <LegalPage
       title="Kebijakan Refund"
-      updated="13 Desember 2026"
+      updated="14 Desember 2026"
       intro={
         <p>
           Paket berbayar AU Studio dibayar sekali dan tidak diperpanjang otomatis, jadi tidak ada tagihan yang muncul tanpa kamu sadari. Halaman
@@ -23,7 +23,8 @@ export default function RefundPage() {
     >
       <h2>1. Coba dulu sebelum membeli</h2>
       <p>
-        Paket Gratis berlaku selamanya, dan setiap akun baru mendapat masa coba Pro 7 hari tanpa kartu. Gunakan masa itu untuk memastikan AU
+        Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, jadi tidak ada yang perlu dibeli. Setelah prelaunch, paket
+        Gratis berlaku selamanya, dan setiap akun baru mendapat masa coba Pro 7 hari tanpa kartu. Gunakan masa itu untuk memastikan AU
         Studio cocok sebelum membeli paket.
       </p>
 
