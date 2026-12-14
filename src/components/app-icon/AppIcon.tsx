@@ -490,12 +490,16 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "snapchat":
-      // Own drawing: a round little ghost on yellow (not the logo).
+      // Own drawing of the icon: a white ghost with a thick black outline on yellow.
       bg = "#FFFC00";
       glyph = (
-        <>
-          <path d="M50 22c-12 0-19 9-19 20v9l-6 3c0 3 4 4 7 5-2 6-6 10-12 12 1 3 6 3 9 4l2 5c4-1 8 0 11 2 3 2 5 4 8 4s5-2 8-4c3-2 7-3 11-2l2-5c3-1 8-1 9-4-6-2-10-6-12-12 3-1 7-2 7-5l-6-3v-9c0-11-7-20-19-20z" fill="#fff" stroke="#111" strokeWidth="3" strokeLinejoin="round" />
-        </>
+        <path
+          d="M50 18C38.5 18 32 26.5 32 37V43.5C29.5 43.5 27 41.5 25 42.8C23 44.2 24 46.5 26 47.5C29 49 32.3 50 31.5 53C29.5 59.5 24.5 64 18.5 67.5C20 70.5 23.5 70.2 26.5 71.5C27.3 73.5 26.8 75.5 29.5 75.8C33.5 76.2 36.5 76 40 78.5C43 80.7 46 82 50 82C54 82 57 80.7 60 78.5C63.5 76 66.5 76.2 70.5 75.8C73.2 75.5 72.7 73.5 73.5 71.5C76.5 70.2 80 70.5 81.5 67.5C75.5 64 70.5 59.5 68.5 53C67.7 50 71 49 74 47.5C76 46.5 77 44.2 75 42.8C73 41.5 70.5 43.5 68 43.5V37C68 26.5 61.5 18 50 18Z"
+          fill="#fff"
+          stroke="#000"
+          strokeWidth="5.5"
+          strokeLinejoin="round"
+        />
       );
       break;
     case "notification":
