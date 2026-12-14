@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/og";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Syarat & Ketentuan · AU Studio by Hubbit",
   description: "Aturan pemakaian AU Studio: akun, karya, paket, dan batas tanggung jawab.",
   alternates: { canonical: "/syarat" },
+  openGraph: { url: "/syarat", images: [OG_IMAGE] },
 };
 
 export default function TermsPage() {

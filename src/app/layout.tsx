@@ -10,16 +10,20 @@ const serif = Fraunces({ subsets: ["latin"], style: ["italic"], variable: "--fon
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hubbit.city"),
-  title: "AU Studio by Hubbit: tulis cerita AU dengan simulator iPhone",
+  // Keywords people actually type (Google id-ID autocomplete, Dec 2026): "aplikasi bikin au chat", "fake chat untuk au".
+  title: "AU Studio: Aplikasi Bikin AU Chat & Fake Chat iPhone, Gratis",
   description:
-    "Susun tokoh, bab, dan adegan cerita AU, lalu lihat hasilnya sebagai chat, unggahan, dan layar iPhone yang bisa diunduh sebagai PNG.",
+    "Aplikasi bikin AU chat di browser: fake chat WhatsApp, iMessage, DM Instagram, tweet, dan layar kunci iPhone, siap diunduh untuk thread X atau TikTok. Mulai gratis.",
+  applicationName: "AU Studio",
   openGraph: {
-    title: "AU Studio by Hubbit",
-    description: "Studio menulis cerita AU dengan editor di kiri dan simulator iPhone di kanan.",
-    url: "https://hubbit.city",
+    siteName: "AU Studio by Hubbit",
+    title: "AU Studio: aplikasi bikin AU chat dengan simulator iPhone",
+    description: "Tulis AU lewat layar ponsel tokohnya: chat WhatsApp, iMessage, Instagram, X, dan puluhan aplikasi lain. Mulai gratis.",
+    url: "/",
     locale: "id_ID",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#fbf7ef" };

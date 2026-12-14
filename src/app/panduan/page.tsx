@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/og";
 import { Bubble } from "@/components/bubble";
 import { APP_URL, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -8,6 +9,12 @@ export const metadata: Metadata = {
   title: "Panduan: bikin AU pertamamu · AU Studio by Hubbit",
   description: "12 langkah memakai AU Studio, dari masuk sampai mengunduh gambar, masing-masing dengan rekaman layar singkat.",
   alternates: { canonical: "/panduan" },
+  openGraph: {
+    title: "Cara bikin AU chat di AU Studio, langkah demi langkah",
+    description: "12 langkah dengan rekaman layar: dari membuat tokoh sampai mengunduh gambar untuk thread X atau TikTok.",
+    url: "/panduan",
+    images: [OG_IMAGE],
+  },
 };
 
 const Kbd = ({ children }: { children: React.ReactNode }) => (

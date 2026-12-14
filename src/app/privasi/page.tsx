@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/og";
 import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi · AU Studio by Hubbit",
   description: "Data apa yang disimpan AU Studio, untuk apa, siapa yang memprosesnya, dan cara menghapusnya.",
   alternates: { canonical: "/privasi" },
+  openGraph: { url: "/privasi", images: [OG_IMAGE] },
 };
 
 export default function PrivacyPage() {

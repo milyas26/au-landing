@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
 import { Bubble } from "@/components/bubble";
@@ -126,9 +127,53 @@ function StoryTime({ time, children }: { time: string; children: React.ReactNode
   );
 }
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+/* Structured data: what AU Studio is, who makes it, and the FAQ below. No ratings: there are none to show. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://hubbit.city/#hubbit",
+      name: "Hubbit",
+      url: "https://hubbit.city",
+      logo: "https://hubbit.city/icon.png",
+      email: "hubbit.city@gmail.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://hubbit.city/#website",
+      name: "AU Studio by Hubbit",
+      url: "https://hubbit.city",
+      inLanguage: "id-ID",
+      publisher: { "@id": "https://hubbit.city/#hubbit" },
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "AU Studio",
+      url: APP_URL,
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Web",
+      inLanguage: "id-ID",
+      description:
+        "Aplikasi bikin AU (alternate universe) di browser: editor cerita dengan tokoh, bab, dan adegan, plus simulator iPhone yang menampilkan chat WhatsApp, iMessage, Instagram, X, dan aplikasi lain sebagai gambar PNG.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", description: "Gratis selamanya untuk WhatsApp dan aplikasi bawaan iPhone" },
+      publisher: { "@id": "https://hubbit.city/#hubbit" },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <a
         href="#isi"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2"
@@ -155,8 +200,8 @@ export default function Home() {
             Tulis AU yang dibaca lewat <Bubble>layar ponsel</Bubble> tokohnya.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Susun tokoh, bab, dan adegan. AU Studio menampilkannya sebagai chat WhatsApp, unggahan Instagram, telepon, dan layar kunci
-            iPhone yang siap diunduh.
+            Aplikasi bikin AU langsung di browser. Susun tokoh, bab, dan adegan, lalu AU Studio menampilkannya sebagai chat WhatsApp,
+            iMessage, DM Instagram, tweet, dan layar kunci iPhone yang siap diunduh untuk thread X atau TikTok.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
