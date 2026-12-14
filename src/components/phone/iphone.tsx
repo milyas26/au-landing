@@ -27,7 +27,7 @@ const SIDE_BUTTON = "absolute w-[4px] rounded-[2px] bg-[linear-gradient(180deg,#
  * `scale` comes from CSS (--phone-scale), so the phone can shrink on small
  * screens without JavaScript measuring anything.
  */
-export function IPhone({ children, label }: { children: React.ReactNode; label: string }) {
+export function IPhone({ children, label, music }: { children: React.ReactNode; label: string; music?: string }) {
   return (
     <div
       className="relative shrink-0 [--phone-scale:0.6] sm:[--phone-scale:0.66]"
@@ -59,13 +59,34 @@ export function IPhone({ children, label }: { children: React.ReactNode; label: 
               style={{ width: DEVICE.width, height: DEVICE.height, borderRadius: DEVICE.screenRadius, fontFamily: IOS_FONT }}
             >
               {children}
-              {/* Dynamic Island, idle size. */}
-              <span aria-hidden className="absolute left-1/2 z-50 -translate-x-1/2 rounded-full bg-black" style={{ top: 11, width: 126, height: 37 }} />
+              {/* Dynamic Island: idle, or the compact music activity (cover + orange bars), as in the app's DynamicIsland. */}
+              <span
+                aria-hidden
+                className="absolute left-1/2 z-50 flex -translate-x-1/2 items-center justify-between rounded-full bg-black px-[10px]"
+                style={{ top: 11, width: music ? 156 : 126, height: 37 }}
+              >
+                {music && (
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
+                    <img src={music} alt="" className="size-[22px] rounded-full object-cover" />
+                    <AudioLines />
+                  </>
+                )}
+              </span>
             </div>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+/* Lucide's audio-lines, the island's "now playing" mark. */
+function AudioLines() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9F0A" strokeWidth="2" strokeLinecap="round">
+      <path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3" />
+    </svg>
   );
 }
 
@@ -107,7 +128,12 @@ export function StatusBar({ tone, left, battery = 64 }: { tone: "dark" | "light"
       className="absolute inset-x-0 top-0 z-40 flex items-center justify-between"
       style={{ height: DEVICE.statusBarHeight, paddingLeft: 28, paddingRight: 30, paddingTop: 6, color }}
     >
-      <span className="flex w-[86px] justify-center text-[17px] font-semibold tracking-[-0.2px] tabular-nums">{left}</span>
+      {/* A time is 17pt; the carrier name on the lock screen is 15pt and stays on one line (app's StatusBar). */}
+      <span
+        className={`flex w-[86px] justify-center font-semibold tracking-[-0.2px] whitespace-nowrap tabular-nums ${/\d/.test(left) ? "text-[17px]" : "text-[15px]"}`}
+      >
+        {left}
+      </span>
       <span className="flex items-center gap-[6px]">
         <SignalBars color={color} />
         <Wifi color={color} />

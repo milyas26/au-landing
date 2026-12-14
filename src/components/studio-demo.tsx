@@ -26,12 +26,12 @@ import {
 type BlockId = "lock" | "chat" | "song" | "comments" | "narration" | "whatsapp";
 
 const blocks: { id: BlockId; icon: AppIconId; kind: string; label: string; time: string; screen: string }[] = [
-  { id: "lock", icon: "lock", kind: "Layar kunci", label: "Layar kunci Kinan", time: "22.41", screen: "Layar kunci iPhone Kinan dengan tiga notifikasi" },
-  { id: "chat", icon: "gojek", kind: "Chat", label: "Chat driver: salah unit", time: "23.08", screen: "Chat Gojek antara Kinan dan Pak Joko" },
-  { id: "song", icon: "music", kind: "Lagu", label: "Bagas memutar Menghapus Jejakmu", time: "23.58", screen: "Spotify memutar Menghapus Jejakmu dari Peterpan di ponsel Bagas" },
-  { id: "comments", icon: "facebook", kind: "Komentar", label: "Kinan mengaku di grup warga", time: "00.12", screen: "Postingan Bagas di grup Facebook warga dengan komentar baru" },
-  { id: "narration", icon: "narration", kind: "Narasi", label: "Dua ketukan", time: "00.31", screen: "Kartu narasi lompatan waktu" },
-  { id: "whatsapp", icon: "whatsapp", kind: "Chat · Bab 3", label: "Ketahuan dari tulisan tangan", time: "19.00", screen: "Chat WhatsApp antara Kinan dan Bagas" },
+  { id: "lock", icon: "lock", kind: "Layar kunci", label: "Layar kunci Kinan", time: "22:41", screen: "Layar kunci iPhone Kinan dengan tiga notifikasi" },
+  { id: "chat", icon: "gojek", kind: "Chat", label: "Chat driver: salah unit", time: "23:08", screen: "Chat Gojek antara Kinan dan driver Joko Susilo" },
+  { id: "song", icon: "music", kind: "Lagu", label: "Bagas memutar Menghapus Jejakmu", time: "23:58", screen: "Spotify memutar Menghapus Jejakmu dari Peterpan di ponsel Bagas" },
+  { id: "comments", icon: "facebook", kind: "Komentar", label: "Kinan mengaku di grup warga", time: "00:12", screen: "Postingan Bagas di grup Facebook warga dengan komentar baru" },
+  { id: "narration", icon: "narration", kind: "Narasi", label: "Dua ketukan", time: "00:31", screen: "Kartu narasi lompatan waktu" },
+  { id: "whatsapp", icon: "whatsapp", kind: "Chat · Bab 3", label: "Ketahuan dari tulisan tangan", time: "19:00", screen: "Chat WhatsApp antara Kinan dan Bagas" },
 ];
 
 /* Pauses before each step of a block's playback, in ms (studio autoplay at 1x feels like this). */
@@ -131,7 +131,7 @@ export function StudioDemo() {
       {/* Simulator side. */}
       <div className="flex flex-col items-center gap-3">
         <div id="demo-phone" aria-live="polite">
-          <IPhone label={current.screen}>
+          <IPhone label={current.screen} music={active === "song" ? SONG.cover : undefined}>
             {active === "lock" && <LockScreen key={playKey} shown={step} />}
             {active === "chat" && (
               <DriverChat key={playKey} shown={1 + step} typing={step < total && driverChat[1 + step]?.from === "driver"} />
