@@ -3,7 +3,7 @@ import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
 import { Bubble } from "@/components/bubble";
 import { Pricing } from "@/components/pricing";
-import { APP_URL, SiteFooter } from "@/components/site-footer";
+import { APP_URL, CONTACT, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
 
@@ -141,7 +141,10 @@ const jsonLd = {
       name: "Hubbit",
       url: "https://hubbit.city",
       logo: "https://hubbit.city/icon.png",
-      email: "hubbit.city@gmail.com",
+      email: CONTACT.email,
+      telephone: CONTACT.phone,
+      address: { "@type": "PostalAddress", addressLocality: "Karet, Setiabudi", addressRegion: "Jakarta Selatan", addressCountry: "ID" },
+      contactPoint: { "@type": "ContactPoint", contactType: "customer support", telephone: CONTACT.phone, email: CONTACT.email, availableLanguage: "id" },
     },
     {
       "@type": "WebSite",
@@ -160,7 +163,7 @@ const jsonLd = {
       inLanguage: "id-ID",
       description:
         "Aplikasi bikin AU (alternate universe) di browser: editor cerita dengan tokoh, bab, dan adegan, plus simulator iPhone yang menampilkan chat WhatsApp, iMessage, Instagram, X, dan aplikasi lain sebagai gambar PNG.",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", description: "Gratis selamanya untuk WhatsApp dan aplikasi bawaan iPhone" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "IDR", description: "Gratis selamanya untuk WhatsApp, Telepon, Catatan, dan aplikasi dasar iPhone" },
       publisher: { "@id": "https://hubbit.city/#hubbit" },
     },
     {
