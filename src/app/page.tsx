@@ -63,7 +63,7 @@ const appGroups: { title: string; apps: App[] }[] = [
     apps: [
       { id: "ride", name: "Gojek / Grab" },
       { id: "shop", name: "Shopee" },
-      { id: "dating", name: "Tinder / Bumble" },
+      { id: "dating", name: "Bumble / Tinder" },
       { id: "meet", name: "Zoom" },
       { id: "music", name: "Spotify" },
       { id: "assistant", name: "ChatGPT" },
@@ -97,7 +97,7 @@ const otherApps = allApps.filter((a) => !featuredApps.some((f) => f.id === a.id)
 const floating: { app: AppIconId; title: string; body: string; avatar?: string; className: string; delay: number }[] = [
   { app: "instagram", title: "Instagram", body: "bagasmahendra mulai mengikuti Anda", avatar: "/demo/avBagas.jpg", className: "-left-60 top-20 -rotate-3", delay: 300 },
   { app: "calendar", title: "Kickoff Tim Desain", body: "09.00 · Zoom. Kamera on ya 🙏", className: "-left-64 bottom-36 rotate-2", delay: 700 },
-  { app: "dating", title: "Tinder", body: "Kamu dan Bagas saling suka!", avatar: "/demo/avBagas.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
+  { app: "dating", title: "Bumble", body: "Kamu dan Bagas saling suka!", avatar: "/demo/avBagas.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
   { app: "threads", title: "Threads", body: "rerewijaya membalas: aku tahu kenapa 😌", avatar: "/demo/avRere.jpg", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
 ];
 

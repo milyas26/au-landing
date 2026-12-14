@@ -57,7 +57,7 @@ export const appIconLabels: Record<AppIconId, string> = {
   linkedin: "LinkedIn",
   pinterest: "Pinterest",
   meet: "Zoom",
-  dating: "Tinder / Bumble",
+  dating: "Bumble / Tinder",
   shop: "Shopee",
   ride: "Gojek / Grab",
   gojek: "Gojek",

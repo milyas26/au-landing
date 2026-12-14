@@ -184,7 +184,7 @@ export default function ComparisonPage() {
         tiap platform), lalu menyusun bab, adegan, dan blok seperti chat, unggahan, komentar, telepon, notifikasi, layar kunci, dan narasi.
       </p>
       <ul>
-        <li>Lebih dari 30 aplikasi tiruan: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Tinder/Bumble, dan lainnya.</li>
+        <li>Lebih dari 30 aplikasi tiruan: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Bumble/Tinder, dan lainnya.</li>
         <li>Mode Preview memutar cerita blok demi blok; unduh PNG dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita.</li>
         <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace, sampai peluncuran resmi.</li>
         <li>

@@ -460,12 +460,12 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
         </>
       );
       break;
-    case "dating":
     case "tinder":
       // Tinder: own drawing of the 2026 icon, a lavender-white flame on red.
       bg = "#CC140A";
       glyph = <path d="M49 13C64 22 77 38 77 58c0 16-12 27-27 27S23 74 23 59c0-11 6-20 14-25-1 4 0 7 1 10 9-1 14-7 14-15 0-5-1-11-3-16z" fill="#F2E6F0" />;
       break;
+    case "dating":
     case "bumble":
       // Bumble: own drawing of the black hexagon with three bars on yellow.
       bg = "#FEDB5B";
