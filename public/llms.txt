@@ -5,7 +5,7 @@
 Fakta utama:
 
 - Jalan di browser, paling nyaman di laptop. Studio: https://app.hubbit.city
-- Lebih dari 30 aplikasi tiruan, termasuk WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Gojek/Grab, Bumble/Tinder, dan aplikasi bawaan iPhone.
+- Lebih dari 30 simulasi aplikasi, termasuk WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Gojek/Grab, Bumble/Tinder, dan aplikasi bawaan iPhone.
 - Tokoh dibuat sekali (nama, foto, nomor, akun per platform) dan dipakai di semua aplikasi. Cerita disusun per workspace, bab, adegan, dan blok.
 - Mode Preview memutar cerita blok demi blok. Gambar bisa diunduh dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita. Workspace bisa diekspor dan diimpor sebagai JSON.
 - Masa prelaunch: semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace, sampai peluncuran resmi (tanggalnya belum ditentukan).

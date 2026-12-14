@@ -29,7 +29,7 @@ export default function TermsPage() {
         bisa diunduh sebagai gambar.
       </p>
       <p>
-        Semua tampilan di simulator adalah tiruan untuk keperluan fiksi. AU Studio tidak berafiliasi dengan, disponsori, atau disetujui oleh
+        Semua tampilan di simulator adalah simulasi untuk keperluan fiksi. AU Studio tidak berafiliasi dengan, disponsori, atau disetujui oleh
         Apple, Meta (WhatsApp, Instagram, Facebook, Messenger, Threads), X, TikTok, Google (YouTube), LINE, Kakao, Telegram, Discord,
         Snapchat, LinkedIn, Pinterest, Gojek, Grab, Shopee, Bumble, Tinder, Zoom, OpenAI, atau pemilik merek lain yang tampil. Nama dan
         logo tersebut milik pemiliknya masing-masing.

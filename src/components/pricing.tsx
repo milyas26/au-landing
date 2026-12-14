@@ -11,7 +11,7 @@ import { APP_URL } from "@/components/site-footer";
 const sample: AppIconId[] = ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "ride", "dating", "music", "bca"];
 
 const included = [
-  "Semua 37 aplikasi tiruan, dari WhatsApp sampai myBCA",
+  "Semua 37 simulasi aplikasi, dari WhatsApp sampai myBCA",
   "Workspace tanpa batas",
   "Mode Preview dan putar otomatis",
   "Unduh PNG dalam berbagai ukuran, atau satu bab sekaligus sebagai ZIP",

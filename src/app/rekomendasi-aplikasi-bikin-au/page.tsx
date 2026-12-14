@@ -160,7 +160,7 @@ export default function ComparisonPage() {
       <ol>
         <li>
           <b>Berapa aplikasi yang muncul di ceritamu?</b> Kalau plotnya pindah dari WhatsApp ke Instagram ke aplikasi ojek, alat yang hanya
-          meniru satu aplikasi akan membuatmu berpindah-pindah generator.
+          menyimulasikan satu aplikasi akan membuatmu berpindah-pindah generator.
         </li>
         <li>
           <b>Apakah tokohnya muncul berkali-kali?</b> Nama, foto, dan username yang harus diisi ulang di setiap layar gampang jadi tidak
@@ -184,7 +184,7 @@ export default function ComparisonPage() {
         tiap platform), lalu menyusun bab, adegan, dan blok seperti chat, unggahan, komentar, telepon, notifikasi, layar kunci, dan narasi.
       </p>
       <ul>
-        <li>Lebih dari 30 aplikasi tiruan: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Bumble/Tinder, dan lainnya.</li>
+        <li>Lebih dari 30 simulasi aplikasi: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Bumble/Tinder, dan lainnya.</li>
         <li>Mode Preview memutar cerita blok demi blok; unduh PNG dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita.</li>
         <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace, sampai peluncuran resmi.</li>
         <li>
@@ -204,7 +204,7 @@ export default function ComparisonPage() {
 
       <h2>Faker 2</h2>
       <p>
-        Aplikasi iPhone untuk membuat gambar percakapan yang meniru beberapa aplikasi pesan, seperti WhatsApp, Telegram, dan Snapchat.
+        Aplikasi iPhone untuk membuat gambar percakapan yang menyimulasikan beberapa aplikasi pesan, seperti WhatsApp, Telegram, dan Snapchat.
         Pengembangnya menyebut aplikasi ini untuk hiburan, dan tidak mengirim pesan sungguhan.
       </p>
 
@@ -219,7 +219,7 @@ export default function ComparisonPage() {
 
       <h2>Pakai untuk fiksi</h2>
       <p>
-        Semua alat ini membuat tiruan tampilan aplikasi. Pakai untuk cerita, dan tandai karyamu sebagai fiksi saat membagikannya. Jangan pakai
+        Semua alat ini membuat simulasi tampilan aplikasi. Pakai untuk cerita, dan tandai karyamu sebagai fiksi saat membagikannya. Jangan pakai
         untuk membuat bukti palsu atau menipu orang.
       </p>
 

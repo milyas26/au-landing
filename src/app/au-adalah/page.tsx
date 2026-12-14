@@ -31,7 +31,7 @@ const terms: { term: string; meaning: string }[] = [
   { term: "Fluff", meaning: "Genre yang manis dan ringan, tanpa konflik berat." },
   { term: "Hurt/comfort", meaning: "Satu tokoh terluka atau sedih, lalu tokoh lain menghibur atau merawatnya." },
   { term: "Lompatan waktu (time skip)", meaning: "Penanda bahwa cerita melompat ke waktu lain, misalnya \"tiga hari kemudian\"." },
-  { term: "Fake chat", meaning: "Tiruan tampilan percakapan aplikasi yang dibuat penulis untuk cerita. Isinya fiksi, bukan percakapan sungguhan." },
+  { term: "Fake chat", meaning: "Simulasi tampilan percakapan aplikasi yang dibuat penulis untuk cerita. Isinya fiksi, bukan percakapan sungguhan." },
 ];
 
 const sources: { label: string; href: string }[] = [

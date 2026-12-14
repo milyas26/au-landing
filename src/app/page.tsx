@@ -522,8 +522,8 @@ export default function Home() {
                   </span>
                 </summary>
                 <div className="mt-2 flex max-w-[90%] items-end gap-2">
-                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-coral text-[10px] font-extrabold text-white">
-                    AU
+                  <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-surface shadow-card">
+                    <img src="/logomark.png" alt="" width={20} height={20} className="size-5" />
                   </span>
                   <p className="rounded-3xl rounded-bl-md bg-surface px-5 py-3 leading-relaxed shadow-card">{f.a}</p>
                 </div>
