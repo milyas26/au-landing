@@ -457,13 +457,13 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
       );
       break;
     case "pinterest":
-      // Own drawing: a white push-pin on red (not the logo).
-      bg = "#E60023";
+      // Own drawing of the icon: a red disc with a looping white "P" on white.
+      bg = "#fff";
       glyph = (
         <>
-          <circle cx="50" cy="38" r="16" fill="#fff" />
-          <path d="M44 50h12l-2 12h-8z" fill="#fff" />
-          <path d="M50 62v20" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="50" cy="50" r="38" fill="#E60023" />
+          <path d="M36 58C27 50 28 37 38 31.500c12-6.5 30-3 31.5 11.500C71 55.5 61 64 52.5 61.500c-3.5-1-5-3.5-5.5-6" fill="none" stroke="#fff" strokeWidth="7" strokeLinecap="round" />
+          <path d="M49.5 43 40.5 80" stroke="#fff" strokeWidth="7.5" strokeLinecap="round" />
         </>
       );
       break;
