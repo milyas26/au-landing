@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-app-count.mjs && next build",
+    "test": "node --test scripts/*.test.mjs",
     "start": "next start",
     "lint": "eslint",
     "tutorial": "node scripts/tutorial/record.mjs",
-    "deploy": "next build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy",
     "highlights": "node scripts/tutorial/highlights.mjs"
   },
   "dependencies": {

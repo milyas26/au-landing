@@ -7,78 +7,7 @@ import { APP_URL, CONTACT, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
 import { TutorialClip } from "@/components/tutorial-clip";
-
-/* Every app the simulator has (simAppIds in app/src/types/story.ts), grouped. Names follow appIconLabels. */
-type App = { id: AppIconId; name: string };
-const appGroups: { title: string; apps: App[] }[] = [
-  {
-    title: "Bawaan iPhone",
-    apps: [
-      { id: "messages", name: "iMessage" },
-      { id: "phone", name: "Telepon" },
-      { id: "facetime", name: "FaceTime" },
-      { id: "safari", name: "Safari" },
-      { id: "photos", name: "Foto" },
-      { id: "notes", name: "Catatan" },
-      { id: "lock", name: "Layar kunci" },
-      { id: "notification", name: "Notifikasi" },
-      { id: "mail", name: "Mail" },
-      { id: "camera", name: "Kamera" },
-      { id: "calendar", name: "Kalender" },
-      { id: "reminders", name: "Pengingat" },
-      { id: "clock", name: "Jam" },
-      { id: "weather", name: "Cuaca" },
-      { id: "voicememos", name: "Memo Suara" },
-      { id: "maps", name: "Peta" },
-      { id: "settings", name: "Pengaturan" },
-    ],
-  },
-  {
-    title: "Chat",
-    apps: [
-      { id: "whatsapp", name: "WhatsApp" },
-      { id: "telegram", name: "Telegram" },
-      { id: "line", name: "LINE" },
-      { id: "kakaotalk", name: "KakaoTalk" },
-      { id: "messenger", name: "Messenger" },
-      { id: "discord", name: "Discord" },
-      { id: "snapchat", name: "Snapchat" },
-    ],
-  },
-  {
-    title: "Media sosial",
-    apps: [
-      { id: "instagram", name: "Instagram" },
-      { id: "x", name: "X" },
-      { id: "tiktok", name: "TikTok" },
-      { id: "threads", name: "Threads" },
-      { id: "facebook", name: "Facebook" },
-      { id: "youtube", name: "YouTube" },
-      { id: "pinterest", name: "Pinterest" },
-      { id: "linkedin", name: "LinkedIn" },
-    ],
-  },
-  {
-    title: "Sehari-hari",
-    apps: [
-      { id: "ride", name: "Gojek / Grab" },
-      { id: "shop", name: "Shopee" },
-      { id: "gmail", name: "Gmail" },
-      { id: "dating", name: "Bumble / Tinder" },
-      { id: "meet", name: "Zoom" },
-      { id: "music", name: "Spotify" },
-      { id: "assistant", name: "ChatGPT" },
-    ],
-  },
-  {
-    title: "Bank & dompet digital",
-    apps: [
-      { id: "bca", name: "myBCA" },
-      { id: "ovo", name: "OVO" },
-      { id: "gopay", name: "GoPay" },
-    ],
-  },
-];
+import { allApps, APP_COUNT, appGroups, type App } from "@/lib/app-catalog";
 
 /* The apps most stories lean on, shown large; the rest show as a wall of small icons. */
 const featuredApps: (App & { use: string })[] = [
@@ -91,7 +20,6 @@ const featuredApps: (App & { use: string })[] = [
   { id: "lock", name: "Layar kunci", use: "Notifikasi yang bikin deg-degan." },
   { id: "bca", name: "myBCA", use: "Saldo, transfer, dan bukti bayar." },
 ];
-const allApps = appGroups.flatMap((g) => g.apps);
 const otherApps = allApps.filter((a) => !featuredApps.some((f) => f.id === a.id));
 
 /* Decorative notifications around the hero demo, lines from the demo story. */
@@ -362,8 +290,8 @@ export default function Home() {
                 +{otherApps.length} <span className="text-2xl sm:text-3xl">aplikasi lain</span>
               </p>
               <p className="mt-3 leading-relaxed text-muted-foreground">
-                Total {allApps.length} aplikasi siap dipakai, dari LINE dan Discord sampai Gojek, Spotify, dan GoPay. Semuanya sudah ada di
-                ponsel setiap tokoh.
+                Total {APP_COUNT} aplikasi siap dipakai, dari LINE dan Discord sampai Gojek, Spotify, dan GoPay, ditambah layar kunci dan
+                notifikasi. Semuanya sudah ada di ponsel setiap tokoh.
               </p>
               <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
                 {appGroups.map((g) => (

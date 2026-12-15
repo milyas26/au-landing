@@ -1,6 +1,7 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
 import { APP_URL } from "@/components/site-footer";
+import { APP_COUNT } from "@/lib/app-catalog";
 
 /*
  * Prelaunch (decided 2026-12-14, PRELAUNCH in app/src/features/account/plans.ts and api/src/contracts/plans.ts):
@@ -11,7 +12,7 @@ import { APP_URL } from "@/components/site-footer";
 const sample: AppIconId[] = ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "ride", "dating", "music", "bca"];
 
 const included = [
-  "Semua 37 simulasi aplikasi, dari WhatsApp sampai myBCA",
+  `Semua ${APP_COUNT} simulasi aplikasi, dari WhatsApp sampai myBCA`,
   "Workspace tanpa batas",
   "Mode Preview dan putar otomatis",
   "Unduh PNG dalam berbagai ukuran, atau satu bab sekaligus sebagai ZIP",

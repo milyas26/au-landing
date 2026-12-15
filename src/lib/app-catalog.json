@@ -1,0 +1,200 @@
+{
+  "_comment": "Apps the AU Studio simulator has, one per id in app/src/features/simulator/core/app-registry.tsx (decided 15 Dec 2026: the count is the registry's apps; the lock screen and notifications are screens of the phone, not apps). Checked against the registry before every build: scripts/check-app-count.mjs.",
+  "groups": [
+    {
+      "title": "Bawaan iPhone",
+      "apps": [
+        {
+          "id": "messages",
+          "name": "iMessage"
+        },
+        {
+          "id": "phone",
+          "name": "Telepon"
+        },
+        {
+          "id": "facetime",
+          "name": "FaceTime"
+        },
+        {
+          "id": "safari",
+          "name": "Safari"
+        },
+        {
+          "id": "photos",
+          "name": "Foto"
+        },
+        {
+          "id": "notes",
+          "name": "Catatan"
+        },
+        {
+          "id": "mail",
+          "name": "Mail"
+        },
+        {
+          "id": "camera",
+          "name": "Kamera"
+        },
+        {
+          "id": "calendar",
+          "name": "Kalender"
+        },
+        {
+          "id": "reminders",
+          "name": "Pengingat"
+        },
+        {
+          "id": "clock",
+          "name": "Jam"
+        },
+        {
+          "id": "weather",
+          "name": "Cuaca"
+        },
+        {
+          "id": "voicememos",
+          "name": "Memo Suara"
+        },
+        {
+          "id": "maps",
+          "name": "Peta"
+        },
+        {
+          "id": "settings",
+          "name": "Pengaturan"
+        }
+      ]
+    },
+    {
+      "title": "Chat",
+      "apps": [
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp"
+        },
+        {
+          "id": "telegram",
+          "name": "Telegram"
+        },
+        {
+          "id": "line",
+          "name": "LINE"
+        },
+        {
+          "id": "kakaotalk",
+          "name": "KakaoTalk"
+        },
+        {
+          "id": "messenger",
+          "name": "Messenger"
+        },
+        {
+          "id": "discord",
+          "name": "Discord"
+        },
+        {
+          "id": "snapchat",
+          "name": "Snapchat"
+        }
+      ]
+    },
+    {
+      "title": "Media sosial",
+      "apps": [
+        {
+          "id": "instagram",
+          "name": "Instagram"
+        },
+        {
+          "id": "x",
+          "name": "X"
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok"
+        },
+        {
+          "id": "threads",
+          "name": "Threads"
+        },
+        {
+          "id": "facebook",
+          "name": "Facebook"
+        },
+        {
+          "id": "youtube",
+          "name": "YouTube"
+        },
+        {
+          "id": "pinterest",
+          "name": "Pinterest"
+        },
+        {
+          "id": "linkedin",
+          "name": "LinkedIn"
+        }
+      ]
+    },
+    {
+      "title": "Sehari-hari",
+      "apps": [
+        {
+          "id": "ride",
+          "name": "Gojek / Grab"
+        },
+        {
+          "id": "shop",
+          "name": "Shopee"
+        },
+        {
+          "id": "gmail",
+          "name": "Gmail"
+        },
+        {
+          "id": "dating",
+          "name": "Bumble / Tinder"
+        },
+        {
+          "id": "meet",
+          "name": "Zoom"
+        },
+        {
+          "id": "music",
+          "name": "Spotify"
+        },
+        {
+          "id": "assistant",
+          "name": "ChatGPT"
+        }
+      ]
+    },
+    {
+      "title": "Bank & dompet digital",
+      "apps": [
+        {
+          "id": "bca",
+          "name": "myBCA"
+        },
+        {
+          "id": "ovo",
+          "name": "OVO"
+        },
+        {
+          "id": "gopay",
+          "name": "GoPay"
+        }
+      ]
+    }
+  ],
+  "systemScreens": [
+    {
+      "id": "lock",
+      "name": "Layar kunci"
+    },
+    {
+      "id": "notification",
+      "name": "Notifikasi"
+    }
+  ]
+}
