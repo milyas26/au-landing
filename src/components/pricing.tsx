@@ -1,6 +1,6 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
-import { APP_URL } from "@/components/site-footer";
+import { START_URL } from "@/components/site-footer";
 import { APP_COUNT } from "@/lib/app-catalog";
 
 /*
@@ -48,7 +48,7 @@ export function Pricing() {
           ))}
         </ul>
         <a
-          href={APP_URL}
+          href={START_URL}
           className="mt-8 flex min-h-13 items-center justify-center rounded-2xl bg-coral px-6 text-lg font-bold text-white transition-transform hover:-translate-y-0.5 lg:mt-auto"
         >
           Mulai menulis, gratis
@@ -70,7 +70,7 @@ export function Pricing() {
           {
             emoji: "🙋",
             title: "Perlu kartu atau pembayaran?",
-            text: "Tidak. Cukup masuk dengan akun Google.",
+            text: "Tidak. Kamu bahkan bisa mencoba tanpa akun; masuk dengan Google untuk menulis lebih banyak dan menyimpan cerita di akun.",
           },
         ].map((f) => (
           <article key={f.title} className="flex gap-3 rounded-[24px] border border-border bg-surface p-5 shadow-card">

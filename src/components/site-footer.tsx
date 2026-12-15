@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Logo } from "./logo";
 
 export const APP_URL = "https://app.hubbit.city";
+/** "Mulai menulis": the studio opens the new-workspace dialog, or the guest's own workspace (app: features/projects/start-writing). */
+export const START_URL = `${APP_URL}/?mulai`;
 
 /* Hubbit's contact details: shown in the footer and repeated in the home page's structured data. */
 export const CONTACT = {

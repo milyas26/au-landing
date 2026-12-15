@@ -3,7 +3,7 @@ import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
 import { Bubble } from "@/components/bubble";
 import { Pricing } from "@/components/pricing";
-import { APP_URL, CONTACT, SiteFooter } from "@/components/site-footer";
+import { APP_URL, CONTACT, SiteFooter, START_URL } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
 import { TutorialClip } from "@/components/tutorial-clip";
@@ -37,11 +37,11 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Harus login dulu?",
-    a: "Untuk melihat-lihat workspace demo, nggak perlu. Workspace demo hanya bisa dibaca, di-preview, dan diunduh gambarnya. Untuk menulis ceritamu sendiri, masuk dengan akun Google dulu, lalu buat workspace baru.",
+    a: "Nggak. Tanpa daftar, kamu bisa membuat satu workspace dan menulis satu scene sampai 5 blok, lengkap dengan preview dan unduh gambarnya. Workspace demo “Unit Sebelah” juga bisa dijelajahi kapan saja. Masuk dengan akun Google untuk menambah blok, scene, bab, dan workspace, dan menyimpan ceritamu di akun.",
   },
   {
     q: "Ceritaku disimpan di mana?",
-    a: "Di browser yang kamu pakai, dan otomatis tersinkron ke server AU Studio selama kamu masuk dengan Google, jadi bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
+    a: "Sebelum masuk, ceritamu hanya tersimpan di browser yang kamu pakai: bisa hilang kalau data browser dibersihkan dan tidak muncul di perangkat lain. Setelah masuk dengan Google, kamu bisa memindahkannya ke akun, lalu ceritamu otomatis tersinkron ke server AU Studio dan bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
   },
   {
     q: "Gratis nggak?",
@@ -148,7 +148,7 @@ export default function Home() {
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={APP_URL}
+              href={START_URL}
               className="flex min-h-13 items-center rounded-2xl bg-coral px-6 text-lg font-bold text-white shadow-[0_8px_24px_oklch(0.6_0.19_28/0.35)] transition-transform hover:-translate-y-0.5"
             >
               Mulai menulis, gratis
@@ -157,11 +157,15 @@ export default function Home() {
               href="#demo"
               className="flex min-h-13 items-center rounded-2xl border-2 border-border bg-surface px-6 text-lg font-bold hover:border-brand hover:text-brand"
             >
-              Coba demonya
+              Jelajahi demo
             </a>
           </div>
           <p className="mt-4 text-sm font-medium text-muted-foreground">
-            <b className="text-foreground">Semua fitur gratis selama prelaunch</b> · Masuk pakai akun Google
+            <b className="text-foreground">Semua fitur gratis selama prelaunch</b> · Coba tanpa daftar
+          </p>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
+            Tanpa daftar, kamu bisa menulis satu scene AU sampai 5 blok, lalu mengunduh gambarnya. Masuk dengan Google untuk menulis lebih
+            banyak, menyimpan cerita di akun, dan melanjutkannya di perangkat lain.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Contoh aplikasi yang bisa disimulasikan">
@@ -468,7 +472,7 @@ export default function Home() {
                 Satu salah ketik, satu martabak, dua unit bersebelahan. Ceritamu juga cukup dimulai dari satu layar.
               </p>
               <a
-                href={APP_URL}
+                href={START_URL}
                 className="mt-9 inline-flex min-h-13 items-center rounded-2xl bg-coral px-6 text-lg font-bold text-white transition-transform hover:-translate-y-0.5"
               >
                 Tulis adegan pertamamu

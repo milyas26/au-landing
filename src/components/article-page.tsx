@@ -1,4 +1,4 @@
-import { APP_URL, SiteFooter } from "./site-footer";
+import { SiteFooter, START_URL } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 /*
@@ -34,8 +34,8 @@ export function ArticlePage({
         </article>
 
         <aside className="mt-14 flex flex-col items-start gap-4 rounded-[28px] bg-brand-soft p-7 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg font-semibold text-balance">Coba langsung: workspace demo terbuka tanpa login.</p>
-          <a href={APP_URL} className="flex min-h-12 shrink-0 items-center rounded-2xl bg-coral px-5 font-bold text-white transition-transform hover:-translate-y-0.5">
+          <p className="text-lg font-semibold text-balance">Coba langsung tanpa daftar: tulis satu scene sendiri, atau jelajahi workspace demo.</p>
+          <a href={START_URL} className="flex min-h-12 shrink-0 items-center rounded-2xl bg-coral px-5 font-bold text-white transition-transform hover:-translate-y-0.5">
             Buka AU Studio
           </a>
         </aside>

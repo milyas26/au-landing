@@ -44,11 +44,12 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
         title: "Masuk pakai akun Google",
         text: (
           <>
-            Buka studio, klik <b>Masuk</b> di kanan atas, lalu <b>Lanjutkan dengan Google</b>. Selama masa prelaunch, semua
-            fitur gratis.
+            Tanpa akun, kamu sudah bisa mencoba: satu workspace dengan satu scene sampai 5 blok, tersimpan di browser ini. Untuk menulis
+            lebih banyak dan menyimpan cerita di akun, klik <b>Masuk</b> di kanan atas, lalu <b>Lanjutkan dengan Google</b>. Selama masa
+            prelaunch, semua fitur gratis.
           </>
         ),
-        tip: "Mau lihat-lihat dulu? Workspace demo “Unit Sebelah” terbuka tanpa akun, tapi hanya untuk dibaca.",
+        tip: "Workspace demo “Unit Sebelah” selalu bisa dijelajahi tanpa akun, tapi hanya untuk dibaca.",
         shows: "Kursor mengklik Masuk, lalu menuju tombol Lanjutkan dengan Google.",
       },
       {
@@ -60,7 +61,7 @@ const stages: { id: string; title: string; steps: Step[] }[] = [
             Satu workspace untuk satu judul AU. Klik <b>Workspace baru</b>, isi judul dan genre, lalu klik <b>Buat workspace</b>.
           </>
         ),
-        tip: "Selama prelaunch, jumlah workspace tidak dibatasi.",
+        tip: "Setelah masuk, jumlah workspace tidak dibatasi selama prelaunch. Tanpa akun, kamu bisa membuat satu workspace.",
         shows: "Judul Martabak Nyasar dan genre diketik, lalu workspace baru terbuka.",
       },
       {
