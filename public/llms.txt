@@ -4,7 +4,7 @@
 
 Fakta utama:
 
-- Jalan di browser, paling nyaman di laptop. Studio: https://app.hubbit.city
+- Jalan di browser, di laptop maupun HP. Laptop: https://app.hubbit.city. HP (bisa dipasang di layar utama sebagai aplikasi AU Studio): https://go.hubbit.city, dengan mode Tulis/Lihat dan unduh PNG per blok; cerita tersinkron lewat akun Google yang sama.
 - Lebih dari 30 simulasi aplikasi, termasuk WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Gojek/Grab, Bumble/Tinder, dan aplikasi bawaan iPhone.
 - Tokoh dibuat sekali (nama, foto, nomor, akun per platform) dan dipakai di semua aplikasi. Cerita disusun per workspace, bab, adegan, dan blok.
 - Mode Preview memutar cerita blok demi blok. Gambar bisa diunduh dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita. Workspace bisa diekspor dan diimpor sebagai JSON.

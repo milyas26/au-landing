@@ -256,8 +256,8 @@ export default function GuidePage() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
           Ikuti dari atas ke bawah. Contohnya cerita pendek berjudul <span className="font-serif text-foreground/80 italic">Martabak Nyasar</span>:
-          pesanan Kinan sampai ke Bagas, tetangga yang belum pernah ia temui. Setiap langkah punya rekaman layar beberapa detik. Kerjakan di
-          laptop atau komputer, karena editor dan simulator tampil berdampingan.
+          pesanan Kinan sampai ke Bagas, tetangga yang belum pernah ia temui. Setiap langkah punya rekaman layar beberapa detik. Rekamannya dari
+          versi laptop, tempat editor dan simulator tampil berdampingan. AU Studio juga bisa dibuka dari HP.
         </p>
 
         <nav aria-label="Daftar langkah" className="mt-10 grid gap-x-8 gap-y-6 border-y border-border py-7 sm:grid-cols-2 lg:grid-cols-4">

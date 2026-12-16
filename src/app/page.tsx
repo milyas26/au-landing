@@ -20,6 +20,13 @@ const featuredApps: (App & { use: string })[] = [
   { id: "lock", name: "Layar kunci", use: "Notifikasi yang bikin deg-degan." },
   { id: "bca", name: "myBCA", use: "Saldo, transfer, dan bukti bayar." },
 ];
+/* AU Studio on a phone (Lite), captured by scripts/lite-screens.mjs from the live site's demo "Unit Sebelah". */
+const liteScreens = [
+  { src: "/hp/beranda.webp", label: "Beranda", alt: "AU Studio di HP: beranda dengan tombol Masuk dengan Google dan contoh cerita Unit Sebelah" },
+  { src: "/hp/tulis.webp", label: "Tulis", alt: "Mode Tulis di HP: daftar blok adegan Martabak jam sebelas, dari narasi pembuka, LINE, GoFood, sampai GoPay" },
+  { src: "/hp/pratinjau.webp", label: "Pratinjau & unduh", alt: "Pratinjau blok di HP: grup WhatsApp Tim Desain Lumbung saat Bagas bergabung, dengan pilihan ukuran dan tombol Unduh" },
+];
+
 const otherApps = allApps.filter((a) => !featuredApps.some((f) => f.id === a.id));
 
 /* Decorative notifications around the hero demo, lines from the demo story. */
@@ -53,7 +60,15 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Bisa dipakai di HP?",
-    a: "AU Studio dibuat untuk laptop atau komputer, karena editor dan simulator tampil berdampingan. Di layar kecil, menulisnya jadi kurang nyaman.",
+    a: "Bisa. Buka AU Studio dari HP: tulis blok, lihat layar ponselnya, lalu unduh PNG per blok. Masuk dengan Google untuk membuat workspace, dan ceritamu tersinkron dengan versi laptop.",
+  },
+  {
+    q: "Cara pasang AU Studio di HP Android?",
+    a: "Buka hubbit.city di Chrome, lalu ketuk Buka studio. Ketuk menu ⋮ di kanan atas, pilih “Instal aplikasi” atau “Tambahkan ke layar utama”, lalu ketuk Instal. Ikon AU Studio muncul di layar utama dan bisa dibuka seperti aplikasi biasa. Setelah kamu mengunduh gambar pertama, AU Studio juga akan menawarkan tombol Pasang.",
+  },
+  {
+    q: "Cara pasang AU Studio di iPhone?",
+    a: "Buka hubbit.city di Safari, lalu ketuk Buka studio. Ketuk tombol Bagikan (kotak dengan panah ke atas) di bawah layar, gulir, lalu pilih “Tambah ke Layar Utama” dan ketuk Tambah. Ikon AU Studio muncul di layar utama. Dengan dipasang, ceritamu yang belum tersinkron juga lebih aman, karena browser tidak menghapus datanya saat lama tidak dibuka.",
   },
 ];
 
@@ -261,6 +276,55 @@ export default function Home() {
           </article>
         </section>
 
+        {/* The phone editor (AU Studio Lite; studio links open it on a phone). Real screens from scripts/lite-screens.mjs, not mockups. */}
+        <section id="hp" className="mx-auto max-w-6xl px-5 pt-24">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
+            <div>
+              <StoryTime time="06.58">Ide adegan datang di KRL.</StoryTime>
+              <h2 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
+                Nggak cuma di laptop. <Bubble tone="coral">Di HP juga bisa.</Bubble>
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Buka AU Studio dari browser HP, tulis adegan, lalu unduh gambarnya langsung dari HP. Ceritanya tersinkron ke akun yang sama,
+                jadi bisa kamu lanjutkan di laptop.
+              </p>
+              <ul className="mt-7 flex flex-col gap-3">
+                {[
+                  ["Tulis dan Lihat", "Satu ketukan untuk pindah dari menulis blok ke melihat layar ponselnya."],
+                  ["Editor yang sama", "Semua jenis blok memakai editor studio, lengkap dengan mode Simple dan Advanced."],
+                  ["Unduh per blok", "Satu blok jadi satu PNG, ukurannya Asli, 9:16, 4:5, 3:4, atau 1:1."],
+                  ["Pasang di layar utama", "Tambahkan ke layar utama HP, lalu buka seperti aplikasi biasa."],
+                ].map(([title, body]) => (
+                  <li key={title} className="flex gap-3">
+                    <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full bg-coral" />
+                    <span>
+                      <span className="block font-bold">{title}</span>
+                      <span className="block leading-snug text-muted-foreground">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative">
+              <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 -z-10 rounded-[36px] bg-brand-soft" />
+              <ul className="flex items-end justify-center gap-3 px-2 pb-8 sm:gap-5">
+                {liteScreens.map((s, i) => (
+                  <li key={s.src} className={i === 1 ? "w-[38%] max-w-60" : "w-[31%] max-w-50 max-sm:translate-y-0 sm:-translate-y-6"}>
+                    <figure>
+                      <div className="overflow-hidden rounded-[26px] border-[5px] border-[oklch(0.23_0.035_275)] bg-surface shadow-float sm:rounded-[34px] sm:border-[7px]">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- static export, screenshot is pre-sized */}
+                        <img src={s.src} alt={s.alt} width={780} height={1688} loading="lazy" className="block aspect-[390/844] w-full object-cover" />
+                      </div>
+                      <figcaption className="mt-3 text-center text-xs font-bold whitespace-nowrap sm:text-sm">{s.label}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Apps as home-screen folders. */}
         <section id="aplikasi" className="mx-auto max-w-6xl px-5 py-24">
           <div className="max-w-3xl">
@@ -404,10 +468,11 @@ export default function Home() {
               </article>
             </div>
 
-            <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ["📸", "Unduh PNG", "Setiap layar, siap diunggah ke X atau Instagram."],
                 ["▶️", "Mode Preview", "Cerita diputar blok demi blok, seperti yang dilihat pembaca."],
+                ["🔄", "Selalu tersinkron", "Tulis di HP, lanjutkan di laptop. Ceritamu tersinkron otomatis lewat akun Google."],
                 ["💾", "Ekspor JSON", "Simpan salinan workspace, impor lagi kapan saja."],
               ].map(([emoji, title, text]) => (
                 <li key={title} className="flex gap-3 rounded-2xl bg-background p-4">
