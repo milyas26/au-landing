@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { ScrollToTop } from "@/components/scroll-to-top";
+import { StudioLinkByDevice } from "@/components/studio-link-by-device";
 import "./globals.css";
 
 // Plus Jakarta Sans: drawn for Jakarta, friendly and round, fits an Indonesian writing community.
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="id" data-scroll-behavior="smooth" className={`${sans.variable} ${serif.variable}`}>
       <body className="min-h-screen">
         <ScrollToTop />
+        <StudioLinkByDevice />
         {children}
       </body>
     </html>
