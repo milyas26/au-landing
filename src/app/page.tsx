@@ -310,13 +310,16 @@ export default function Home() {
               <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 -z-10 rounded-[36px] bg-brand-soft" />
               <ul className="flex items-end justify-center gap-3 px-2 pb-8 sm:gap-5">
                 {liteScreens.map((s, i) => (
-                  <li key={s.src} className={i === 1 ? "w-[38%] max-w-60" : "w-[31%] max-w-50 max-sm:translate-y-0 sm:-translate-y-6"}>
+                  <li key={s.src} className={i === 1 ? "w-[38%] max-w-60 shrink-0" : "w-[31%] max-w-50 shrink-0 max-sm:translate-y-0 sm:-translate-y-6"}>
                     <figure>
-                      <div className="overflow-hidden rounded-[26px] border-[5px] border-[oklch(0.23_0.035_275)] bg-surface shadow-float sm:rounded-[34px] sm:border-[7px]">
+                      {/* Bezel and corners in container units: the same shape as an iPhone at any width (about 14% corner, 3% bezel). */}
+                      <div className="@container">
+                      <div className="overflow-hidden rounded-[14cqw] border-[length:3.2cqw] border-[oklch(0.23_0.035_275)] bg-surface shadow-float">
                         {/* eslint-disable-next-line @next/next/no-img-element -- static export, screenshot is pre-sized */}
                         <img src={s.src} alt={s.alt} width={780} height={1688} loading="lazy" className="block aspect-[390/844] w-full object-cover" />
                       </div>
-                      <figcaption className="mt-3 text-center text-xs font-bold whitespace-nowrap sm:text-sm">{s.label}</figcaption>
+                      </div>
+                      <figcaption className="mt-3 text-center text-xs leading-tight font-bold text-balance sm:text-sm sm:whitespace-nowrap">{s.label}</figcaption>
                     </figure>
                   </li>
                 ))}
