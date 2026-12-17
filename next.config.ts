@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 // cacheComponents and partialPrefetching are not supported with `output: "export"`.
 const nextConfig: NextConfig = {
   output: "export",
+  // Two root layouts ((id) and en), so unmatched URLs get their own page: src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

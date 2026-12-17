@@ -25,6 +25,8 @@ import {
 
 type BlockId = "lock" | "chat" | "song" | "comments" | "narration" | "whatsapp";
 
+import type { Lang } from "@/lib/i18n";
+
 const blocks: { id: BlockId; icon: AppIconId; kind: string; label: string; time: string; screen: string }[] = [
   { id: "lock", icon: "lock", kind: "Layar kunci", label: "Layar kunci Kinan", time: "22:41", screen: "Layar kunci iPhone Kinan dengan tiga notifikasi" },
   { id: "chat", icon: "gojek", kind: "Chat", label: "Chat driver: salah unit", time: "23:08", screen: "Chat Gojek antara Kinan dan driver Joko Susilo" },
@@ -33,6 +35,21 @@ const blocks: { id: BlockId; icon: AppIconId; kind: string; label: string; time:
   { id: "narration", icon: "narration", kind: "Narasi", label: "Dua ketukan", time: "00:31", screen: "Kartu narasi lompatan waktu" },
   { id: "whatsapp", icon: "whatsapp", kind: "Chat · Bab 3", label: "Ketahuan dari tulisan tangan", time: "19:00", screen: "Chat WhatsApp antara Kinan dan Bagas" },
 ];
+
+/* English labels for the same blocks, in the same order. The phone screens show the demo story as written, in Indonesian. */
+const blocksEn: Pick<(typeof blocks)[number], "kind" | "label" | "screen">[] = [
+  { kind: "Lock screen", label: "Kinan’s lock screen", screen: "Kinan’s iPhone lock screen with three notifications" },
+  { kind: "Chat", label: "Driver chat: wrong unit", screen: "Gojek chat between Kinan and the driver Joko Susilo" },
+  { kind: "Song", label: "Bagas plays Menghapus Jejakmu", screen: "Spotify playing Menghapus Jejakmu by Peterpan on Bagas’s phone" },
+  { kind: "Comments", label: "Kinan confesses in the residents’ group", screen: "Bagas’s post in the residents’ Facebook group with new comments" },
+  { kind: "Narration", label: "Two knocks", screen: "Narration card for a time skip" },
+  { kind: "Chat · Chapter 3", label: "Given away by her handwriting", screen: "WhatsApp chat between Kinan and Bagas" },
+];
+
+const words = {
+  id: { workspace: "Workspace demo · Unit Sebelah", chapter: "Bab 1 · Salah Alamat", list: "Blok di adegan ini", hint: "👆 Klik blok di atas. Di studio, apa pun yang kamu ketik di editor langsung muncul di ponsel, dan mode Preview memutarnya seperti ini.", replay: "↻ Putar ulang" },
+  en: { workspace: "Demo workspace · Unit Sebelah", chapter: "Chapter 1 · Salah Alamat", list: "Blocks in this scene", hint: "👆 Click a block above. In the studio, whatever you type in the editor shows up on the phone right away, and Preview mode plays it like this.", replay: "↻ Replay" },
+};
 
 /* Pauses before each step of a block's playback, in ms (studio autoplay at 1x feels like this). */
 const steps: Record<BlockId, number[]> = {
@@ -72,11 +89,13 @@ function usePlayback(id: BlockId, playKey: number) {
   return { step: reduced ? total : step, total };
 }
 
-export function StudioDemo() {
+export function StudioDemo({ lang = "id" }: { lang?: Lang }) {
+  const w = words[lang];
+  const shown = lang === "en" ? blocks.map((b, i) => ({ ...b, ...blocksEn[i] })) : blocks;
   const [active, setActive] = useState<BlockId>("chat");
   const [playKey, setPlayKey] = useState(0);
   const { step, total } = usePlayback(active, playKey);
-  const current = blocks.find((b) => b.id === active)!;
+  const current = shown.find((b) => b.id === active)!;
 
   const select = (id: BlockId) => {
     setActive(id);
@@ -91,12 +110,12 @@ export function StudioDemo() {
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
           <img src="/demo/cover.jpg" alt="" className="size-11 rounded-xl object-cover" />
           <div className="min-w-0">
-            <p className="text-xs font-medium text-muted-foreground">Workspace demo · Unit Sebelah</p>
-            <p className="font-bold">Bab 1 · Salah Alamat</p>
+            <p className="text-xs font-medium text-muted-foreground">{w.workspace}</p>
+            <p className="font-bold">{w.chapter}</p>
           </div>
         </div>
-        <ul className="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-2 md:flex-col md:overflow-visible md:pb-0" aria-label="Blok di adegan ini">
-          {blocks.map((b) => {
+        <ul className="-mx-1 mt-5 flex gap-2 overflow-x-auto px-1 pb-2 md:flex-col md:overflow-visible md:pb-0" aria-label={w.list}>
+          {shown.map((b) => {
             const selected = b.id === active;
             return (
               <li key={b.id} className="shrink-0 md:shrink">
@@ -123,8 +142,7 @@ export function StudioDemo() {
           })}
         </ul>
         <p className="mt-auto hidden pt-6 text-sm leading-relaxed text-muted-foreground md:block">
-          👆 Klik blok di atas. Di studio, apa pun yang kamu ketik di editor langsung muncul di ponsel, dan mode Preview memutarnya seperti
-          ini.
+          {w.hint}
         </p>
       </div>
 
@@ -149,7 +167,7 @@ export function StudioDemo() {
           onClick={() => setPlayKey((k) => k + 1)}
           className="min-h-11 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-foreground hover:border-brand hover:text-brand"
         >
-          ↻ Putar ulang
+          {w.replay}
         </button>
       </div>
     </div>

@@ -7,7 +7,25 @@ import { useEffect, useRef, useState } from "react";
  * read moves. It never starts by itself for people who prefer reduced motion,
  * and the pause button holds until it is pressed again.
  */
-export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: string; label: string; seconds?: number; dir?: string }) {
+const words = {
+  id: { failed: "Video gagal dimuat. Gambar di atas menunjukkan hasil akhirnya.", seconds: (n: number) => `${n} detik, tanpa suara`, pause: "Jeda", play: "Putar", full: "Layar penuh" },
+  en: { failed: "The video didn’t load. The image above shows the result.", seconds: (n: number) => `${n} seconds, no sound`, pause: "Pause", play: "Play", full: "Full screen" },
+};
+
+export function TutorialClip({
+  name,
+  label,
+  seconds,
+  dir = "panduan",
+  lang = "id",
+}: {
+  name: string;
+  label: string;
+  seconds?: number;
+  dir?: string;
+  lang?: "id" | "en";
+}) {
+  const w = words[lang];
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -66,15 +84,15 @@ export function TutorialClip({ name, label, seconds, dir = "panduan" }: { name: 
       />
       <figcaption className="mt-1 flex items-center gap-2 text-sm text-muted-foreground">
         <span className="mr-auto tabular-nums" role="status">
-          {failed ? "Video gagal dimuat. Gambar di atas menunjukkan hasil akhirnya." : seconds ? `${seconds} detik, tanpa suara` : null}
+          {failed ? w.failed : seconds ? w.seconds(seconds) : null}
         </span>
         {!failed && (
           <>
             <button type="button" onClick={toggle} className={control}>
-              {playing ? "Jeda" : "Putar"}
+              {playing ? w.pause : w.play}
             </button>
             <button type="button" onClick={enlarge} className={control}>
-              Layar penuh
+              {w.full}
             </button>
           </>
         )}
