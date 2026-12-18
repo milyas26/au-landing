@@ -79,15 +79,15 @@ export default function TermsPage() {
           paket di bawah berlaku setelah prelaunch berakhir.
         </li>
         <li>
-          Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp dan aplikasi dasar iPhone seperti Telepon,
-          Catatan, Kalender, dan Jam, dengan batas jumlah workspace.
+          Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp, notifikasi, layar kunci, dan aplikasi dasar
+          iPhone seperti Telepon, Foto, Catatan, dan Kalender, dengan batas jumlah workspace dan watermark kecil pada gambar yang diunduh.
         </li>
         <li>Akun baru mendapat masa coba Pro selama 7 hari tanpa kartu.</li>
         <li>
           Paket berbayar dibayar sekali untuk masa tertentu dan <b>tidak diperpanjang otomatis</b>. Harga dan isi paket tertera di halaman
           Harga di dalam app saat kamu membeli. Diskon bulan pertama berlaku untuk pembelian pertama Plus dan pembelian pertama Pro di tiap akun.
         </li>
-        <li>Pembayaran diproses oleh Duitku. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
+        <li>Pembayaran diproses oleh mitra pembayaran resmi. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
         <li>
           Setelah masa paket berakhir, workspace-mu tetap ada. Blok dari aplikasi yang tidak termasuk paketmu tetap tampil dan bisa diunduh,
           tapi tidak bisa diedit.
