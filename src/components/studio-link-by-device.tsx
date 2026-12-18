@@ -23,7 +23,8 @@ export function StudioLinkByDevice() {
       const a = (e.target as Element | null)?.closest?.("a[href]");
       if (!(a instanceof HTMLAnchorElement) || !a.href.startsWith(APP_URL)) return;
       const url = new URL(a.href);
-      a.href = LITE_URL + (url.pathname.startsWith("/w/") ? url.pathname : "/");
+      // Lite has the scene pages and the plans too, at the same path.
+      a.href = LITE_URL + (url.pathname.startsWith("/w/") || url.pathname === "/harga" ? url.pathname : "/");
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

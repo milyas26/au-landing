@@ -52,7 +52,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Gratis nggak?",
-    a: "Gratis. AU Studio sedang dalam masa prelaunch: semua aplikasi dan fitur bisa dipakai semua akun tanpa bayar, tanpa batas workspace, sampai peluncuran resmi. Tanggal peluncurannya belum ditentukan. Kalau nanti ada paket berbayar, informasinya akan diumumkan di halaman ini.",
+    a: "Gratis. AU Studio sedang dalam masa prelaunch: semua aplikasi dan fitur bisa dipakai semua akun tanpa bayar, tanpa batas workspace, sampai peluncuran resmi. Tanggal peluncurannya belum ditentukan. Setelah itu tetap ada paket Free yang gratis selamanya, plus paket berbayar mulai Rp19.900 per 30 hari (lihat bagian Harga).",
   },
   {
     q: "Kalau prelaunch selesai, ceritaku hilang?",
@@ -488,7 +488,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Prelaunch (decided 2026-12-14): everything is free until launch, so this section says that instead of listing prices. */}
+        {/* Prelaunch (decided 2026-12-14): everything is free until launch; the post-launch plans are listed below it (2026-12-18). */}
         <section id="harga" className="mx-auto max-w-6xl px-5 py-24">
           <div className="max-w-3xl">
             <StoryTime time="07.45">Kinan berangkat kerja dengan GoRide.</StoryTime>
