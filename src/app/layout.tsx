@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   applicationName: "AU Studio",
   openGraph: {
     siteName: "AU Studio by Hubbit",
-    title: "AU Studio: aplikasi bikin AU chat dengan simulator iPhone",
+    title: "AU Studio: Wujudkan semesta ceritamu",
     description: "Tulis AU lewat layar ponsel tokohnya: chat WhatsApp, iMessage, Instagram, X, dan puluhan aplikasi lain. Gratis selama prelaunch.",
     url: "/",
     locale: "id_ID",

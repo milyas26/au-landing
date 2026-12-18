@@ -44,7 +44,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Harus login dulu?",
-    a: "Nggak. Tanpa daftar, kamu bisa membuat satu workspace dan menulis satu scene sampai 5 blok, lengkap dengan preview dan unduh gambarnya. Workspace demo “Unit Sebelah” juga bisa dijelajahi kapan saja. Masuk dengan akun Google untuk menambah blok, scene, bab, dan workspace, dan menyimpan ceritamu di akun.",
+    a: "Nggak. Tanpa daftar, kamu bisa membuat satu workspace dan menulis satu adegan sampai 5 blok, lengkap dengan preview dan unduh gambarnya. Workspace demo “Unit Sebelah” juga bisa dijelajahi kapan saja. Masuk dengan akun Google untuk menambah blok, adegan, bab, dan workspace, dan menyimpan ceritamu di akun.",
   },
   {
     q: "Ceritaku disimpan di mana?",
@@ -158,8 +158,8 @@ export default function Home() {
             Tulis AU yang dibaca lewat <Bubble>layar ponsel</Bubble> tokohnya.
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Aplikasi bikin AU langsung di browser. Susun tokoh, bab, dan adegan, lalu AU Studio menampilkannya sebagai chat WhatsApp,
-            iMessage, DM Instagram, tweet, dan layar kunci iPhone yang siap diunduh untuk thread X atau TikTok.
+            Chat WhatsApp, DM Instagram, tweet, sampai layar kunci iPhone. Mulai di HP, lanjut di laptop, lalu unduh gambarnya untuk
+            thread X atau TikTok.
           </p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
@@ -177,10 +177,6 @@ export default function Home() {
           </div>
           <p className="mt-4 text-sm font-medium text-muted-foreground">
             <b className="text-foreground">Semua fitur gratis selama prelaunch</b> · Coba tanpa daftar
-          </p>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">
-            Tanpa daftar, kamu bisa menulis satu scene AU sampai 5 blok, lalu mengunduh gambarnya. Masuk dengan Google untuk menulis lebih
-            banyak, menyimpan cerita di akun, dan melanjutkannya di perangkat lain.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Contoh aplikasi yang bisa disimulasikan">
@@ -233,60 +229,17 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Real screen recordings of the studio (scripts/tutorial/highlights.mjs), not mockups. */}
-        <section id="rekaman" className="mx-auto max-w-6xl px-5 pt-24">
-          <div className="max-w-3xl">
-            <h2 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
-              Rekaman asli, <Bubble>bukan mockup.</Bubble>
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-              Satu adegan ditulis dari kosong, direkam langsung dari studio. Tiap blok diisi lengkap, fotonya diambil dari pustaka aset, dan
-              layar ponsel ikut berubah begitu bloknya masuk.
-            </p>
-          </div>
-          <article className="mt-10 overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
-            <div className="overflow-hidden rounded-[20px] border border-border">
-              <TutorialClip dir="sorotan" name="demo-blok" label="Menulis satu adegan: narasi, WhatsApp, Instagram, notifikasi, dan bukti transfer BCA" />
-            </div>
-            <div className="grid gap-5 px-3 pt-4 pb-2 md:grid-cols-[1fr_1.4fr] md:items-start">
-              <div>
-                <h3 className="text-lg font-extrabold">Satu adegan, lima blok</h3>
-                <p className="mt-1 leading-relaxed text-muted-foreground">
-                  Klik Tambah blok, ketik nama aplikasinya, lalu isi kontennya. Urutan blok jadi urutan yang dilihat pembaca.
-                </p>
-              </div>
-              <ol className="grid gap-2 text-sm sm:grid-cols-2">
-                {[
-                  ["Narasi", "Pembuka adegan, tampil di layar penuh."],
-                  ["WhatsApp", "Chat dua arah, lengkap dengan foto."],
-                  ["Post Instagram", "Foto dari pustaka dan caption."],
-                  ["Notifikasi", "Masuk sebagai banner, tetap ada di layar kunci."],
-                  ["Bukti pembayaran BCA", "Transfer antar karakter, dengan watermark simulasi."],
-                ].map(([title, body], i) => (
-                  <li key={title} className="flex gap-2.5 rounded-2xl bg-background px-3 py-2.5">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white tabular-nums">{i + 1}</span>
-                    <span className="min-w-0">
-                      <span className="block font-bold">{title}</span>
-                      <span className="block leading-snug text-muted-foreground">{body}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </article>
-        </section>
-
         {/* The phone editor (AU Studio Lite; studio links open it on a phone). Real screens from scripts/lite-screens.mjs, not mockups. */}
         <section id="hp" className="mx-auto max-w-6xl px-5 pt-24">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center">
             <div>
               <StoryTime time="06.58">Ide adegan datang di KRL.</StoryTime>
               <h2 className="mt-6 text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
-                Nggak cuma di laptop. <Bubble tone="coral">Di HP juga bisa.</Bubble>
+                Mulai di HP, <Bubble tone="coral">lanjut di laptop.</Bubble>
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                Buka AU Studio dari browser HP, tulis adegan, lalu unduh gambarnya langsung dari HP. Ceritanya tersinkron ke akun yang sama,
-                jadi bisa kamu lanjutkan di laptop.
+                Ide adegan datang di KRL? Tulis langsung dari HP dan unduh gambarnya di sana. Sampai rumah, buka laptop dan lanjutkan.
+                Ceritamu tersinkron otomatis lewat akun Google.
               </p>
               <ul className="mt-7 flex flex-col gap-3">
                 {[
@@ -326,6 +279,49 @@ export default function Home() {
               </ul>
             </div>
           </div>
+        </section>
+
+        {/* Real screen recordings of the studio (scripts/tutorial/highlights.mjs), not mockups. */}
+        <section id="rekaman" className="mx-auto max-w-6xl px-5 pt-24">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
+              Satu adegan, <Bubble>dari nol sampai jadi.</Bubble>
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Direkam langsung dari studio, bukan mockup. Tiap blok diisi lengkap, fotonya diambil dari pustaka aset, dan
+              layar ponsel ikut berubah begitu bloknya masuk.
+            </p>
+          </div>
+          <article className="mt-10 overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
+            <div className="overflow-hidden rounded-[20px] border border-border">
+              <TutorialClip dir="sorotan" name="demo-blok" label="Menulis satu adegan: narasi, WhatsApp, Instagram, notifikasi, dan bukti transfer BCA" />
+            </div>
+            <div className="grid gap-5 px-3 pt-4 pb-2 md:grid-cols-[1fr_1.4fr] md:items-start">
+              <div>
+                <h3 className="text-lg font-extrabold">Satu adegan, lima blok</h3>
+                <p className="mt-1 leading-relaxed text-muted-foreground">
+                  Klik Tambah blok, ketik nama aplikasinya, lalu isi kontennya. Urutan blok jadi urutan yang dilihat pembaca.
+                </p>
+              </div>
+              <ol className="grid gap-2 text-sm sm:grid-cols-2">
+                {[
+                  ["Narasi", "Pembuka adegan, tampil di layar penuh."],
+                  ["WhatsApp", "Chat dua arah, lengkap dengan foto."],
+                  ["Post Instagram", "Foto dari pustaka dan caption."],
+                  ["Notifikasi", "Masuk sebagai banner, tetap ada di layar kunci."],
+                  ["Bukti pembayaran BCA", "Transfer antar karakter, dengan watermark simulasi."],
+                ].map(([title, body], i) => (
+                  <li key={title} className="flex gap-2.5 rounded-2xl bg-background px-3 py-2.5">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white tabular-nums">{i + 1}</span>
+                    <span className="min-w-0">
+                      <span className="block font-bold">{title}</span>
+                      <span className="block leading-snug text-muted-foreground">{body}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </article>
         </section>
 
         {/* Apps as home-screen folders. */}
@@ -543,7 +539,7 @@ export default function Home() {
                 href={START_URL}
                 className="mt-9 inline-flex min-h-13 items-center rounded-2xl bg-coral px-6 text-lg font-bold text-white transition-transform hover:-translate-y-0.5"
               >
-                Tulis adegan pertamamu
+                Yuk, bikin AU-mu sendiri, gratis!
               </a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}

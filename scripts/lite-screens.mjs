@@ -1,5 +1,5 @@
 /*
- * Captures the phone screenshots shown on the landing ("Di HP juga bisa" section) into
+ * Captures the phone screenshots shown on the landing ("Mulai di HP, lanjut di laptop" section) into
  * public/hp/{beranda,tulis,pratinjau}.webp. Real screens of AU Studio on a phone (Lite), not
  * mockups: a fresh browser on the live site, as a visitor who has not signed in, browsing
  * the read-only demo "Unit Sebelah". Nothing is written or signed in.
