@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
 import { Bubble } from "@/components/bubble";
-import { Pricing } from "@/components/pricing";
+import { AboutBusiness, Pricing } from "@/components/pricing";
 import { APP_URL, CONTACT, SiteFooter, START_URL } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StudioDemo } from "@/components/studio-demo";
@@ -438,7 +438,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        {/* Prelaunch (decided 2026-12-14): everything is free until launch, so this section says that instead of listing prices. */}
+        {/* Prelaunch (decided 2026-12-14): everything is free until launch; the prices after launch are listed too (payment gateway review, 2026-12-18). */}
         <section id="harga" className="mx-auto max-w-6xl px-5 py-24">
           <div className="max-w-3xl">
             <StoryTime time={t.pricing.time}>{t.pricing.line}</StoryTime>
@@ -450,6 +450,10 @@ export function HomePage({ lang }: { lang: Lang }) {
             </p>
           </div>
           <Pricing lang={lang} />
+        </section>
+
+        <section id="tentang" className="mx-auto max-w-6xl px-5 pb-12">
+          <AboutBusiness lang={lang} />
         </section>
 
         {/* FAQ as a chat: the question is the reader's bubble, the answer replies. */}

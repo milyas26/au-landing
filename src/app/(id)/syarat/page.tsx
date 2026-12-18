@@ -87,7 +87,7 @@ export default function TermsPage() {
           Paket berbayar dibayar sekali untuk masa tertentu dan <b>tidak diperpanjang otomatis</b>. Harga dan isi paket tertera di halaman
           Harga di dalam app saat kamu membeli. Diskon bulan pertama berlaku untuk pembelian pertama Plus dan pembelian pertama Pro di tiap akun.
         </li>
-        <li>Pembayaran diproses oleh Duitku. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
+        <li>Pembayaran diproses oleh penyedia layanan pembayaran berizin. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
         <li>
           Setelah masa paket berakhir, workspace-mu tetap ada. Blok dari aplikasi yang tidak termasuk paketmu tetap tampil dan bisa diunduh,
           tapi tidak bisa diedit.

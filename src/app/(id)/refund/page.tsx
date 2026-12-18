@@ -36,7 +36,7 @@ export default function RefundPage() {
         <li>kamu tertagih karena kesalahan sistem kami.</li>
       </ul>
       <p>
-        Kalau pembayaran gagal atau dibatalkan di halaman Duitku tapi saldomu sudah terpotong, dana biasanya kembali otomatis dari penyedia
+        Kalau pembayaran gagal atau dibatalkan di halaman pembayaran tapi saldomu sudah terpotong, dana biasanya kembali otomatis dari penyedia
         pembayaran. Kalau belum kembali, hubungi kami.
       </p>
 
@@ -52,7 +52,7 @@ export default function RefundPage() {
         <li>
           Kirim email ke <a href="mailto:hubbit.city@gmail.com">hubbit.city@gmail.com</a> dari alamat email akun AU Studio-mu, paling lambat 7 hari setelah pembayaran.
         </li>
-        <li>Sertakan nama paket, tanggal pembayaran, nomor pesanan atau bukti bayar dari Duitku, dan alasan pengajuan.</li>
+        <li>Sertakan nama paket, tanggal pembayaran, nomor pesanan atau bukti bayar, dan alasan pengajuan.</li>
         <li>Kami memeriksa dan membalas dalam 3 hari kerja.</li>
         <li>
           Kalau disetujui, dana dikembalikan lewat metode pembayaran semula bila memungkinkan, atau ke rekening atas namamu, paling lambat 14

@@ -34,7 +34,7 @@ export default function PrivacyPage() {
       </ul>
       <h3>Paket dan pembayaran</h3>
       <ul>
-        <li>Paket yang kamu beli, jumlah, waktu, status pembayaran, dan metode pembayaran yang kamu pilih di Duitku.</li>
+        <li>Paket yang kamu beli, jumlah, waktu, status pembayaran, dan metode pembayaran yang kamu pilih di halaman pembayaran.</li>
         <li>Kode kreator yang kamu pakai atau bagikan, dan bonus yang dihasilkannya.</li>
         <li>Kami tidak menerima atau menyimpan nomor kartu, rekening, atau PIN.</li>
       </ul>
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
       <h2>3. Pihak yang ikut memproses</h2>
       <ul>
         <li>Google (Firebase Authentication), untuk proses masuk dengan Google.</li>
-        <li>Duitku, untuk memproses pembayaran.</li>
+        <li>Penyedia layanan pembayaran berizin, untuk memproses pembayaran.</li>
         <li>Penyedia server dan penyimpanan cloud yang kami sewa, untuk menyimpan akun, workspace, gambar, dan cadangannya.</li>
         <li>Cloudflare, untuk menyajikan situs hubbit.city dan app.hubbit.city.</li>
       </ul>
