@@ -52,7 +52,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Gratis nggak?",
-    a: "Gratis. AU Studio sedang dalam masa prelaunch: semua aplikasi dan fitur bisa dipakai semua akun tanpa bayar, tanpa batas workspace, sampai peluncuran resmi. Tanggal peluncurannya belum ditentukan. Setelah itu tetap ada paket Free yang gratis selamanya, plus paket berbayar mulai Rp19.900 per 30 hari (lihat bagian Harga).",
+    a: "Gratis. AU Studio sedang dalam masa prelaunch: semua aplikasi dan fitur bisa dipakai semua akun tanpa bayar, maksimal 5 workspace per akun, sampai peluncuran resmi. Tanggal peluncurannya belum ditentukan. Setelah itu tetap ada paket Free yang gratis selamanya, plus paket berbayar mulai Rp19.900 per 30 hari (lihat bagian Harga).",
   },
   {
     q: "Kalau prelaunch selesai, ceritaku hilang?",

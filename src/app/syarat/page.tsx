@@ -14,7 +14,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Syarat & Ketentuan"
-      updated="14 Desember 2026"
+      updated="19 Desember 2026"
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
@@ -75,12 +75,16 @@ export default function TermsPage() {
       <h2>5. Paket dan pembayaran</h2>
       <ul>
         <li>
-          <b>Masa prelaunch:</b> sampai peluncuran resmi, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace. Ketentuan
+          <b>Masa prelaunch:</b> sampai peluncuran resmi, semua aplikasi dan fitur gratis untuk semua akun, maksimal 5 workspace per akun. Ketentuan
           paket di bawah berlaku setelah prelaunch berakhir.
         </li>
         <li>
           Paket Gratis berlaku selamanya dan tidak memerlukan pembayaran. Isinya mencakup WhatsApp, notifikasi, layar kunci, dan aplikasi dasar
           iPhone seperti Telepon, Foto, Catatan, dan Kalender, dengan batas jumlah workspace dan watermark kecil pada gambar yang diunduh.
+        </li>
+        <li>
+          Paket Plus memuat maksimal 10 workspace. Paket Pro dan Tahunan tidak dibatasi untuk pemakaian wajar; untuk mencegah penyalahgunaan,
+          satu akun dapat menyimpan paling banyak 200 workspace.
         </li>
         <li>Akun baru mendapat masa coba Pro selama 7 hari tanpa kartu.</li>
         <li>

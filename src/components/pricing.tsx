@@ -9,7 +9,7 @@ const PRICING_URL = `${APP_URL}/harga`;
 
 /*
  * Prelaunch (decided 2026-12-14, PRELAUNCH in app/src/features/account/plans.ts and api/src/contracts/plans.ts):
- * every account gets every app and feature, with no workspace limit, until launch. Since 2026-12-18 the
+ * every account gets every app and feature, with up to 5 workspaces (PRELAUNCH_PROJECT_LIMIT), until launch. Since 2026-12-18 the
  * post-launch plans and prices are shown too (PRICES_PUBLIC in the app), so nobody is surprised at launch.
  * Prices mirror PLANS in app/src/features/account/plans.ts: change both together. The first-purchase
  * prices (FIRST_MONTH_DISCOUNT) stay off this page until prelaunch ends (decided 2026-12-18).
@@ -19,7 +19,7 @@ const sample: AppIconId[] = ["whatsapp", "messages", "instagram", "x", "tiktok",
 
 const included = [
   `Semua ${APP_COUNT} simulasi aplikasi, dari WhatsApp sampai myBCA`,
-  "Workspace tanpa batas",
+  "Sampai 5 workspace per akun",
   "Mode Preview dan putar otomatis",
   "Unduh PNG dalam berbagai ukuran, atau satu bab sekaligus sebagai ZIP",
   "Ekspor dan impor JSON",
@@ -59,7 +59,7 @@ const launchPlans: LaunchPlan[] = [
     per: "/ 30 hari",
     note: "Sekali bayar, tanpa perpanjang otomatis",
     more: "Semua isi Free, ditambah:",
-    features: ["iMessage, Instagram, X, TikTok, Threads", "LINE dan KakaoTalk", "ChatGPT, Safari, dan Gmail", "Workspace tanpa batas, tanpa watermark"],
+    features: ["iMessage, Instagram, X, TikTok, Threads", "LINE dan KakaoTalk", "ChatGPT, Safari, dan Gmail", "Maksimal 10 workspace, tanpa watermark"],
     bubble: "bg-brand-soft text-brand",
     status: "Gratis selama prelaunch",
   },
@@ -70,7 +70,7 @@ const launchPlans: LaunchPlan[] = [
     per: "/ 30 hari",
     note: "Sekali bayar, tanpa perpanjang otomatis",
     more: "Semua isi Plus, ditambah:",
-    features: ["myBCA, OVO, dan GoPay", "Bumble/Tinder, Gojek/Grab, Shopee", "Telegram, Discord, YouTube, dan lainnya", "Semua aplikasi baru"],
+    features: ["myBCA, OVO, dan GoPay", "Bumble/Tinder, Gojek/Grab, Shopee", "Telegram, Discord, YouTube, dan lainnya", "Semua aplikasi baru", "Workspace tanpa batas"],
     bubble: "bg-brand text-white",
     status: "Gratis selama prelaunch",
   },

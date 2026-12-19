@@ -186,7 +186,7 @@ export default function ComparisonPage() {
       <ul>
         <li>Lebih dari 30 simulasi aplikasi: WhatsApp, iMessage, LINE, Telegram, Instagram, X, TikTok, Facebook, Gojek/Grab, Bumble/Tinder, dan lainnya.</li>
         <li>Mode Preview memutar cerita blok demi blok; unduh PNG dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita.</li>
-        <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, tanpa batas workspace, sampai peluncuran resmi.</li>
+        <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, maksimal 5 workspace per akun, sampai peluncuran resmi.</li>
         <li>
           <b>Kekurangan:</b> paling nyaman di laptop, kurang enak di layar HP. Belum ada ekspor video langsung; untuk TikTok, rekam layar mode
           Preview.
