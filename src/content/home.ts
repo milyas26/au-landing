@@ -65,7 +65,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       title: "AU Studio: Aplikasi Bikin AU Chat & Fake Chat iPhone, Gratis",
       description:
         "Aplikasi bikin AU chat di browser: fake chat WhatsApp, iMessage, DM Instagram, tweet, dan layar kunci iPhone, siap diunduh untuk thread X atau TikTok. Gratis selama prelaunch.",
-      ogTitle: "AU Studio: Wujudkan semesta ceritamu",
+      ogTitle: "AU Studio: Yuk bikin AU-mu sendiri!",
       ogDescription: "Tulis AU lewat layar ponsel tokohnya: chat WhatsApp, iMessage, Instagram, X, dan puluhan aplikasi lain. Gratis selama prelaunch.",
       locale: "id_ID",
     },
