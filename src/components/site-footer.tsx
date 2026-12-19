@@ -1,9 +1,6 @@
 import Link from "next/link";
+import { studioUrl, HOME, routes, type Lang } from "@/lib/i18n";
 import { Logo } from "./logo";
-
-export const APP_URL = "https://app.hubbit.city";
-/** "Mulai menulis": the studio opens the new-workspace dialog, or the guest's own workspace (app: features/projects/start-writing). */
-export const START_URL = `${APP_URL}/?mulai`;
 
 /* Hubbit's contact details: shown in the footer and repeated in the home page's structured data. */
 export const CONTACT = {
@@ -15,31 +12,63 @@ export const CONTACT = {
 };
 
 /* Same footer on every page, so the legal pages are one click from anywhere. */
-export const legalPages = [
-  { href: "/syarat", label: "Syarat & Ketentuan" },
-  { href: "/privasi", label: "Kebijakan Privasi" },
-  { href: "/refund", label: "Kebijakan Refund" },
-];
+export function legalPages(lang: Lang) {
+  return [
+    { href: routes.terms[lang], label: lang === "en" ? "Terms & Conditions" : "Syarat & Ketentuan" },
+    { href: routes.privacy[lang], label: lang === "en" ? "Privacy Policy" : "Kebijakan Privasi" },
+    { href: routes.refund[lang], label: lang === "en" ? "Refund Policy" : "Kebijakan Refund" },
+  ];
+}
 
 const linkClass = "flex min-h-11 items-center hover:text-brand";
 
-export function SiteFooter() {
+const words = {
+  id: {
+    home: "AU Studio by Hubbit, ke beranda",
+    contact: "Kontak",
+    phone: "Telepon/WhatsApp:",
+    chat: "Chat WhatsApp",
+    nav: "Tautan bawah",
+    pages: [
+      ["/panduan", "Panduan"],
+      ["/rekomendasi-aplikasi-bikin-au", "Rekomendasi aplikasi AU"],
+      ["/au-adalah", "AU adalah"],
+      ...legalPages("id").map((p) => [p.href, p.label]),
+    ],
+  },
+  en: {
+    home: "AU Studio by Hubbit, home",
+    contact: "Contact",
+    phone: "Phone/WhatsApp:",
+    chat: "WhatsApp chat",
+    nav: "Footer links",
+    pages: [
+      [routes.guide.en, "Guide"],
+      [routes.apps.en, "AU writing apps"],
+      [routes.glossary.en, "What is an AU?"],
+      ...legalPages("en").map((p) => [p.href, p.label]),
+    ],
+  },
+} satisfies Record<Lang, { pages: string[][] } & Record<string, unknown>>;
+
+export function SiteFooter({ lang = "id" }: { lang?: Lang }) {
+  const w = words[lang];
   return (
     <footer className="mx-auto max-w-6xl px-6 pt-8 pb-6 text-sm font-medium text-muted-foreground">
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6 border-t border-border pt-8">
-        <Link href="/" aria-label="AU Studio by Hubbit, ke beranda">
+        <Link href={HOME[lang]} aria-label={w.home}>
           <Logo />
         </Link>
 
         <address className="flex flex-col not-italic">
-          <span className="mb-1 font-bold text-foreground">Kontak</span>
+          <span className="mb-1 font-bold text-foreground">{w.contact}</span>
           <span className="flex flex-wrap items-center gap-x-2">
-            Telepon/WhatsApp:
+            {w.phone}
             <a href={`tel:${CONTACT.phone}`} className={linkClass}>
               {CONTACT.phoneLabel}
             </a>
             <a href={CONTACT.whatsapp} className={`${linkClass} text-brand underline underline-offset-2`} rel="noopener">
-              Chat WhatsApp
+              {w.chat}
             </a>
           </span>
           <span className="flex flex-wrap items-center gap-x-2">
@@ -52,22 +81,13 @@ export function SiteFooter() {
         </address>
       </div>
 
-      <nav aria-label="Tautan bawah" className="mt-4 flex flex-wrap items-center gap-x-5">
-        {[
-          ["/panduan", "Panduan"],
-          ["/rekomendasi-aplikasi-bikin-au", "Rekomendasi aplikasi AU"],
-          ["/au-adalah", "AU adalah"],
-        ].map(([href, label]) => (
-          <Link key={href} href={href} className={linkClass}>
+      <nav aria-label={w.nav} className="mt-4 flex flex-wrap items-center gap-x-5">
+        {w.pages.map(([href, label]) => (
+          <Link key={href} href={href} hrefLang={lang} className={linkClass}>
             {label}
           </Link>
         ))}
-        {legalPages.map((p) => (
-          <Link key={p.href} href={p.href} className={linkClass}>
-            {p.label}
-          </Link>
-        ))}
-        <a href={APP_URL} className={linkClass}>
+        <a href={studioUrl(lang)} className={linkClass}>
           app.hubbit.city
         </a>
       </nav>

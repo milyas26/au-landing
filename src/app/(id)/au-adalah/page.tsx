@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticlePage } from "@/components/article-page";
@@ -16,7 +17,7 @@ const UPDATED = "14 Desember 2026";
 export const metadata: Metadata = {
   title: `${TITLE} · AU Studio`,
   description: DESCRIPTION,
-  alternates: { canonical: "/au-adalah" },
+  alternates: pageAlternates("glossary", "id"),
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/au-adalah", images: [OG_IMAGE] },
 };
 
@@ -65,6 +66,7 @@ const jsonLd = {
 export default function AuGlossaryPage() {
   return (
     <ArticlePage
+      page="glossary"
       title={TITLE}
       updated={UPDATED}
       jsonLd={jsonLd}

@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/og";
 import { LegalPage } from "@/components/legal-page";
@@ -5,13 +6,14 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Kebijakan Refund · AU Studio by Hubbit",
   description: "Kapan pembayaran paket AU Studio bisa dikembalikan, dan cara mengajukannya.",
-  alternates: { canonical: "/refund" },
+  alternates: pageAlternates("refund", "id"),
   openGraph: { url: "/refund", images: [OG_IMAGE] },
 };
 
 export default function RefundPage() {
   return (
     <LegalPage
+      page="refund"
       title="Kebijakan Refund"
       updated="14 Desember 2026"
       intro={

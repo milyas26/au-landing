@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { APP_URL } from "./site-footer";
+import { APP_URL } from "@/lib/i18n";
 
 const LITE_URL = "https://go.hubbit.city";
 
@@ -21,10 +21,13 @@ export function StudioLinkByDevice() {
     if (!isPhone()) return;
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
-      if (!(a instanceof HTMLAnchorElement) || !a.href.startsWith(APP_URL)) return;
+      if (!(a instanceof HTMLAnchorElement)) return;
       const url = new URL(a.href);
+      if (url.origin !== APP_URL) return;
       // Lite has the scene pages and the plans too, at the same path.
-      a.href = LITE_URL + (url.pathname.startsWith("/w/") || url.pathname === "/harga" ? url.pathname : "/");
+      const path = url.pathname.startsWith("/w/") || url.pathname === "/harga" ? url.pathname : "/";
+      const lang = url.searchParams.get("lang");
+      a.href = LITE_URL + path + (lang === "en" || lang === "id" ? `?lang=${lang}` : "");
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

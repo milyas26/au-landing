@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/check-app-count.mjs && next build",
+    "test:languages": "node scripts/check-languages.mjs",
     "test": "node --test scripts/*.test.mjs",
     "start": "next start",
     "lint": "eslint",

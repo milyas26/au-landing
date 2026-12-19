@@ -1,3 +1,4 @@
+import { HOME, type Lang, type Page } from "@/lib/i18n";
 import Link from "next/link";
 import { SiteHeader } from "./site-header";
 import { legalPages, SiteFooter } from "./site-footer";
@@ -7,24 +8,29 @@ import { legalPages, SiteFooter } from "./site-footer";
  * because these pages are read for their content and checked by payment partners.
  */
 export function LegalPage({
+  page,
+  lang = "id",
   title,
   updated,
   intro,
   children,
 }: {
+  page: Page;
+  lang?: Lang;
   title: string;
   /** Shown as "Terakhir diperbarui". */
   updated: string;
   intro: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const en = lang === "en";
   return (
     <>
-      <SiteHeader home="page" links={[["/", "Beranda"]]} />
+      <SiteHeader page={page} lang={lang} home="page" links={[[HOME[lang], en ? "Home" : "Beranda"]]} />
 
       <main id="isi" className="mx-auto max-w-3xl px-5 pt-12 pb-20">
-        <nav aria-label="Dokumen hukum" className="flex flex-wrap gap-2">
-          {legalPages.map((p) => (
+        <nav aria-label={en ? "Legal documents" : "Dokumen hukum"} className="flex flex-wrap gap-2">
+          {legalPages(lang).map((p) => (
             <Link
               key={p.href}
               href={p.href}
@@ -35,12 +41,12 @@ export function LegalPage({
           ))}
         </nav>
         <h1 className="mt-10 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-sm font-medium text-muted-foreground">Terakhir diperbarui {updated}</p>
+        <p className="mt-3 text-sm font-medium text-muted-foreground">{en ? "Last updated" : "Terakhir diperbarui"} {updated}</p>
         <div className="mt-6 text-lg leading-relaxed text-pretty">{intro}</div>
         <div className="legal mt-10">{children}</div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter lang={lang} />
     </>
   );
 }

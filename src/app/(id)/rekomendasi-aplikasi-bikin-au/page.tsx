@@ -1,8 +1,10 @@
+import { pageAlternates, studioUrl } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticlePage } from "@/components/article-page";
-import { APP_URL } from "@/components/site-footer";
 import { OG_IMAGE } from "@/lib/og";
+
+const APP_URL = studioUrl("id");
 
 /*
  * Targets "rekomendasi aplikasi buat bikin au", "aplikasi fake chat untuk au", "aplikasi bikin au chat"
@@ -18,7 +20,7 @@ const UPDATED = "14 Desember 2026";
 export const metadata: Metadata = {
   title: `${TITLE} · AU Studio`,
   description: DESCRIPTION,
-  alternates: { canonical: "/rekomendasi-aplikasi-bikin-au" },
+  alternates: pageAlternates("apps", "id"),
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/rekomendasi-aplikasi-bikin-au", images: [OG_IMAGE] },
 };
 
@@ -26,9 +28,9 @@ const tools: { name: string; href: string; platform: string; fit: string; note: 
   {
     name: "AU Studio",
     href: APP_URL,
-    platform: "Web (laptop)",
+    platform: "Web (HP dan laptop)",
     fit: "AU panjang dengan banyak tokoh dan banyak aplikasi",
-    note: "Bahasa Indonesia. Semua aplikasi dan fitur gratis selama masa prelaunch.",
+    note: "Menu bahasa Indonesia dan Inggris di HP dan laptop. Semua aplikasi dan fitur gratis selama masa prelaunch.",
   },
   {
     name: "FauxChat",
@@ -70,7 +72,7 @@ const tools: { name: string; href: string; platform: string; fit: string; note: 
 const faqs = [
   {
     q: "Aplikasi apa yang paling cocok buat bikin AU chat?",
-    a: "Untuk AU panjang berbahasa Indonesia dengan banyak tokoh dan aplikasi, AU Studio. Untuk satu layar chat cepat, generator web seperti TryMyPost atau fakedetail. Untuk menulis langsung di iPhone, FauxChat.",
+    a: "Untuk AU panjang dengan banyak tokoh dan aplikasi, AU Studio. Untuk satu layar chat cepat, generator web seperti TryMyPost atau fakedetail. Untuk menulis langsung di iPhone, FauxChat.",
   },
   {
     q: "Ada aplikasi fake chat untuk AU yang gratis?",
@@ -110,14 +112,14 @@ const jsonLd = {
 export default function ComparisonPage() {
   return (
     <ArticlePage
+      page="apps"
       title={TITLE}
       updated={UPDATED}
       jsonLd={jsonLd}
       answer={
         <p>
-          <b>Jawaban singkat:</b> untuk AU chat berbahasa Indonesia dengan banyak tokoh dan aplikasi, pakai <b>AU Studio</b> (web, semua fitur gratis selama
-          masa prelaunch). Untuk satu layar chat cepat, generator web seperti <b>TryMyPost</b> atau <b>fakedetail</b> sudah
-          cukup. Kalau menulis di iPhone dan nyaman dengan bahasa Inggris, coba <b>FauxChat</b>.
+          <b>Jawaban singkat:</b> untuk AU chat dengan banyak tokoh dan aplikasi, pakai <b>AU Studio</b> (tersedia dalam bahasa Indonesia dan Inggris di HP dan laptop, gratis selama prelaunch). Untuk satu layar chat cepat, generator web seperti <b>TryMyPost</b> atau <b>fakedetail</b> sudah
+          cukup. Kalau lebih suka aplikasi khusus iPhone, coba <b>FauxChat</b>.
         </p>
       }
     >
@@ -173,8 +175,7 @@ export default function ComparisonPage() {
           <b>Di mana kamu menulis?</b> Aplikasi iPhone enak untuk sekali jadi; laptop lebih enak untuk menulis panjang.
         </li>
         <li>
-          <b>Bahasa dan harga.</b> Tampilan berbahasa Indonesia dan cara bayar lokal (QRIS, e-wallet) memudahkan kalau kamu butuh fitur
-          berbayar.
+          <b>Bahasa dan harga.</b> Cek bahasa yang tersedia di menu dan apakah kamu bisa membayar lewat QRIS atau e-wallet.
         </li>
       </ol>
 
@@ -188,8 +189,7 @@ export default function ComparisonPage() {
         <li>Mode Preview memutar cerita blok demi blok; unduh PNG dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita.</li>
         <li>Selama masa prelaunch, semua aplikasi dan fitur gratis untuk semua akun, maksimal 5 workspace per akun, sampai peluncuran resmi.</li>
         <li>
-          <b>Kekurangan:</b> paling nyaman di laptop, kurang enak di layar HP. Belum ada ekspor video langsung; untuk TikTok, rekam layar mode
-          Preview.
+          <b>Kekurangan:</b> untuk mengunduh banyak gambar sekaligus, gunakan versi laptop. Belum ada ekspor video langsung. Untuk TikTok, rekam layar mode Preview.
         </li>
       </ul>
       <p>

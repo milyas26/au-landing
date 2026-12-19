@@ -1,19 +1,20 @@
 import type { MetadataRoute } from "next";
+import { routes, type Page } from "@/lib/i18n";
 
-// Static export: the sitemap is written to out/sitemap.xml at build time.
 export const dynamic = "force-static";
-
 const BASE = "https://hubbit.city";
-const UPDATED = new Date("2026-12-14");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${BASE}/`, lastModified: UPDATED, changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE}/panduan`, lastModified: UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/rekomendasi-aplikasi-bikin-au`, lastModified: UPDATED, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE}/au-adalah`, lastModified: UPDATED, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/syarat`, lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${BASE}/privasi`, lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${BASE}/refund`, lastModified: UPDATED, changeFrequency: "yearly", priority: 0.2 },
-  ];
+  return (Object.keys(routes) as Page[]).flatMap((page) => {
+    const paths = routes[page];
+    const id = BASE + paths.id;
+    const en = BASE + paths.en;
+    const legal = ["terms", "privacy", "refund"].includes(page);
+    return [id, en].map((url) => ({
+      url,
+      changeFrequency: page === "home" ? "weekly" : legal ? "yearly" : "monthly",
+      priority: page === "home" ? 1 : legal ? 0.2 : page === "glossary" ? 0.7 : 0.8,
+      alternates: { languages: { id, en, "x-default": id } },
+    }));
+  });
 }

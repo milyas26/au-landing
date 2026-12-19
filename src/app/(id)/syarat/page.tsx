@@ -1,3 +1,4 @@
+import { pageAlternates } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/og";
 import Link from "next/link";
@@ -6,13 +7,14 @@ import { LegalPage } from "@/components/legal-page";
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan · AU Studio by Hubbit",
   description: "Aturan pemakaian AU Studio: akun, karya, paket, dan batas tanggung jawab.",
-  alternates: { canonical: "/syarat" },
+  alternates: pageAlternates("terms", "id"),
   openGraph: { url: "/syarat", images: [OG_IMAGE] },
 };
 
 export default function TermsPage() {
   return (
     <LegalPage
+      page="terms"
       title="Syarat & Ketentuan"
       updated="19 Desember 2026"
       intro={
