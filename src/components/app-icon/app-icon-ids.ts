@@ -47,6 +47,7 @@ export type AppIconId =
   | "camera"
   | "lock"
   | "notification"
+  | "polaroid"
   | "narration";
 
 export const appIconLabels: Record<AppIconId, string> = {
@@ -96,5 +97,6 @@ export const appIconLabels: Record<AppIconId, string> = {
   camera: "Kamera",
   lock: "Layar kunci",
   notification: "Notifikasi",
+  polaroid: "Polaroid",
   narration: "Narasi",
 };

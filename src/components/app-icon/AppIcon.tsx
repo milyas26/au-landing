@@ -543,6 +543,19 @@ export function AppIcon({ app, size, className, title }: { app: AppIconId; size:
         </>
       );
       break;
+    case "polaroid":
+      defs = lin("bg", "#FBC4CB", "#EE8C9C");
+      bg = url("bg");
+      glyph = (
+        <g transform="rotate(-7 50 50)">
+          <rect x="24" y="20" width="54" height="64" rx="2.5" fill="#8A2F42" opacity="0.2" />
+          <rect x="23" y="17" width="54" height="64" rx="2.5" fill="#fff" />
+          <rect x="29" y="23" width="42" height="41" rx="1" fill="#5B6C8F" />
+          <path d="M50 56C42 50 37 45.5 37 40a6.8 6.8 0 0 1 13-2.8A6.8 6.8 0 0 1 63 40c0 5.5-5 10-13 16z" fill="#FFD9DE" />
+          <rect x="39" y="12" width="22" height="10" fill="#E9DDAE" opacity="0.95" />
+        </g>
+      );
+      break;
     case "narration":
     default:
       bg = "#EFE8DB";
