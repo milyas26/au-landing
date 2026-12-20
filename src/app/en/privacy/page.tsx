@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       page="privacy"
       lang="en"
       title="Privacy Policy"
-      updated="13 December 2026"
+      updated="20 December 2026"
       intro={
         <p>This policy explains what data AU Studio collects, how we use it and the choices you have. Hubbit is the data controller. We prepared this policy in accordance with Indonesian Law No. 27 of 2022 on Personal Data Protection.</p>
       }
@@ -42,6 +42,10 @@ export default function PrivacyPage() {
       <ul>
         <li>Server logs, including IP addresses, timestamps and requested URLs, for security and troubleshooting.</li>
         <li>Your browser stores working copies of workspaces, sign-in status and display preferences on your device using IndexedDB and local storage.</li>
+        <li>
+          Visit statistics, such as pages viewed, referring site, country and device type, to see which parts are used and what needs work.
+          We record them with Umami on our own server, without cookies, unlinked from your account, and share them with no one.
+        </li>
       </ul>
       <p>AU Studio uses no ads, ad trackers or third-party analytics tools. We do not sell your personal data.</p>
 

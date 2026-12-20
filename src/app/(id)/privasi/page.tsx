@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <LegalPage
       page="privacy"
       title="Kebijakan Privasi"
-      updated="13 Desember 2026"
+      updated="20 Desember 2026"
       intro={
         <p>
           Halaman ini menjelaskan data yang dikumpulkan AU Studio, untuk apa data itu dipakai, dan pilihan yang kamu punya. Pengendali data
@@ -46,6 +46,11 @@ export default function PrivacyPage() {
         <li>
           Penyimpanan browser (IndexedDB dan local storage) untuk salinan kerja workspace, status masuk, dan preferensi tampilan. Data ini
           tersimpan di perangkatmu.
+        </li>
+        <li>
+          Statistik kunjungan, seperti halaman yang dibuka, situs asal, negara, dan jenis perangkat, untuk tahu bagian mana yang dipakai dan
+          perlu diperbaiki. Statistik ini dicatat dengan Umami di server kami sendiri, tanpa cookie, tidak terhubung ke akunmu, dan tidak
+          dibagikan ke pihak lain.
         </li>
       </ul>
       <p>

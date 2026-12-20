@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@/components/analytics";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { StudioLinkByDevice } from "@/components/studio-link-by-device";
 import { homeCopy } from "@/content/home";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollToTop />
         <StudioLinkByDevice />
         {children}
+        <Analytics />
       </body>
     </html>
   );
