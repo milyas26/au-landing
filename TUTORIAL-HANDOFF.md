@@ -23,7 +23,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Hub `/tutorial` | Jadi, SEO lengkap |
 | Seri dasar (`/tutorial/dasar` + 9 materi) | Jadi, SEO lengkap, 54 screenshot, video YouTube laptop + HP di tiap materi (materi 9 sekarang juga punya versi HP) |
 | Seri aplikasi, grid `/tutorial/aplikasi` | 29 kategori memiliki halaman dan tautan aktif |
-| Seri aplikasi, halaman per aplikasi | **Lengkap** (adegan seed sendiri, satu langkah satu screenshot, 5 tanya jawab): WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, Telegram, Discord, Snapchat, TikTok. **Masih tipis** (2–7 langkah dari workspace demo, 3 tanya jawab, di `aplikasi-lanjutan.tsx`): 19 kategori lainnya, mulai Threads. Dikerjakan satu per satu dengan urutan seperti di `aplikasi-lanjutan.tsx`; tiap aplikasi selesai langsung di-commit, push, dan deploy. |
+| Seri aplikasi, halaman per aplikasi | **Lengkap** (adegan seed sendiri, satu langkah satu screenshot, 5 tanya jawab): WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, Telegram, Discord, Snapchat, TikTok, Threads. **Masih tipis** (2–7 langkah dari workspace demo, 3 tanya jawab, di `aplikasi-lanjutan.tsx`): 18 kategori lainnya, mulai YouTube. Dikerjakan satu per satu dengan urutan seperti di `aplikasi-lanjutan.tsx`; tiap aplikasi selesai langsung di-commit, push, dan deploy. |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
 | Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: 100 screenshot untuk 6 aplikasi awal dan 77 screenshot untuk 23 kategori tambahan |
 | Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |

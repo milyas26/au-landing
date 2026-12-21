@@ -924,6 +924,42 @@ const TIKTOK = [
 `,
 ].join("\n");
 
+/*
+ * Threads: Kinan writes about the martabak, on Kinan's phone. Block order: 0 Kinan's post with photo, topic and a reply
+ * thread · 1 Bagas's poll, reposted by Rere · 2 Rere quotes Kinan's post · 3 replies added later · 4 Bagas follows
+ * Kinan · 5 Kinan opens Bagas's profile.
+ */
+const THREADS = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("bagas-th", "avatars/avBagasDiscord.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Utas Martabak';
+  Object.assign(ch.scenes[0], { title: 'Curhat di Threads', summary: 'Kinan curhat soal martabak di Threads.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-19T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const c = (id, who, text, at, likes, extra = {}) => ({ id, authorId: who.id, text, time: T(...at), likes, ...extra });
+  const post = (id, data) => ({ id, type: 'threads-post', label: '', data: { mediaAssetIds: [], replies: 0, reposts: 0, quotes: 0, likes: 0, likedByIds: [], replyThread: [], ...data } });
+  ch.scenes[0].blocks.push(
+    post('blk_th_post', {
+      authorId: kinan.id, text: 'dear tetangga unit 1208, martabaknya jangan dihabisin dulu 😭', mediaAssetIds: ['ast_martabak'], topic: 'Kehidupan Apartemen',
+      time: T(19, 0), likes: 1200, replies: 56, reposts: 30, quotes: 8, likedByIds: [bagas.id],
+      replyThread: [c('rp_th1', bagas, 'udah kemakan separuh, maaf 🙏', [19, 5], 300), c('rp_th2', rere, 'AKU SAKSINYA', [19, 6], 120, { replyToId: 'rp_th1' })],
+    }),
+    post('blk_th_poll', {
+      authorId: bagas.id, text: 'ganti rugi martabaknya enaknya yang mana?', time: T(19, 30), likes: 410, replies: 20, repostedById: rere.id,
+      poll: { options: [{ id: 'opt_manis', text: 'Manis keju', votes: 120 }, { id: 'opt_telor', text: 'Telor spesial', votes: 95 }], hoursLeft: 12, myVoteId: 'opt_manis' },
+    }),
+    post('blk_th_kutip', { authorId: rere.id, text: 'akhirnya ada yang bikin Kinan nulis panjang', time: T(20, 0), likes: 88, quoteOfBlockId: 'blk_th_post' }),
+    { id: 'blk_th_balasan', type: 'social-comments', label: '', data: { platform: 'threads', targetBlockId: 'blk_th_post', comments: [c('rp_th3', kinan, 'besok aku ketok pintunya ya mas', [20, 30], 64)] } },
+    { id: 'blk_th_follow', type: 'social-follow', label: '', data: { platform: 'threads', followerId: bagas.id, followedId: kinan.id, time: T(20, 40) } },
+    { id: 'blk_th_profil', type: 'social-profile', label: '', data: { platform: 'threads', characterId: bagas.id, time: T(20, 45) } },
+  );
+  bagas.accounts.push({ id: 'acc_bagas_th', platform: 'threads', handle: 'bagasmahendra', displayName: 'Bagas Mahendra', bio: 'UI designer · unit 1208', verified: false, isPrivate: false, followers: 3400, following: 180 });
+  kinan.accounts.push({ id: 'acc_kinan_th', platform: 'threads', handle: 'kinanprmswr', displayName: 'Kinan', bio: 'desain, kopi, deadline', verified: false, isPrivate: false, followers: 900, following: 310 });
+  bagas.appAvatars = { threads: 'ast_bagas-th' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1161,6 +1197,69 @@ const appLessons = {
       await S(11, { x: 290, y: 48, width: 740, height: 560 });
       await tab(/^Profil/);
       await S(12, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-threads"() {
+    const { ctx, p } = await studio("threads", { story: THREADS });
+    const S = (n, clip = EDITOR) => shot(p, `fake-threads/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Curhat di Threads/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("threads", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, /^Utas balasan/], [1, 4, true], [2, 5, true, "Mengutip post"], [3, 6], [4, 7], [5, 8],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Bagas Mahendra");
+      await tab(/^Media sosial/);
+      await button(p, /^Threads/).first().click();
+      await sleep(500);
+      await S(9, { x: 290, y: 48, width: 740, height: 560 });
+      await tab(/^Profil/);
+      await S(10, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {
       await ctx.close();
     }

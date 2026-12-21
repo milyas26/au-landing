@@ -396,8 +396,12 @@
     "h": 852
   },
   "aplikasi/fake-threads/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 245
+  },
+  "aplikasi/fake-threads/laptop-10": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-threads/laptop-2": {
     "w": 1300,
@@ -410,6 +414,26 @@
   "aplikasi/fake-threads/laptop-4": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-threads/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-threads/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-threads/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-threads/laptop-8": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-threads/laptop-9": {
+    "w": 740,
+    "h": 560
   },
   "aplikasi/fake-tiktok/laptop-1": {
     "w": 380,

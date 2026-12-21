@@ -923,62 +923,174 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Threads",
     icons: ["threads"],
     group: "Media sosial",
-    heading: "Cara bikin fake Threads untuk AU: post, balasan dan kutipan",
-    description: "Cara bikin fake Threads di AU Studio: post teks dan foto, topik, statistik, balasan, polling, kutipan, repost, dan notifikasi follow untuk AU.",
-    keywords: ["fake threads", "fake threads post", "fake threads generator", "fake chat threads", "fake threads untuk au", "fake threads post generator"],
-    summary: "Post, topik, balasan, kutipan, repost dan polling Threads.",
-    intro: "Buat simulasi Threads untuk menunjukkan curhatan tokoh, balasan teman, repost atau kutipan di dalam AU. Editor memiliki pengaturan untuk media, topik, polling dan aktivitas sosial.",
-    blocks: ["threads-post", "social-follow"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake threads", "fake threads post", "fake threads post generator",
+    // "fake comment threads", "fake threads chat").
+    heading: "Cara bikin fake Threads: post, utas balasan, polling, dan profil",
+    description:
+      "Cara bikin fake Threads untuk AU: post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, sampai profil akun Threads.",
+    keywords: ["fake threads", "fake threads post", "fake threads post generator", "fake comment threads", "fake threads au", "threads au"],
+    summary: "Post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, sampai profil.",
+    intro:
+      "Fake Threads adalah simulasi tampilan Threads untuk cerita fiksi seperti AU: post dengan foto, utas balasan yang bersambung, polling, sampai kutipan dan repost. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Threads satu per satu, dari post pertama sampai halaman profil.",
+    blocks: ["threads-post"],
     sections: [
       {
         id: "threads-post",
-        title: "Post dan interaksi Threads",
+        title: "Cara bikin fake post Threads",
         steps: [
           {
-            title: "Tulis post Threads",
-            text: (<>
-              Tambah <b>Post Threads</b>, pilih akun dan waktu, lalu isi teks serta gambar. Topik dapat ditambahkan di Advanced.
-            </>),
+            title: "Tambah blok Post Threads",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “threads”, lalu pilih <b>Post Threads</b>.
+              </>
+            ),
             shot: "aplikasi/fake-threads/laptop-1",
-            alt: "Tulis post Threads di editor AU Studio dan simulasi Threads di HP preview",
+            alt: "Menu Tambah blok dengan pencarian threads: Post Threads dan Buka profil",
           },
           {
-            title: "Statistik, balasan dan polling",
-            text: (<>
-              Buka Advanced untuk atur jumlah suka, balasan, repost dan kutipan. Isi komentar serta balasannya. Tambahkan polling, pilihan jawaban dan suara untuk memperkuat adegan.
-            </>),
+            title: "Akun, isi, dan foto",
+            text: (
+              <>
+                Pilih <b>Akun</b> dan <b>Waktu</b>, lalu tulis <b>Isi</b> post-nya. Batasnya 500 karakter, seperti Threads asli. Tambahkan <b>Foto</b>{" "}
+                kalau perlu. HP preview langsung menampilkan post di halaman Utas.
+              </>
+            ),
             shot: "aplikasi/fake-threads/laptop-2",
-            alt: "Statistik, balasan dan polling di editor AU Studio dan simulasi Threads di HP preview",
+            alt: "Blok Post Threads milik Kinan dengan foto martabak, tampil sebagai fake post Threads di iPhone",
           },
           {
-            title: "Repost dan kutip postingan",
-            text: (<>
-              Pilih tokoh yang me-repost pada pengaturan post, atau buat blok baru dan pilih <b>Mengutip postingan</b> untuk menampilkan post lama di bawah teks karakter.
-            </>),
+            title: "Topik, statistik, dan utas balasan",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih <b>Topik</b> yang tampil di sebelah nama akun, misalnya “› Kehidupan Apartemen”, lalu isi angka suka, balasan,
+                repost, dan kutipan. Pilih tokoh di <b>Disukai oleh</b>. Di <b>Utas balasan</b>, klik <b>Tambah balasan</b>, lalu klik <b>Balas</b>{" "}
+                di sebuah balasan untuk balasan yang bersambung.
+              </>
+            ),
+            tip: "Pemilik HP di Disukai oleh berarti tombol hatinya sudah merah.",
             shot: "aplikasi/fake-threads/laptop-3",
-            alt: "Repost dan kutip postingan di editor AU Studio dan simulasi Threads di HP preview",
+            alt: "Utas balasan Threads: balasan Bagas dan balasan Rere yang bersambung di bawahnya",
+          },
+          {
+            title: "Polling",
+            text: (
+              <>
+                Klik <b>Tambah polling</b>, isi pilihan dan jumlah suaranya, lalu atur <b>Sisa waktu (jam, 0 = selesai)</b>. Tandai <b>Pilihan saya</b>{" "}
+                untuk pilihan pemilik HP: di HP tampil dengan tanda centang.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-4",
+            alt: "Fake polling Threads Bagas: Manis keju 56% dengan centang dan Telor spesial 44%",
+          },
+          {
+            title: "Kutipan dan repost",
+            text: (
+              <>
+                Di <b>Mengutip post</b>, pilih post Threads lain di cerita, dan post itu tampil di dalam kutipan. Pilih tokoh di{" "}
+                <b>Diposting ulang oleh</b> untuk keterangan “memposting ulang” di atas post.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-5",
+            alt: "Post Threads Rere yang mengutip post Kinan beserta fotonya",
+          },
+        ],
+      },
+      {
+        id: "social-comments",
+        title: "Balasan Threads yang datang belakangan",
+        steps: [
+          {
+            title: "Blok Komentar",
+            text: (
+              <>
+                Kalau balasan baru muncul di adegan berikutnya, tambah blok <b>Komentar</b>, pilih <b>Threads</b> dan post tujuannya, lalu tulis
+                balasannya.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-6",
+            alt: "Blok Komentar Threads: balasan Kinan muncul di bawah utas post-nya",
           },
         ],
       },
       {
         id: "social-follow",
-        title: "Notifikasi pengikut Threads",
+        title: "Notifikasi Aktivitas Threads",
         steps: [
           {
-            title: "Buat notifikasi mulai mengikuti",
-            text: (<>
-              Tambah blok <b>Mulai mengikuti</b>, pilih Threads serta tokoh pengikut dan tokoh yang diikuti, lalu tentukan waktu.
-            </>),
-            shot: "aplikasi/fake-threads/laptop-4",
-            alt: "Buat notifikasi mulai mengikuti di editor AU Studio dan simulasi Threads di HP preview",
+            title: "Mulai mengikuti dan Aktivitas",
+            text: (
+              <>
+                Tambah blok <b>Mulai mengikuti</b>, pilih Threads, lalu tokoh yang mengikuti dan yang diikuti. Tab <b>Aktivitas</b> di HP pemilik
+                mengumpulkan semuanya: yang mengikuti, mengutip, menyebut, dan membalas.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-7",
+            alt: "Tab Aktivitas Threads: Bagas mengikuti Anda, Rere mengutip utas, dan balasan",
+          },
+        ],
+      },
+      {
+        id: "social-profile",
+        title: "Fake profil Threads",
+        steps: [
+          {
+            title: "Buka profil",
+            text: (
+              <>
+                Tambah blok <b>Buka profil</b>, pilih Threads dan tokohnya. Profil menampilkan nama, handle, bio, jumlah pengikut, serta tab Threads,
+                Balasan, dan Repost. Klik <b>Isi otomatis</b>, <b>Unggah banyak foto</b>, atau <b>Tulis banyak</b> untuk mengisi post lama tanpa membuat
+                blok baru.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-8",
+            alt: "Fake profil Threads Bagas Mahendra dengan bio, 3.400 pengikut, dan post polling",
+          },
+          {
+            title: "Akun Threads di menu Karakter",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Threads. Isi handle, nama tampilan, bio, dan
+                jumlah pengikut. Nyalakan <b>Terverifikasi</b> atau <b>Privat</b> kalau perlu.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-9",
+            alt: "Akun Threads Bagas: handle bagasmahendra, 3.400 pengikut, dan bio",
+          },
+          {
+            title: "Foto profil khusus Threads",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Threads. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-threads/laptop-10",
+            alt: "Foto profil per aplikasi: foto khusus Threads untuk Bagas",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisa membuat quote post Threads?", a: "Bisa. Tambahkan Post Threads yang baru, buka Advanced dan pilih postingan yang akan dikutip." },
-      { q: "Bisa membuat Threads untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Threads yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Threads?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake Threads ini terhubung ke Threads asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan Threads untuk karya fiksi seperti AU. Tidak ada post yang diunggah ke Threads.",
+      },
+      {
+        q: "Bisa bikin utas balasan yang bersambung?",
+        a: "Bisa. Di Utas balasan, klik Tambah balasan, lalu klik Balas di sebuah balasan. Balasan berikutnya tampil bersambung di bawahnya.",
+      },
+      {
+        q: "Bisa bikin fake polling Threads?",
+        a: "Bisa. Klik Tambah polling di blok Post Threads, isi pilihan dan jumlah suaranya, lalu atur sisa waktunya. Pilihan pemilik HP ditandai lewat Pilihan saya.",
+      },
+      {
+        q: "Bisa bikin fake post Threads dari HP?",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok Post Threads-nya sama dengan versi laptop.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Threads jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk TikTok. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
