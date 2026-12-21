@@ -2619,40 +2619,105 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Lokasi",
     icons: ["maps"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake lokasi dan live location untuk AU",
-    description: "Cara bikin fake lokasi di AU Studio: nama tempat, alamat, desain peta, lokasi live, rute perjalanan, jarak, perkiraan sampai dan status tiba.",
-    keywords: ["fake lokasi iphone", "fake location iphone", "fake live location", "fake maps au", "fake lokasi untuk au"],
-    summary: "Lokasi peta, live location, rute dan status tiba.",
-    intro: "Simulasikan lokasi tokoh atau perjalanan dalam AU melalui blok Lokasi. Pilih identitas karakter, tempat, rute dan perkiraan tiba untuk memperlihatkan posisi di layar HP.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake share location", "fake share live location", "fake share my location",
+    // "cara fake share location", "fake google maps current location", "fake google maps route", "fake location iphone").
+    heading: "Cara bikin fake share location dan lokasi live di peta untuk AU",
+    description:
+      "Cara bikin fake share location untuk AU: lokasi terkini, fake share live location dengan rute dan perkiraan sampai, notifikasi tiba, dan desain peta.",
+    keywords: ["fake share location", "fake share live location", "fake share my location", "cara fake share location", "fake google maps route", "fake location iphone"],
+    summary: "Lokasi terkini, lokasi live dengan rute, transportasi, jarak, dan perkiraan sampai, notifikasi sudah tiba, dan 6 desain peta.",
+    intro:
+      "Fake share location adalah simulasi berbagi lokasi di peta untuk cerita fiksi seperti AU: tokohmu mengirim lokasi kafe, berbagi lokasi live saat menjemput, atau tiba di depan apartemen. Di AU Studio, semuanya disusun dengan blok Lokasi dan tampil di app peta di HP preview. Panduan ini membahas semua fiturnya satu per satu, dari laptop atau HP.",
     blocks: ["location"],
     sections: [
       {
         id: "location",
-        title: "Peta dan live location",
+        title: "Cara bikin fake share location",
         steps: [
           {
-            title: "Tampilkan lokasi di peta",
-            text: (<>
-              Pilih <b>Lokasi</b>, tentukan siapa yang membagikan lokasi, nama tempat, alamat dan waktu. Pilih desain peta sesuai adegan.
-            </>),
+            title: "Tambah blok Lokasi",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “lokasi”, lalu pilih <b>Lokasi</b> di bagian Telepon & sistem.
+              </>
+            ),
             shot: "aplikasi/fake-lokasi/laptop-1",
-            alt: "Tampilkan lokasi di peta di editor AU Studio dan simulasi Lokasi di HP preview",
+            alt: "Menu Tambah blok dengan pencarian lokasi: blok Lokasi",
           },
           {
-            title: "Buat lokasi live dan rute perjalanan",
-            text: (<>
-              Aktifkan lokasi Live, isi tujuan, jarak, jenis kendaraan dan perkiraan sampai. Atur kondisi sudah tiba jika karakter sampai di tujuan.
-            </>),
+            title: "Lokasi terkini",
+            text: (
+              <>
+                Pilih <b>Siapa</b> yang lokasinya ditampilkan, lalu isi <b>Waktu</b>, <b>Nama tempat</b>, <b>Alamat</b>, dan <b>Jenis tempat</b>{" "}
+                (misalnya Kafe). HP preview menampilkan pin di peta dengan kartu tempatnya.
+              </>
+            ),
             shot: "aplikasi/fake-lokasi/laptop-2",
-            alt: "Buat lokasi live dan rute perjalanan di editor AU Studio dan simulasi Lokasi di HP preview",
+            alt: "Fake share location Renata Wijaya di Kopi Lantai Dua dengan pin di peta",
+          },
+        ],
+      },
+      {
+        id: "live",
+        title: "Fake share live location dan rute",
+        steps: [
+          {
+            title: "Lokasi live dengan rute",
+            text: (
+              <>
+                Nyalakan <b>Lokasi live</b>, lalu isi <b>Rute: tujuan</b>, <b>Perkiraan sampai (menit)</b>, <b>Naik apa</b> (mobil, jalan kaki,
+                transportasi umum, sepeda, atau ojek dan taksi online), dan <b>Jarak (km)</b>. HP preview menampilkan Petunjuk Arah dan perkiraan
+                tibanya.
+              </>
+            ),
+            shot: "aplikasi/fake-lokasi/laptop-3",
+            alt: "Fake share live location Bagas berjalan kaki ke Kemuning Tower B, 8 menit, 0,6 km",
+          },
+          {
+            title: "Notifikasi sudah tiba",
+            text: (
+              <>
+                Nyalakan <b>Sudah tiba (notifikasi)</b>, dan muncul notifikasi “Bagas tiba di Kemuning Tower B” di atas peta.
+              </>
+            ),
+            shot: "aplikasi/fake-lokasi/laptop-4",
+            alt: "Notifikasi Lacak: Bagas tiba di Kemuning Tower B",
+          },
+          {
+            title: "Desain peta",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih <b>Desain peta</b>: Kota, Tepi sungai, Bundaran, Perumahan, Pusat kota, atau Tepi laut. Desain ini berlaku
+                untuk semua peta di workspace. Pilih <b>Unggah sendiri</b> untuk memakai gambar peta sendiri di blok ini saja.
+              </>
+            ),
+            shot: "aplikasi/fake-lokasi/laptop-5",
+            alt: "Desain peta Tepi sungai dengan rute ojek online Kinan ke Stasiun Tebet",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah lokasi melacak GPS nyata?", a: "Tidak. Nama tempat dan rute diisi sendiri untuk simulasi cerita." },
-      { q: "Bisa membuat Lokasi untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Lokasi yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Lokasi?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake share location?",
+        a: "Tambah blok Lokasi, pilih tokohnya, lalu isi nama tempat dan alamatnya. Lokasinya tampil sebagai pin di peta HP preview.",
+      },
+      {
+        q: "Bisa bikin fake share live location?",
+        a: "Bisa. Nyalakan Lokasi live, lalu isi tujuan, perkiraan sampai, transportasi, dan jaraknya.",
+      },
+      {
+        q: "Bisa menampilkan notifikasi tokoh sudah tiba?",
+        a: "Bisa. Nyalakan Sudah tiba (notifikasi), dan notifikasi bahwa tokoh tiba di tempat itu muncul di atas peta.",
+      },
+      {
+        q: "Bisa memakai gambar peta sendiri?",
+        a: "Bisa. Di Desain peta, pilih Unggah sendiri. Gambar itu hanya dipakai di blok tersebut, sedangkan preset desain berlaku untuk semua peta di workspace.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake lokasi jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

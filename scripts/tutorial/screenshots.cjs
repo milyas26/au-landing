@@ -1267,6 +1267,24 @@ const CALENDAR = `
   );
 `;
 
+/*
+ * Location, on Kinan's phone. Block order: 0 a place shared once · 1 live location on a route, walking · 2 arrived ·
+ * 3 a ride, to show the map design picker.
+ */
+const LOCATION = `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 8 · Di mana kamu?';
+  Object.assign(ch.scenes[0], { title: 'Lokasi Bagas', summary: 'Kinan memantau Bagas yang menjemput martabak.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const loc = (id, data) => ({ id, type: 'location', label: '', data: { placeName: '', address: '', live: false, destination: '', etaMinutes: 0, arrived: false, ...data } });
+  ch.scenes[0].blocks.push(
+    loc('blk_loc_sekali', { personId: rere.id, placeName: 'Kopi Lantai Dua', category: 'Kafe', address: 'Jl. Kemuning Raya No. 12, Jakarta Selatan', time: T(21, 18, 40) }),
+    loc('blk_loc_live', { personId: bagas.id, placeName: 'Martabak Bang Udin', address: 'Jl. Kemuning Raya No. 40', live: true, destination: 'Kemuning Tower B', etaMinutes: 8, transport: 'walk', distanceKm: 0.6, time: T(21, 19, 50) }),
+    loc('blk_loc_tiba', { personId: bagas.id, placeName: 'Kemuning Tower B', category: 'Apartemen', address: 'Jl. Kemuning Raya No. 1', arrived: true, time: T(21, 19, 58) }),
+    loc('blk_loc_ojek', { personId: kinan.id, placeName: 'Kemuning Tower B', live: true, destination: 'Stasiun Tebet', etaMinutes: 14, transport: 'ride', distanceKm: 4.2, time: T(22, 7, 15) }),
+  );
+`;
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2047,6 +2065,45 @@ const appLessons = {
       };
       for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true]]) {
         await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-lokasi"() {
+    const { ctx, p } = await studio("location", { story: LOCATION });
+    const S = (n, clip = EDITOR) => shot(p, `fake-lokasi/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Lokasi Bagas/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("lokasi", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true]]) {
+        await show(index, advanced);
+        if (n === 5) {
+          await blocks.nth(3).getByText("Tepi sungai", { exact: true }).click();
+          await sleep(1500);
+        }
         await S(n);
       }
     } finally {

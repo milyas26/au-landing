@@ -424,10 +424,22 @@
     "h": 170
   },
   "aplikasi/fake-lokasi/laptop-1": {
+    "w": 380,
+    "h": 203
+  },
+  "aplikasi/fake-lokasi/laptop-2": {
     "w": 1300,
     "h": 852
   },
-  "aplikasi/fake-lokasi/laptop-2": {
+  "aplikasi/fake-lokasi/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-lokasi/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-lokasi/laptop-5": {
     "w": 1300,
     "h": 852
   },
