@@ -4,6 +4,8 @@ import { OG_IMAGE } from "@/lib/og";
 import { GuidePage, Kbd, type Stages } from "@/components/guide-page";
 
 export const metadata: Metadata = {
+  // Hidden while /tutorial takes over (HIDDEN_PAGES): still opens by URL, kept out of search.
+  robots: { index: false, follow: true },
   title: "Write your first AU · AU Studio by Hubbit",
   description: "Learn AU Studio in 12 steps, from signing in to downloading images, with short screen recordings.",
   alternates: pageAlternates("guide", "en"),

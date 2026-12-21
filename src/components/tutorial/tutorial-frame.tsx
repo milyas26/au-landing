@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { HOME, TUTORIAL, studioUrl } from "@/lib/i18n";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { TutorialSidebar } from "./sidebar";
+
+/*
+ * Frame of every /tutorial page, laid out like documentation: the table of contents on the left
+ * (folded into "Daftar isi" on phones), the page in the middle. Indonesian only, so the language
+ * switch goes to the English home.
+ */
+export function TutorialFrame({ crumbs, children }: { crumbs: [href: string, label: string][]; children: React.ReactNode }) {
+  return (
+    <>
+      <SiteHeader page="home" lang="id" home="page" languageHref={HOME.en} links={[[HOME.id, "Beranda"], [TUTORIAL, "Tutorial"]]} />
+      <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+        <aside className="hidden border-r border-border py-8 pr-4 lg:sticky lg:top-12 lg:block lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto">
+          <TutorialSidebar />
+        </aside>
+
+        <main id="isi" className="min-w-0 pt-6 pb-20 lg:pt-8">
+          <details className="mb-6 rounded-2xl border border-border bg-surface lg:hidden">
+            <summary className="flex min-h-12 cursor-pointer items-center px-4 font-bold">Daftar isi</summary>
+            <div className="border-t border-border p-2">
+              <TutorialSidebar />
+            </div>
+          </details>
+
+          {crumbs.length > 0 && (
+            <nav aria-label="Lokasi halaman" className="mb-4 text-sm font-medium text-muted-foreground">
+              <ol className="flex flex-wrap items-center gap-x-2">
+                {crumbs.map(([href, label]) => (
+                  <li key={href} className="flex items-center gap-x-2 after:text-foreground/30 after:content-['/'] last:after:content-none">
+                    <Link href={href} className="flex min-h-11 items-center hover:text-brand">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          {children}
+
+          <div className="mt-20 flex flex-wrap items-center justify-between gap-6 rounded-[28px] bg-brand-soft px-7 py-8 sm:px-10">
+            <p className="max-w-xl font-serif text-2xl leading-snug text-balance italic sm:text-3xl">Sekarang giliran ceritamu.</p>
+            <a
+              href={studioUrl("id")}
+              className="flex min-h-13 items-center rounded-2xl bg-coral px-6 text-lg font-bold text-white transition-transform hover:-translate-y-0.5"
+            >
+              Buka studio
+            </a>
+          </div>
+        </main>
+      </div>
+      <SiteFooter lang="id" />
+    </>
+  );
+}

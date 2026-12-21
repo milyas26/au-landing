@@ -193,7 +193,7 @@ export default function ComparisonPage() {
         </li>
       </ul>
       <p>
-        Lihat <Link href="/panduan">panduan langkah demi langkah</Link> atau <a href={APP_URL}>buka workspace demonya</a>.
+        Lihat <Link href="/tutorial">tutorial langkah demi langkah</Link> atau <a href={APP_URL}>buka workspace demonya</a>.
       </p>
 
       <h2>FauxChat</h2>

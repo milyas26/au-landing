@@ -90,7 +90,7 @@ export default function AuGlossaryPage() {
         <li>Write chats, posts and notifications, weaving narration between them.</li>
         <li>Download the images in order and publish them as a thread.</li>
       </ol>
-      <p>AU Studio follows this workflow. Read the <Link href="/en/guide">step-by-step guide</Link> or <Link href="/en/au-writing-apps">compare tools for writing AUs</Link>.</p>
+      <p>AU Studio follows this workflow. <Link href="/en/au-writing-apps">Compare it with other tools for writing AUs</Link>.</p>
 
       <h2>Sources</h2>
       <ul>

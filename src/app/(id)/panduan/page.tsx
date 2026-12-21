@@ -4,6 +4,8 @@ import { OG_IMAGE } from "@/lib/og";
 import { GuidePage, Kbd, type Stages } from "@/components/guide-page";
 
 export const metadata: Metadata = {
+  // Hidden while /tutorial takes over (HIDDEN_PAGES): still opens by URL, kept out of search.
+  robots: { index: false, follow: true },
   title: "Panduan: bikin AU pertamamu · AU Studio by Hubbit",
   description: "12 langkah memakai AU Studio, dari masuk sampai mengunduh gambar, masing-masing dengan rekaman layar singkat.",
   alternates: pageAlternates("guide", "id"),

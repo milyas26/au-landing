@@ -1,0 +1,287 @@
+# Handoff: halaman tutorial di landing (hubbit.city/tutorial)
+
+Terakhir diupdate: 21 Desember 2026
+
+Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan pekerjaan halaman tutorial. Baca sampai habis sebelum mengubah kode.
+
+## Ringkasnya
+
+- `/tutorial` menggantikan halaman lama `/panduan`.
+- Isinya dua seri:
+  - **Seri dasar**: 9 materi, versi laptop dan HP.
+  - **Seri aplikasi**: satu halaman per aplikasi.
+- Tampilannya gaya dokumentasi:
+  - Sidebar kiri berisi daftar isi berbentuk tree, bisa dibuka-tutup.
+  - Kolom "Di halaman ini" di kanan.
+  - URL dan anchor yang SEO friendly.
+- Status: kode jadi, build dan tes lulus, screenshot seri dasar sudah ada. **Belum di-commit, belum di-deploy.**
+
+## Status sekarang
+
+| Bagian | Status |
+|---|---|
+| Hub `/tutorial` | Jadi, SEO lengkap |
+| Seri dasar (`/tutorial/dasar` + 9 materi) | Jadi, SEO lengkap, 54 screenshot, video YouTube laptop + HP di tiap materi (materi 9 sekarang juga punya versi HP) |
+| Seri aplikasi, grid `/tutorial/aplikasi` | Jadi. 6 aplikasi punya halaman, 23 tampil "Segera hadir" |
+| Seri aplikasi, halaman per aplikasi | Teks jadi untuk WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X. **SEO belum dikerjakan** (sengaja, bertahap per aplikasi) |
+| `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
+| Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: belum |
+| Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
+| Git | Branch `feat/tutorial-page` di repo `landing/`. Sebagian file sudah di-stage, **belum ada commit** |
+
+## Keputusan dari pemilik produk (jangan diubah tanpa tanya)
+
+| Topik | Keputusan |
+|---|---|
+| Struktur | Hub → seri dasar (per materi) + seri aplikasi (per aplikasi) |
+| Aplikasi tanpa materi | Tetap tampil di grid dan di sidebar sebagai "Segera hadir", tanpa link |
+| Video | Halaman live dulu dengan teks + screenshot. Embed YouTube ditambah setelah videonya diupload |
+| Bahasa | Indonesia saja. `/en/guide` ikut disembunyikan. `/en/tutorial` nanti |
+| Laptop/HP | Seri dasar pakai tab Laptop/HP. Seri aplikasi cukup versi laptop + kalimat "di HP bloknya sama" |
+| Tampilan | **Bukan** gaya landing (kartu besar). Gaya dokumentasi: sidebar daftar isi kiri, tree yang menjorok dan bisa dibuka-tutup |
+| URL | Slug berkata kunci, anchor dari teks judul (lihat bagian URL) |
+| SEO | Semua halaman artikel wajib punya metadata lengkap, structured data, dan teks berkata kunci |
+| Urutan kerja | Seri dasar dulu (sudah). Seri aplikasi dikerjakan bertahap, satu aplikasi per giliran |
+
+## Peta file
+
+Semua path relatif ke `landing/`.
+
+### Konten (yang paling sering diubah)
+
+| File | Isi |
+|---|---|
+| `src/content/tutorial/dasar.tsx` | 9 materi seri dasar: `slug`, `title` (pendek, untuk sidebar), `heading` (h1 + title tag), `description` (meta), `keywords`, `intro`, langkah `laptop` dan `hp` |
+| `src/content/tutorial/aplikasi.tsx` | Semua aplikasi: `slug`, `name`, `icons`, `group`, `blocks`. Yang sudah ada materinya punya `summary` dan `sections` |
+| `src/content/tutorial/types.ts` | Tipe `Lesson`, `DeviceGuide`, `TutorialStep`, `AppTutorial`, `AppSection` |
+| `src/content/tutorial/index.ts` | `lessonPath`, `appPath`, `tutorialPaths()` (dipakai sitemap dan tes), `readyApps` |
+
+### Halaman
+
+| File | URL |
+|---|---|
+| `src/app/(id)/tutorial/page.tsx` | `/tutorial` |
+| `src/app/(id)/tutorial/dasar/page.tsx` | `/tutorial/dasar` |
+| `src/app/(id)/tutorial/dasar/[slug]/page.tsx` | `/tutorial/dasar/<slug>` |
+| `src/app/(id)/tutorial/aplikasi/page.tsx` | `/tutorial/aplikasi` |
+| `src/app/(id)/tutorial/aplikasi/[slug]/page.tsx` | `/tutorial/aplikasi/<slug>` |
+
+### Komponen dan helper
+
+| File | Fungsi |
+|---|---|
+| `src/components/tutorial/tutorial-frame.tsx` | Kerangka halaman: header, sidebar (desktop) / "Daftar isi" (HP), breadcrumb, ajakan "Buka studio", footer |
+| `src/components/tutorial/sidebar.tsx` | Tree daftar isi. Status buka-tutup disimpan di `localStorage` (`hubbit:tutorial-tree`), cabang halaman aktif selalu terbuka |
+| `src/components/tutorial/on-this-page.tsx` | Kolom "Di halaman ini" (`OnThisPage`, `WithToc`) |
+| `src/components/tutorial/device-tabs.tsx` | Tab Laptop/HP + daftar judulnya. Pilihan disimpan (`hubbit:tutorial-device`). Link `#hp-…` otomatis membuka tab HP |
+| `src/components/tutorial/step-list.tsx` | Langkah bernomor: judul (h3 dengan anchor), teks, tip, screenshot (ukuran dari `shots.json`) |
+| `src/components/tutorial/youtube-video.tsx` | Video YouTube yang baru dimuat setelah diklik (youtube-nocookie); judul dari `videos.ts` |
+| `src/lib/slug.ts` | `slugify`, `anchorFor` (anchor unik per halaman) |
+| `src/lib/tutorial-seo.tsx` | `tutorialMetadata`, `breadcrumbLd`, `articleLd`, `howToLd`, `JsonLd`, `nodeText`, tanggal `TUTORIAL_PUBLISHED` / `TUTORIAL_UPDATED` |
+
+### Perubahan di luar folder tutorial
+
+- `src/lib/i18n.ts`: `HIDDEN_PAGES = ["guide"]`, konstanta `TUTORIAL`.
+- `src/app/sitemap.ts`:
+  - Halaman tersembunyi dibuang dari sitemap.
+  - Halaman tutorial ditambahkan, hanya versi Indonesia, dengan `lastModified`.
+- `src/components/site-header.tsx`: prop `languageHref`. Halaman tanpa versi Inggris mengarahkan tombol bahasa ke `/en`.
+- **Link ke panduan:**
+  - Footer, menu beranda, dan header artikel versi Indonesia sekarang ke `/tutorial`.
+  - Di versi Inggris, link ke guide dihapus.
+  - Artikel `au-adalah` dan `rekomendasi-aplikasi-bikin-au` sekarang link ke `/tutorial`.
+  - Artikel Inggris `what-is-an-au` dan `au-writing-apps`: kalimat yang menyebut guide ditulis ulang.
+- `public/llms.txt`: baris Panduan diganti Tutorial.
+- `scripts/check-languages.mjs`: pengecekan halaman tersembunyi, halaman tutorial, dan SEO (lihat Tes).
+
+## Halaman lama yang disembunyikan
+
+`/panduan` dan `/en/guide`:
+- Masih bisa dibuka lewat URL.
+- Diberi `noindex, follow`.
+- Dikeluarkan dari sitemap.
+- Tidak ada link ke sana dari halaman mana pun.
+
+Klip videonya (`public/panduan/*.mp4`) dan worker range request tetap ada.
+
+**Setelah `/tutorial` live**, rencananya: redirect permanen `/panduan` → `/tutorial`, lalu halaman dan klip lama bisa dihapus.
+
+## URL dan anchor
+
+### Slug halaman
+
+- **Seri dasar:** `kenalan-tampilan-au-studio`, `cara-bikin-workspace`, `cara-bikin-karakter`, `bab-scene-dan-pemilik-hp`, `cara-bikin-chat-pertama`, `narasi-dan-urutan-blok`, `putar-dan-cek-cerita`, `cara-unduh-dan-posting`, `satu-bab-utuh-dari-nol`.
+- **Seri aplikasi:**
+  - Yang sudah ada: `fake-chat-whatsapp`, `fake-chat-imessage`, `fake-chat-line`, `fake-chat-kakaotalk`, `fake-instagram`, `fake-tweet-x`.
+  - Yang belum ada juga sudah diberi slug dengan pola yang sama (`fake-chat-telegram`, `fake-gojek-grab`, dan seterusnya).
+- Halaman belum pernah live, jadi slug lama tidak butuh redirect.
+- **Setelah live, jangan ganti slug tanpa redirect.**
+
+### Anchor
+
+- **Judul langkah:** dari teks judulnya. Contoh: `#foto-dan-nama-tampilan`.
+- **Versi HP:** diawali `hp-`. Contoh: `#hp-foto-dan-nama`.
+- **Halaman aplikasi:** id bagian = jenis bloknya (`#whatsapp-status`, `#direct-message`), plus `#pengaturan-karakter`.
+  - Ini sengaja, supaya nanti tombol bantuan di editor app bisa link ke `/tutorial/aplikasi/<slug>#<jenis-blok>`. Pemetaan jenis blok → aplikasi ada di field `blocks`.
+- Judul yang berulang di satu halaman otomatis diberi nama bagiannya di depan (`anchorFor`).
+
+## SEO (aturan untuk tiap halaman artikel)
+
+- **Kata kunci:** diambil dari autocomplete Google Indonesia (Desember 2026):
+  - "cara bikin au chat"
+  - "cara membuat au chat"
+  - "cara bikin fake chat untuk au"
+  - "aplikasi untuk membuat au chat"
+  - "cara bikin au di tiktok" / "di twitter"
+  - "cara bikin au chat wa"
+  - "cara bikin fake chat wa" / "ig"
+- **h1 = `heading`:** kalimat pencarian ("Cara bikin …"). Sidebar memakai `title` yang pendek.
+- **`description`:** 100–160 karakter, mengandung kata kunci. Tes gagal kalau di luar rentang ini.
+- **`intro`:** kalimat pertama langsung menjawab yang dicari.
+- **Metadata:** semuanya lewat `tutorialMetadata()`: title, description, keywords, canonical, robots + googleBot, Open Graph (type article, `id_ID`, tanggal), kartu X.
+- **Structured data:** lewat `<JsonLd graph={[…]} />`.
+  - Halaman materi: `BreadcrumbList`, `TechArticle`, `HowTo` per perangkat.
+  - Hub dan seri dasar: `CollectionPage` / `Course` + `ItemList`.
+- **Tanggal update:** kalau teks materi berubah, naikkan `TUTORIAL_UPDATED` di `src/lib/tutorial-seo.tsx`. Tanggal ini muncul di halaman, OG, JSON-LD, dan sitemap.
+
+## Aturan menulis
+
+Ikuti aturan yang sama dengan konten lain AU Studio:
+- **Label tombol** ditulis tebal (`<b>`) dan harus sama persis dengan di app. Ambil dari naskah video atau cek langsung di app.
+- **Istilah:** pakai kata "simulasi", jangan "tiruan". "Fake chat" boleh, karena itu kata kunci SEO.
+- **Penyimpanan:** jangan bilang tersimpan otomatis. Menyimpan itu manual (Simpan di laptop, Selesai di HP).
+- **Payment gateway:** jangan sebut nama penyedianya.
+- **Nomor telepon contoh:** pakai awalan fiktif 0841.
+- **Harga dan batas paket:** jangan sebut harga, batas paket, atau masa prelaunch di teks tutorial.
+- **Gaya bahasa:** sama dengan landing: "kamu", baku tapi santai ("sudah", "tidak"). Bukan gaya naskah video yang lebih santai ("udah", "nggak").
+
+### Sumber isi
+
+**Seri dasar:** dari naskah video `youtube/production/epNN/{laptop,hp}/naskah.md`. Pemetaannya:
+
+| Materi | Laptop | HP |
+|---|---|---|
+| 1 Kenalan tampilan | Ep 1 | Ep 1 + awal Ep 2 (masuk) |
+| 2 Workspace | Ep 2 | Ep 2 |
+| 3–6 | Ep 3–6 | Ep 3–6 |
+| 7 Cek cerita | Ep 7 (putar) | Ep 7 (Tulis vs Lihat) |
+| 8 Unduh | Ep 8 | Belum ada episode. Ditulis dari kode `mobile-pwa/src/features/view/` |
+| 9 Satu bab | Ep 9 | Tidak ada versi HP |
+
+**Seri aplikasi:**
+- Dari `youtube/production/aplikasi/<app>/naskah.md` dan `docs.json`.
+- X dan Instagram punya format beda: `x/naskah.md` dan `instagram/narasi.txt`.
+- Rencana dan status 29 video ada di `youtube/seri-aplikasi.md`.
+- Video Instagram dan X masih status review. Kalau videonya direvisi, cek ulang teksnya.
+
+## Screenshot
+
+Semua screenshot seri dasar diambil oleh `scripts/tutorial/screenshots.cjs`, langsung dari app yang jalan di lokal. **Jangan ambil frame dari video jadi**: di video ada zoom kamera, caption, dan kursor.
+
+### Cara kerjanya
+
+- Memakai ulang setup rekaman YouTube di `youtube/production/`:
+  - `setup.cjs`: studio 1600×900, menu kiri diciutkan.
+  - `setup-hp.cjs`: Lite di HP 393×852.
+  - `seed.cjs`: cerita "Unit Sebelah" sesuai episode (`SCENES`, `CHATS`, `NARRATION`).
+  - `dummy-login.cjs`: akun dummy Nadia Putri. **Akun asli tidak pernah tampil.**
+- Tiap shot di-crop ke bagian yang dibahas langkahnya.
+- Disimpan sebagai `public/tutorial/dasar/<materi>/<laptop|hp>-<n>.webp`, resolusi 2× ukuran css.
+- Ukuran css tiap gambar dicatat di `src/content/tutorial/shots.json`. `StepList` memakainya supaya crop kecil (menu, isian) tampil seukuran aslinya, bukan dilebarkan. Screenshot layar penuh menyesuaikan lebar kolom, dan HP maksimal 300px.
+- Langkah di `dasar.tsx` menunjuk gambar lewat `shot: "dasar/<materi>/<laptop|hp>-<n>"` dan wajib punya `alt` (deskripsi bahasa Indonesia).
+
+### Aturan isi screenshot
+
+- **Jangan tampilkan paket, harga, batas, atau prelaunch.**
+  - Saat masuk, header app menampilkan badge "Prelaunch · semua gratis". Karena itu shot layar penuh dari akun dimulai di bawah header (`BELOW_HEADER`, `EDITOR`).
+  - Halaman Workspace menampilkan batas workspace, jadi yang di-crop cuma kartunya.
+- **Menu kiri diciutkan**, kecuali di materi 1 yang memang mengajarkan menu kiri.
+- **Di HP**, mengetuk blok membuka **Pratinjau** dulu. Tombol **Edit** baru membuka editornya.
+- **Di studio**, blok pertama sudah terbuka saat scene dibuka. Pakai helper `block(p, n, open)`, jangan klik kepala blok begitu saja.
+
+### Menjalankan ulang
+
+Perlu dijalankan ulang kalau tampilan app berubah:
+
+```bash
+# Butuh: studio (app/) dan Lite (mobile-pwa/) jalan di lokal
+cd landing
+node scripts/tutorial/screenshots.cjs                        # semua
+node scripts/tutorial/screenshots.cjs karakter unduh         # materi tertentu
+DEVICE=hp node scripts/tutorial/screenshots.cjs narasi       # hanya HP (atau DEVICE=laptop)
+DUMP=/tmp/dump node scripts/tutorial/screenshots.cjs narasi  # simpan juga layar penuh, untuk mencari area crop
+```
+
+- **Port:** landing dev server biasanya memakai port 3000, jadi studio (Vite) pindah ke 3001. Default skrip: `STUDIO=http://localhost:3001` dan `LITE=http://localhost:3200`. Ganti lewat env kalau port-nya beda.
+- **Setelah menjalankan:** periksa gambarnya satu per satu. "Berhasil diambil" belum tentu isinya benar. Contoh yang pernah terjadi: blok tertutup karena kena klik, dan HP masih kosong karena shot diambil sebelum pesan muncul.
+- **Pengecekan otomatis:** `test:languages` memastikan setiap `<img src="/tutorial/…">` filenya ada.
+
+## Yang belum dikerjakan (urutan disarankan)
+
+### 1. Commit
+
+Commit di branch `feat/tutorial-page`, lalu minta pemilik produk mereview halaman di dev server.
+
+### 2. Deploy
+
+`npm run deploy` di `landing/` (build + `wrangler deploy` ke hubbit.city). **Hanya kalau pemilik produk minta.**
+
+Setelah live:
+- Redirect `/panduan` → `/tutorial`.
+- Kirim sitemap ke Google Search Console.
+
+### 3. Video baru
+
+Video YouTube sudah terpasang (diambil dari youtube.com/@hubbitcity/playlists, 21 Desember 2026). Untuk video yang diupload nanti:
+1. Tambahkan datanya ke `src/content/tutorial/videos.ts`: judul, waktu upload, dan durasi dalam detik. Data ini dipakai untuk `VideoObject` yang dibaca Google.
+2. Isi `youtube: "<id>"` di materi (`laptop` atau `hp`) atau di aplikasi yang bersangkutan.
+
+Kalau id-nya belum ada di `videos.ts`, build gagal. Ini disengaja, supaya data video tidak pernah kosong.
+
+Catatan: judul Laptop Ep 8 di YouTube berakhir dengan karakter nyasar "Ω" ("Download & PostingΩ"). Di `videos.ts` karakter itu sudah dibuang, tapi judul di YouTube-nya perlu dibetulkan oleh pemilik channel.
+
+### 4. Seri aplikasi, bertahap per aplikasi
+
+Untuk tiap aplikasi:
+- Beri `heading`, `description`, `keywords`, dan `intro` seperti seri dasar. Field ini belum ada di tipe `AppTutorial`, jadi tambahkan.
+- Pakai `tutorialMetadata` dan JSON-LD.
+- Screenshot: tambahkan fungsi per aplikasi di `scripts/tutorial/screenshots.cjs` (simpan di `public/tutorial/aplikasi/…`; `shot()` sekarang menulis ke folder `dasar/`, jadi parameter foldernya perlu ditambah).
+- Hapus pengecualian `seo` untuk `/tutorial/aplikasi` di `scripts/check-languages.mjs` setelah semua aplikasi selesai, atau ubah pengecualiannya per aplikasi.
+- Aplikasi baru cukup diberi `summary` + `sections`, maka otomatis keluar dari "Segera hadir", dapat halaman, dan masuk sitemap.
+
+### 5. Tombol bantuan di editor app
+
+Di app, tambahkan link per jenis blok ke `/tutorial/aplikasi/<slug>#<jenis-blok>`. Ini ada di tiket P0, bagian "block-type → tutorial map".
+
+### 6. Versi Inggris
+
+`/en/tutorial` nanti. Sekarang tombol bahasa di halaman tutorial mengarah ke `/en`.
+
+## Cara mengecek
+
+```bash
+cd landing
+npx tsc --noEmit -p . && npx eslint src
+npm run build             # cek jumlah aplikasi + next build (static export ke out/)
+npm run test:languages    # cek HTML hasil export
+npm test
+```
+
+`test:languages` memeriksa:
+- **Halaman dua bahasa:** link, hreflang, dan canonical.
+- **`/panduan` dan `/en/guide`:** noindex, tidak ada di sitemap, 12 klipnya ada.
+- **Semua halaman tutorial:** bahasa Indonesia, canonical, link internal mengarah ke halaman yang ada, anchor ada, gambar ada, `og:title` ada, tidak noindex, h1 tepat satu.
+- **Hub dan seri dasar saja:** panjang description 100–160 dan JSON-LD valid. Materi wajib punya `TechArticle` dan `HowTo`.
+
+Untuk melihat di browser:
+- Dev server landing: `npm run dev` di `landing/`.
+- Buka `/tutorial`, satu materi (coba tab HP dan link `#hp-…`), dan sidebar (buka-tutup "Seri dasar" dan "Segera hadir").
+- Cek juga di lebar HP (375px). Sidebar pindah ke tombol "Daftar isi".
+
+## Catatan teknis
+
+- **Next.js 16 dengan `output: "export"`:** route dinamis wajib `generateStaticParams` + `dynamicParams = false`, dan `params` itu Promise (`await params`). Baca `node_modules/next/dist/docs/` sebelum memakai API Next yang belum dipakai di sini.
+- **Metadata Open Graph:** `openGraph` di halaman menggantikan milik layout (tidak digabung), jadi semua field OG diisi lagi lewat `tutorialMetadata`.
+- **Sidebar dirender dua kali** (desktop dan "Daftar isi" HP). Id cabang diberi prefix lewat `useId` supaya tidak dobel.
+- **Pilihan tersimpan:** tab Laptop/HP dan status tree dipulihkan setelah hydration. HTML statis selalu mulai dari Laptop dan tree default.
+- **Kedua versi perangkat ada di HTML:** versi HP disembunyikan dengan atribut `hidden`, supaya mesin pencari membaca dua-duanya.

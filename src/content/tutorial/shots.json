@@ -1,0 +1,218 @@
+{
+  "dasar/bab-scene/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/bab-scene/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/bab-scene/laptop-1": {
+    "w": 252,
+    "h": 220
+  },
+  "dasar/bab-scene/laptop-2": {
+    "w": 726,
+    "h": 188
+  },
+  "dasar/bab-scene/laptop-3": {
+    "w": 336,
+    "h": 202
+  },
+  "dasar/bab-scene/laptop-4": {
+    "w": 1600,
+    "h": 852
+  },
+  "dasar/cek-cerita/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/cek-cerita/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/cek-cerita/hp-4": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/cek-cerita/laptop-1": {
+    "w": 480,
+    "h": 852
+  },
+  "dasar/cek-cerita/laptop-2": {
+    "w": 480,
+    "h": 120
+  },
+  "dasar/cek-cerita/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/cek-cerita/laptop-4": {
+    "w": 1600,
+    "h": 852
+  },
+  "dasar/chat-pertama/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/chat-pertama/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/chat-pertama/hp-3": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/chat-pertama/hp-4": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/chat-pertama/laptop-1": {
+    "w": 380,
+    "h": 340
+  },
+  "dasar/chat-pertama/laptop-2": {
+    "w": 709,
+    "h": 263
+  },
+  "dasar/chat-pertama/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/chat-pertama/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/chat-pertama/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/karakter/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/karakter/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/karakter/hp-3": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/karakter/laptop-1": {
+    "w": 504,
+    "h": 426
+  },
+  "dasar/karakter/laptop-2": {
+    "w": 740,
+    "h": 400
+  },
+  "dasar/karakter/laptop-3": {
+    "w": 720,
+    "h": 170
+  },
+  "dasar/karakter/laptop-4": {
+    "w": 1030,
+    "h": 420
+  },
+  "dasar/kenalan/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/kenalan/hp-3": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/kenalan/hp-4": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/kenalan/laptop-1": {
+    "w": 504,
+    "h": 548
+  },
+  "dasar/kenalan/laptop-2": {
+    "w": 446,
+    "h": 299
+  },
+  "dasar/kenalan/laptop-3": {
+    "w": 410,
+    "h": 540
+  },
+  "dasar/kenalan/laptop-4": {
+    "w": 1600,
+    "h": 900
+  },
+  "dasar/kenalan/laptop-5": {
+    "w": 1600,
+    "h": 900
+  },
+  "dasar/narasi/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/narasi/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/narasi/laptop-1": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/narasi/laptop-2": {
+    "w": 717,
+    "h": 196
+  },
+  "dasar/narasi/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "dasar/narasi/laptop-4": {
+    "w": 701,
+    "h": 128
+  },
+  "dasar/unduh/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/unduh/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/unduh/laptop-1": {
+    "w": 600,
+    "h": 420
+  },
+  "dasar/unduh/laptop-2": {
+    "w": 1600,
+    "h": 852
+  },
+  "dasar/workspace/hp-1": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/workspace/hp-2": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/workspace/hp-3": {
+    "w": 393,
+    "h": 852
+  },
+  "dasar/workspace/laptop-1": {
+    "w": 504,
+    "h": 548
+  },
+  "dasar/workspace/laptop-2": {
+    "w": 504,
+    "h": 598
+  },
+  "dasar/workspace/laptop-3": {
+    "w": 740,
+    "h": 520
+  },
+  "dasar/workspace/laptop-4": {
+    "w": 950,
+    "h": 240
+  }
+}
