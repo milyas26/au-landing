@@ -101,6 +101,7 @@ interface LaunchPlan {
   featured?: boolean;
 }
 
+// The Free watermark (and Plus without it) is left out on purpose until launch.
 function getLaunchPlans(en: boolean): LaunchPlan[] {
   return [
     {
@@ -113,7 +114,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
         en ? "Notifications, lock screen and Photos" : "Notifikasi, layar kunci, dan Foto",
         en ? "Notes, Calendar and other basic apps" : "Catatan, Kalender, dan aplikasi dasar",
         en ? "Up to 2 workspaces" : "Maksimal 2 workspace",
-        en ? "PNG downloads with a small watermark" : "Unduh PNG dengan watermark kecil",
+        en ? "Preview and PNG downloads" : "Preview dan unduh PNG",
       ],
       bubble: "bg-bubble-in text-foreground",
       status: en ? "Still free after launch" : "Tetap gratis setelah peluncuran",
@@ -129,7 +130,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
         "iMessage, Instagram, X, TikTok, Threads",
         en ? "LINE and KakaoTalk" : "LINE dan KakaoTalk",
         en ? "ChatGPT, Safari and Gmail" : "ChatGPT, Safari, dan Gmail",
-        en ? "Up to 10 workspaces, no watermark" : "Maksimal 10 workspace, tanpa watermark",
+        en ? "Up to 10 workspaces" : "Maksimal 10 workspace",
       ],
       bubble: "bg-brand-soft text-brand",
       status: en ? "Free during prelaunch" : "Gratis selama prelaunch",
