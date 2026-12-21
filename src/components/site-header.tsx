@@ -6,13 +6,13 @@ const words = {
   en: { nav: "Main", top: "AU Studio by Hubbit, back to top", home: "AU Studio by Hubbit, home", open: "Open studio" },
 };
 
-function LanguageLink({ page, lang }: { page: Page; lang: Lang }) {
+function LanguageLink({ page, lang, href }: { page: Page; lang: Lang; href?: string }) {
   const target = lang === "id" ? "en" : "id";
   const label = lang === "id" ? "Beralih ke bahasa Inggris" : "View in Indonesian";
 
   return (
     <a
-      href={routes[page][target]}
+      href={href ?? routes[page][target]}
       hrefLang={target}
       aria-label={label}
       title={label}
@@ -32,7 +32,20 @@ function LanguageLink({ page, lang }: { page: Page; lang: Lang }) {
  * Apple-style bar: full width, 48px, translucent with a hairline under it, small quiet links.
  * The blur is the page's one glass element, so text scrolling under the bar stays out of the way.
  */
-export function SiteHeader({ links, home, page = "home", lang = "id" }: { page?: Page; links: [href: string, label: string][]; home: "top" | "page"; lang?: Lang }) {
+export function SiteHeader({
+  links,
+  home,
+  page = "home",
+  lang = "id",
+  languageHref,
+}: {
+  page?: Page;
+  links: [href: string, label: string][];
+  home: "top" | "page";
+  lang?: Lang;
+  /** For pages without a counterpart in the other language: where the language switch goes instead. */
+  languageHref?: string;
+}) {
   const w = words[lang];
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.08] bg-[oklch(0.982_0.012_85/0.72)] backdrop-blur-xl backdrop-saturate-150">
@@ -51,7 +64,7 @@ export function SiteHeader({ links, home, page = "home", lang = "id" }: { page?:
               {label}
             </Link>
           ))}
-          <LanguageLink page={page} lang={lang} />
+          <LanguageLink page={page} lang={lang} href={languageHref} />
           <a href={studioUrl(lang)} className="group flex min-h-11 items-center">
             <span className="rounded-full bg-brand px-3.5 max-[359px]:px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-brand-foreground transition-colors group-hover:bg-[oklch(0.47_0.2_268)]">
               {w.open}

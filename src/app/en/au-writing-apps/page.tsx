@@ -1,6 +1,5 @@
 import { pageAlternates, studioUrl } from "@/lib/i18n";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArticlePage } from "@/components/article-page";
 import { OG_IMAGE } from "@/lib/og";
 
@@ -162,7 +161,7 @@ export default function ComparisonPage() {
         <li>Until the official launch, every account gets all apps and features free, with up to five workspaces.</li>
         <li><b>Limitations.</b> For batch downloads, use the desktop editor. There is no direct video export yet. For TikTok, record your screen in Preview.</li>
       </ul>
-      <p>Read the <Link href="/en/guide">step-by-step guide</Link> or <a href={APP_URL}>open the demo workspace</a>.</p>
+      <p><a href={APP_URL}>Open the demo workspace</a> to see a finished AU.</p>
 
       <h2>FauxChat</h2>
       <p>This iPhone app is designed for chatfic and texting AUs. Set up participants, usernames and messages, then export the conversation as an image. The app is in English and free with in-app purchases.</p>

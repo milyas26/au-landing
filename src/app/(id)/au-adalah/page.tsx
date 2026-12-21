@@ -107,7 +107,7 @@ export default function AuGlossaryPage() {
         <li>Unduh gambarnya berurutan, lalu unggah sebagai thread.</li>
       </ol>
       <p>
-        AU Studio dibuat untuk alur ini. Lihat <Link href="/panduan">panduan langkah demi langkah</Link>, atau bandingkan dulu dengan alat lain
+        AU Studio dibuat untuk alur ini. Lihat <Link href="/tutorial">tutorial langkah demi langkah</Link>, atau bandingkan dulu dengan alat lain
         di <Link href="/rekomendasi-aplikasi-bikin-au">rekomendasi aplikasi buat bikin AU</Link>.
       </p>
 

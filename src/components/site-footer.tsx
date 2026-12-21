@@ -30,7 +30,7 @@ const words = {
     chat: "Chat WhatsApp",
     nav: "Tautan bawah",
     pages: [
-      ["/panduan", "Panduan"],
+      ["/tutorial", "Tutorial"],
       ["/rekomendasi-aplikasi-bikin-au", "Rekomendasi aplikasi AU"],
       ["/au-adalah", "AU adalah"],
       ...legalPages("id").map((p) => [p.href, p.label]),
@@ -43,7 +43,6 @@ const words = {
     chat: "WhatsApp chat",
     nav: "Footer links",
     pages: [
-      [routes.guide.en, "Guide"],
       [routes.apps.en, "AU writing apps"],
       [routes.glossary.en, "What is an AU?"],
       ...legalPages("en").map((p) => [p.href, p.label]),

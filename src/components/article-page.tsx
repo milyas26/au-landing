@@ -1,4 +1,4 @@
-import { studioUrl, HOME, routes, type Lang, type Page } from "@/lib/i18n";
+import { studioUrl, HOME, TUTORIAL, type Lang, type Page } from "@/lib/i18n";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
@@ -29,7 +29,7 @@ export function ArticlePage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <SiteHeader page={page} lang={lang} home="page" links={[[HOME[lang], en ? "Home" : "Beranda"], [routes.guide[lang], en ? "Guide" : "Panduan"]]} />
+      <SiteHeader page={page} lang={lang} home="page" links={en ? [[HOME.en, "Home"]] : [[HOME.id, "Beranda"], [TUTORIAL, "Tutorial"]]} />
 
       <main id="isi" className="mx-auto max-w-3xl px-5 pt-12 pb-20">
         <article>

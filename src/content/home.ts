@@ -73,7 +73,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     nav: [
       ["#demo", "Demo"],
       ["#aplikasi", "Aplikasi"],
-      ["/panduan", "Panduan"],
+      ["/tutorial", "Tutorial"],
       ["#harga", "Harga"],
       ["#tanya", "Tanya jawab"],
     ],
@@ -248,7 +248,6 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     nav: [
       ["#demo", "Demo"],
       ["#aplikasi", "Apps"],
-      ["/en/guide", "Guide"],
       ["#harga", "Pricing"],
       ["#tanya", "FAQ"],
     ],

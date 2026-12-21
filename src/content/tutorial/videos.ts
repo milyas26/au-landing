@@ -1,0 +1,54 @@
+/*
+ * The channel's tutorial videos (youtube.com/@hubbitcity/playlists), as uploaded on 20–21 Dec 2026:
+ * title, upload time and length, for the VideoObject data Google reads. Lessons and app pages refer to a
+ * video by its id (the `youtube` field); add a video here when it is uploaded.
+ */
+export interface Video {
+  title: string;
+  uploaded: string;
+  seconds: number;
+}
+
+export const PLAYLISTS = {
+  laptop: "https://www.youtube.com/playlist?list=PLaxnMNhkXAuA",
+  hp: "https://www.youtube.com/playlist?list=PLCW2T4F1GPBI",
+  aplikasi: "https://www.youtube.com/playlist?list=PLJ31SVsRPFZ0",
+};
+
+export const videos: Record<string, Video> = {
+  // Cara Bikin Fake Chat di Laptop
+  "6urfMdahCDg": { title: "Bikin Fake Chat di Laptop Ep 0 | Kenalan sama AU Studio", uploaded: "2026-12-20T01:05:44-08:00", seconds: 43 },
+  "9zSQS0kmjvk": { title: "Bikin Fake Chat di Laptop Ep 1 | Daftar & Kenalan sama Tampilannya", uploaded: "2026-12-20T01:50:12-08:00", seconds: 105 },
+  MPJS3DzAmu8: { title: "Bikin Fake Chat di Laptop Ep 2 | Bikin Workspace Pertama", uploaded: "2026-12-20T02:57:46-08:00", seconds: 79 },
+  sDdtP0YxRZg: { title: "Bikin Fake Chat di Laptop Ep 3 | Bikin Karakter", uploaded: "2026-12-20T03:14:49-08:00", seconds: 86 },
+  SHl0hk6O0Kw: { title: "Bikin Fake Chat di Laptop Ep 4 | Chapter, Scene & HP Siapa", uploaded: "2026-12-20T03:28:10-08:00", seconds: 86 },
+  _uObiw5eWB0: { title: "Bikin Fake Chat di Laptop Ep 5 | Nulis Percakapan Chat", uploaded: "2026-12-20T23:06:11-08:00", seconds: 91 },
+  "9MU1nnXSzqo": { title: "Bikin Fake Chat di Laptop Ep 6 | Narasi & Atur Urutan Blok", uploaded: "2026-12-20T23:08:24-08:00", seconds: 83 },
+  nBlB6HMGKeY: { title: "Bikin Fake Chat di Laptop Ep 7 | Putar & Cek Ceritamu", uploaded: "2026-12-20T23:10:23-08:00", seconds: 73 },
+  // On YouTube this title ends in a stray "Ω"; left out here.
+  "8Bm8maUhQq8": { title: "Bikin Fake Chat di Laptop Ep 8 | Download & Posting", uploaded: "2026-12-20T23:12:12-08:00", seconds: 72 },
+  Q1xY3EH_Imk: { title: "Bikin Fake Chat di Laptop Ep 9 | Studi Kasus: 1 Chapter Utuh", uploaded: "2026-12-20T23:14:17-08:00", seconds: 155 },
+
+  // Cara Bikin Fake Chat di HP
+  q8vpJQ4CSRE: { title: "Bikin Fake Chat di HP Ep 0 | Kenalan sama AU Studio", uploaded: "2026-12-20T01:00:58-08:00", seconds: 43 },
+  LGUcuwPbQlo: { title: "Bikin Fake Chat di HP Ep 1 | Buka & Pasang di Layar Utama", uploaded: "2026-12-20T02:15:25-08:00", seconds: 78 },
+  aIctcFwxMdQ: { title: "Bikin Fake Chat di HP Ep 2 | Masuk & Bikin Workspace", uploaded: "2026-12-20T02:58:50-08:00", seconds: 95 },
+  h6z_wvI28es: { title: "Bikin Fake Chat di HP Ep 3 | Bikin Karakter", uploaded: "2026-12-20T03:16:18-08:00", seconds: 81 },
+  aMqNFDcsix0: { title: "Bikin Fake Chat di HP Ep 4 | Chapter, Scene & HP Siapa", uploaded: "2026-12-20T23:04:50-08:00", seconds: 93 },
+  "8eXCC8Fgta8": { title: "Bikin Fake Chat di HP Ep 5 | Nulis Percakapan Chat", uploaded: "2026-12-20T23:06:57-08:00", seconds: 95 },
+  qNtGvgXHU84: { title: "Bikin Fake Chat di HP Ep 6 | Narasi & Atur Urutan Blok", uploaded: "2026-12-20T23:09:18-08:00", seconds: 88 },
+  UQ4q1xbtwtM: { title: "Bikin Fake Chat di HP Ep 7 | Mode Tulis vs Lihat", uploaded: "2026-12-20T23:11:08-08:00", seconds: 68 },
+  EnneP7WMqK4: { title: "Bikin Fake Chat di HP Ep 8 | Unduh & Bagikan", uploaded: "2026-12-20T23:13:12-08:00", seconds: 66 },
+  "3gcZydGY8GY": { title: "Bikin Fake Chat di HP Ep 9 | Studi Kasus: 1 Chapter Utuh", uploaded: "2026-12-20T23:16:19-08:00", seconds: 140 },
+
+  // Series Aplikasi AU
+  L8WoOZ4MIIY: { title: "Cara Bikin Fake Chat WhatsApp | Semua Fitur Lengkap", uploaded: "2026-12-21T02:55:30-08:00", seconds: 258 },
+  p9lLqhD7NEE: { title: "Cara Bikin Fake Chat iMessage | Semua Fitur Lengkap", uploaded: "2026-12-21T02:29:42-08:00", seconds: 226 },
+  Bh4eVRNyFoY: { title: "Cara Bikin Fake Chat LINE | Semua Fitur Lengkap", uploaded: "2026-12-21T02:52:22-08:00", seconds: 216 },
+  skBNFf6eNgo: { title: "Cara Bikin Fake Chat KakaoTalk | Semua Fitur Lengkap", uploaded: "2026-12-21T02:45:26-08:00", seconds: 229 },
+  JZdf614K1wM: { title: "Cara Bikin Fake Chat Instagram di AU Studio | Semua Fitur Lengkap", uploaded: "2026-12-21T02:35:30-08:00", seconds: 328 },
+  IUvOJ_A6MGM: { title: "Cara Bikin Fake Post X (Twitter) di AU Studio | Semua Fitur Lengkap", uploaded: "2026-12-21T03:01:03-08:00", seconds: 341 },
+};
+
+/** The intro video (Ep 0), shown on the tutorial hub. */
+export const INTRO_VIDEO = "6urfMdahCDg";

@@ -1,0 +1,123 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { articleLd, breadcrumbLd, howToLd, JsonLd, TUTORIAL_UPDATED, tutorialMetadata, videoLd } from "@/lib/tutorial-seo";
+import { DeviceTabs, type DevicePanel } from "@/components/tutorial/device-tabs";
+import { anchorFor } from "@/lib/slug";
+import { StepList } from "@/components/tutorial/step-list";
+import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
+import { YouTubeVideo } from "@/components/tutorial/youtube-video";
+import { lessons, lessonPath, type Device, type DeviceGuide } from "@/content/tutorial";
+import { PLAYLISTS } from "@/content/tutorial/videos";
+
+export const dynamicParams = false;
+
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+export const generateStaticParams = () => lessons.map((l) => ({ slug: l.slug }));
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const lesson = lessons.find((l) => l.slug === slug);
+  if (!lesson) return {};
+  return tutorialMetadata({ title: lesson.heading, description: lesson.description, path: lessonPath(lesson.slug), keywords: lesson.keywords });
+}
+
+/* One device's version: its video (once uploaded), its steps, and its headings for "Di halaman ini". */
+function devicePanel(guide: DeviceGuide, device: Device, title: string, used: Set<string>): DevicePanel {
+  // HP anchors start with "hp-", so the laptop ones keep the plain heading ("#karakter-baru").
+  const ids = guide.steps.map((step) => anchorFor(device === "hp" ? `HP ${step.title}` : step.title, used));
+  return {
+    toc: guide.steps.map((step, i) => ({ id: ids[i], title: step.title })),
+    content: (
+      <>
+        {guide.youtube && (
+          <div className="mb-10 max-w-3xl">
+            <YouTubeVideo id={guide.youtube} />
+            <a href={PLAYLISTS[device]} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:underline" rel="noopener">
+              Tonton semua episode versi {device === "hp" ? "HP" : "laptop"} di YouTube →
+            </a>
+          </div>
+        )}
+        <StepList steps={guide.steps} ids={ids} device={device} />
+      </>
+    ),
+  };
+}
+
+export default async function LessonPage({ params }: Props) {
+  const { slug } = await params;
+  const index = lessons.findIndex((l) => l.slug === slug);
+  if (index < 0) notFound();
+  const lesson = lessons[index];
+  const prev = lessons[index - 1];
+  const next = lessons[index + 1];
+  const path = lessonPath(lesson.slug);
+  const used = new Set<string>();
+  const panels = {
+    laptop: devicePanel(lesson.laptop, "laptop", lesson.title, used),
+    hp: lesson.hp && devicePanel(lesson.hp, "hp", lesson.title, used),
+  };
+  const crumbs: [string, string][] = [
+    ["/tutorial", "Tutorial"],
+    ["/tutorial/dasar", "Seri dasar"],
+  ];
+  const howTo = (guide: DeviceGuide, panel: DevicePanel, device: string) =>
+    howToLd({
+      name: `${lesson.heading} (${device})`,
+      description: lesson.description,
+      path,
+      steps: guide.steps.map((step, i) => ({ id: panel.toc[i].id, title: step.title, text: step.text })),
+    });
+
+  return (
+    <TutorialFrame crumbs={crumbs}>
+      <JsonLd
+        graph={[
+          breadcrumbLd([...crumbs, [path, lesson.title]]),
+          articleLd({ title: lesson.heading, description: lesson.description, path, keywords: lesson.keywords }),
+          howTo(lesson.laptop, panels.laptop, "laptop"),
+          ...(lesson.hp && panels.hp ? [howTo(lesson.hp, panels.hp, "HP")] : []),
+          ...[lesson.laptop.youtube, lesson.hp?.youtube].filter((id): id is string => !!id).map((id) => videoLd(id, lesson.description)),
+        ]}
+      />
+      <article>
+        <p className="text-sm font-bold tracking-wide text-coral uppercase">
+          Seri dasar · Materi {index + 1} dari {lessons.length}
+        </p>
+        <h1 className="mt-2 max-w-3xl text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl">{lesson.heading}</h1>
+        <p className="mt-3 text-sm font-medium text-muted-foreground">
+          Terakhir diperbarui <time dateTime={TUTORIAL_UPDATED}>{formatDate(TUTORIAL_UPDATED)}</time> · {lesson.hp ? "Versi laptop dan HP" : "Versi laptop"}
+        </p>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lesson.intro}</p>
+
+        <div className="mt-10">
+          <DeviceTabs panels={panels} />
+        </div>
+      </article>
+
+      <nav aria-label="Materi lain" className="mt-20 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+        {prev ? (
+          <Link href={lessonPath(prev.slug)} className="group rounded-2xl border border-border p-5 hover:border-brand">
+            <span className="text-sm font-semibold text-muted-foreground">← Materi {index}</span>
+            <span className="mt-1 block text-lg font-extrabold group-hover:text-brand">{prev.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link href={lessonPath(next.slug)} className="group rounded-2xl border border-border p-5 text-right hover:border-brand">
+            <span className="text-sm font-semibold text-muted-foreground">Materi {index + 2} →</span>
+            <span className="mt-1 block text-lg font-extrabold group-hover:text-brand">{next.title}</span>
+          </Link>
+        ) : (
+          <Link href="/tutorial/aplikasi" className="group rounded-2xl border border-border p-5 text-right hover:border-brand">
+            <span className="text-sm font-semibold text-muted-foreground">Lanjut →</span>
+            <span className="mt-1 block text-lg font-extrabold group-hover:text-brand">Seri aplikasi</span>
+          </Link>
+        )}
+      </nav>
+    </TutorialFrame>
+  );
+}

@@ -1,0 +1,477 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS, like the recording setup it reuses (youtube/production/*.cjs) */
+/*
+ * Screenshots for the tutorial's basic series (/tutorial/dasar), taken from the running app with the
+ * YouTube recording setup (youtube/production): studio at 1600×900 with the left menu collapsed, Lite in a
+ * 393×852 phone, a dummy account (never a real one), and the story "Unit Sebelah" seeded per lesson.
+ *
+ * Each shot is cropped to the part the step talks about, saved as public/tutorial/dasar/<lesson>/<device>-<n>.webp
+ * (2× the css size), and its css size is written to src/content/tutorial/shots.json so the page shows it at a
+ * readable width. Steps reference shots by name in src/content/tutorial/dasar.tsx.
+ *
+ * Usage (studio and Lite dev servers running):
+ *   node scripts/tutorial/screenshots.cjs [lesson ...]     e.g. `kenalan karakter`; no argument = all
+ *   DEVICE=hp node scripts/tutorial/screenshots.cjs          only the HP (Lite) shots; DEVICE=laptop for the studio
+ *   STUDIO=http://localhost:3001 LITE=http://localhost:3200 node scripts/tutorial/screenshots.cjs
+ */
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const sharp = require("sharp");
+
+const PROD = path.resolve(__dirname, "../../../youtube/production");
+const { open, sleep } = require(path.join(PROD, "setup.cjs"));
+const { openHp } = require(path.join(PROD, "setup-hp.cjs"));
+const { seed, clock, SCENES, CHATS, NARRATION } = require(path.join(PROD, "seed.cjs"));
+const L = require(path.join(PROD, "dummy-login.cjs"));
+
+const STUDIO = (process.env.STUDIO ?? "http://localhost:3001").replace(/\/$/, "");
+const LITE = (process.env.LITE ?? "http://localhost:3200").replace(/\/$/, "");
+const OUT = path.resolve(__dirname, "../../public/tutorial/dasar");
+const MANIFEST = path.resolve(__dirname, "../../src/content/tutorial/shots.json");
+const AVATARS = path.resolve(__dirname, "../../../app/public/demo/avatars");
+const DUMP = process.env.DUMP; // a folder: also save every full screen there, for finding crop areas
+
+const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
+const profile = (name) => path.join(os.tmpdir(), `au-tutorial-shots-${name}`);
+
+/** The smallest rectangle around the given elements (or rectangles), grown by pad, kept on screen. */
+async function around(p, targets, pad = 24) {
+  const boxes = [];
+  for (const t of [].concat(targets)) boxes.push("x" in t ? t : await t.boundingBox());
+  const vp = p.viewportSize();
+  const x = Math.max(0, Math.min(...boxes.map((b) => b.x)) - pad);
+  const y = Math.max(0, Math.min(...boxes.map((b) => b.y)) - pad);
+  const r = Math.min(vp.width, Math.max(...boxes.map((b) => b.x + b.width)) + pad);
+  const b = Math.min(vp.height, Math.max(...boxes.map((b) => b.y + b.height)) + pad);
+  return { x: Math.round(x), y: Math.round(y), width: Math.round(r - x), height: Math.round(b - y) };
+}
+
+/** Saves one shot: the clip (css px) at 2× as webp, and its css size in the manifest. */
+async function shot(p, name, clip) {
+  if (DUMP) await p.screenshot({ path: path.join(DUMP, name.replace(/\//g, "_") + ".full.png"), scale: "css" });
+  const area = clip ?? { x: 0, y: 0, ...p.viewportSize() };
+  const png = await p.screenshot({ clip: area, scale: "device" });
+  const file = path.join(OUT, name + ".webp");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  await sharp(png).resize({ width: Math.round(area.width * 2) }).webp({ quality: 86 }).toFile(file);
+  manifest[`dasar/${name}`] = { w: area.width, h: area.height };
+  saveManifest(); // after every shot, so a run that stops halfway keeps what it took
+  console.log("  ✓", name, `${area.width}×${area.height}`);
+}
+
+function saveManifest() {
+  const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
+  fs.writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + "\n");
+}
+
+/* ---------- studio helpers ---------- */
+
+async function studio(name, { signedIn = true, demo = false, collapse = true, story } = {}) {
+  const { ctx, p } = await open(profile(name), { url: STUDIO + "/", inject: demo, collapse: false });
+  await sleep(1200);
+  await clock(p, "2026-12-17T22:42:00");
+  if (signedIn) {
+    await L.signIn(p, { welcome: false });
+    await sleep(500);
+  }
+  if (collapse) {
+    await p.getByText("Ciutkan menu").click();
+    await sleep(400);
+  }
+  if (story !== undefined) {
+    await seed(p, { edit: story });
+    await sleep(2000);
+  }
+  return { ctx, p };
+}
+// Signed in, the header shows the plan badge ("Prelaunch · semua gratis"): tutorials never show plans or limits,
+// so full-width shots start below it. EDITOR also leaves out the collapsed menu.
+const BELOW_HEADER = { x: 0, y: 48, width: 1600, height: 852 };
+const EDITOR = { x: 300, y: 48, width: 1300, height: 852 };
+const OUTLINE = { x: 56, y: 48, width: 252, height: 220 };
+/** Opens or closes the nth block of the scene (a scene opens with its first block already open). */
+async function block(p, n, open = true) {
+  const head = p.locator("[data-block-id]").nth(n).locator("button[aria-expanded]").first();
+  if ((await head.getAttribute("aria-expanded")) !== String(open)) await head.click();
+  await sleep(900);
+}
+const button = (p, name, o) => p.getByRole("button", { name, ...o });
+/** A left-menu item: an icon with aria-label when the menu is collapsed, a labelled button when it is wide. */
+const menu = (p, label) =>
+  p.locator(`nav button[aria-label="${label}"], aside button[aria-label="${label}"], nav button:has-text("${label}"), aside button:has-text("${label}")`).first();
+
+/* ---------- lessons, laptop ---------- */
+
+const lessons = {
+  async kenalan() {
+    const { ctx, p } = await studio("kenalan", { signedIn: false, collapse: false });
+    await p.goto(STUDIO + "/?mulai", { waitUntil: "networkidle" });
+    await sleep(1500);
+    await shot(p, "kenalan/laptop-1", await around(p, p.getByRole("dialog"), 28));
+    await button(p, "Batal", { exact: true }).click();
+    await sleep(600);
+
+    await p.getByText("Masuk", { exact: true }).first().click();
+    await sleep(1500);
+    await shot(p, "kenalan/laptop-2", await around(p, [p.getByRole("button", { name: /Lanjutkan dengan Google/ }), p.getByText("by Hubbit").last()], 56));
+    await p.getByText("Kembali ke studio").click();
+    await sleep(1200);
+    await p.getByText("Unit Sebelah", { exact: true }).first().click();
+    await sleep(1500);
+
+    await menu(p, "Cerita").click();
+    await sleep(1000);
+    await shot(p, "kenalan/laptop-3", { x: 0, y: 94, width: 410, height: 540 });
+
+    await button(p, /^1 Martabak/).click();
+    await sleep(1200);
+    await p.getByText("LINE: Rere menyuruh pesan martabak").click();
+    await sleep(1500);
+    await shot(p, "kenalan/laptop-4");
+
+    await p.getByText("Ciutkan menu").click();
+    await sleep(800);
+    await shot(p, "kenalan/laptop-5");
+    await ctx.close();
+  },
+
+  async workspace() {
+    const { ctx, p } = await studio("workspace");
+    await menu(p, "Workspace").click();
+    await sleep(800);
+    await button(p, "Workspace baru").first().click();
+    await sleep(800);
+    await p.getByLabel("Judul").fill("Unit Sebelah");
+    await p.getByLabel("Genre").fill("Romcom · Office AU · Neighbours");
+    await p.getByLabel("Deskripsi").fill("Martabak Kinan salah antar ke unit 1208, milik tetangga baru.");
+    await sleep(300);
+    const dialog = await p.getByRole("dialog").boundingBox();
+    await shot(p, "workspace/laptop-1", await around(p, dialog, 28));
+    await p.getByRole("dialog").getByRole("combobox").click();
+    await sleep(600);
+    // The open list hides the dialog from the accessibility tree, so its box is the one taken before.
+    await shot(p, "workspace/laptop-2", await around(p, [dialog, p.getByRole("listbox")], 28));
+    await p.getByRole("option", { name: "Tanpa template" }).click();
+    await button(p, "Buat workspace").click();
+    await sleep(2000);
+    await shot(p, "workspace/laptop-3", { x: 170, y: 60, width: 740, height: 520 });
+    await menu(p, "Workspace").click();
+    await sleep(1200);
+    // Only the cards: the header above them states the workspace limit, which tutorials don't mention.
+    await shot(p, "workspace/laptop-4", { x: 270, y: 200, width: 1040, height: 240 });
+    await ctx.close();
+  },
+
+  async karakter() {
+    const { ctx, p } = await studio("karakter");
+    await p.evaluate(async () => {
+      const u = performance.getEntriesByType("resource").map((e) => e.name).find((n) => n.includes("/src/stores/workspace-store.ts"));
+      const { useWorkspaceStore } = await import(u);
+      useWorkspaceStore.getState().createProject({ title: "Unit Sebelah", genre: "Romcom · Office AU · Neighbours", description: "" });
+    });
+    await sleep(1800);
+    await menu(p, "Karakter").click();
+    await sleep(900);
+    await button(p, /Karakter baru|Tambah karakter/).first().click();
+    await sleep(600);
+    await p.locator("#nc-name").fill("Kinanti Prameswari");
+    await sleep(300);
+    await shot(p, "karakter/laptop-1", await around(p, p.getByRole("dialog"), 28));
+    await button(p, "Buat karakter").click();
+    await sleep(1200);
+    await button(p, /Foto profil utama/).click();
+    const chooser = p.waitForEvent("filechooser");
+    await button(p, "Unggah").click();
+    await (await chooser).setFiles(path.join(AVATARS, "avKinan.jpg"));
+    await sleep(1000);
+    await p.keyboard.press("Escape");
+    await p.locator("#c-display").fill("Kinan");
+    await sleep(400);
+    await shot(p, "karakter/laptop-2", { x: 290, y: 48, width: 740, height: 400 });
+    await p.locator("#c-phone").fill("+62 841-7714-1207");
+    await sleep(300);
+    await shot(p, "karakter/laptop-3", { x: 300, y: 236, width: 720, height: 160 });
+    await ctx.close();
+
+    // The finished cast, as at the end of Ep 3.
+    const done = await studio("karakter-2", { story: "" });
+    await menu(done.p, "Karakter").click();
+    await sleep(1000);
+    await shot(done.p, "karakter/laptop-4", { x: 0, y: 0, width: 1030, height: 420 });
+    await done.ctx.close();
+  },
+
+  async "bab-scene"() {
+    const { ctx, p } = await studio("bab-scene", { story: SCENES });
+    await menu(p, "Cerita").click();
+    await sleep(1000);
+    // The chapter title is an input in the outline: clicking it edits it in place.
+    await p.getByLabel("Judul bab").first().click();
+    await sleep(500);
+    await shot(p, "bab-scene/laptop-1", OUTLINE);
+    await button(p, /Martabak jam sebelas/).first().click();
+    await sleep(1200);
+    await shot(p, "bab-scene/laptop-2", await around(p, [p.getByLabel("Judul scene"), p.getByLabel("Ringkasan scene"), p.getByPlaceholder("Lokasi"), p.getByText(/^Cuaca/).first()], 24));
+    const owner = p.getByRole("combobox").filter({ hasText: "Kinanti" }).first();
+    const ownerBox = await around(p, [owner, p.getByText("Pemilik ponsel", { exact: true }).first()], 0);
+    await owner.click();
+    await sleep(600);
+    await shot(p, "bab-scene/laptop-3", await around(p, [ownerBox, p.getByRole("listbox")], 16));
+    await p.keyboard.press("Escape");
+    await button(p, /Tetangga 1208/).first().click();
+    await sleep(1500);
+    await shot(p, "bab-scene/laptop-4", BELOW_HEADER);
+    await ctx.close();
+  },
+
+  async "chat-pertama"() {
+    const empty = await studio("chat-1", { story: SCENES });
+    let p = empty.p;
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Martabak/).click();
+    await sleep(1000);
+    const addBlock = await button(p, "Tambah blok").first().boundingBox();
+    await button(p, "Tambah blok").first().click();
+    await sleep(800);
+    await p.keyboard.type("line", { delay: 60 });
+    await sleep(600);
+    await shot(p, "chat-pertama/laptop-1", await around(p, [addBlock, p.getByRole("menu")], 16));
+    await p.getByRole("menuitem", { name: /^LINE/ }).first().click();
+    await sleep(1500);
+    const add = button(p, "Tambah peserta");
+    const addBox = await around(p, [add, p.getByText("Peserta", { exact: true }).first()], 0);
+    await add.click();
+    await sleep(600);
+    await shot(p, "chat-pertama/laptop-2", await around(p, [addBox, p.getByRole("listbox")], 32));
+    await empty.ctx.close();
+
+    const done = await studio("chat-2", { story: SCENES + CHATS });
+    p = done.p;
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Martabak/).click();
+    await sleep(1000);
+    await block(p, 0);
+    await shot(p, "chat-pertama/laptop-3", EDITOR);
+    await button(p, "Advanced").first().click();
+    await sleep(900);
+    await shot(p, "chat-pertama/laptop-4", EDITOR);
+    await button(p, /^2 Tetangga/).click();
+    await sleep(1000);
+    await block(p, 0);
+    await shot(p, "chat-pertama/laptop-5", EDITOR);
+    await done.ctx.close();
+  },
+
+  async narasi() {
+    const { ctx, p } = await studio("narasi", { story: SCENES + CHATS + NARRATION });
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Martabak/).click();
+    await sleep(1000);
+    await block(p, 0);
+    await button(p, "Advanced").first().click();
+    await sleep(900);
+    await shot(p, "narasi/laptop-1", EDITOR);
+    await block(p, 0, false);
+    const blocks = p.locator("[data-block-id]");
+    await shot(p, "narasi/laptop-2", await around(p, [blocks.first(), blocks.last()], 20));
+    await block(p, 2);
+    await shot(p, "narasi/laptop-3", EDITOR);
+    await block(p, 2, false);
+    const between = await blocks.nth(1).boundingBox();
+    await p.mouse.move(between.x + between.width / 2, between.y - 2);
+    await sleep(700);
+    await shot(p, "narasi/laptop-4", await around(p, [blocks.first(), blocks.nth(1)], 12));
+    await ctx.close();
+  },
+
+  async "cek-cerita"() {
+    const { ctx, p } = await studio("cek", { story: SCENES + CHATS + NARRATION });
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Martabak/).click();
+    await sleep(1000);
+    await button(p, "Putar otomatis", { exact: true }).click();
+    // Mid-play: wait until the phone itself shows the second message.
+    await p.locator(".sim-root").getByText("belum. baru selesai").first().waitFor({ timeout: 60000 });
+    await sleep(500);
+    await shot(p, "cek-cerita/laptop-1", { x: 1120, y: 48, width: 480, height: 852 });
+    await shot(p, "cek-cerita/laptop-2", { x: 1120, y: 48, width: 480, height: 120 });
+    await button(p, /^Kecepatan putar otomatis/).first().click();
+    await sleep(300);
+    await button(p, /Jeda|Putar otomatis/).first().click();
+    await sleep(1200);
+    await shot(p, "cek-cerita/laptop-3", EDITOR);
+    await button(p, "Mode presentasi").click();
+    await sleep(1500);
+    await shot(p, "cek-cerita/laptop-4", BELOW_HEADER);
+    await p.keyboard.press("Escape");
+    await ctx.close();
+  },
+
+  async unduh() {
+    const { ctx, p } = await studio("unduh", { story: SCENES + CHATS + NARRATION });
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Martabak/).click();
+    await sleep(1000);
+    await block(p, 0, false);
+    await block(p, 1);
+    await button(p, /^Ukuran gambar/).first().click();
+    await sleep(700);
+    await shot(p, "unduh/laptop-1", { x: 1000, y: 48, width: 600, height: 420 });
+    await p.getByRole("menuitem", { name: /^Feed Portrait|4:5/ }).first().click();
+    await sleep(1200);
+    await button(p, "Preview").first().click();
+    await sleep(800);
+    await p.getByRole("menuitem", { name: /^Satu bab/ }).click();
+    await button(p, /^Unduh \d+ gambar/).waitFor({ timeout: 60000 });
+    await sleep(1500);
+    await shot(p, "unduh/laptop-2", BELOW_HEADER);
+    await ctx.close();
+  },
+};
+
+/* ---------- lessons, HP (AU Studio Lite in a 393×852 phone; whole screens) ---------- */
+
+async function phone(name, { signedIn = true, story } = {}) {
+  const { ctx, p } = await openHp(profile("hp-" + name), { url: LITE + "/", inject: false });
+  await clock(p, "2026-12-17T22:42:00");
+  if (signedIn) {
+    await L.signIn(p, { welcome: false });
+    await sleep(800);
+  }
+  if (story !== undefined) {
+    await seed(p, { edit: story });
+    await p.evaluate(() => scrollTo(0, 0));
+    await sleep(2000);
+  }
+  const tap = async (target, pause = 700) => {
+    await target.tap();
+    await sleep(pause);
+  };
+  const open = () => tap(p.locator("section[aria-labelledby=ws-continue] button").first(), 1500);
+  const sheet = p.locator("dialog[open]");
+  const row = (text) => p.locator("main li button", { hasText: text }).first();
+  return { ctx, p, tap, open, sheet, row, btn: (n, o) => button(p, n, o) };
+}
+
+const phoneLessons = {
+  async kenalan() {
+    const guest = await phone("kenalan-guest", { signedIn: false });
+    await shot(guest.p, "kenalan/hp-1");
+    await guest.ctx.close();
+    const { ctx, p, open } = await phone("kenalan", { story: SCENES + CHATS });
+    await shot(p, "kenalan/hp-3");
+    await open();
+    await shot(p, "kenalan/hp-4");
+    await ctx.close();
+  },
+  async workspace() {
+    const { ctx, p, tap, btn } = await phone("workspace");
+    await tap(btn("Workspace baru").first(), 1000);
+    await shot(p, "workspace/hp-1");
+    await tap(btn(/Workspace kosong/), 2000);
+    await shot(p, "workspace/hp-2");
+    await tap(p.locator("header button").first(), 1200);
+    await shot(p, "workspace/hp-3");
+    await ctx.close();
+  },
+  async karakter() {
+    const { ctx, p, tap, btn, open, row } = await phone("karakter", { story: "" });
+    await open();
+    await tap(btn("Karakter").last(), 1000);
+    await shot(p, "karakter/hp-1");
+    await tap(btn(/Karakter baru/).first(), 900);
+    await p.getByRole("textbox", { name: "Nama" }).fill("Kinan");
+    await sleep(400);
+    await shot(p, "karakter/hp-2");
+    await p.keyboard.press("Escape");
+    await sleep(600);
+    await tap(row("Kinan"), 1200);
+    await shot(p, "karakter/hp-3");
+    await ctx.close();
+  },
+  async "bab-scene"() {
+    const { ctx, p, tap, btn, open } = await phone("bab-scene", { story: SCENES });
+    await open();
+    await tap(btn(/^Aksi untuk bab/).first(), 800);
+    await shot(p, "bab-scene/hp-1");
+    await p.keyboard.press("Escape");
+    await sleep(500);
+    await tap(btn(/^Aksi untuk Scene 1|^Aksi untuk Martabak/).first(), 800);
+    await tap(btn(/Info scene/).first(), 1000);
+    await shot(p, "bab-scene/hp-2");
+    await ctx.close();
+  },
+  async "chat-pertama"() {
+    const { ctx, p, tap, btn, open, row, sheet } = await phone("chat", { story: SCENES + CHATS });
+    await open();
+    await tap(row("Martabak"), 1500);
+    await tap(btn("Tambah blok").first(), 1000);
+    await shot(p, "chat-pertama/hp-1");
+    await p.keyboard.press("Escape");
+    await sleep(600);
+    // A block opens in Pratinjau first; Edit opens its editor.
+    await tap(row("LINE"), 2000);
+    await shot(p, "chat-pertama/hp-4");
+    await tap(sheet.getByRole("button", { name: "Edit", exact: true }), 1500);
+    await shot(p, "chat-pertama/hp-2");
+    await tap(btn("Advanced").first(), 900);
+    await shot(p, "chat-pertama/hp-3");
+    await ctx.close();
+  },
+  async narasi() {
+    const { ctx, p, tap, btn, open, row } = await phone("narasi", { story: SCENES + CHATS + NARRATION });
+    await open();
+    await tap(row("Martabak"), 1500);
+    await tap(btn("Atur urutan").first(), 1000);
+    await shot(p, "narasi/hp-2");
+    await tap(btn("Selesai").first(), 1000);
+    await tap(row("Kamis"), 1800);
+    await tap(p.locator("dialog[open]").getByRole("button", { name: "Edit", exact: true }), 1500);
+    await tap(btn("Advanced").first(), 900);
+    await shot(p, "narasi/hp-1");
+    await ctx.close();
+  },
+  async "cek-cerita"() {
+    const { ctx, p, tap, btn, open, row } = await phone("cek", { story: SCENES + CHATS + NARRATION });
+    await open();
+    await tap(row("Martabak"), 1500);
+    await shot(p, "cek-cerita/hp-1");
+    await tap(p.getByRole("radio", { name: "Lihat", exact: true }), 1500);
+    await tap(btn("Blok berikutnya"), 1500);
+    await shot(p, "cek-cerita/hp-2");
+    await tap(p.locator("header h1 button").first(), 1000);
+    await shot(p, "cek-cerita/hp-4");
+    await ctx.close();
+  },
+  async unduh() {
+    const { ctx, p, tap, btn, open, row } = await phone("unduh", { story: SCENES + CHATS + NARRATION });
+    await open();
+    await tap(row("Martabak"), 1500);
+    await tap(p.getByRole("radio", { name: "Lihat", exact: true }), 1500);
+    await tap(btn("Blok berikutnya"), 1500);
+    await shot(p, "unduh/hp-1");
+    await tap(p.getByRole("radio", { name: "4:5" }).first(), 1200);
+    await shot(p, "unduh/hp-2");
+    await ctx.close();
+  },
+};
+
+(async () => {
+  const devices = (process.env.DEVICE ?? "laptop,hp").split(",");
+  const wanted = process.argv.slice(2);
+  const run = Object.keys(lessons).filter((name) => !wanted.length || wanted.includes(name));
+  if (DUMP) fs.mkdirSync(DUMP, { recursive: true });
+  for (const name of run) {
+    console.log(name);
+    if (devices.includes("laptop")) await lessons[name]();
+    if (devices.includes("hp") && phoneLessons[name]) await phoneLessons[name]();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
