@@ -416,8 +416,8 @@
     "h": 852
   },
   "aplikasi/fake-pinterest/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 245
   },
   "aplikasi/fake-pinterest/laptop-2": {
     "w": 1300,
@@ -426,6 +426,30 @@
   "aplikasi/fake-pinterest/laptop-3": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-pinterest/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-pinterest/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-pinterest/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-pinterest/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-pinterest/laptop-8": {
+    "w": 740,
+    "h": 560
+  },
+  "aplikasi/fake-pinterest/laptop-9": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-telepon-dan-video-call/laptop-1": {
     "w": 1300,

@@ -1063,6 +1063,34 @@ const LINKEDIN = [
 `,
 ].join("\n");
 
+/*
+ * Pinterest: Kinan's moodboard for unit 1207, on Kinan's phone. Block order: 0 group board with sections ·
+ * 1 Kinan's Pin saved to it, with saves, hearts, link and comments · 2 Bagas's Pin · 3 a secret board.
+ */
+const PINTEREST = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("kinan-pin", "avatars/avKinanDating.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 4 · Moodboard';
+  Object.assign(ch.scenes[0], { title: 'Papan unit 1207', summary: 'Kinan menyusun moodboard unitnya.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-21T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  ch.scenes[0].blocks.push(
+    { id: 'blk_pin_papan', type: 'pinterest-board', label: '', data: { ownerId: kinan.id, name: 'Unit 1207 ✨', secret: false, description: 'Ide buat unit yang hujannya kelihatan dari jendela.', time: T(19, 0),
+      collaboratorIds: [rere.id], sections: [{ id: 'sec_kamar', name: 'Kamar' }, { id: 'sec_dapur', name: 'Dapur' }],
+      images: [{ id: 'img_p1', assetId: 'ast_hujan', title: 'Jendela hujan', sectionId: 'sec_kamar' }, { id: 'img_p2', assetId: 'ast_pintu', title: 'Pintu kayu', sectionId: 'sec_kamar' }, { id: 'img_p3', assetId: 'ast_martabak', title: 'Meja dapur', sectionId: 'sec_dapur' }] } },
+    { id: 'blk_pin_kinan', type: 'pin', label: '', data: { creatorId: kinan.id, assetId: 'ast_martabak', title: 'Martabak manis keju rumahan', description: 'Resep martabak manis teflon, empuk dan bersarang.', board: 'Unit 1207 ✨', saves: 120, likes: 45, commentCount: 8, link: 'resepkinan.example', savedByIds: [bagas.id], time: T(19, 30),
+      comments: [{ id: 'cm_pin1', authorId: bagas.id, text: 'boleh minta resepnya? 🙏', time: T(19, 40), likes: 3 }] } },
+    { id: 'blk_pin_bagas', type: 'pin', label: '', data: { creatorId: bagas.id, assetId: 'ast_pintu', title: 'Ide pintu unit minimalis', description: 'Pintu kayu dengan nomor unit kuningan.', board: '', saves: 30, likes: 12, savedByIds: [], comments: [], time: T(20, 0) } },
+    { id: 'blk_pin_rahasia', type: 'pinterest-board', label: '', data: { ownerId: kinan.id, name: 'Rahasia 🤫', secret: true, description: '', time: T(20, 30), images: [{ id: 'img_p4', assetId: 'ast_hujan', title: '' }] } },
+  );
+  kinan.accounts.push({ id: 'acc_kinan_pin', platform: 'pinterest', handle: 'kinanprmswr', displayName: 'Kinan', bio: 'moodboard, desain, hujan', verified: false, isPrivate: false, followers: 410, following: 180 });
+  kinan.appAvatars = { pinterest: 'ast_kinan-pin' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1550,6 +1578,69 @@ const appLessons = {
       await button(p, /^LinkedIn/).first().click();
       await sleep(500);
       await S(8, { x: 290, y: 48, width: 740, height: 600 });
+      await tab(/^Profil/);
+      await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-pinterest"() {
+    const { ctx, p } = await studio("pinterest", { story: PINTEREST });
+    const S = (n, clip = EDITOR) => shot(p, `fake-pinterest/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Papan unit 1207/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("pinterest", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, "Kolaborator"], [1, 4], [1, 5, true, "Disimpan oleh"], [2, 6], [3, 7, true],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Kinanti Prameswari");
+      await tab(/^Media sosial/);
+      await button(p, /^Pinterest/).first().click();
+      await sleep(500);
+      await S(8, { x: 290, y: 48, width: 740, height: 560 });
       await tab(/^Profil/);
       await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {

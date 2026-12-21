@@ -1610,54 +1610,158 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Pinterest",
     icons: ["pinterest"],
     group: "Media sosial",
-    heading: "Cara bikin fake Pinterest untuk AU: Pin dan papan moodboard",
-    description: "Cara bikin fake Pinterest untuk AU: Pin gambar, judul, deskripsi, komentar, jumlah simpan, moodboard, papan rahasia, dan kolaborator.",
-    keywords: ["fake pinterest", "fake pinterest board", "fake pinterest pin", "pinterest moodboard au", "fake pinterest untuk au", "fake pinterest app"],
-    summary: "Pin, komentar, papan gambar dan moodboard rahasia.",
-    intro: "Buat simulasi Pinterest untuk menampilkan inspirasi, ide kamar atau moodboard karakter. Kamu dapat membuat Pin satu per satu atau menyusun satu papan berisi banyak gambar.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake pinterest", "fake pinterest post", "fake pinterest board",
+    // "fake pinterest board template", "fake pinterest account").
+    heading: "Cara bikin fake Pinterest: papan moodboard dan Pin",
+    description:
+      "Cara bikin fake Pinterest untuk AU: papan moodboard dengan bagian dan kolaborator, papan rahasia, Pin dengan simpan, hati, komentar, dan tautan situs.",
+    keywords: ["fake pinterest", "fake pinterest post", "fake pinterest board", "fake pinterest board template", "fake pinterest account", "moodboard pinterest au"],
+    summary: "Papan moodboard dengan bagian dan kolaborator, papan rahasia, Pin dengan simpan, hati, komentar, dan tautan situs.",
+    intro:
+      "Fake Pinterest adalah simulasi tampilan Pinterest untuk cerita fiksi seperti AU: papan moodboard milik tokoh, Pin yang disimpan, sampai papan rahasia. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Pinterest satu per satu.",
     blocks: ["pin", "pinterest-board"],
     sections: [
       {
-        id: "pin",
-        title: "Pin Pinterest",
+        id: "pinterest-board",
+        title: "Cara bikin fake papan Pinterest",
         steps: [
           {
-            title: "Bikin Pin dengan gambar dan deskripsi",
-            text: (<>
-              Tambah <b>Pin</b>, pilih pembuat, gambar, judul, deskripsi dan papan tempat gambar disimpan. Di Advanced, isi tautan, jumlah simpan, hati, karakter yang menyimpan, serta komentar.
-            </>),
+            title: "Tambah blok Papan Pinterest",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “pinterest”, lalu pilih <b>Papan Pinterest</b>. Blok{" "}
+                <b>Pin</b> ada di menu yang sama.
+              </>
+            ),
             shot: "aplikasi/fake-pinterest/laptop-1",
-            alt: "Bikin Pin dengan gambar dan deskripsi di editor AU Studio dan simulasi Pinterest di HP preview",
+            alt: "Menu Tambah blok dengan pencarian pinterest: Pin dan Papan Pinterest",
+          },
+          {
+            title: "Pemilik, nama papan, dan gambar",
+            text: (
+              <>
+                Pilih <b>Pemilik</b>, isi <b>Nama papan</b> dan <b>Waktu</b>, lalu tambahkan gambar lewat <b>Tambah satu gambar</b> atau{" "}
+                <b>Pilih dari aset</b>. Tiap gambar bisa diberi judul dan dimasukkan ke bagian papan. Sampul papan memakai Pin terbaru, lalu gambar
+                teratas.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-2",
+            alt: "Fake papan Pinterest Unit 1207 dengan bagian Kamar dan Dapur, tampil di iPhone",
+          },
+          {
+            title: "Bagian papan, kolaborator, dan papan privat",
+            text: (
+              <>
+                Di <b>Advanced</b>, klik <b>Tambah bagian</b> untuk kelompok di dalam papan, misalnya “Kamar” dan “Dapur”. Pilih tokoh di{" "}
+                <b>Kolaborator</b> untuk papan kelompok: mereka dapat undangan di Kotak Masuk. Nyalakan <b>Papan privat</b> supaya hanya pemilik dan
+                kolaborator yang bisa melihat. Isi juga <b>Deskripsi</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-3",
+            alt: "Pengaturan Advanced papan Pinterest: kolaborator Rere, deskripsi, dan bagian Kamar serta Dapur",
+          },
+          {
+            title: "Papan rahasia",
+            text: (
+              <>
+                Dengan <b>Papan privat</b> menyala, papan tampil dengan keterangan “Papan privat” di bawah namanya, cocok untuk adegan tokoh yang
+                diam-diam menyimpan sesuatu.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-7",
+            alt: "Fake papan Pinterest rahasia milik Kinan dengan keterangan Papan privat",
           },
         ],
       },
       {
-        id: "pinterest-board",
-        title: "Papan Pinterest dan moodboard",
+        id: "pin",
+        title: "Cara bikin fake Pin Pinterest",
         steps: [
           {
-            title: "Susun papan dengan banyak gambar",
-            text: (<>
-              Tambah <b>Papan Pinterest</b>, pilih pemilik, beri nama dan deskripsi papan. Tambah gambar satu per satu, beri judul, dan atur bagian papan.
-            </>),
-            shot: "aplikasi/fake-pinterest/laptop-2",
-            alt: "Susun papan dengan banyak gambar di editor AU Studio dan simulasi Pinterest di HP preview",
+            title: "Gambar, pembuat, judul, dan papan",
+            text: (
+              <>
+                Tambah blok <b>Pin</b>. Pilih <b>Gambar</b>, <b>Pembuat</b>, dan <b>Waktu</b>, lalu isi <b>Judul</b> dan <b>Deskripsi</b>. Isi{" "}
+                <b>Disimpan ke papan</b> dengan nama yang sama dengan blok papan, dan Pin-nya ikut muncul di papan itu.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-4",
+            alt: "Fake Pin Pinterest Martabak manis keju rumahan milik Kinan, tersimpan di papan Unit 1207",
           },
           {
-            title: "Papan rahasia dan kolaborator",
-            text: (<>
-              Aktifkan opsi papan rahasia jika papan hanya untuk karakter tertentu. Tambahkan kolaborator atau bagian papan, lalu susun gambar sesuai tema ceritamu.
-            </>),
-            shot: "aplikasi/fake-pinterest/laptop-3",
-            alt: "Papan rahasia dan kolaborator di editor AU Studio dan simulasi Pinterest di HP preview",
+            title: "Hati, simpan, tautan, dan komentar",
+            text: (
+              <>
+                Di <b>Advanced</b>, isi <b>Hati</b>, <b>Jumlah komentar</b>, dan <b>Jumlah simpan</b> (hanya terlihat oleh pembuatnya, sebagai
+                Performa Pin). <b>Tautan situs</b> memunculkan tombol Kunjungi situs. Pilih tokoh di <b>Disimpan oleh</b>: jadi pembaruan di Kotak
+                Masuk pembuat. Tulis komentar di bagian <b>Komentar</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-5",
+            alt: "Pengaturan Pin: 45 hati, 8 komentar, 120 simpan, tautan situs, dan disimpan oleh Bagas",
+          },
+          {
+            title: "Pin milik tokoh lain",
+            text: (
+              <>
+                Kalau pembuat Pin bukan pemilik HP, Pin tampil dengan tombol <b>Simpan</b> merah dan kolom “Apa pendapat Anda?”, seperti saat melihat
+                Pin orang lain.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-6",
+            alt: "Pin Bagas Ide pintu unit minimalis dilihat dari HP Kinan, dengan tombol Simpan merah",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Akun Pinterest dan foto profil",
+        steps: [
+          {
+            title: "Akun Pinterest",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Pinterest. Isi handle, nama tampilan, bio,
+                jumlah pengikut, dan yang diikuti.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-8",
+            alt: "Akun Pinterest Kinan: handle kinanprmswr, 410 pengikut, dan bio",
+          },
+          {
+            title: "Foto profil khusus Pinterest",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Pinterest. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-pinterest/laptop-9",
+            alt: "Foto profil per aplikasi: foto khusus Pinterest untuk Kinan",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah membuat papan Pinterest rahasia?", a: "Bisa. Aktifkan papan rahasia pada blok Papan Pinterest dan pilih gambar yang disimpan oleh karakter." },
-      { q: "Bisa membuat Pinterest untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Pinterest yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Pinterest?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake Pinterest ini terhubung ke Pinterest asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan Pinterest untuk karya fiksi seperti AU. Tidak ada Pin atau papan yang diunggah ke Pinterest.",
+      },
+      {
+        q: "Bisa bikin fake papan Pinterest untuk moodboard tokoh?",
+        a: "Bisa. Tambah blok Papan Pinterest, isi gambar-gambarnya, lalu kelompokkan ke bagian papan seperti Kamar atau Dapur.",
+      },
+      {
+        q: "Bisa bikin papan Pinterest rahasia?",
+        a: "Bisa. Nyalakan Papan privat di Advanced. Papan hanya terlihat oleh pemilik dan kolaboratornya.",
+      },
+      {
+        q: "Bagaimana Pin bisa muncul di papan?",
+        a: "Isi Disimpan ke papan di blok Pin dengan nama yang sama persis dengan nama papannya. Pin itu ikut tampil di papan tersebut.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Pinterest jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 3:4 untuk grid Instagram atau 9:16 untuk TikTok. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
