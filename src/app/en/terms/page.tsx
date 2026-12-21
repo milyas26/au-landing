@@ -17,7 +17,7 @@ export default function TermsPage() {
       page="terms"
       lang="en"
       title="Terms & Conditions"
-      updated="19 December 2026"
+      updated="21 December 2026"
       intro={
         <p>These terms govern your use of AU Studio at hubbit.city and app.hubbit.city. Hubbit operates AU Studio. By signing in or using AU Studio, you agree to these terms.</p>
       }
@@ -68,7 +68,7 @@ export default function TermsPage() {
       </ul>
 
       <h2>6. Service availability</h2>
-      <p>We work to keep AU Studio running but cannot guarantee uninterrupted service. We may change, add or discontinue features. Back up your work regularly using the JSON export feature.</p>
+      <p>We work to keep AU Studio running but cannot guarantee uninterrupted service. We may change, add or discontinue features. Back up your work regularly using the Export Workspace feature.</p>
 
       <h2>7. Limits on liability</h2>
       <p>We provide AU Studio as is. To the extent permitted by law, we are not liable for indirect losses arising from use of the service, including loss of data stored only in your browser. We are also not responsible for how you or others use images made with AU Studio.</p>

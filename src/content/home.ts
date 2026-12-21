@@ -174,7 +174,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
         ["📸", "Unduh PNG", "Setiap layar, siap diunggah ke X atau Instagram."],
         ["▶️", "Mode Preview", "Cerita diputar blok demi blok, seperti yang dilihat pembaca."],
         ["🔄", "Selalu tersinkron", "Tulis di HP, lanjutkan di laptop. Ceritamu tersinkron otomatis lewat akun Google."],
-        ["💾", "Ekspor JSON", "Simpan salinan workspace, impor lagi kapan saja."],
+        ["💾", "Ekspor workspace", "Simpan salinannya, impor lagi kapan saja."],
       ],
     },
     pricing: {
@@ -196,7 +196,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Ceritaku disimpan di mana?",
-        a: "Sebelum masuk, ceritamu hanya tersimpan di browser yang kamu pakai: bisa hilang kalau data browser dibersihkan dan tidak muncul di perangkat lain. Setelah masuk dengan Google, kamu bisa memindahkannya ke akun, lalu ceritamu otomatis tersinkron ke server AU Studio dan bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file JSON.",
+        a: "Sebelum masuk, ceritamu hanya tersimpan di browser yang kamu pakai: bisa hilang kalau data browser dibersihkan dan tidak muncul di perangkat lain. Setelah masuk dengan Google, kamu bisa memindahkannya ke akun, lalu ceritamu otomatis tersinkron ke server AU Studio dan bisa dibuka dari perangkat lain. Workspace juga bisa diekspor dan diimpor sebagai file .hubbit.",
       },
       {
         q: "Gratis nggak?",
@@ -354,7 +354,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
         ["📸", "Download PNG", "Every screen, ready to post on X or Instagram."],
         ["▶️", "Preview mode", "Plays the story block by block, the way readers see it."],
         ["🔄", "Always in sync", "Write on your phone, continue on your laptop. Your story syncs through your Google account."],
-        ["💾", "JSON export", "Keep a copy of a workspace and import it again any time."],
+        ["💾", "Workspace export", "Keep a copy and import it again any time."],
       ],
     },
     pricing: {
@@ -376,7 +376,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Where is my story stored?",
-        a: "Before you sign in, your story lives only in the browser you are using: it can be lost if the browser’s data is cleared, and it won’t show up on other devices. Once you sign in with Google you can move it to your account, and from then on it syncs to AU Studio’s server and opens on your other devices. Workspaces can also be exported and imported as JSON files.",
+        a: "Before you sign in, your story lives only in the browser you are using: it can be lost if the browser’s data is cleared, and it won’t show up on other devices. Once you sign in with Google you can move it to your account, and from then on it syncs to AU Studio’s server and opens on your other devices. Workspaces can also be exported and imported as .hubbit files.",
       },
       {
         q: "Is it free?",

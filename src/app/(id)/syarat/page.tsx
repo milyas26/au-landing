@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage
       page="terms"
       title="Syarat & Ketentuan"
-      updated="19 Desember 2026"
+      updated="21 Desember 2026"
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
@@ -107,7 +107,7 @@ export default function TermsPage() {
       <h2>6. Ketersediaan layanan</h2>
       <p>
         Kami berusaha menjaga AU Studio tetap berjalan, tapi tidak menjamin layanan selalu tersedia tanpa gangguan. Fitur dapat berubah,
-        ditambah, atau dihentikan. Simpan salinan karyamu secara berkala lewat fitur Ekspor JSON.
+        ditambah, atau dihentikan. Simpan salinan karyamu secara berkala lewat fitur Export Workspace.
       </p>
 
       <h2>7. Batas tanggung jawab</h2>

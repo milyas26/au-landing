@@ -15,7 +15,7 @@ export default function PrivacyPage() {
     <LegalPage
       page="privacy"
       title="Kebijakan Privasi"
-      updated="20 Desember 2026"
+      updated="21 Desember 2026"
       intro={
         <p>
           Halaman ini menjelaskan data yang dikumpulkan AU Studio, untuk apa data itu dipakai, dan pilihan yang kamu punya. Pengendali data
@@ -97,7 +97,7 @@ export default function PrivacyPage() {
       <h2>6. Hakmu</h2>
       <p>Kamu berhak:</p>
       <ul>
-        <li>mengakses dan mendapat salinan datamu (workspace bisa diekspor sendiri sebagai file JSON);</li>
+        <li>mengakses dan mendapat salinan datamu (workspace bisa diekspor sendiri sebagai file .hubbit untuk diimpor lagi di AU Studio; salinan dalam format yang bisa dibaca di luar AU Studio, seperti JSON, bisa diminta lewat email di bawah);</li>
         <li>memperbaiki data yang tidak akurat;</li>
         <li>meminta penghapusan data;</li>
         <li>menarik persetujuan dengan berhenti memakai dan menghapus akun.</li>

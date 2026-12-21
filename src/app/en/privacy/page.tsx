@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       page="privacy"
       lang="en"
       title="Privacy Policy"
-      updated="20 December 2026"
+      updated="21 December 2026"
       intro={
         <p>This policy explains what data AU Studio collects, how we use it and the choices you have. Hubbit is the data controller. We prepared this policy in accordance with Indonesian Law No. 27 of 2022 on Personal Data Protection.</p>
       }
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
       <h2>6. Your rights</h2>
       <p>You have the right to do the following.</p>
       <ul>
-        <li>Access your data and obtain a copy. You can export your workspaces as JSON files yourself.</li>
+        <li>Access your data and obtain a copy. You can export your workspaces yourself as .hubbit files, which you can import back into AU Studio. For a copy you can read outside AU Studio, such as JSON, email us at the address below.</li>
         <li>Correct inaccurate data.</li>
         <li>Request deletion of your data.</li>
         <li>Withdraw consent by stopping use of the service and deleting your account.</li>
