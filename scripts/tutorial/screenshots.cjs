@@ -1244,6 +1244,29 @@ const NOTES = [
 `,
 ].join("\n");
 
+/*
+ * Calendar, Reminders and alarms, on Kinan's phone. Block order: 0 own event (location, notes, colour, repeat, alert,
+ * invitees) · 1 invitation from Bagas, not answered · 2 reminder list · 3 alarm set for weekdays · 4 alarm ringing.
+ */
+const CALENDAR = `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 7 · Jadwal';
+  Object.assign(ch.scenes[0], { title: 'Jadwal Kinan', summary: 'Minggu pertama Kinan di Tower B.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  ch.scenes[0].blocks.push(
+    { id: 'blk_cal_acara', type: 'calendar-event', label: '', data: { title: 'Rapat warga Tower B', time: T(20, 19, 30), durationMin: 90, allDay: false, location: 'Lobi Tower B', notes: 'Bahas jadwal genset dan parkir motor.', color: 'green', calendarName: 'Tower B', repeat: 'monthly', alertMin: 30, inviteeIds: [rere.id] } },
+    { id: 'blk_cal_undangan', type: 'calendar-event', label: '', data: { title: 'Makan martabak bareng', time: T(21, 20, 0), durationMin: 60, allDay: false, location: 'Unit 1208', notes: 'Kali ini aku yang pesan, nomornya nggak salah.', color: 'orange', invitedById: bagas.id } },
+    { id: 'blk_pengingat', type: 'reminder', label: '', data: { listName: 'Pindahan', color: 'orange', time: T(19, 8, 0), items: [
+      { id: 'rm_1', text: 'Bayar IPL bulan ini', done: true, due: 'Kemarin' },
+      { id: 'rm_2', text: 'Kembalikan wadah martabak ke 1208', done: false, due: 'Hari ini 19.00', flagged: true, priority: 3, notes: 'Cuci dulu wadahnya' },
+      { id: 'rm_3', text: 'Cabut charger sebelum listrik padam', done: false, due: 'Sabtu 08.30', priority: 2 },
+      { id: 'rm_4', text: 'Beli rak sepatu', done: false, due: '' },
+    ] } },
+    { id: 'blk_alarm', type: 'alarm', label: '', data: { alarmTime: '06:30', label: 'Kerja', time: T(18, 23, 40), enabled: true, ringing: false, repeat: [1, 2, 3, 4, 5] } },
+    { id: 'blk_alarm_bunyi', type: 'alarm', label: '', data: { alarmTime: '08:30', label: 'Cabut charger!', time: T(19, 8, 30), enabled: true, ringing: true } },
+  );
+`;
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1973,6 +1996,41 @@ const appLessons = {
       const addBox = await add.boundingBox();
       await add.click();
       await p.keyboard.type("catat", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1000);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "kalender-pengingat-dan-alarm"() {
+    const { ctx, p } = await studio("calendar", { story: CALENDAR });
+    const S = (n, clip = EDITOR) => shot(p, `kalender-pengingat-dan-alarm/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Jadwal Kinan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("kalender", { delay: 50 });
       await sleep(500);
       await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
       await p.keyboard.press("Escape");

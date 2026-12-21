@@ -2493,60 +2493,125 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Kalender, pengingat & alarm",
     icons: ["calendar", "reminders", "clock"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake kalender, reminder dan alarm iPhone untuk AU",
-    description: "Cara bikin fake kalender iPhone, reminder dan alarm untuk AU: jadwal acara, lokasi, undangan, tenggat, daftar pengingat, jam dan label alarm.",
-    keywords: ["fake calendar iphone", "fake kalender iphone", "fake reminder iphone", "fake alarm iphone", "jadwal au", "fake iphone alarm screen"],
-    summary: "Jadwal kalender, pengingat, dan alarm berbunyi.",
-    intro: "Atur jadwal karakter dalam AU dengan simulasi Kalender, Pengingat dan Alarm iPhone. Tambahkan acara rapat, tenggat, catatan tugas, atau jam alarm sesuai runtutan cerita.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake alarm iphone", "fake iphone alarm screen", "fake iphone alarm clock",
+    // "fake calendar events iphone", "iphone fake calendar app", "fake iphone reminder").
+    heading: "Cara bikin fake alarm iPhone, acara kalender, dan pengingat untuk AU",
+    description:
+      "Cara bikin fake alarm iPhone yang berbunyi, fake calendar events iPhone dengan undangan Terima/Tolak, dan daftar pengingat dengan prioritas untuk AU.",
+    keywords: ["fake alarm iphone", "fake iphone alarm screen", "fake iphone alarm clock", "fake calendar events iphone", "iphone fake calendar app", "fake iphone reminder"],
+    summary: "Acara kalender dan undangan, daftar pengingat dengan tenggat dan prioritas, alarm yang aktif atau sedang berbunyi.",
+    intro:
+      "Fake alarm iPhone, acara kalender, dan pengingat adalah simulasi app bawaan iPhone untuk cerita fiksi seperti AU: jadwal kencan di Kalender, daftar tugas tokohmu, atau alarm yang berbunyi di pagi yang salah. Panduan ini membahas semua fitur blok Acara kalender, Pengingat, dan Alarm satu per satu, dari laptop atau HP.",
     blocks: ["calendar-event", "reminder", "alarm"],
     sections: [
       {
         id: "calendar-event",
-        title: "Fake acara kalender",
+        title: "Fake calendar events iPhone",
         steps: [
           {
-            title: "Tambah jadwal dan undangan",
-            text: (<>
-              Pilih <b>Acara kalender</b>, isi judul acara, waktu mulai, durasi, lokasi dan catatan. Atur kalender, warna, undangan, pengulangan dan peringatan bila diperlukan.
-            </>),
+            title: "Tambah blok Acara kalender",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “kalender”, lalu pilih <b>Acara kalender</b>. Blok{" "}
+                <b>Pengingat</b> dan <b>Alarm</b> ada di bagian Telepon & sistem yang sama.
+              </>
+            ),
             shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-1",
-            alt: "Tambah jadwal dan undangan di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+            alt: "Menu Tambah blok dengan pencarian kalender: blok Acara kalender",
+          },
+          {
+            title: "Acara sendiri",
+            text: (
+              <>
+                Isi <b>Judul acara</b>, <b>Mulai</b>, <b>Durasi (menit)</b>, dan <b>Lokasi</b>. Di <b>Advanced</b>, pilih <b>Warna kalender</b>,{" "}
+                <b>Nama kalender</b>, <b>Ulangi</b> (setiap hari, minggu, bulan, atau tahun), dan <b>Peringatan</b>. Tambahkan{" "}
+                <b>Orang yang diundang</b> dari daftar karakter, lalu tulis <b>Catatan</b>. Nyalakan <b>Seharian</b> untuk acara sepanjang hari.
+              </>
+            ),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-2",
+            alt: "Fake calendar event iPhone Rapat warga Tower B dengan lokasi, kalender hijau, ulangi, peringatan, dan undangan",
+          },
+          {
+            title: "Undangan dari karakter lain",
+            text: (
+              <>
+                Di <b>Undangan dari</b>, pilih karakter yang mengundang. Pemilik ponsel melihat tombol <b>Terima</b>, <b>Mungkin</b>, dan <b>Tolak</b>.
+                Atur <b>Jawaban pemilik ponsel</b> untuk menampilkan jawabannya.
+              </>
+            ),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-3",
+            alt: "Undangan kalender Makan martabak bareng dari Bagas Mahendra dengan tombol Terima, Mungkin, Tolak",
           },
         ],
       },
       {
         id: "reminder",
-        title: "Daftar pengingat iPhone",
+        title: "Fake iPhone reminder",
         steps: [
           {
-            title: "Tambah tugas dan tenggat",
-            text: (<>
-              Tambah <b>Pengingat</b>, beri nama daftar, isi setiap item dan tenggat, catatan, prioritas serta warna. Centang tugas yang selesai.
-            </>),
-            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-2",
-            alt: "Tambah tugas dan tenggat di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+            title: "Daftar pengingat",
+            text: (
+              <>
+                Tambah blok <b>Pengingat</b>, isi <b>Nama daftar</b>, dan pilih <b>Warna daftar</b>. Klik <b>Tambah item</b> untuk tiap tugas: centang
+                kalau sudah selesai, isi <b>Tenggat</b>, catatan, <b>Prioritas</b> (! sampai !!!), dan <b>Dibenderai</b>.
+              </>
+            ),
+            tip: "Blok dengan nama daftar yang sama memperbarui daftar yang sama, jadi tugas bisa dicentang di scene berikutnya.",
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-4",
+            alt: "Daftar pengingat Pindahan dengan item selesai, tenggat, prioritas tinggi, dan bendera",
           },
         ],
       },
       {
         id: "alarm",
-        title: "Fake alarm iPhone",
+        title: "Cara bikin fake alarm iPhone",
         steps: [
           {
-            title: "Atur alarm dan waktu berbunyi",
-            text: (<>
-              Pilih <b>Alarm</b>, isi jam, label, waktu di cerita, pengulangan bila perlu, lalu atur apakah alarm aktif atau sedang berbunyi.
-            </>),
-            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-3",
-            alt: "Atur alarm dan waktu berbunyi di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+            title: "Alarm dan hari berulang",
+            text: (
+              <>
+                Tambah blok <b>Alarm</b>. Isi <b>Jam alarm</b>, <b>Label</b>, dan <b>Waktu di cerita</b>. Pilih hari di <b>Ulangi setiap</b>, lalu atur{" "}
+                <b>Aktif</b> dan <b>Bisa ditunda</b>. HP preview menampilkan daftar alarm di app Jam.
+              </>
+            ),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-5",
+            alt: "Alarm iPhone 06.30 berlabel Kerja yang aktif di hari kerja",
+          },
+          {
+            title: "Alarm yang sedang berbunyi",
+            text: (
+              <>
+                Nyalakan <b>Sedang berbunyi</b> untuk layar alarm iPhone yang berbunyi, dengan tombol <b>Tunda</b> dan geser untuk berhenti. Matikan{" "}
+                <b>Bisa ditunda</b> supaya hanya tombol berhenti yang muncul.
+              </>
+            ),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-6",
+            alt: "Fake iPhone alarm screen 08.30 Cabut charger yang sedang berbunyi dengan tombol Tunda",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah pengingat ditampilkan sudah selesai?", a: "Bisa. Centang item yang sudah selesai pada blok Pengingat agar statusnya ikut terlihat." },
-      { q: "Bisa membuat Kalender, pengingat & alarm untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Kalender, pengingat & alarm yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Kalender, pengingat & alarm?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake alarm iPhone yang berbunyi?",
+        a: "Tambah blok Alarm, isi jam dan labelnya, lalu nyalakan Sedang berbunyi di Advanced. HP preview menampilkan layar alarm dengan tombol Tunda.",
+      },
+      {
+        q: "Bisa bikin undangan kalender dari karakter lain?",
+        a: "Bisa. Di blok Acara kalender, pilih karakter di Undangan dari. Pemilik ponsel melihat tombol Terima, Mungkin, dan Tolak.",
+      },
+      {
+        q: "Bisa mencentang pengingat di scene berikutnya?",
+        a: "Bisa. Tambah blok Pengingat dengan nama daftar yang sama di scene berikutnya, lalu centang item yang sudah selesai.",
+      },
+      {
+        q: "Bisa bikin alarm yang berulang setiap hari kerja?",
+        a: "Bisa. Pilih harinya di Ulangi setiap, misalnya Senin sampai Jumat.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake alarm jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
