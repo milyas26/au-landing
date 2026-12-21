@@ -4,8 +4,6 @@ import { existsSync, readFileSync } from "node:fs";
 
 const read = (file) => readFileSync(new URL("../out/" + file, import.meta.url), "utf8");
 const base = "https://hubbit.city";
-// The old step guide (/panduan, /en/guide) is hidden: still exported, noindex, out of the sitemap and menus.
-const hidden = [["/panduan", "/en/guide"]];
 // Indonesian-only tutorial pages: every page in the sitemap, linked from the Indonesian pages' menus.
 const tutorial = read("sitemap.xml").match(/<loc>https:\/\/hubbit\.city\/tutorial[^<]*<\/loc>/g).map((loc) => loc.slice("<loc>https://hubbit.city".length, -"</loc>".length));
 const pairs = [
@@ -19,35 +17,19 @@ const pairs = [
 const sitemap = read("sitemap.xml").split("<url>").slice(1);
 assert.equal(sitemap.length, pairs.length * 2 + tutorial.length);
 assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar") && tutorial.includes("/tutorial/aplikasi"), "tutorial pages in sitemap");
-const clips = [];
-// The hidden guide answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
+// The old step guide (removed) answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
 const redirects = read("_redirects");
 for (const from of ["/panduan", "/en/guide"]) assert.match(redirects, new RegExp(`^${from} /tutorial 301$`, "m"), from + " redirect");
 assert.match(read("llms.txt"), /bahasa Indonesia dan Inggris/i);
 
-for (const [id, en] of [...pairs, ...hidden]) {
-  const isHidden = hidden.some((pair) => pair[0] === id);
+for (const [id, en] of pairs) {
   for (const [path, lang, other] of [[id, "id", en], [en, "en", id]]) {
     const exported = read((path === "/" ? "index" : path.slice(1)) + ".html");
     // Check structured FAQ data as well as the visible copy.
     assert.doesNotMatch(exported, /menus (?:and buttons )?are in Indonesian|View plan details \(Indonesian\)|Indonesian interface\. All apps/i, path);
     const html = exported.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
-    if (path === "/en/guide") {
-      for (const label of ["New workspace", "Create workspace", "Phone owner", "Add block", "Add message", "Whole chapter"]) {
-        assert.ok(html.includes(`<b>${label}</b>`), path + " missing " + label);
-      }
-    }
     const normalized = html.replaceAll(`href="${base}"`, `href="${base}/"`);
     const entry = sitemap.find((item) => item.includes(`<loc>${base}${path}</loc>`));
-    if (isHidden) {
-      assert.ok(!entry, path + " should be out of the sitemap");
-      assert.match(html, /<meta name="robots" content="noindex, follow"/, path + " noindex");
-      const videos = [...html.matchAll(/src="(\/panduan\/[^"]+\.mp4)"/g)].map((match) => match[1]);
-      assert.equal(new Set(videos).size, 12, path);
-      for (const file of videos) assert.ok(existsSync(new URL("../out" + file, import.meta.url)), file);
-      clips.push(videos);
-      continue;
-    }
     assert.ok(entry, path);
     assert.ok(html.includes(`<html lang="${lang}"`), path);
     assert.ok(normalized.includes(`rel="canonical" href="${base}${path}"`), path);
@@ -74,8 +56,6 @@ for (const [id, en] of [...pairs, ...hidden]) {
     }
   }
 }
-assert.equal(clips.length, 2);
-assert.deepEqual(clips[0], clips[1]);
 // Tutorial pages: Indonesian, canonical, studio links in Indonesian, every internal link exported.
 for (const path of tutorial) {
   const exported = read(path.slice(1) + ".html");
@@ -105,4 +85,5 @@ for (const path of tutorial) {
   }
   for (const img of html.matchAll(/<img\b[^>]* src="(\/tutorial\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + img[1], import.meta.url)), path + " " + img[1]);
 }
-console.log(`Verified both languages for ${pairs.length} pages, the hidden guide with its 12 clips, and ${tutorial.length} tutorial pages.`);
+for (const old of ["panduan.html", "en/guide.html"]) assert.ok(!existsSync(new URL("../out/" + old, import.meta.url)), old + " should be gone");
+console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages, and the /panduan redirect.`);

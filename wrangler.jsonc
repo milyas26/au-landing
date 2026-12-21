@@ -13,7 +13,7 @@
     "directory": "./out",
     "binding": "ASSETS",
     // Everything else stays plain static files.
-    "run_worker_first": ["/panduan/*.mp4"],
+    "run_worker_first": ["/sorotan/*.mp4"],
     "not_found_handling": "404-page"
   }
 }

@@ -10,7 +10,6 @@ export function studioUrl(lang: Lang, target: "home" | "start" | "pricing" = "ho
 
 export const routes = {
   home: { id: "/", en: "/en" },
-  guide: { id: "/panduan", en: "/en/guide" },
   glossary: { id: "/au-adalah", en: "/en/what-is-an-au" },
   apps: { id: "/rekomendasi-aplikasi-bikin-au", en: "/en/au-writing-apps" },
   terms: { id: "/syarat", en: "/en/terms" },
@@ -19,12 +18,6 @@ export const routes = {
 } as const;
 
 export type Page = keyof typeof routes;
-
-/**
- * Pages that still open by URL but are left out of the sitemap, the menus and search (noindex).
- * The old step guide waits here until /tutorial replaces it with a redirect.
- */
-export const HIDDEN_PAGES: Page[] = ["guide"];
 
 /** The tutorial hub, Indonesian only for now (no English counterpart yet). */
 export const TUTORIAL = "/tutorial";

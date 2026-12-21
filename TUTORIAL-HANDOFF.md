@@ -36,7 +36,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Struktur | Hub → seri dasar (per materi) + seri aplikasi (per aplikasi) |
 | Aplikasi tanpa materi | Tetap tampil di grid dan di sidebar sebagai "Segera hadir", tanpa link |
 | Video | Halaman live dulu dengan teks + screenshot. Embed YouTube ditambah setelah videonya diupload |
-| Bahasa | Indonesia saja. `/en/guide` ikut disembunyikan. `/en/tutorial` nanti |
+| Bahasa | Indonesia saja. `/en/guide` ikut dihapus (redirect ke `/tutorial`). `/en/tutorial` nanti |
 | Laptop/HP | Seri dasar pakai tab Laptop/HP. Seri aplikasi cukup versi laptop + kalimat "di HP bloknya sama" |
 | Tampilan | **Bukan** gaya landing (kartu besar). Gaya dokumentasi: sidebar daftar isi kiri, tree yang menjorok dan bisa dibuka-tutup |
 | URL | Slug berkata kunci, anchor dari teks judul (lihat bagian URL) |
@@ -81,10 +81,8 @@ Semua path relatif ke `landing/`.
 
 ### Perubahan di luar folder tutorial
 
-- `src/lib/i18n.ts`: `HIDDEN_PAGES = ["guide"]`, konstanta `TUTORIAL`.
-- `src/app/sitemap.ts`:
-  - Halaman tersembunyi dibuang dari sitemap.
-  - Halaman tutorial ditambahkan, hanya versi Indonesia, dengan `lastModified`.
+- `src/lib/i18n.ts`: konstanta `TUTORIAL`. Rute `guide` sudah dihapus.
+- `src/app/sitemap.ts`: halaman tutorial ditambahkan, hanya versi Indonesia, dengan `lastModified`.
 - `src/components/site-header.tsx`: prop `languageHref`. Halaman tanpa versi Inggris mengarahkan tombol bahasa ke `/en`.
 - **Link ke panduan:**
   - Footer, menu beranda, dan header artikel versi Indonesia sekarang ke `/tutorial`.
@@ -92,19 +90,17 @@ Semua path relatif ke `landing/`.
   - Artikel `au-adalah` dan `rekomendasi-aplikasi-bikin-au` sekarang link ke `/tutorial`.
   - Artikel Inggris `what-is-an-au` dan `au-writing-apps`: kalimat yang menyebut guide ditulis ulang.
 - `public/llms.txt`: baris Panduan diganti Tutorial.
-- `scripts/check-languages.mjs`: pengecekan halaman tersembunyi, halaman tutorial, dan SEO (lihat Tes).
+- `scripts/check-languages.mjs`: pengecekan halaman tutorial, SEO, dan redirect panduan (lihat Cara mengecek).
 
-## Halaman lama yang disembunyikan
+## Halaman lama (`/panduan`, `/en/guide`)
 
-`/panduan` dan `/en/guide`:
-- Masih bisa dibuka lewat URL.
-- Diberi `noindex, follow`.
-- Dikeluarkan dari sitemap.
-- Tidak ada link ke sana dari halaman mana pun.
+Sudah dihapus pada 21 Desember 2026, termasuk halamannya, 24 klipnya, komponen `GuidePage`, dan skrip perekamnya (`scripts/tutorial/record.mjs`).
 
-Klip videonya (`public/panduan/*.mp4`) dan worker range request tetap ada.
-
-**Sejak 21 Desember 2026** keduanya diarahkan permanen (301) ke `/tutorial` lewat `public/_redirects`. Halaman dan klipnya masih ikut di-build. Klip tetap bisa diakses karena worker yang melayaninya.
+- **Redirect tetap ada.** `public/_redirects` mengarahkan keduanya permanen (301) ke `/tutorial`. **Jangan dihapus**, karena link lama di luar sana masih mengarah ke situ.
+- **Worker sekarang untuk klip beranda.** Worker yang dulu melayani potongan video (range request) untuk klip panduan sekarang dipakai untuk klip beranda `public/sorotan/*.mp4`. Safari butuh ini untuk memutar video.
+- **Yang tidak ikut dihapus:**
+  - `TutorialClip` dan `scripts/tutorial/recorder.mjs`, karena masih dipakai klip beranda (`npm run highlights`).
+  - `Kbd`, yang dipindah ke `src/components/kbd.tsx`.
 
 ## URL dan anchor
 
@@ -220,7 +216,6 @@ DUMP=/tmp/dump node scripts/tutorial/screenshots.cjs narasi  # simpan juga layar
 
 ### 1. Setelah live
 
-- Hapus halaman `/panduan` dan `/en/guide` serta klip lamanya. Redirect-nya sudah jalan, jadi halaman itu tidak pernah tampil lagi.
 - Kirim sitemap ke Google Search Console.
 - Deploy berikutnya: `npm run deploy` di `landing/` (build + `wrangler deploy` ke hubbit.city), hanya kalau pemilik produk minta.
 
@@ -263,7 +258,7 @@ npm test
 
 `test:languages` memeriksa:
 - **Halaman dua bahasa:** link, hreflang, dan canonical.
-- **`/panduan` dan `/en/guide`:** noindex, tidak ada di sitemap, 12 klipnya ada.
+- **`/panduan` dan `/en/guide`:** redirect 301 ke `/tutorial` ada di `_redirects`, dan halamannya tidak ikut di-build lagi.
 - **Semua halaman tutorial:** bahasa Indonesia, canonical, link internal mengarah ke halaman yang ada, anchor ada, gambar ada, `og:title` ada, tidak noindex, h1 tepat satu.
 - **Hub dan seri dasar saja:** panjang description 100–160 dan JSON-LD valid. Materi wajib punya `TechArticle` dan `HowTo`.
 

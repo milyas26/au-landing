@@ -9,7 +9,6 @@
     "test": "node --test scripts/*.test.mjs",
     "start": "next start",
     "lint": "eslint",
-    "tutorial": "node scripts/tutorial/record.mjs",
     "deploy": "npm run build && wrangler deploy",
     "highlights": "node scripts/tutorial/highlights.mjs"
   },

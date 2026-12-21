@@ -1,4 +1,4 @@
-import { Kbd } from "@/components/guide-page";
+import { Kbd } from "@/components/kbd";
 import type { Lesson } from "./types";
 
 /*

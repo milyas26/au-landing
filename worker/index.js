@@ -1,5 +1,5 @@
 /*
- * Serves byte ranges for the guide's videos. Cloudflare's static assets always
+ * Serves byte ranges for the home page's clip (public/sorotan). Cloudflare's static assets always
  * answer with the whole file, and Safari won't play a video without ranges.
  * Only the paths in `run_worker_first` (wrangler.jsonc) come through here.
  */

@@ -16,13 +16,14 @@ export function TutorialClip({
   name,
   label,
   seconds,
-  dir = "panduan",
+  dir,
   lang = "id",
 }: {
   name: string;
   label: string;
   seconds?: number;
-  dir?: string;
+  /** Folder in public/ holding <name>.mp4 and its <name>.webp poster. */
+  dir: string;
   lang?: "id" | "en";
 }) {
   const w = words[lang];

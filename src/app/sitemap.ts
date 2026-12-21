@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { HIDDEN_PAGES, routes, type Page } from "@/lib/i18n";
+import { routes, type Page } from "@/lib/i18n";
 import { tutorialPaths } from "@/content/tutorial";
 import { TUTORIAL_UPDATED } from "@/lib/tutorial-seo";
 
@@ -7,8 +7,7 @@ export const dynamic = "force-static";
 const BASE = "https://hubbit.city";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = (Object.keys(routes) as Page[]).filter((page) => !HIDDEN_PAGES.includes(page));
-  const bilingual: MetadataRoute.Sitemap = pages.flatMap((page) => {
+  const bilingual: MetadataRoute.Sitemap = (Object.keys(routes) as Page[]).flatMap((page) => {
     const paths = routes[page];
     const id = BASE + paths.id;
     const en = BASE + paths.en;
