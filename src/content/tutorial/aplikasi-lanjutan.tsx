@@ -2993,48 +2993,101 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Bukti pembayaran",
     icons: ["bca", "gopay"],
     group: "Sehari-hari",
+    // Deliberately no "fake bukti transfer" keywords: the block is for fiction, and every screen carries the SIMULASI watermark.
     heading: "Cara membuat simulasi bukti pembayaran untuk cerita AU",
-    description: "Cara membuat simulasi bukti pembayaran untuk AU dengan pengirim dan penerima fiktif, nominal, waktu, referensi, status transaksi dan aplikasi.",
+    description:
+      "Cara membuat simulasi bukti pembayaran untuk AU: transfer myBCA, bayar GoPay, transfer OVO, status berhasil, diproses, atau gagal, dengan watermark.",
     keywords: ["simulasi bukti pembayaran au", "simulasi transfer untuk au", "bukti transaksi fiksi", "simulasi gopay au", "simulasi bca au"],
-    summary: "Bukti transaksi fiksi, aplikasi, nominal, dan status.",
-    intro: "Simulasi bukti pembayaran digunakan sebagai elemen cerita fiksi di AU Studio. Pilih aplikasi dan jenis transaksi, masukkan data fiktif dan tampilkan statusnya untuk melengkapi adegan pembayaran.",
+    summary: "Simulasi transfer atau pembayaran myBCA, GoPay, dan OVO dengan data fiktif, status, biaya admin, berita, dan watermark SIMULASI.",
+    intro:
+      "Simulasi bukti pembayaran adalah layar transaksi fiksi untuk adegan cerita AU: tokoh yang mengganti uang martabak, membayar kopi, atau transfer yang gagal di saat genting. Di AU Studio, layarnya meniru tampilan myBCA, GoPay, atau OVO, dan selalu diberi watermark SIMULASI serta cap “Bukan bukti transaksi asli”. Panduan ini membahas semua fitur blok Bukti pembayaran.",
     blocks: ["payment-receipt"],
     sections: [
       {
         id: "payment-receipt",
-        title: "Simulasi transaksi untuk cerita",
+        title: "Simulasi transfer dan pembayaran",
         steps: [
           {
-            title: "Pilih aplikasi dan isi transaksi fiktif",
-            text: (<>
-              Tambah <b>Bukti pembayaran</b>, pilih aplikasi dan jenis transaksi, pengirim dan penerima fiktif, nominal serta waktu. Isi rekening dan referensi fiktif jika tersedia.
-            </>),
+            title: "Tambah blok Bukti pembayaran",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “bukti”, lalu pilih <b>Bukti pembayaran</b> di bagian Telepon
+                & sistem.
+              </>
+            ),
             shot: "aplikasi/simulasi-bukti-pembayaran/laptop-1",
-            alt: "Pilih aplikasi dan isi transaksi fiktif di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+            alt: "Menu Tambah blok dengan pencarian bukti: blok Bukti pembayaran",
           },
           {
-            title: "Atur status dan detail pembayaran",
-            text: (<>
-              Pilih status berhasil, gagal, atau menunggu sesuai alur cerita. Masukkan catatan dan biaya admin fiktif. Gunakan informasi ini sebagai bagian dari karya fiksi.
-            </>),
+            title: "Transfer myBCA ke tokoh lain",
+            text: (
+              <>
+                Pilih <b>Aplikasi</b> = myBCA dan <b>Jenis</b> = <b>Transfer ke orang</b>. Pilih <b>Pengirim</b> dan <b>Penerima (karakter)</b>, lalu isi{" "}
+                <b>No. rekening pengirim</b> dan <b>No. rekening tujuan</b> fiktif, <b>Bank tujuan</b>, <b>Nominal</b>, <b>Biaya admin</b>,{" "}
+                <b>Status</b>, <b>Waktu</b>, dan <b>Berita</b>. <b>No. referensi</b> dibuat otomatis kalau dikosongkan.
+              </>
+            ),
+            tip: "Layar bukti selalu diberi watermark SIMULASI dan cap “Bukan bukti transaksi asli”, supaya tangkapan layarnya tidak bisa disalahgunakan.",
             shot: "aplikasi/simulasi-bukti-pembayaran/laptop-2",
-            alt: "Atur status dan detail pembayaran di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+            alt: "Simulasi transfer myBCA Rp65.000 dari Kinanti Prameswari ke Bagas Mahendra dengan watermark SIMULASI",
           },
           {
-            title: "Simulasi pembayaran dompet digital",
-            text: (<>
-              Pilih aplikasi dompet digital yang tersedia, pilih tokoh pengirim dan penerima serta nominal dalam cerita. Isi status dan waktu transaksi fiktif.
-            </>),
+            title: "Bayar ke toko dengan GoPay",
+            text: (
+              <>
+                Pilih <b>Aplikasi</b> = GoPay dan <b>Jenis</b> = <b>Bayar ke toko / merchant</b>, lalu isi <b>Nama merchant</b>, <b>Nominal</b>, dan{" "}
+                <b>Biaya admin</b>. Kosongkan Penerima (karakter) untuk mengetik nama toko sendiri.
+              </>
+            ),
             shot: "aplikasi/simulasi-bukti-pembayaran/laptop-3",
-            alt: "Simulasi pembayaran dompet digital di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+            alt: "Simulasi pembayaran GoPay ke merchant Martabak Bang Udin Rp81.000",
+          },
+          {
+            title: "Transfer OVO yang masih diproses",
+            text: (
+              <>
+                Pilih <b>Aplikasi</b> = OVO, isi <b>No. HP / akun</b> fiktif, lalu pilih <b>Status</b> = <b>Diproses</b> untuk transfer yang belum
+                selesai.
+              </>
+            ),
+            shot: "aplikasi/simulasi-bukti-pembayaran/laptop-4",
+            alt: "Simulasi transfer OVO Rp25.000 ke Renata Wijaya dengan status Transfer Diproses",
+          },
+          {
+            title: "Transaksi gagal",
+            text: (
+              <>
+                Pilih <b>Status</b> = <b>Gagal</b> untuk adegan transfer yang tidak berhasil. Ketik nama penerima sendiri untuk penerima yang bukan
+                karakter, misalnya pengelola gedung.
+              </>
+            ),
+            shot: "aplikasi/simulasi-bukti-pembayaran/laptop-5",
+            alt: "Simulasi transfer myBCA ke Mandiri dengan status Transaksi Gagal",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah bukti pembayaran ini merupakan transaksi sungguhan?", a: "Tidak. Bukti pembayaran adalah simulasi untuk cerita dan tidak memindahkan uang atau terhubung ke bank atau dompet digital." },
-      { q: "Bisa membuat Bukti pembayaran untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Bukti pembayaran yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Bukti pembayaran?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah bukti pembayaran ini merupakan transaksi sungguhan?",
+        a: "Tidak. Bukti pembayaran adalah simulasi untuk cerita dan tidak memindahkan uang atau terhubung ke bank atau dompet digital.",
+      },
+      {
+        q: "Kenapa ada watermark SIMULASI di layar bukti?",
+        a: "Supaya tangkapan layarnya tidak bisa disalahgunakan sebagai bukti transaksi asli. Watermark dan cap Bukan bukti transaksi asli selalu tampil dan tidak bisa dimatikan.",
+      },
+      {
+        q: "Aplikasi apa saja yang tersedia?",
+        a: "myBCA, GoPay, dan OVO, masing-masing untuk transfer ke orang atau bayar ke toko, dengan status Berhasil, Diproses, atau Gagal.",
+      },
+      {
+        q: "Bisa membuat bukti pembayaran untuk AU dari HP?",
+        a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Bukti pembayaran yang sesuai dengan adegan.",
+      },
+      {
+        q: "Bagaimana cara mengunduh simulasi bukti pembayaran?",
+        a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP.",
+      },
     ],
   },
   {

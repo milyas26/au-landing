@@ -1016,14 +1016,22 @@
     "h": 852
   },
   "aplikasi/simulasi-bukti-pembayaran/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 203
   },
   "aplikasi/simulasi-bukti-pembayaran/laptop-2": {
     "w": 1300,
     "h": 852
   },
   "aplikasi/simulasi-bukti-pembayaran/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/simulasi-bukti-pembayaran/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/simulasi-bukti-pembayaran/laptop-5": {
     "w": 1300,
     "h": 852
   },

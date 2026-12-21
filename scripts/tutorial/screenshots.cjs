@@ -1365,6 +1365,24 @@ const SHOP = [
 `,
 ].join("\n");
 
+/*
+ * Payment receipts (always watermarked SIMULASI), on Kinan's phone. Block order: 0 BCA transfer to Bagas · 1 GoPay
+ * payment to a merchant · 2 OVO transfer still processing · 3 failed BCA transfer to another bank.
+ */
+const PAYMENT = `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 11 · Ganti uang';
+  Object.assign(ch.scenes[0], { title: 'Ganti uang martabak', summary: 'Kinan memaksa mengganti uang martabak Bagas.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const pay = (id, data) => ({ id, type: 'payment-receipt', label: '', data: { kind: 'transfer', senderId: kinan.id, recipientName: '', recipientAccount: '', recipientBank: 'BCA', amount: 0, fee: 0, note: '', reference: '', status: 'success', ...data } });
+  ch.scenes[0].blocks.push(
+    pay('blk_pay_bca', { provider: 'bca', recipientId: bagas.id, recipientAccount: '8410771208', senderAccount: '8410771207', amount: 65000, note: 'ganti martabak 🙏', time: T(19, 9, 12) }),
+    pay('blk_pay_gopay', { provider: 'gopay', kind: 'payment', recipientName: 'Martabak Bang Udin', amount: 80000, fee: 1000, time: T(21, 19, 35) }),
+    pay('blk_pay_ovo', { provider: 'ovo', recipientId: rere.id, recipientAccount: '0841-7714-0303', amount: 25000, note: 'kopi kemarin', status: 'pending', time: T(21, 20, 2) }),
+    pay('blk_pay_gagal', { provider: 'bca', recipientName: 'Pengelola Kemuning Tower', recipientBank: 'Mandiri', recipientAccount: '8410770001', amount: 450000, fee: 6500, note: 'IPL Desember unit 1207', status: 'failed', time: T(22, 8, 0) }),
+  );
+`;
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2257,6 +2275,41 @@ const appLessons = {
         await sleep(1500);
       };
       for (const [index, n, advanced] of [[0, 2], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "simulasi-bukti-pembayaran"() {
+    const { ctx, p } = await studio("payment", { story: PAYMENT });
+    const S = (n, clip = EDITOR) => shot(p, `simulasi-bukti-pembayaran/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Ganti uang martabak/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("bukti", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true]]) {
         await show(index, advanced);
         await S(n);
       }
