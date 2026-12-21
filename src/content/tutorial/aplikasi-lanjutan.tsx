@@ -2089,46 +2089,135 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Foto & Polaroid",
     icons: ["photos", "polaroid"],
     group: "Bawaan HP",
-    heading: "Cara bikin foto dan polaroid untuk AU dengan tampilan iPhone",
-    description: "Cara menambahkan foto dan polaroid untuk AU: pilih gambar, album, keterangan, video simulasi, bingkai satu atau dua foto, judul dan tanggal.",
-    keywords: ["foto au chat", "fake foto iphone", "polaroid au", "cara bikin polaroid au", "foto cerita au"],
-    summary: "Foto, album, keterangan dan bingkai polaroid.",
-    intro: "Foto dan polaroid dapat memperlihatkan petunjuk visual di cerita AU. Pilih gambar dari pustaka, susun keterangan, atau buat kartu polaroid yang bisa langsung diunduh.",
-    blocks: ["image", "polaroid"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("polaroid frame online", "polaroid frame aesthetic online", "polaroid template",
+    // "fake polaroid", "fake polaroid template", "fake iphone photos app").
+    heading: "Cara bikin polaroid frame online dan foto galeri iPhone untuk AU",
+    description:
+      "Cara bikin polaroid frame online untuk AU: 7 gaya bingkai, 1 atau 2 foto, judul, tanggal, selotip, latar, plus foto dan video di app Foto iPhone.",
+    keywords: ["polaroid frame online", "polaroid frame aesthetic online", "polaroid template", "fake polaroid", "fake iphone photos app", "foto au"],
+    summary: "Polaroid dengan 7 gaya bingkai, 1 atau 2 foto, teks, latar, selotip, ornamen, plus foto dan video di app Foto iPhone.",
+    intro:
+      "Di AU Studio, foto bisa tampil dua cara: sebagai polaroid untuk momen spesial di cerita, atau sebagai foto di app Foto iPhone milik tokohmu. Polaroid frame online ini punya 7 gaya bingkai, bisa diisi satu atau dua foto, judul, dan tanggal. Panduan ini membahas semua fitur blok Polaroid dan blok Foto satu per satu, dari laptop atau HP.",
+    blocks: ["polaroid", "image"],
     sections: [
       {
         id: "image",
-        title: "Foto dan album iPhone",
+        title: "Foto dan video di app Foto iPhone",
         steps: [
           {
-            title: "Tambahkan gambar dari pustaka",
-            text: (<>
-              Pilih blok <b>Foto</b>, pilih gambar, tulis keterangan dan atur waktunya. Di Advanced, atur lokasi, album, waktu diambil, atau durasi video jika gambar menjadi simulasi video.
-            </>),
+            title: "Tambah blok Foto",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “foto”, lalu pilih <b>Foto</b>. Blok <b>Polaroid</b> ada di menu
+                yang sama.
+              </>
+            ),
             shot: "aplikasi/foto-dan-polaroid/laptop-1",
-            alt: "Tambahkan gambar dari pustaka di editor AU Studio dan simulasi Foto & Polaroid di HP preview",
+            alt: "Menu Tambah blok dengan pencarian foto: Foto dan Polaroid di bagian Media dan dokumen",
+          },
+          {
+            title: "Foto, keterangan, lokasi, dan favorit",
+            text: (
+              <>
+                Pilih fotonya, lalu isi <b>Keterangan</b>, <b>Diambil</b> (tanggal dan jam), dan <b>Lokasi</b>. Nyalakan <b>Favorit</b> untuk ikon hati
+                penuh. HP preview menampilkan foto itu di app Foto iPhone, lengkap dengan lokasi dan waktunya di bagian atas.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-2",
+            alt: "Foto hujan di app Foto iPhone dengan lokasi Jakarta Selatan dan favorit",
+          },
+          {
+            title: "Video dan album",
+            text: (
+              <>
+                Isi <b>Durasi video (detik)</b>, dan fotonya berubah jadi video dengan tombol putar dan durasinya. Isi <b>Album</b> untuk memasukkannya
+                ke album tertentu, misalnya “Unit 1207”.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-3",
+            alt: "Video 12 detik di app Foto iPhone, tersimpan di album Unit 1207",
+          },
+          {
+            title: "Tersembunyi dan Baru Dihapus",
+            text: (
+              <>
+                Di <b>Disimpan di</b>, pilih <b>Tersembunyi (terkunci)</b> untuk foto rahasia, atau <b>Baru Dihapus</b> untuk foto yang sudah dihapus
+                tokohnya. Pilihan bawaan adalah Perpustakaan.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-4",
+            alt: "Foto martabak yang disimpan di album Tersembunyi (terkunci)",
+          },
+          {
+            title: "Foto yang baru dihapus",
+            text: <>Foto di Baru Dihapus cocok untuk adegan tokoh yang menyesal, atau bukti yang hampir hilang.</>,
+            shot: "aplikasi/foto-dan-polaroid/laptop-5",
+            alt: "Foto pintu unit 1208 di album Baru Dihapus",
           },
         ],
       },
       {
         id: "polaroid",
-        title: "Bingkai foto polaroid",
+        title: "Cara bikin polaroid frame online",
         steps: [
           {
-            title: "Pilih gaya bingkai dan gambar",
-            text: (<>
-              Tambah <b>Polaroid</b>, pilih gaya bingkai satu atau dua foto, lalu pilih gambar. Isi nama atau judul dan keterangan di bawah foto. Atur latar dan kemiringan di Advanced.
-            </>),
-            shot: "aplikasi/foto-dan-polaroid/laptop-2",
-            alt: "Pilih gaya bingkai dan gambar di editor AU Studio dan simulasi Foto & Polaroid di HP preview",
+            title: "Gaya bingkai, foto, dan teks",
+            text: (
+              <>
+                Tambah blok <b>Polaroid</b>. Pilih <b>Gaya bingkai</b>: Polos, Instan, Klasik, Hitam, Photobooth, Film, atau Prangko. Pasang satu foto
+                (memenuhi bingkai) atau dua foto. Isi <b>Teks kecil di atas</b> (misalnya “The Wedding of”), <b>Judul atau nama</b>, dan{" "}
+                <b>Tanggal atau keterangan</b>. Semua teks boleh dikosongkan.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-6",
+            alt: "Polaroid klasik dengan foto martabak, teks Tetangga sejak, judul Kinan dan Bagas, dan tanggal",
+          },
+          {
+            title: "Dua foto, latar, kemiringan, dan selotip",
+            text: (
+              <>
+                Dua foto tampil berdampingan, atau bertumpuk untuk gaya Photobooth. Di <b>Advanced</b>, pilih <b>Latar</b> (krem, merah muda, sage, biru,
+                putih, atau malam), atur <b>Kemiringan</b> ke kiri atau kanan, lalu nyalakan <b>Selotip</b> di tepi atas.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-7",
+            alt: "Polaroid photobooth dua foto bertumpuk di latar merah muda, miring dengan selotip",
+          },
+          {
+            title: "Bingkai film dan ornamen sudut",
+            text: (
+              <>
+                Gaya <b>Film</b> menampilkan foto seperti klise film. Nyalakan <b>Ornamen sudut</b> untuk sulur bunga di keempat sudut. Polaroid tampil
+                memenuhi layar, siap diunduh sebagai gambar.
+              </>
+            ),
+            shot: "aplikasi/foto-dan-polaroid/laptop-8",
+            alt: "Polaroid bingkai film berjudul Lampu Padam di latar malam dengan ornamen sudut",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah polaroid memakai dua foto?", a: "Bisa. Pilih gaya bingkai dua foto dan isi kedua gambar, lalu sesuaikan judul serta latarnya." },
-      { q: "Bisa membuat Foto & Polaroid untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Foto & Polaroid yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Foto & Polaroid?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bisa bikin polaroid frame online di AU Studio?",
+        a: "Bisa. Tambah blok Polaroid, pilih salah satu dari 7 gaya bingkai, pasang satu atau dua foto, lalu isi judul dan tanggalnya. Hasilnya bisa diunduh sebagai gambar.",
+      },
+      {
+        q: "Gaya polaroid apa saja yang tersedia?",
+        a: "Polos, Instan, Klasik, Hitam, Photobooth, Film, dan Prangko, dengan 6 pilihan latar: krem, merah muda, sage, biru, putih, dan malam.",
+      },
+      {
+        q: "Bisa bikin foto yang disembunyikan atau dihapus?",
+        a: "Bisa. Di blok Foto, pilih Tersembunyi (terkunci) atau Baru Dihapus di Disimpan di.",
+      },
+      {
+        q: "Bisa menampilkan video di app Foto?",
+        a: "Bisa. Isi Durasi video (detik) di blok Foto, dan fotonya tampil sebagai video dengan durasinya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan polaroid jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk Story. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

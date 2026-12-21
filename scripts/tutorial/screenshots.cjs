@@ -1155,6 +1155,34 @@ const NOTIFICATIONS = [
 `,
 ].join("\n");
 
+/*
+ * Photos and Polaroid, on Kinan's phone. Block order: 0 a photo in Recents with location, favourite · 1 a video in an
+ * album · 2 a hidden photo · 3 a recently deleted photo · 4 classic Polaroid with one photo · 5 photobooth with two
+ * photos, tilted, with tape · 6 film frame on a night background with corner ornaments.
+ */
+const PHOTOS = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  `
+  const [kinan] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 4 · Galeri';
+  Object.assign(ch.scenes[0], { title: 'Isi galeri Kinan', summary: 'Foto-foto yang Kinan simpan sejak martabak nyasar.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const img = (id, data) => ({ id, type: 'image', label: '', data: { caption: '', album: 'Recents', ...data } });
+  const pol = (id, data) => ({ id, type: 'polaroid', label: '', data: { topText: '', title: '', caption: '', ...data } });
+  ch.scenes[0].blocks.push(
+    img('blk_foto_biasa', { assetId: 'ast_hujan', caption: 'hujan pertama di unit baru', location: 'Jakarta Selatan', favorite: true, time: T(17, 21, 0) }),
+    img('blk_foto_video', { assetId: 'ast_pintu', album: 'Unit 1207', videoSec: 12, time: T(17, 22, 30) }),
+    img('blk_foto_rahasia', { assetId: 'ast_martabak', state: 'hidden', time: T(17, 23, 0) }),
+    img('blk_foto_hapus', { assetId: 'ast_pintu', state: 'deleted', time: T(18, 8, 0) }),
+    pol('blk_pol_klasik', { photoAssetIds: ['ast_martabak'], topText: 'Tetangga sejak', title: 'Kinan & Bagas', caption: 'Kamis, 17 Desember 2026', frame: 'klasik', background: 'krem' }),
+    pol('blk_pol_booth', { photoAssetIds: ['ast_hujan', 'ast_pintu'], title: 'unit 1207 & 1208', caption: 'malam hujan', frame: 'photobooth', background: 'pink', tilt: -4, tape: true }),
+    pol('blk_pol_film', { photoAssetIds: ['ast_hujan'], title: 'Lampu Padam', caption: '19.12.2026', frame: 'film', background: 'malam', corners: true }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1797,6 +1825,41 @@ const appLessons = {
       await p.getByRole("tab", { name: /^Ponsel/ }).first().click();
       await sleep(650);
       await S(9, { x: 290, y: 48, width: 740, height: 420 });
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "foto-dan-polaroid"() {
+    const { ctx, p } = await studio("photos", { story: PHOTOS });
+    const S = (n, clip = EDITOR) => shot(p, `foto-dan-polaroid/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Isi galeri Kinan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("foto", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1000);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6], [5, 7, true], [6, 8, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
     } finally {
       await ctx.close();
     }
