@@ -1769,62 +1769,167 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Telepon & video call",
     icons: ["phone", "facetime"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake call iPhone dan fake video call untuk AU",
-    description: "Cara bikin fake call iPhone dan fake video call untuk AU: panggilan masuk, keluar, ditolak, berlangsung, durasi, FaceTime dan dialog.",
-    keywords: ["fake call iphone", "fake phone call", "fake video call", "fake facetime", "panggilan palsu untuk au", "fake call iphone screen", "fake call iphone screenshot"],
-    summary: "Telepon masuk, keluar, ditolak, panggilan berjalan dan video call.",
-    intro: "Simulasi telepon dan video call memberi variasi pada cerita AU. Pilih penelepon, penerima, aplikasi, status dan durasi sehingga tampilan panggilan muncul di HP karakter.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake call iphone", "fake call iphone screen", "fake incoming call iphone",
+    // "fake video call", "fake facetime", "fake facetime call", "fake missed call iphone", "fake missed call notification").
+    heading: "Cara bikin fake call iPhone: telepon masuk, FaceTime, dan tak terjawab",
+    description:
+      "Cara bikin fake call iPhone untuk AU: telepon masuk, berdering, sedang berlangsung dengan dialog, tak terjawab, FaceTime, video call WhatsApp, dan notifikasi.",
+    keywords: ["fake call iphone", "fake incoming call iphone", "fake video call", "fake facetime", "fake facetime call", "fake missed call iphone", "fake call au"],
+    summary: "Telepon masuk, memanggil, sedang berlangsung dengan dialog, tak terjawab, daftar Terbaru, FaceTime, video call aplikasi chat, dan notifikasi.",
+    intro:
+      "Fake call iPhone adalah simulasi layar telepon dan video call di iPhone untuk cerita fiksi seperti AU: telepon masuk yang berdering, panggilan yang sedang berlangsung lengkap dengan dialog, panggilan tak terjawab, sampai FaceTime. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua status panggilan satu per satu.",
     blocks: ["phone-call", "video-call"],
     sections: [
       {
         id: "phone-call",
-        title: "Fake panggilan suara",
+        title: "Cara bikin fake telepon iPhone",
         steps: [
           {
-            title: "Panggilan masuk atau keluar",
-            text: (<>
-              Tambah blok <b>Telepon</b>, pilih penelepon dan penerima, aplikasi, waktu serta status panggilan. Gunakan status masuk atau keluar untuk adegan telepon belum dijawab.
-            </>),
+            title: "Tambah blok Telepon",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “call”, lalu pilih <b>Telepon</b> untuk panggilan suara atau{" "}
+                <b>Video call</b> untuk panggilan video.
+              </>
+            ),
             shot: "aplikasi/fake-telepon-dan-video-call/laptop-1",
-            alt: "Panggilan masuk atau keluar di editor AU Studio dan simulasi Telepon & video call di HP preview",
+            alt: "Menu Tambah blok dengan pencarian call: Telepon dan Video call",
           },
           {
-            title: "Panggilan berlangsung atau selesai",
-            text: (<>
-              Atur status dan <b>Durasi (detik)</b> untuk panggilan sedang berlangsung atau sudah selesai. Gunakan dialog untuk menampilkan percakapan sebagai caption.
-            </>),
+            title: "Telepon masuk",
+            text: (
+              <>
+                Pilih <b>Penelepon</b>, <b>Penerima</b>, dan <b>Aplikasi</b> (Telepon), lalu pilih <b>Status</b> = <b>Panggilan masuk (berdering)</b>.
+                Kalau penerimanya pemilik HP, layar telepon masuk iPhone tampil lengkap dengan tombol Tolak dan Terima.
+              </>
+            ),
             shot: "aplikasi/fake-telepon-dan-video-call/laptop-2",
-            alt: "Panggilan berlangsung atau selesai di editor AU Studio dan simulasi Telepon & video call di HP preview",
+            alt: "Fake telepon masuk iPhone dari Bagas Mahendra dengan tombol Tolak dan Terima",
+          },
+          {
+            title: "Memanggil dan berdering",
+            text: (
+              <>
+                Kalau pemilik HP yang menelepon, pilih <b>Memanggil</b> (masih menyambung) atau <b>Memanggil (berdering)</b> (telepon lawan bicara sudah
+                berdering).
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-3",
+            alt: "Layar memanggil iPhone: berdering ke Joko Susilo",
+          },
+          {
+            title: "Sedang berlangsung dengan dialog",
+            text: (
+              <>
+                Pilih <b>Sedang berlangsung</b> dan isi <b>Durasi (detik)</b>. Di <b>Dialog (teks tampil sebagai caption)</b>, klik <b>Tambah baris</b>,
+                pilih pembicaranya, lalu tulis kalimatnya: dialognya tampil sebagai caption di layar telepon.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-4",
+            alt: "Telepon Bagas sedang berlangsung 2:06 dengan caption dialog di layar iPhone",
+          },
+          {
+            title: "Tak terjawab, ditolak, dan selesai",
+            text: (
+              <>
+                Pilih <b>Tak terjawab</b>, <b>Ditolak</b>, atau <b>Selesai</b>. Layarnya menampilkan keterangan panggilan, misalnya “Panggilan tak
+                terjawab”, dengan tombol Tutup dan Telepon lagi.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-5",
+            alt: "Layar panggilan tak terjawab dari Renata Wijaya di iPhone",
+          },
+          {
+            title: "Daftar panggilan Terbaru",
+            text: (
+              <>
+                Buka app Telepon di HP preview. Semua blok telepon di cerita muncul di daftar <b>Terbaru</b>: panggilan tak terjawab berwarna merah, dan
+                panggilan keluar diberi ikon panah.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-6",
+            alt: "Daftar panggilan Terbaru iPhone dengan panggilan tak terjawab Renata Wijaya berwarna merah",
           },
         ],
       },
       {
         id: "video-call",
-        title: "Fake FaceTime dan video call",
+        title: "Cara bikin fake FaceTime dan video call",
         steps: [
           {
-            title: "Bikin video call",
-            text: (<>
-              Pilih <b>Video call</b>, tentukan penelepon, penerima serta aplikasi. Pilih status, durasi, dan gambar video bila diperlukan. Tambah dialog untuk teks percakapan yang muncul sebagai caption.
-            </>),
-            shot: "aplikasi/fake-telepon-dan-video-call/laptop-3",
-            alt: "Bikin video call di editor AU Studio dan simulasi Telepon & video call di HP preview",
+            title: "FaceTime dengan dua kamera",
+            text: (
+              <>
+                Tambah blok <b>Video call</b> dan pilih <b>Aplikasi</b> = FaceTime. Di <b>Advanced</b>, pilih gambar untuk <b>Video lawan bicara</b>{" "}
+                (layar besar) dan <b>Video pemilik ponsel</b> (kotak kecil). Kosong berarti memakai foto profil.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-7",
+            alt: "Fake FaceTime iPhone dengan video Bagas di layar besar dan video Kinan di kotak kecil",
           },
           {
-            title: "Video call ditolak",
-            text: (<>
-              Pilih FaceTime atau aplikasi lain lalu ubah status menjadi ditolak/tidak terjawab sesuai adegan.
-            </>),
-            shot: "aplikasi/fake-telepon-dan-video-call/laptop-4",
-            alt: "Video call ditolak di editor AU Studio dan simulasi Telepon & video call di HP preview",
+            title: "Kamera mati dan Audio FaceTime",
+            text: (
+              <>
+                Nyalakan <b>Kamera lawan bicara mati</b> untuk layar dengan foto profil dan keterangan kamera mati. Nyalakan <b>Audio FaceTime</b> untuk
+                panggilan suara lewat FaceTime.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-8",
+            alt: "FaceTime dengan keterangan Kamera Renata mati",
+          },
+          {
+            title: "Video call WhatsApp, Telegram, LINE, dan lainnya",
+            text: (
+              <>
+                Ganti <b>Aplikasi</b> jadi WhatsApp, Telegram, LINE, Messenger, atau KakaoTalk, dan layarnya mengikuti tampilan aplikasi itu. Panggilan
+                yang selesai, tak terjawab, atau ditolak juga muncul sebagai riwayat di chat aplikasinya.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-9",
+            alt: "Layar video call WhatsApp yang berakhir dengan Bagas Mahendra",
+          },
+        ],
+      },
+      {
+        id: "notifikasi-panggilan",
+        title: "Fake notifikasi panggilan tak terjawab",
+        steps: [
+          {
+            title: "Notifikasi panggilan",
+            text: (
+              <>
+                Tambah blok <b>Notifikasi</b>, pilih <b>Tipe</b> = <b>Panggilan</b> dan aplikasinya, lalu tokoh di <b>Dari</b>. Di <b>Panggilan</b>, pilih
+                Tak terjawab dan isi berapa kali. Kosongkan <b>Teks</b> supaya memakai kalimat bawaan aplikasinya.
+              </>
+            ),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-10",
+            alt: "Banner notifikasi iPhone: Rere (2) tak terjawab",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah membuat panggilan dari WhatsApp atau LINE?", a: "Bisa. Di blok Telepon atau Video call, pilih aplikasi yang tersedia untuk bentuk panggilan yang kamu inginkan." },
-      { q: "Bisa membuat Telepon & video call untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Telepon & video call yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Telepon & video call?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake call ini benar-benar menelepon?",
+        a: "Tidak. AU Studio hanya membuat simulasi layar telepon iPhone untuk karya fiksi seperti AU. Tidak ada panggilan yang dilakukan.",
+      },
+      {
+        q: "Bagaimana cara bikin fake telepon masuk iPhone?",
+        a: "Tambah blok Telepon, pilih penelepon dan penerimanya, lalu pilih status Panggilan masuk (berdering). Kalau penerimanya pemilik HP, layar telepon masuk tampil dengan tombol Tolak dan Terima.",
+      },
+      {
+        q: "Bisa bikin fake FaceTime?",
+        a: "Bisa. Tambah blok Video call, pilih aplikasi FaceTime, lalu pasang gambar untuk video lawan bicara dan video pemilik ponsel di Advanced.",
+      },
+      {
+        q: "Bisa bikin notifikasi panggilan tak terjawab?",
+        a: "Bisa. Pakai blok Notifikasi dengan tipe Panggilan, pilih Tak terjawab, dan isi jumlahnya. Banner-nya tampil di atas layar.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake call jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

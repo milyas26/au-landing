@@ -1091,6 +1091,34 @@ const PINTEREST = [
 `,
 ].join("\n");
 
+/*
+ * Phone and video calls, on Kinan's phone. Block order: 0 Bagas calling (incoming) · 1 Kinan calling Pak Joko ·
+ * 2 a call in progress with captions · 3 a missed call · 4 FaceTime video with both cameras · 5 FaceTime with the
+ * other camera off · 6 a WhatsApp video call · 7 missed-call notification.
+ */
+const CALLS = [
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Lampu Padam';
+  Object.assign(ch.scenes[0], { title: 'Telepon malam', summary: 'Lampu padam, semua orang saling menelepon.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-19T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const call = (id, type, data) => ({ id, type, label: '', data: { durationSec: 0, transcript: [], ...data } });
+  ch.scenes[0].blocks.push(
+    call('blk_tel_masuk', 'phone-call', { app: 'phone', callerId: bagas.id, receiverId: kinan.id, state: 'incoming', time: T(21, 40) }),
+    call('blk_tel_keluar', 'phone-call', { app: 'phone', callerId: kinan.id, receiverId: joko.id, state: 'ringing', time: T(21, 42) }),
+    call('blk_tel_bicara', 'phone-call', { app: 'phone', callerId: bagas.id, receiverId: kinan.id, state: 'ongoing', durationSec: 125, time: T(21, 45),
+      transcript: [{ id: 'tr_1', speakerId: bagas.id, text: 'Lampu di unitmu juga mati?' }, { id: 'tr_2', speakerId: kinan.id, text: 'Iya, gelap total. Mas punya senter?' }] }),
+    call('blk_tel_lewat', 'phone-call', { app: 'phone', callerId: rere.id, receiverId: kinan.id, state: 'missed', time: T(21, 50) }),
+    call('blk_ft_video', 'video-call', { app: 'facetime', callerId: bagas.id, receiverId: kinan.id, state: 'ongoing', durationSec: 64, time: T(22, 0), remoteAssetId: 'ast_pintu', selfAssetId: 'ast_hujan' }),
+    call('blk_ft_mati', 'video-call', { app: 'facetime', callerId: rere.id, receiverId: kinan.id, state: 'ongoing', durationSec: 12, time: T(22, 10), remoteCameraOff: true }),
+    call('blk_wa_vc', 'video-call', { app: 'whatsapp', callerId: bagas.id, receiverId: kinan.id, state: 'ended', durationSec: 312, time: T(22, 20) }),
+    { id: 'blk_tel_notif', type: 'notification', label: '', data: { app: 'phone', title: 'Rere', body: '', characterId: rere.id, kind: 'call', call: { state: 'missed', count: 2 }, time: T(22, 30) } },
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1643,6 +1671,54 @@ const appLessons = {
       await S(8, { x: 290, y: 48, width: 740, height: 560 });
       await tab(/^Profil/);
       await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-telepon-dan-video-call"() {
+    const { ctx, p } = await studio("calls", { story: CALLS });
+    const S = (n, clip = EDITOR) => shot(p, `fake-telepon-dan-video-call/laptop-${n}`, clip, "aplikasi");
+    const PHONE = { x: 1120, y: 120, width: 480, height: 780 };
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Telepon malam/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("call", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(900);
+      };
+      for (const [index, n, advanced] of [[0, 2], [1, 3], [2, 4, true], [3, 5], [4, 7, true], [5, 8, true], [6, 9], [7, 10, true]]) {
+        await show(index, advanced);
+        await S(n);
+        if (n === 5) {
+          // The Phone app's Recents, with the missed call in red.
+          await p.evaluate(async () => {
+            const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => n.includes("/features/simulator/core/simulator-store.ts"));
+            const { useSimulatorStore } = await import(url);
+            const sim = useSimulatorStore.getState();
+            sim.resetStack("phone");
+            sim.openApp("phone");
+          });
+          await sleep(800);
+          await S(6, PHONE);
+        }
+      }
     } finally {
       await ctx.close();
     }

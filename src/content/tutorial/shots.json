@@ -452,6 +452,10 @@
     "h": 170
   },
   "aplikasi/fake-telepon-dan-video-call/laptop-1": {
+    "w": 380,
+    "h": 245
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-10": {
     "w": 1300,
     "h": 852
   },
@@ -464,6 +468,26 @@
     "h": 852
   },
   "aplikasi/fake-telepon-dan-video-call/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-6": {
+    "w": 480,
+    "h": 780
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-8": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-telepon-dan-video-call/laptop-9": {
     "w": 1300,
     "h": 852
   },
