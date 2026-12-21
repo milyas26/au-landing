@@ -1,0 +1,6 @@
+# The old step guide moved to /tutorial (21 Dec 2026). Permanent, so search engines carry its ranking over.
+# The guide's clips (/panduan/*.mp4) are not redirected: the Worker serves them (run_worker_first).
+/panduan /tutorial 301
+/panduan/ /tutorial 301
+/en/guide /tutorial 301
+/en/guide/ /tutorial 301

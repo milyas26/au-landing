@@ -20,6 +20,9 @@ const sitemap = read("sitemap.xml").split("<url>").slice(1);
 assert.equal(sitemap.length, pairs.length * 2 + tutorial.length);
 assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar") && tutorial.includes("/tutorial/aplikasi"), "tutorial pages in sitemap");
 const clips = [];
+// The hidden guide answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
+const redirects = read("_redirects");
+for (const from of ["/panduan", "/en/guide"]) assert.match(redirects, new RegExp(`^${from} /tutorial 301$`, "m"), from + " redirect");
 assert.match(read("llms.txt"), /bahasa Indonesia dan Inggris/i);
 
 for (const [id, en] of [...pairs, ...hidden]) {

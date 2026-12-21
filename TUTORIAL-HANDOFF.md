@@ -104,7 +104,7 @@ Semua path relatif ke `landing/`.
 
 Klip videonya (`public/panduan/*.mp4`) dan worker range request tetap ada.
 
-**Setelah `/tutorial` live**, rencananya: redirect permanen `/panduan` → `/tutorial`, lalu halaman dan klip lama bisa dihapus.
+**Sejak 21 Desember 2026** keduanya diarahkan permanen (301) ke `/tutorial` lewat `public/_redirects`. Halaman dan klipnya masih ikut di-build. Klip tetap bisa diakses karena worker yang melayaninya.
 
 ## URL dan anchor
 
@@ -220,7 +220,7 @@ DUMP=/tmp/dump node scripts/tutorial/screenshots.cjs narasi  # simpan juga layar
 
 ### 1. Setelah live
 
-- Redirect permanen `/panduan` → `/tutorial` (dan `/en/guide`), lalu hapus halaman serta klip lamanya.
+- Hapus halaman `/panduan` dan `/en/guide` serta klip lamanya. Redirect-nya sudah jalan, jadi halaman itu tidak pernah tampil lagi.
 - Kirim sitemap ke Google Search Console.
 - Deploy berikutnya: `npm run deploy` di `landing/` (build + `wrangler deploy` ke hubbit.city), hanya kalau pemilik produk minta.
 
