@@ -484,8 +484,8 @@
     "h": 852
   },
   "aplikasi/fake-youtube/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 245
   },
   "aplikasi/fake-youtube/laptop-2": {
     "w": 1300,
@@ -498,6 +498,26 @@
   "aplikasi/fake-youtube/laptop-4": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-youtube/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-youtube/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-youtube/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-youtube/laptop-8": {
+    "w": 740,
+    "h": 560
+  },
+  "aplikasi/fake-youtube/laptop-9": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-zoom-meeting/laptop-1": {
     "w": 1300,

@@ -960,6 +960,41 @@ const THREADS = [
 `,
 ].join("\n");
 
+/*
+ * YouTube: Bagas's channel after the martabak went viral, on Kinan's phone. Block order: 0 video with comments and a
+ * pinned comment · 1 Short · 2 live stream with live chat and a Super Chat · 3 a comment added later · 4 Kinan opens
+ * Bagas's channel.
+ */
+const YOUTUBE = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("bagas-yt", "avatars/avBagasDiscord.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Kanal Tetangga';
+  Object.assign(ch.scenes[0], { title: 'Nonton kanal Bagas', summary: 'Kinan menemukan kanal YouTube Bagas.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-20T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const c = (id, who, text, at, likes, extra = {}) => ({ id, authorId: who.id, text, time: T(...at), likes, ...extra });
+  const yt = (id, data) => ({ id, type: 'youtube-video', label: '', data: { description: '', views: 0, likes: 0, durationSec: 240, comments: [], ...data } });
+  ch.scenes[0].blocks.push(
+    yt('blk_yt_video', {
+      authorId: bagas.id, kind: 'video', title: 'Room tour unit 1208 (yang martabaknya nyasar)', description: 'Akhirnya bikin room tour. Iya, ini unit yang dapet martabak nyasar 😅', thumbnailAssetId: 'ast_pintu',
+      views: 45000, likes: 3200, durationSec: 612, time: T(10, 0), pinnedCommentId: 'cm_yt2',
+      comments: [c('cm_yt1', rere, 'INI YANG VIRAL ITU 😭', [10, 30], 120), c('cm_yt2', kinan, 'martabaknya kapan dibalikin mas', [11, 0], 980, { creatorLiked: true }), c('cm_yt3', bagas, 'besok ya, janji 🙏', [11, 5], 400, { replyToId: 'cm_yt2' })],
+    }),
+    yt('blk_yt_short', { authorId: bagas.id, kind: 'short', title: 'POV: martabak tetangga nyasar ke unit kamu', thumbnailAssetId: 'ast_martabak', views: 210000, likes: 18000, durationSec: 28, time: T(12, 0),
+      comments: [c('cm_yt4', rere, 'aku tau ini siapa 👀', [12, 10], 2300)] }),
+    yt('blk_yt_live', { authorId: bagas.id, kind: 'live', title: 'Live: bikin martabak sendiri (gagal)', thumbnailAssetId: 'ast_hujan', views: 1200, likes: 340, time: T(20, 0),
+      comments: [c('cm_yt5', rere, 'GOSONG MAS', [20, 5], 0), c('cm_yt6', kinan, 'semangat mas 🔥', [20, 6], 0, { superChat: 'Rp50.000' })] }),
+    { id: 'blk_yt_komentar', type: 'social-comments', label: '', data: { platform: 'youtube', targetBlockId: 'blk_yt_video', comments: [c('cm_yt7', kinan, 'update: martabaknya sudah dibalikin, enak 👍', [21, 0], 1500)] } },
+    { id: 'blk_yt_kanal', type: 'social-profile', label: '', data: { platform: 'youtube', characterId: bagas.id, time: T(21, 10) } },
+  );
+  bagas.accounts.push({ id: 'acc_bagas_yt', platform: 'youtube', handle: 'bagasmahendra', displayName: 'Bagas Mahendra', bio: 'Desain, apartemen, dan kadang masak.', verified: false, isPrivate: false, followers: 52000, following: 0 });
+  bagas.appAvatars = { youtube: 'ast_bagas-yt' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1260,6 +1295,69 @@ const appLessons = {
       await S(9, { x: 290, y: 48, width: 740, height: 560 });
       await tab(/^Profil/);
       await S(10, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-youtube"() {
+    const { ctx, p } = await studio("youtube", { story: YOUTUBE });
+    const S = (n, clip = EDITOR) => shot(p, `fake-youtube/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Nonton kanal Bagas/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("youtube", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, /^Komentar awal/], [1, 4], [2, 5, true, /^Komentar awal/], [3, 6], [4, 7],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Bagas Mahendra");
+      await tab(/^Media sosial/);
+      await button(p, /^YouTube/).first().click();
+      await sleep(500);
+      await S(8, { x: 290, y: 48, width: 740, height: 560 });
+      await tab(/^Profil/);
+      await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {
       await ctx.close();
     }

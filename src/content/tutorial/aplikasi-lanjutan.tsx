@@ -1098,68 +1098,163 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "YouTube",
     icons: ["youtube"],
     group: "Media sosial",
-    heading: "Cara bikin fake YouTube untuk AU: video, Shorts dan komentar",
-    description: "Cara bikin fake YouTube untuk AU dengan simulasi video, Shorts, thumbnail, tayangan, suka, komentar, balasan, dan halaman kanal YouTube.",
-    keywords: ["fake youtube", "fake youtube video", "fake youtube shorts", "fake youtube comment", "fake youtube channel", "fake youtube maker"],
-    summary: "Video/Shorts, thumbnail, komentar, dan halaman kanal.",
-    intro: "Buat simulasi video YouTube untuk cerita AU, misalnya vlog karakter, wawancara, atau berita tentang tokoh. Isi identitas kanal, detail video, statistik dan komentar sehingga tampilan HP menjadi bagian dari cerita.",
-    blocks: ["youtube-video", "social-comments", "social-profile"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake youtube", "fake youtube comment", "fake youtube comment reply",
+    // "fake youtube channel", "fake youtube video", "fake youtube shorts", "fake youtube live chat").
+    heading: "Cara bikin fake YouTube: video, Shorts, live chat, dan komentar",
+    description:
+      "Cara bikin fake YouTube untuk AU: video dengan judul dan thumbnail, Shorts, siaran langsung dengan live chat dan Super Chat, komentar, sampai halaman kanal.",
+    keywords: ["fake youtube", "fake youtube comment", "fake youtube channel", "fake youtube video", "fake youtube shorts", "fake youtube live chat"],
+    summary: "Video, Shorts, siaran langsung dengan live chat dan Super Chat, komentar dan balasan, sampai halaman kanal.",
+    intro:
+      "Fake YouTube adalah simulasi tampilan YouTube untuk cerita fiksi seperti AU: video dengan judul dan thumbnail, Shorts, siaran langsung dengan live chat, sampai halaman kanal. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake YouTube satu per satu.",
+    blocks: ["youtube-video"],
     sections: [
       {
         id: "youtube-video",
-        title: "Video dan Shorts YouTube",
+        title: "Cara bikin fake video YouTube",
         steps: [
           {
-            title: "Bikin video atau Shorts",
-            text: (<>
-              Tambah <b>Video YouTube</b>, pilih kanal, isi judul, thumbnail, deskripsi, durasi, waktu, tayangan dan suka. Pilih <b>Jenis</b> untuk video biasa atau Shorts.
-            </>),
+            title: "Tambah blok Video YouTube",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “youtube”, lalu pilih <b>Video YouTube</b>.
+              </>
+            ),
             shot: "aplikasi/fake-youtube/laptop-1",
-            alt: "Bikin video atau Shorts di editor AU Studio dan simulasi YouTube di HP preview",
+            alt: "Menu Tambah blok dengan pencarian youtube: Video YouTube dan Buka profil",
           },
           {
-            title: "Komentar awal video",
-            text: (<>
-              Isi komentar di bagian <b>Komentar awal</b>. Pilih karakter, isi komentar dan suka; gunakan Balas untuk tanggapan. Atur komentar yang disematkan lewat pengaturan video.
-            </>),
+            title: "Thumbnail, kanal, judul, dan deskripsi",
+            text: (
+              <>
+                Pilih <b>Thumbnail</b>, <b>Kanal</b>, dan <b>Jenis</b> (Video, Shorts, atau Siaran langsung). Tulis <b>Judul</b>, <b>Waktu</b>, dan{" "}
+                <b>Deskripsi</b>. HP preview langsung menampilkan halaman video lengkap dengan tombol Subscribe dan jumlah subscriber kanal.
+              </>
+            ),
             shot: "aplikasi/fake-youtube/laptop-2",
-            alt: "Komentar awal video di editor AU Studio dan simulasi YouTube di HP preview",
+            alt: "Blok Video YouTube Room tour unit 1208, tampil sebagai fake video YouTube di iPhone",
+          },
+          {
+            title: "Komentar, balasan, dan komentar disematkan",
+            text: (
+              <>
+                Di <b>Komentar awal</b>, klik <b>Tambah komentar</b>, pilih penulisnya, lalu tulis isinya. Klik <b>Balas</b> untuk balasan. Di{" "}
+                <b>Advanced</b>, isi jumlah suka tiap komentar, lalu centang <b>Disukai kreator</b> atau <b>Disematkan</b>. Isi juga angka{" "}
+                <b>Tayangan</b>, <b>Suka</b>, dan <b>Durasi (detik)</b>.
+              </>
+            ),
+            tip: "Komentar yang datang belakangan di cerita ditambah lewat blok Komentar.",
+            shot: "aplikasi/fake-youtube/laptop-3",
+            alt: "Komentar video YouTube dengan suka, balasan Bagas, serta centang Disukai kreator dan Disematkan",
+          },
+        ],
+      },
+      {
+        id: "shorts-dan-live",
+        title: "Fake YouTube Shorts dan siaran langsung",
+        steps: [
+          {
+            title: "YouTube Shorts",
+            text: (
+              <>
+                Ganti <b>Jenis</b> jadi <b>Shorts</b>. Di HP, video tampil layar penuh dengan tombol suka, komentar, bagikan, dan remix di samping,
+                seperti Shorts asli.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-4",
+            alt: "Fake YouTube Shorts layar penuh: POV martabak tetangga nyasar",
+          },
+          {
+            title: "Siaran langsung, live chat, dan Super Chat",
+            text: (
+              <>
+                Ganti <b>Jenis</b> jadi <b>Siaran langsung</b>. Komentar awal tampil sebagai live chat. Isi <b>Super Chat</b> di sebuah komentar,
+                misalnya Rp50.000, dan komentar itu tampil berwarna di atas chat. Tayangan tampil sebagai jumlah yang sedang menonton.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-5",
+            alt: "Fake live YouTube dengan label LIVE, live chat, dan Super Chat Rp50.000",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Komentar YouTube yang datang kemudian",
+        title: "Fake komentar YouTube yang datang belakangan",
         steps: [
           {
-            title: "Tulis komentar susulan",
-            text: (<>
-              Tambah <b>Komentar</b>, pilih platform YouTube dan video yang sudah dibuat, kemudian tambahkan komentar dan balasan baru.
-            </>),
-            shot: "aplikasi/fake-youtube/laptop-3",
-            alt: "Tulis komentar susulan di editor AU Studio dan simulasi YouTube di HP preview",
+            title: "Blok Komentar",
+            text: (
+              <>
+                Tambah blok <b>Komentar</b>, pilih <b>YouTube</b> dan video yang dikomentari, lalu tulis komentarnya. HP preview membuka lembar komentar
+                dengan tab Teratas dan Terbaru.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-6",
+            alt: "Lembar komentar YouTube dengan komentar disematkan dan komentar baru dari Kinan",
           },
         ],
       },
       {
         id: "social-profile",
-        title: "Buat kanal YouTube",
+        title: "Fake channel YouTube",
         steps: [
           {
-            title: "Tampilkan halaman kanal",
-            text: (<>
-              Tambah <b>Buka profil</b>, pilih YouTube dan tokoh pemilik kanal. Isi postingan lama dari editor profil. Identitas kanal, bio dan jumlah pengikut dapat diatur di menu Karakter.
-            </>),
-            shot: "aplikasi/fake-youtube/laptop-4",
-            alt: "Tampilkan halaman kanal di editor AU Studio dan simulasi YouTube di HP preview",
+            title: "Buka kanal",
+            text: (
+              <>
+                Tambah blok <b>Buka profil</b>, pilih YouTube dan kanalnya. Halaman kanal menampilkan banner, nama, handle, jumlah subscriber, bio, serta
+                tab Beranda, Video, Shorts, dan Live. Klik <b>Isi otomatis</b>, <b>Unggah banyak foto</b>, atau <b>Pilih dari aset</b> untuk mengisi
+                video lama tanpa membuat blok baru.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-7",
+            alt: "Fake channel YouTube Bagas Mahendra dengan 52 rb subscriber, video live, dan daftar video",
+          },
+          {
+            title: "Akun YouTube di menu Karakter",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → YouTube. Isi handle, nama tampilan, bio,{" "}
+                <b>Subscriber</b>, <b>Banner channel</b>, dan <b>Tautan</b>. Nyalakan <b>Terverifikasi</b> untuk tanda centang.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-8",
+            alt: "Akun YouTube Bagas: handle bagasmahendra, 52.000 subscriber, bio, dan Banner channel",
+          },
+          {
+            title: "Foto profil khusus YouTube",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → YouTube. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-youtube/laptop-9",
+            alt: "Foto profil per aplikasi: foto khusus YouTube untuk Bagas",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah membuat komentar YouTube setelah video terbit?", a: "Ya. Tambahkan blok Komentar pada bagian cerita berikutnya, pilih YouTube dan video yang menjadi tujuan." },
-      { q: "Bisa membuat YouTube untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok YouTube yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi YouTube?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake YouTube ini terhubung ke YouTube asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan YouTube untuk karya fiksi seperti AU. Tidak ada video yang diunggah ke YouTube.",
+      },
+      {
+        q: "Bagaimana cara bikin fake komentar YouTube?",
+        a: "Tulis komentarnya di Komentar awal blok Video YouTube, lalu klik Balas untuk balasan. Untuk komentar yang muncul belakangan di cerita, pakai blok Komentar dan pilih videonya.",
+      },
+      {
+        q: "Bisa bikin fake live chat YouTube dengan Super Chat?",
+        a: "Bisa. Ganti jenis video jadi Siaran langsung, tulis komentarnya, lalu isi Super Chat di komentar yang mau diberi donasi, misalnya Rp50.000.",
+      },
+      {
+        q: "Bisa bikin fake channel YouTube?",
+        a: "Bisa. Isi akun YouTube tokohnya di menu Karakter (subscriber, bio, banner), lalu tambah blok Buka profil untuk menampilkan halaman kanalnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake YouTube jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 16:9 untuk post gambar di X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
