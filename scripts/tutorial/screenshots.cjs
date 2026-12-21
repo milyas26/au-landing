@@ -1383,6 +1383,41 @@ const PAYMENT = `
   );
 `;
 
+/*
+ * Bumble / Tinder, on Kinan's phone. Block order: 0 Bagas likes Kinan with a SuperSwipe · 1 match with Kinan's
+ * Opening Move · 2 chat · 3 an expired match with Rere (shown with the Tinder look).
+ */
+const DATING = [
+  pic("kinan_kencan", "avatars/avKinanDating.jpg", "photo"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("tanaman", "photos/imgPlant1208.jpg", "photo"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 12 · Swipe';
+  Object.assign(ch.scenes[0], { title: 'Match di aplikasi kencan', summary: 'Kinan dan Bagas ternyata saling swipe.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const acc = (c, extra) => c.accounts.push({ id: 'acc_dt_' + c.id, platform: 'dating', handle: '', displayName: c.displayName, bio: '', verified: false, isPrivate: false, followers: 0, following: 0, ...extra });
+  acc(kinan, { age: 26, bio: 'baru pindah, cari teman jajan malam', work: 'Ilustrator lepas', location: 'Jakarta Selatan', distanceKm: 1, lookingFor: 'Santai dulu, tapi terbuka untuk serius', interests: ['martabak', 'gambar', 'hujan'], basics: ['Leo', '160 cm', 'tidak merokok'], photoAssetIds: ['ast_kinan_kencan', 'ast_hujan'], prompts: [{ id: 'pr_1', question: 'Kencan pertama yang ideal', answer: 'jalan kaki cari martabak, ngobrol sampai hujan reda' }] });
+  acc(bagas, { age: 28, bio: 'tetangga yang baik, kadang salah antar makanan', work: 'Arsitek', school: 'ITB', location: 'Jakarta Selatan', distanceKm: 0, lookingFor: 'Hubungan jangka panjang', interests: ['tanaman', 'kopi', 'naik gunung'], basics: ['Virgo', '178 cm', 'tidak merokok'], photoAssetIds: ['ast_tanaman'], prompts: [{ id: 'pr_2', question: 'Hal random tentangku', answer: 'aku kasih nama semua tanamanku' }, { id: 'pr_3', question: 'Cara tercepat ke hatiku', answer: 'martabak cokelat keju, jangan salah unit' }] });
+  acc(rere, { age: 25, bio: 'produser radio, suka begadang', location: 'Jakarta Pusat', distanceKm: 6, interests: ['musik', 'kopi'] });
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_dt' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  pr.conversations.push({ id: 'cnv_dating', app: 'dating', title: '', isGroup: false, participantIds: [kinan.id, bagas.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  const match = (id, data) => ({ id, type: 'dating-match', label: '', data });
+  ch.scenes[0].blocks.push(
+    match('blk_dt_suka', { aId: bagas.id, bId: kinan.id, state: 'like', superLike: true, compliment: 'kamu yang di 1207, kan? 👀', time: T(23, 21, 10) }),
+    match('blk_dt_match', { aId: kinan.id, bId: bagas.id, openingMove: 'tim martabak manis atau telur?', time: T(23, 21, 12) }),
+    { id: 'blk_dt_chat', type: 'dating', label: '', data: { conversationId: 'cnv_dating', messages: [
+      msg(bagas, 'tim martabak manis, jelas. cokelat keju.', [23, 21, 14]),
+      msg(kinan, 'tunggu. kamu 1208?? 😳', [23, 21, 15]),
+      msg(bagas, 'yang kemarin salah antar martabak, iya 😅', [23, 21, 15]),
+      msg(kinan, 'dunia sempit banget', [23, 21, 16]),
+    ] } },
+    match('blk_dt_habis', { aId: kinan.id, bId: rere.id, state: 'expired', time: T(23, 21, 20) }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2313,6 +2348,59 @@ const appLessons = {
         await show(index, advanced);
         await S(n);
       }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-chat-tinder-bumble"() {
+    const { ctx, p } = await studio("dating", { story: DATING });
+    const S = (n, clip = EDITOR) => shot(p, `fake-chat-tinder-bumble/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Match di aplikasi kencan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("tinder", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4], [3, 5, true]]) {
+        await show(index, advanced);
+        if (n === 5) {
+          await blocks.nth(3).getByRole("radio", { name: /Tinder/ }).click();
+          await sleep(1500);
+        }
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(900);
+      const discard = p.getByRole("button", { name: "Jangan simpan" });
+      if (await discard.count()) {
+        await discard.click();
+        await sleep(900);
+      }
+      await button(p, /Bagas Mahendra @/).click();
+      await sleep(650);
+      await p.getByRole("tab", { name: /^Media sosial/ }).first().click();
+      await sleep(650);
+      await button(p, /^Bumble|^Tinder|^Bagas, 28/).first().click();
+      await sleep(600);
+      await S(6, { x: 290, y: 48, width: 740, height: 852 });
     } finally {
       await ctx.close();
     }

@@ -3095,54 +3095,127 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Tinder / Bumble",
     icons: ["dating"],
     group: "Sehari-hari",
-    heading: "Cara bikin fake chat Tinder dan Bumble serta match untuk AU",
-    description: "Cara bikin fake chat Tinder dan Bumble untuk AU: simulasi match karakter, percakapan, pesan dan reaksi, opening move serta detail profil.",
-    keywords: ["fake chat tinder", "fake chat bumble", "fake tinder match", "fake bumble match", "fake dating app au", "fake bumble chat generator"],
-    summary: "Simulasi match, chat dan opening move Tinder/Bumble.",
-    intro: "Buat cerita perkenalan karakter lewat simulasi aplikasi dating. Gunakan blok Match untuk momen tokoh bertemu, lalu chat untuk menunjukkan percakapan mereka sebagai adegan AU.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake tinder chat", "fake tinder chat maker", "fake tinder profile",
+    // "fake tinder match", "fake bumble chat", "fake bumble profile").
+    heading: "Cara bikin fake Tinder chat, profil, dan match Bumble untuk AU",
+    description:
+      "Cara bikin fake Tinder chat dan fake Bumble chat untuk AU: profil kencan, suka dan SuperSwipe, layar It's a match, Opening Move, dan match kedaluwarsa.",
+    keywords: ["fake tinder chat", "fake tinder chat maker", "fake tinder profile", "fake tinder match", "fake bumble chat", "fake bumble profile"],
+    summary: "Profil kencan per tokoh, suka dan SuperSwipe dengan pujian, layar match, Opening Move, chat, match kedaluwarsa, tampilan Bumble atau Tinder.",
+    intro:
+      "Fake Tinder chat adalah simulasi aplikasi kencan untuk cerita fiksi seperti AU: dua tokoh yang ternyata saling swipe, pujian yang bikin salah tingkah, atau match yang kedaluwarsa karena tidak ada yang menyapa. Di AU Studio, tampilannya bisa Bumble atau Tinder. Panduan ini membahas profil kencan, blok Match, dan blok Chat Bumble / Tinder satu per satu.",
     blocks: ["dating-match", "dating"],
     sections: [
       {
-        id: "dating-match",
-        title: "Match Bumble atau Tinder",
+        id: "profile",
+        title: "Fake Tinder profile",
         steps: [
           {
-            title: "Buat adegan dua tokoh match",
-            text: (<>
-              Pilih <b>Match Bumble / Tinder</b>, tentukan dua karakter, pilihan kejadian, waktu serta aplikasi yang tersedia.
-            </>),
+            title: "Profil kencan tokoh",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu tab <b>Media sosial</b>. Klik <b>Tambah akun</b> dan pilih <b>Bumble / Tinder</b>. Isi{" "}
+                <b>Nama tampilan</b>, <b>Bio</b>, <b>Umur</b>, <b>Jarak (km)</b>, <b>Mencari</b>, <b>Pekerjaan</b>, <b>Sekolah / kampus</b>,{" "}
+                <b>Tinggal di</b>, <b>Minat</b>, <b>Info dasar</b>, dan <b>Foto tambahan</b>. Klik <b>Tambah prompt</b> untuk pertanyaan dan jawaban
+                seperti “Kencan pertama yang ideal”.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-6",
+            alt: "Profil Bumble / Tinder Bagas, 28: arsitek, ITB, Jakarta Selatan, minat tanaman, kopi, naik gunung",
+          },
+        ],
+      },
+      {
+        id: "dating-match",
+        title: "Fake Tinder match dan suka",
+        steps: [
+          {
+            title: "Dua blok aplikasi kencan",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “tinder”. Ada dua blok: <b>Chat Bumble / Tinder</b> dan{" "}
+                <b>Match Bumble / Tinder</b>.
+              </>
+            ),
             shot: "aplikasi/fake-chat-tinder-bumble/laptop-1",
-            alt: "Buat adegan dua tokoh match di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+            alt: "Menu Tambah blok dengan pencarian tinder: Chat Bumble / Tinder dan Match Bumble / Tinder",
+          },
+          {
+            title: "Suka sepihak, SuperSwipe, dan pujian",
+            text: (
+              <>
+                Tambah blok <b>Match Bumble / Tinder</b>. Di <b>Yang terjadi</b>, pilih <b>Baru satu pihak yang suka</b>, lalu <b>Yang menyukai</b> dan{" "}
+                <b>Yang disukai</b>. Nyalakan SuperSwipe (Super Like di Tinder) dan tulis <b>Pujian</b> yang dikirim bersama suka. Di ponsel yang
+                menyukai tampil profilnya, di ponsel yang disukai tampil tab Suka dengan foto buram.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-2",
+            alt: "Profil Bagas, 28 dengan SuperSwipe dan pujian kamu yang di 1207, kan?",
+          },
+          {
+            title: "It's a match dan Opening Move",
+            text: (
+              <>
+                Pilih <b>Saling suka (match)</b>, dan ponsel menampilkan layar “It’s a match”. Isi <b>Opening Move</b>: pertanyaan pembuka dari
+                Bumble yang tampil di atas chat.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-3",
+            alt: "Layar It's a match Bumble Kinan dan Bagas dengan Opening Move tim martabak manis atau telur",
           },
         ],
       },
       {
         id: "dating",
-        title: "Fake chat Tinder dan Bumble",
+        title: "Cara bikin fake Tinder chat",
         steps: [
           {
-            title: "Mulai percakapan dating",
-            text: (<>
-              Tambah <b>Chat Bumble / Tinder</b>, tentukan lawan chat, buat pesan, pilih pengirim dan atur jamnya. Gunakan profil karakter sesuai cerita.
-            </>),
-            shot: "aplikasi/fake-chat-tinder-bumble/laptop-2",
-            alt: "Mulai percakapan dating di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+            title: "Chat dengan match",
+            text: (
+              <>
+                Tambah blok <b>Chat Bumble / Tinder</b>, pilih match-nya di <b>Peserta</b>, lalu tulis pesannya satu per satu, seperti di{" "}
+                <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>. Opening Move tampil di atas chat.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-4",
+            alt: "Fake Bumble chat Kinan dan Bagas dengan Opening Move di atas percakapan",
           },
           {
-            title: "Reaksi dan detail chat",
-            text: (<>
-              Atur balasan, reaksi serta detail pesan di Advanced. Opening Move dan pujian dapat diatur pada blok Match yang mendukung fitur tersebut.
-            </>),
-            shot: "aplikasi/fake-chat-tinder-bumble/laptop-3",
-            alt: "Reaksi dan detail chat di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+            title: "Match kedaluwarsa dan tampilan Tinder",
+            text: (
+              <>
+                Pilih <b>Match kedaluwarsa</b> kalau tidak ada yang menyapa sampai waktunya habis, atau <b>Match dibatalkan</b> supaya match dan chatnya
+                hilang dari daftar. Di <b>Tampilan</b>, pilih <b>Bumble</b> atau <b>Tinder</b>: pilihan ini berlaku untuk semua blok aplikasi kencan di
+                workspace.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-5",
+            alt: "Tampilan Tinder dengan match Renata Wijaya yang kedaluwarsa",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah menampilkan match sebelum menulis chat?", a: "Ya. Tambahkan blok Match Bumble / Tinder, pilih dua karakter lalu susun percakapan setelah momen match." },
-      { q: "Bisa membuat Tinder / Bumble untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Tinder / Bumble yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Tinder / Bumble?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake Tinder chat?",
+        a: "Tambah blok Chat Bumble / Tinder, pilih match-nya, lalu tulis pesannya satu per satu. Pilih Tinder di Tampilan untuk tampilan Tinder.",
+      },
+      {
+        q: "Bisa bikin fake Tinder profile?",
+        a: "Bisa. Tambah akun Bumble / Tinder di tab Media sosial tokohnya, lalu isi bio, umur, pekerjaan, minat, foto, dan prompt.",
+      },
+      {
+        q: "Bisa menampilkan layar It's a match?",
+        a: "Bisa. Di blok Match Bumble / Tinder, pilih Saling suka (match), dan ponsel menampilkan layar It's a match.",
+      },
+      {
+        q: "Apa itu Opening Move?",
+        a: "Pertanyaan pembuka dari Bumble yang tampil di atas chat. Isi di blok Match, dan match bisa langsung menjawabnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Tinder chat jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

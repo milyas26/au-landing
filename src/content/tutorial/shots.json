@@ -292,8 +292,8 @@
     "h": 852
   },
   "aplikasi/fake-chat-tinder-bumble/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 272
   },
   "aplikasi/fake-chat-tinder-bumble/laptop-2": {
     "w": 1300,
@@ -301,6 +301,18 @@
   },
   "aplikasi/fake-chat-tinder-bumble/laptop-3": {
     "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-tinder-bumble/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-tinder-bumble/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-tinder-bumble/laptop-6": {
+    "w": 740,
     "h": 852
   },
   "aplikasi/fake-email-dan-browser/laptop-1": {
