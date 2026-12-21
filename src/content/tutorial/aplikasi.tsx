@@ -1003,151 +1003,265 @@ export const appTutorials: AppTutorial[] = [
     group: "Media sosial",
     blocks: ["instagram-post", "social-comments", "direct-message", "instagram-note", "social-follow", "social-profile"],
     summary: "Post, carousel, reel, story dengan stiker, komentar, DM, notes, notifikasi follow, sampai profil.",
+    // Keywords: Google Indonesia autocomplete (fake Instagram post, chat, comment, story maker, fake chat Instagram iOS).
+    heading: "Cara bikin fake Instagram untuk AU: post, story, DM, dan profil",
+    description: "Cara bikin fake Instagram untuk AU: fake chat DM, post feed, carousel, reel, story dengan polling, komentar, Notes, notifikasi follow, dan profil.",
+    keywords: ["fake instagram", "fake instagram post", "fake chat instagram", "fake instagram chat maker", "fake instagram story maker", "fake instagram comment", "fake chat instagram ios", "fake instagram dm"],
+    intro: "Fake Instagram adalah simulasi tampilan Instagram untuk cerita fiksi seperti AU. Di AU Studio, kamu bisa membuat fake chat DM Instagram, post feed, carousel, reel, story dengan stiker, komentar, Notes, notifikasi follow hingga profil karakter. Pilih blok yang kamu perlukan dan hasilnya langsung tampil di layar iPhone.",
     sections: [
       {
         id: "instagram-post",
-        title: "Post, reel, dan story",
+        title: "Cara bikin fake post Instagram, carousel, reel, dan story",
         steps: [
           {
-            title: "Post feed",
+            title: "Tambah blok Post Instagram",
             text: (
               <>
-                Klik <b>Tambah blok</b>, pilih <b>Post Instagram</b>, lalu pilih akunnya. Pilih foto, tulis caption, dan atur jamnya. Tambah foto lagi
-                supaya jadi carousel.
+                Buka scene, klik <b>Tambah blok</b>, cari “instagram”, lalu pilih <b>Post Instagram</b>. Pilih tokoh di <b>Akun</b>.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian Instagram dan pilihan Post Instagram",
           },
           {
-            title: "Advanced",
+            title: "Post feed dan carousel",
             text: (
               <>
-                Ukuran foto (kotak, potret, lanskap), lokasi, jumlah suka, komentar, dan yang membagikan, lagu, post kolaborasi, tandai orang, nama
-                yang menyukai, siapa yang memposting ulang, khusus teman dekat, dan sembunyikan jumlah suka.
+                Pilih <b>Post feed</b> di <b>Jenis</b>, pilih gambar, tulis <b>Caption</b>, lalu atur waktu. Tambahkan gambar kedua dan seterusnya agar tampil sebagai carousel.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-2",
+            alt: "Editor post feed Bagas dengan dua gambar dan caption, serta preview Instagram",
+          },
+          {
+            title: "Ukuran foto dan detail post di Advanced",
+            text: (
+              <>
+                Pindah ke <b>Advanced</b>. Pilih ukuran 1:1, 4:5, atau 3:2. Isi lokasi, jumlah suka, komentar, posting ulang, dan dibagikan. Tambahkan lagu, akun kolaborasi, orang yang ditandai, nama yang menyukai, dan yang memposting ulang. Aktifkan <b>Hanya teman dekat</b> atau <b>Sembunyikan jumlah suka</b> jika diperlukan.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-3",
+            alt: "Pengaturan Advanced post Instagram: rasio, lokasi, statistik, lagu, dan kolaborasi",
           },
           {
             title: "Komentar di post",
             text: (
               <>
-                Pilih siapa yang berkomentar dan tulis isinya. Klik <b>Balas</b> untuk membuat balasan. Jumlah suka tiap komentar bisa diatur.
+                Klik <b>Tambah komentar</b>, pilih penulisnya, dan tulis komentar. Klik <b>Balas</b> untuk membuat balasan, lalu isi <b>Jumlah suka</b> masing-masing komentar.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-4",
+            alt: "Komentar Rere dan balasan Bagas pada post Instagram",
           },
           {
             title: "Reel",
             text: (
               <>
-                Ganti <b>Jenis</b> jadi <b>Reel</b>. Di HP, tampilannya langsung layar penuh.
+                Buat blok <b>Post Instagram</b> lagi, lalu ganti <b>Jenis</b> menjadi <b>Reel</b>. Pilih gambar dan isi caption. Hasilnya tampil dalam layar reel.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-5",
+            alt: "Editor Reel Pak Joko dan layar reel Instagram",
           },
           {
-            title: "Story",
+            title: "Story Instagram",
             text: (
               <>
-                Pilih <b>Story</b>, ambil fotonya, dan tulis teksnya. Huruf, warna, latar, dan perataannya bisa diganti. Ada stiker mention, polling
-                (lengkap dengan siapa yang memilih), musik, dan pertanyaan. Stikernya bisa digeser langsung di HP. Isi siapa yang sudah melihat dan
-                jumlah penontonnya, atau nyalakan <b>Hanya teman dekat</b> supaya lingkarannya hijau.
+                Pilih <b>Story</b> di <b>Jenis</b>. Tambahkan gambar dan tulis caption sebagai teks yang muncul di story.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-6",
+            alt: "Editor Story Kinan dengan foto martabak dan teks",
+          },
+          {
+            title: "Stiker dan pengaturan story",
+            text: (
+              <>
+                Di <b>Advanced</b>, atur font, warna, latar, dan perataan teks. Pilih tokoh di <b>Sebut orang (stiker @)</b>, isi lagu, buat <b>Stiker polling</b> dengan pilihan dan pemilihnya. Stiker dapat digeser di layar HP preview. Atur <b>Dilihat oleh</b> dan <b>Jumlah penonton</b>. Aktifkan <b>Hanya teman dekat</b> untuk lingkaran hijau.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-7",
+            alt: "Story Instagram dengan pengaturan Advanced dan stiker mention, musik, dan polling",
+          },
+          {
+            title: "Jawab pertanyaan di story",
+            text: (
+              <>
+                Pada <b>Jawab pertanyaan</b>, isi judul stiker dan pertanyaan yang dijawab. Tulis jawabannya di <b>Caption</b>. Nama penanya dapat diisi untuk catatan cerita.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-8",
+            alt: "Story Rere dengan kartu pertanyaan dan jawabannya",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Komentar yang datang belakangan",
+        title: "Fake komentar Instagram yang muncul belakangan",
         steps: [
           {
             title: "Blok Komentar",
             text: (
               <>
-                Kalau komentarnya muncul belakangan di cerita, pakai blok <b>Komentar</b>. Pilih postnya, lalu tulis komentarnya.
+                Tambah blok <b>Komentar</b>, pilih Instagram dan post yang dituju. Tambahkan komentar serta balasan ketika komentar tersebut muncul dalam cerita.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-9",
+            alt: "Editor Komentar yang merujuk ke post Instagram Bagas",
           },
         ],
       },
       {
         id: "direct-message",
-        title: "DM Instagram",
+        title: "Cara bikin fake chat DM Instagram",
         steps: [
           {
-            title: "Tulis DM",
+            title: "Tulis DM dan pilih jenis pesan",
             text: (
               <>
-                Tambah blok <b>Direct message</b> dan pilih lawan chatnya. Pesan bisa berupa teks, foto, pesan suara, stiker, atau postingan yang
-                dibagikan.
+                Tambah blok <b>Direct message</b>, pilih Instagram, lalu pilih lawan chat. Klik <b>Tambah pesan</b>. Jenis pesan mencakup teks, foto, pesan suara, stiker, dan postingan yang dibagikan. Pilih pengirim dan atur jam pesan.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-10",
+            alt: "Editor Direct message dengan teks dan berbagai jenis pesan Instagram",
           },
           {
-            title: "Advanced",
+            title: "Balas story dan detail chat di Advanced",
             text: (
               <>
-                Balas story lewat <b>Membalas story</b>, beri reaksi, jadikan balasan, atur status sampai <b>Dilihat</b>, tandai <b>Diedit</b>, atau
-                centang <b>Dibatalkan</b> untuk pesan yang ditarik. Pilih tokoh di indikator mengetik.
+                Pindah ke <b>Advanced</b>. Di <b>Membalas story</b>, pilih story yang dituju. Pakai <b>Membalas pesan</b> untuk kutipan dan ikon senyum untuk reaksi. Pilih status <b>Dibaca</b> agar tampil Dilihat, centang <b>Diedit</b> atau <b>Dibatalkan</b>, dan pilih tokoh di <b>Indikator mengetik</b>.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-11",
+            alt: "Advanced DM Instagram dengan balasan, reaksi, pesan diedit, dan indikator mengetik",
           },
           {
-            title: "Grup dan permintaan pesan",
+            title: "Fake chat grup Instagram",
             text: (
               <>
-                Tambah orang lagi supaya jadi grup, lalu beri nama. Nyalakan <b>Permintaan pesan</b> untuk chat dari orang yang belum dikenal. Chat
-                bisa disematkan atau dibisukan.
+                Tambahkan dua orang atau lebih sebagai lawan chat, isi nama grup, lalu tulis pesannya. Chat dapat <b>Disematkan</b> atau di-<b>Bisu</b>.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-12",
+            alt: "Editor grup DM Instagram Anak Tower B dengan tiga tokoh",
+          },
+          {
+            title: "Permintaan pesan",
+            text: (
+              <>
+                Untuk membuat chat dari orang yang belum dikenal, aktifkan <b>Permintaan pesan</b> dan pilih tokoh pengirimnya. Penerima melihat permintaan di Instagram.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-13",
+            alt: "Simulasi permintaan pesan Instagram dari Pak Joko",
           },
         ],
       },
       {
         id: "instagram-note",
-        title: "Notes",
+        title: "Fake Instagram Notes",
         steps: [
           {
-            title: "Notes",
-            text: <>Tulis catatannya, lalu tambah note untuk tokoh lain. Note bisa diberi lagu, atau dibuat khusus teman dekat.</>,
+            title: "Notes dengan lagu dan teman dekat",
+            text: (
+              <>
+                Tambah blok <b>Notes Instagram</b> dan pilih akun penulis. Isi catatan hingga 60 karakter. Tambah note untuk tokoh lain, masukkan judul dan artis lagu, atau aktifkan <b>Hanya teman dekat</b>.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-14",
+            alt: "Instagram Direct dengan Notes Kinan, Rere, dan Bagas",
           },
         ],
       },
       {
         id: "social-follow",
-        title: "Notifikasi follow",
+        title: "Notifikasi follow Instagram",
         steps: [
           {
             title: "Mulai mengikuti",
             text: (
               <>
-                Blok <b>Mulai mengikuti</b> membuat notifikasi follow. Pilih siapa yang mengikuti dan siapa yang diikuti.
+                Tambah blok <b>Mulai mengikuti</b>, pilih Instagram, lalu pilih siapa yang mengikuti dan siapa yang diikuti. Atur waktunya.
               </>
             ),
+            shot: "aplikasi/instagram/laptop-15",
+            alt: "Editor notifikasi follow Instagram dari Bagas kepada Kinan",
           },
         ],
       },
       {
         id: "social-profile",
-        title: "Profil",
+        title: "Fake profil Instagram",
         steps: [
           {
-            title: "Buka profil",
+            title: "Buka profil dan isi grid",
             text: (
               <>
-                Pakai blok <b>Buka profil</b> untuk menampilkan profil seseorang. Klik <b>Isi otomatis</b> supaya grid-nya langsung penuh.
+                Tambah blok <b>Buka profil</b>, pilih Instagram dan tokoh yang akan dibuka profilnya. Klik <b>Isi otomatis</b> untuk mengisi grid foto lama tokoh.
               </>
             ),
-          },
-          {
-            title: "Di menu Karakter",
-            text: (
-              <>
-                Di <b>Media sosial</b>, isi bio, jumlah pengikut, dan yang diikuti. Nyalakan <b>Terverifikasi</b> untuk centang biru, atau jadikan
-                akunnya privat. Foto profil Instagram bisa beda sendiri, dan deretan story di beranda bisa diisi.
-              </>
-            ),
-            tip: CHARACTER_NOTE,
+            shot: "aplikasi/instagram/laptop-16",
+            alt: "Preview profil Instagram Bagas dengan grid foto",
           },
         ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Akun, foto profil, dan deretan story Instagram",
+        steps: [
+          {
+            title: "Nama akun, bio, pengikut, dan centang biru",
+            text: (
+              <>
+                Di menu <b>Karakter</b>, pilih tokoh lalu buka <b>Media sosial</b> → <b>Tambah akun</b> → Instagram. Isi handle, nama tampilan, bio, pengikut, dan diikuti. Aktifkan <b>Terverifikasi</b> atau <b>Privat</b> sesuai cerita.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-17",
+            alt: "Pengaturan akun Instagram Bagas dengan bio dan centang biru",
+          },
+          {
+            title: "Foto profil khusus Instagram",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b>, klik <b>Tambah foto</b>, pilih Instagram, lalu pilih gambar.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-18",
+            alt: "Foto profil khusus Instagram untuk Bagas",
+          },
+          {
+            title: "Isi deretan story di beranda",
+            text: (
+              <>
+                Pilih tokoh pemilik HP kemudian buka <b>Media sosial</b> dan akun Instagramnya. Isi <b>Isi deretan story</b> untuk menampilkan karakter lain sebagai story yang sudah dilihat. Klik <b>Simpan</b> setelah selesai.
+              </>
+            ),
+            shot: "aplikasi/instagram/laptop-19",
+            alt: "Pengaturan Isi deretan story pada akun Instagram Kinan",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake Instagram di AU Studio terhubung ke Instagram asli?",
+        a: "Tidak. Semua post, story, DM dan akun adalah simulasi untuk karya fiksi seperti AU. Tidak ada yang dikirim ke Instagram asli.",
+      },
+      {
+        q: "Bagaimana cara bikin fake chat Instagram atau fake DM?",
+        a: "Tambah blok Direct message, pilih Instagram dan lawan chat, lalu tambah pesan. Kamu juga bisa membuat chat grup, balasan story, reaksi, dan indikator mengetik.",
+      },
+      {
+        q: "Bisa membuat fake Instagram Story dengan polling?",
+        a: "Bisa. Pilih Story di blok Post Instagram kemudian buka Advanced untuk menambah polling, mention, lagu, dan daftar penonton.",
+      },
+      {
+        q: "Bisa bikin fake Instagram dari HP?",
+        a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok dan pengaturan Instagram sama dengan versi laptop.",
+      },
+      {
+        q: "Bagaimana cara mengunduh fake Instagram jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview, pilih ukuran gambar yang sesuai, atau gunakan Preview → Satu bab untuk mengunduh seluruh bab dalam file ZIP.",
       },
     ],
   },

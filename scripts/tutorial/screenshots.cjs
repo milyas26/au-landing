@@ -627,6 +627,56 @@ const KAKAO = [
 `,
 ].join("\n");
 
+/* Instagram: feed, reels, stories, comments, Direct, notes, follows and profiles from Kinan's phone. */
+const INSTAGRAM = [
+  pic("martabak", "photos/imgMartabak.jpg", "post"),
+  pic("pintu", "photos/imgDoor1208.jpg", "post"),
+  pic("storymartabak", "photos/imgMartabakStory.jpg", "post"),
+  pic("reel", "photos/imgReel.jpg", "post"),
+  pic("hujan", "photos/imgRainWindow.jpg", "post"),
+  pic("tanaman", "photos/imgPlant1208.jpg", "post"),
+  pic("bagas-ig", "avatars/avBagasDiscord.jpg", "avatar"),
+  pic("ketawa", "stickers/sticker-laugh.webp", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Story & DM';
+  Object.assign(ch.scenes[0], { title: 'Malam minggu', summary: 'Bagas posting martabak. Kinan bikin story.', povCharacterId: kinan.id, blocks: [] });
+  const acc = (c, handle, followers, following, bio, extra = {}) => c.accounts.push({ id: 'acc_ig_' + c.id, platform: 'instagram', handle, displayName: c.name, bio, verified: false, isPrivate: false, followers, following, ...extra });
+  acc(kinan, 'kinanprmswr', 1204, 388, 'desain, kopi, deadline', { storyFill: 6 });
+  acc(bagas, 'bagas.1208', 540, 211, 'tetangga 1208', { verified: true, posts: ['ast_pintu', 'ast_tanaman', 'ast_hujan', 'ast_martabak', 'ast_reel', 'ast_storymartabak'].map((assetId, i) => ({ id: 'older_ig_' + i, assetId, text: '' })) });
+  acc(rere, 'renata.wjy', 2310, 601, 'sahabat Kinan sejak SMA');
+  acc(joko, 'martabakpakjoko', 8912, 12, 'Martabak manis & telor');
+  bagas.appAvatars = { instagram: 'ast_bagas-ig' };
+  const T = m => '2026-12-19T19:' + String(m).padStart(2, '0');
+  let n = 0;
+  const comment = (who, text, m, extra = {}) => ({ id: 'ig_comment_' + ++n, authorId: who.id, text, time: T(m), likes: 0, ...extra });
+  const first = comment(rere, 'INI MARTABAK KINAN BUKAN 😭', 5, { likes: 214 });
+  const block = (id, type, data) => ({ id, type, label: '', data });
+  const post = (id, who, kind, images, caption, m, extra = {}) => block(id, 'instagram-post', { authorId: who.id, kind, imageAssetIds: images, caption, time: T(m), location: '', taggedIds: [], likes: 0, likedByIds: [], comments: [], ...extra });
+  const conv = (id, people, title = '', extra = {}) => pr.conversations.push({ id, app: 'instagram', title, isGroup: people.length > 2, participantIds: people.map(c => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_ig', [kinan, bagas]);
+  conv('cnv_ig_grup', [kinan, bagas, rere], 'Anak Tower B', { pinned: true, muted: true });
+  conv('cnv_ig_request', [kinan, joko], '', { requestById: joko.id });
+  const msg = (who, text, m, extra = {}) => ({ id: 'ig_msg_' + ++n, senderId: who.id, kind: 'text', text, time: T(m), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const dm = (id, cv, messages, extra = {}) => block(id, 'direct-message', { conversationId: cv, messages, ...extra });
+  const reply = msg(bagas, 'martabaknya enak?', 31, { statusBlockId: 'blk_ig_story' });
+  ch.scenes[0].blocks.push(
+    post('blk_ig_feed', bagas, 'post', ['ast_martabak','ast_pintu'], 'martabak pertama di tower baru. sempet nyasar dulu', 5, { ratio: '4:5', location: 'Kemuning Tower B', likes: 128, shares: 6, commentCount: 8, song: 'Kota yang Basah — Kalandra', coauthorId: joko.id, taggedIds: [kinan.id], likedByIds: [rere.id], repostedByIds: [joko.id], comments: [first, comment(bagas, 'iya, nyasar ke 1208 hehe', 6, { replyToId: first.id })] }),
+    post('blk_ig_reel', joko, 'reel', ['ast_reel'], 'Martabak panas siap diantar!', 12, { likes: 256, song: 'Lampu Kota — Sore Hari' }),
+    post('blk_ig_story', kinan, 'story', ['ast_storymartabak'], 'Malam minggu 🍫', 17, { taggedIds: [bagas.id], song: 'Kota yang Basah — Kalandra', textStyle: { font: 'modern', color: '#ffffff', background: 'soft', align: 'center' }, pollQuestion: 'Martabak manis atau telor?', poll: { multiple: false, options: [{ id: 'ig_manis', text: 'Manis', voterIds: [bagas.id] }, { id: 'ig_telor', text: 'Telor', voterIds: [rere.id] }] }, closeFriends: true, viewerIds: [bagas.id, rere.id], viewerCount: 2, layout: { caption: { x: 50, y: 28, scale: 1 }, poll: { x: 50, y: 64, scale: 1 } } }),
+    post('blk_ig_question', rere, 'story', ['ast_hujan'], 'tentu saja 👀', 20, { questionReply: { prompt: 'Tanya aku dong', question: 'Kinan udah punya tetangga favorit?' } }),
+    block('blk_ig_comment', 'social-comments', { platform: 'instagram', targetBlockId: 'blk_ig_feed', comments: [comment(kinan, 'eh itu punya aku 😭', 23)] }),
+    dm('blk_ig_dm', 'cnv_ig', [reply, msg(kinan, 'enak! makasih ya', 32), msg(bagas, '', 33, { kind: 'image', attachmentAssetId: 'ast_tanaman' }), msg(kinan, '', 34, { kind: 'voice', durationSec: 8 }), msg(bagas, '', 35, { kind: 'sticker', attachmentAssetId: 'ast_ketawa' }), msg(bagas, '', 36, { kind: 'post', postBlockId: 'blk_ig_reel' })]),
+    dm('blk_ig_adv', 'cnv_ig', [msg(kinan, 'besok martabak lagi?', 38, { replyToId: reply.id, reactions: [{ characterId: bagas.id, emoji: '😂' }], edited: true }), msg(kinan, 'aku kangen', 39, { unsent: true }), msg(kinan, 'maksudku martabaknya', 40, { status: 'read' })], { typingCharacterId: bagas.id }),
+    dm('blk_ig_group', 'cnv_ig_grup', [msg(rere, 'Makan bareng kapan?', 43), msg(bagas, 'besok aja', 44), msg(kinan, 'boleh!', 45)]),
+    dm('blk_ig_request', 'cnv_ig_request', [msg(joko, 'Malam, mau pesan martabak lagi?', 47)]),
+    block('blk_ig_notes', 'instagram-note', { time: T(48), notes: [{ id: 'note_ig_1', authorId: kinan.id, text: 'deadline lagi ☕', song: 'Kota yang Basah — Kalandra' }, { id: 'note_ig_2', authorId: rere.id, text: 'aku tau semuanya', closeFriends: true }, { id: 'note_ig_3', authorId: bagas.id, text: 'tetangga baru' }] }),
+    block('blk_ig_follow', 'social-follow', { platform: 'instagram', followerId: bagas.id, followedId: kinan.id, time: T(50) }),
+    block('blk_ig_profile', 'social-profile', { platform: 'instagram', characterId: bagas.id, time: T(52) })
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async whatsapp() {
     const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
@@ -972,6 +1022,111 @@ const appLessons = {
     await S(14, await below(p.getByText(/Latar chat per aplikasi/).first(), 222));
     await ctx.close();
   },
+  async instagram() {
+    const { ctx, p } = await studio("instagram", { story: INSTAGRAM });
+    const S = (name, clip = EDITOR) => shot(p, `instagram/laptop-${name}`, clip, "aplikasi");
+    await menu(p, "Cerita").click();
+    await button(p, /^1 Malam minggu/).click();
+    await sleep(1200);
+    const add = button(p, "Tambah blok").last();
+    await add.scrollIntoViewIfNeeded();
+    const addBox = await add.boundingBox();
+    await add.click();
+    await p.keyboard.type("instagram", { delay: 50 });
+    await sleep(700);
+    await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+    await p.keyboard.press("Escape");
+    const blocks = p.locator("[data-block-id]");
+    let previous = 0;
+    const show = async (n, advanced = false) => {
+      if (previous !== n) await block(p, previous, false);
+      previous = n;
+      await block(p, n);
+      const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+      if ((await mode.count()) && (await mode.getAttribute("aria-pressed")) !== "true") {
+        await mode.click();
+        await sleep(600);
+      }
+      await blocks.nth(n).evaluate(el => el.scrollIntoView({ block: "start" }));
+      await sleep(800);
+    };
+    const comments = async () => {
+      await p.evaluate(async () => {
+        const url = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('/features/simulator/core/simulator-store.ts'));
+        const { useSimulatorStore } = await import(url);
+        const sim = useSimulatorStore.getState();
+        sim.resetStack('instagram');
+        sim.openApp('instagram', { route: ['comments', 'blk_ig_feed'] });
+      });
+      await sleep(700);
+    };
+    await show(0);
+    await S(2);
+    await show(0, true);
+    await S(3);
+    await comments();
+    await blocks.nth(0).getByPlaceholder(/Isi komentar/).first().scrollIntoViewIfNeeded();
+    await sleep(600);
+    await S(4);
+    await show(1);
+    await S(5);
+    await show(2);
+    await S(6);
+    await show(2, true);
+    await blocks.nth(2).getByText("Stiker polling", { exact: true }).scrollIntoViewIfNeeded();
+    await sleep(500);
+    await S(7);
+    await show(3, true);
+    await blocks.nth(3).getByLabel("Pertanyaan yang dijawab").scrollIntoViewIfNeeded();
+    await sleep(500);
+    await S(8);
+    await show(4);
+    await S(9);
+    await show(5);
+    await S(10);
+    await show(6, true);
+    await S(11);
+    await show(7, true);
+    await S(12);
+    await show(8, true);
+    await S(13);
+    await show(9, true);
+    await S(14);
+    await show(10);
+    await S(15);
+    await show(11);
+    await S(16);
+    await menu(p, "Karakter").click();
+    await sleep(700);
+    const person = async name => { await button(p, new RegExp(name + " @")).click(); await sleep(600); };
+    const tab = async name => { await p.getByRole("tab", { name }).first().click(); await sleep(600); };
+    const below = async heading => {
+      await p.mouse.move(660, 500);
+      for (let i = 0; i < 30; i++) {
+        const box = await heading.boundingBox();
+        if (box && box.y < 140) break;
+        await p.mouse.wheel(0, 120);
+        await sleep(120);
+      }
+      await sleep(400);
+      const box = await heading.boundingBox();
+      return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height: 170 };
+    };
+    await person("Bagas Mahendra");
+    await tab(/^Media sosial/);
+    await button(p, /^Instagram/).first().click();
+    await sleep(700);
+    await S(17, { x: 290, y: 48, width: 740, height: 530 });
+    await tab(/^Profil/);
+    await S(18, await below(p.getByText("Foto profil per aplikasi").first()));
+    await person("Kinanti Prameswari");
+    await tab(/^Media sosial/);
+    await button(p, /^Instagram/).first().click();
+    await sleep(700);
+    await S(19, await below(p.getByText("Isi deretan story").first()));
+    await ctx.close();
+  },
+
 };
 
 /* ---------- lessons, HP (AU Studio Lite in a 393×852 phone; whole screens) ---------- */
