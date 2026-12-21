@@ -3332,40 +3332,89 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "ChatGPT",
     icons: ["assistant"],
     group: "Sehari-hari",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chatgpt conversation", "fake chatgpt chat maker",
+    // "fake chatgpt conversation generator", "fake chatgpt response", "fake chat gpt").
     heading: "Cara bikin fake chat ChatGPT untuk AU: simulasi percakapan AI",
-    description: "Cara bikin fake chat ChatGPT untuk AU: judul obrolan, pesan karakter, jawaban AI, foto, kondisi mengetik serta percakapan lanjutan fiksi.",
-    keywords: ["fake chat chatgpt", "fake chatgpt conversation", "fake chat ai", "fake chatgpt untuk au", "chatgpt au", "fake chatgpt chat maker", "fake chatgpt chat generator"],
-    summary: "Simulasi percakapan AI, prompt, jawaban, gambar, dan mengetik.",
-    intro: "Tampilkan percakapan AI dalam cerita AU, misalnya karakter meminta saran atau menanyakan sesuatu. Isi pesan dan jawaban secara manual di blok ChatGPT, lalu sesuaikan kondisi jawabannya.",
+    description:
+      "Cara bikin fake ChatGPT conversation untuk AU: pesan tokoh dengan foto, jawaban AI dengan teks tebal dan daftar, sedang berpikir, dan jawaban yang dihentikan.",
+    keywords: ["fake chatgpt conversation", "fake chatgpt chat maker", "fake chatgpt conversation generator", "fake chatgpt response", "fake chat gpt", "fake chat chatgpt"],
+    summary: "Obrolan tokoh dengan ChatGPT: foto, jawaban berformat, obrolan lanjutan, sedang berpikir, dihentikan, atau gagal.",
+    intro:
+      "Fake ChatGPT conversation adalah simulasi obrolan tokoh dengan ChatGPT untuk cerita fiksi seperti AU: minta saran membalas kebaikan gebetan, curhat tengah malam, atau pertanyaan yang tak sempat dijawab. Semua pesan dan jawaban AI kamu tulis sendiri. Panduan ini membahas semua fitur blok ChatGPT satu per satu, dari laptop atau HP.",
     blocks: ["ai-chat"],
     sections: [
       {
         id: "ai-chat",
-        title: "Cara membuat fake chat ChatGPT",
+        title: "Cara bikin fake ChatGPT conversation",
         steps: [
           {
-            title: "Buat obrolan baru",
-            text: (<>
-              Pilih blok <b>ChatGPT</b>, pilih tokoh yang bertanya, isi judul obrolan dan waktu. Tambahkan pesan pengguna serta respons AI. Kamu dapat memilih foto yang dikirim ke AI bila dibutuhkan.
-            </>),
+            title: "Tambah blok ChatGPT",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “chatgpt”, lalu pilih <b>ChatGPT</b> di bagian Aplikasi chat.
+              </>
+            ),
             shot: "aplikasi/fake-chat-chatgpt/laptop-1",
-            alt: "Buat obrolan baru di editor AU Studio dan simulasi ChatGPT di HP preview",
+            alt: "Menu Tambah blok dengan pencarian chatgpt: blok ChatGPT",
           },
           {
-            title: "Atur jawaban dan obrolan lanjutan",
-            text: (<>
-              Isi jawaban fiksi, gunakan format teks yang sesuai, atur kondisi jawaban sedang diproses atau selesai, lalu tambah pesan lanjutan sesuai adegan.
-            </>),
+            title: "Pesan tokoh dan jawaban AI",
+            text: (
+              <>
+                Isi <b>Judul obrolan</b>, <b>Waktu</b>, dan <b>Tokoh yang bertanya</b>. Klik <b>Pesan tokoh</b> untuk pertanyaan, dan pasang foto yang
+                dikirim ke AI kalau perlu. Klik <b>Jawaban AI</b> untuk jawabannya: tulis <b>**tebal**</b>, daftar <b>- </b> dan <b>1. </b>, judul{" "}
+                <b>## </b>, dan kode di antara tiga backtick.
+              </>
+            ),
+            tip: "Semua jawaban AI kamu tulis sendiri, sesuai alur ceritamu.",
             shot: "aplikasi/fake-chat-chatgpt/laptop-2",
-            alt: "Atur jawaban dan obrolan lanjutan di editor AU Studio dan simulasi ChatGPT di HP preview",
+            alt: "Fake ChatGPT conversation: Kinan mengirim foto martabak dan AI menjawab dengan daftar ide balasan",
+          },
+          {
+            title: "Obrolan lanjutan dan sedang berpikir",
+            text: (
+              <>
+                Blok dengan <b>Judul obrolan</b> yang sama melanjutkan obrolan yang sama di scene berikutnya. Pilih <b>Kondisi jawaban</b> ={" "}
+                <b>Sedang berpikir</b> untuk jawaban yang belum muncul, cocok untuk akhir bab yang menggantung.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-chatgpt/laptop-3",
+            alt: "Obrolan ChatGPT lanjutan dengan jawaban AI yang sedang berpikir",
+          },
+          {
+            title: "Jawaban dihentikan atau gagal",
+            text: (
+              <>
+                Pilih <b>Dihentikan di tengah</b> untuk jawaban yang terpotong, atau <b>Gagal (kesalahan)</b> untuk jawaban yang error.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-chatgpt/laptop-4",
+            alt: "Jawaban ChatGPT tentang rak dinding yang dihentikan di tengah",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah blok ChatGPT mengirim prompt ke AI sungguhan?", a: "Tidak. Isi pertanyaan dan jawaban yang ingin ditampilkan sendiri untuk kebutuhan cerita fiksi." },
-      { q: "Bisa membuat ChatGPT untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok ChatGPT yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi ChatGPT?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake ChatGPT conversation?",
+        a: "Tambah blok ChatGPT, pilih tokoh yang bertanya, lalu tambahkan pesan tokoh dan jawaban AI satu per satu.",
+      },
+      {
+        q: "Apakah jawabannya dibuat oleh AI sungguhan?",
+        a: "Tidak. Semua jawaban kamu tulis sendiri, jadi isinya bisa disesuaikan dengan alur cerita.",
+      },
+      {
+        q: "Bisa menulis teks tebal dan daftar di jawaban AI?",
+        a: "Bisa. Jawaban AI mendukung **tebal**, daftar - dan 1., judul ##, dan kode di antara tiga backtick.",
+      },
+      {
+        q: "Bisa melanjutkan obrolan di scene berikutnya?",
+        a: "Bisa. Tambah blok ChatGPT dengan judul obrolan yang sama, dan pesannya melanjutkan obrolan sebelumnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat ChatGPT jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

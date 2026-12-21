@@ -1451,6 +1451,37 @@ const MUSIC = [
 `,
 ].join("\n");
 
+/*
+ * ChatGPT, on Kinan's phone. Block order: 0 a conversation with a photo and a formatted answer · 1 the same
+ * conversation continued, AI still thinking · 2 a new conversation, answer stopped halfway.
+ */
+const AI_CHAT = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  `
+  const [kinan] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 14 · Tanya AI';
+  Object.assign(ch.scenes[0], { title: 'Kinan tanya AI', summary: 'Kinan minta saran membalas kebaikan tetangga.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const m = (role, text, extra = {}) => ({ id: 'ai_' + ++n, role, text, state: 'done', ...extra });
+  const chat = (id, data) => ({ id, type: 'ai-chat', label: '', data: { userId: kinan.id, ...data } });
+  ch.scenes[0].blocks.push(
+    chat('blk_ai', { title: 'Balas kebaikan tetangga', time: T(24, 23, 5), messages: [
+      m('user', 'tetanggaku kirim martabak ini. aku mau balas, tapi jangan kelihatan naksir. ide?', { assetId: 'ast_martabak' }),
+      m('ai', 'Martabaknya kelihatan enak! Beberapa ide yang hangat tapi tetap santai:\\n\\n## Ide balasan\\n1. **Kembalikan wadahnya** dengan camilan kecil buatanmu.\\n2. **Tulis catatan singkat**, misalnya “makasih, giliran aku yang traktir”.\\n3. **Ajak makan bareng** di lobi, bukan di unit.\\n\\n- Kuncinya: ringan dan tidak berlebihan.'),
+    ] }),
+    chat('blk_ai_lanjut', { title: 'Balas kebaikan tetangga', time: T(24, 23, 9), messages: [
+      m('user', 'kalau ternyata dia yang naksir duluan gimana?'),
+      m('ai', '', { state: 'thinking' }),
+    ] }),
+    chat('blk_ai_berhenti', { title: 'Cara pasang rak dinding', time: T(25, 10, 0), messages: [
+      m('user', 'cara pasang rak dinding tanpa bor?'),
+      m('ai', 'Bisa pakai beberapa cara:\\n\\n1. **Perekat dua sisi** untuk rak ringan.\\n2. **Paku tembak**', { state: 'stopped' }),
+    ] }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2466,6 +2497,41 @@ const appLessons = {
         await sleep(1500);
       };
       for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-chat-chatgpt"() {
+    const { ctx, p } = await studio("ai-chat", { story: AI_CHAT });
+    const S = (n, clip = EDITOR) => shot(p, `fake-chat-chatgpt/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Kinan tanya AI/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("chatgpt", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true]]) {
         await show(index, advanced);
         await S(n);
       }

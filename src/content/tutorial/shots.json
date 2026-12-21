@@ -48,10 +48,18 @@
     "h": 852
   },
   "aplikasi/fake-chat-chatgpt/laptop-1": {
+    "w": 380,
+    "h": 203
+  },
+  "aplikasi/fake-chat-chatgpt/laptop-2": {
     "w": 1300,
     "h": 852
   },
-  "aplikasi/fake-chat-chatgpt/laptop-2": {
+  "aplikasi/fake-chat-chatgpt/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-chatgpt/laptop-4": {
     "w": 1300,
     "h": 852
   },
