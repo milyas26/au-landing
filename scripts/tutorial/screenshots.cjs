@@ -1285,6 +1285,41 @@ const LOCATION = `
   );
 `;
 
+/*
+ * Gojek / Grab, on Kinan's phone. Block order: 0 chat with the driver · 1 ride, driver on the way · 2 car ride on the
+ * trip · 3 ride done, rated · 4 GoFood for someone else, on the way · 5 cancelled ride (shown with the Grab look).
+ */
+const RIDE = [
+  pic("gerbang", "photos/imgStairs.jpg", "attachment"),
+  pic("joko", "avatars/avJoko.jpg", "avatar"),
+  `
+  const [kinan, bagas, , joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 9 · Ojol';
+  Object.assign(ch.scenes[0], { title: 'Pesan ojol', summary: 'Kinan naik ojek dan kirim makanan ke Bagas.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_rd' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  pr.conversations.push({ id: 'cnv_ride', app: 'ride', title: '', isGroup: false, participantIds: [kinan.id, joko.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  const trip = (id, data) => ({ id, type: 'ride-trip', label: '', data: { passengerId: kinan.id, driverName: 'Pak Joko', driverPhotoAssetId: 'ast_joko', plate: 'B 4127 KMN', vehicle: 'Honda Beat Hitam', kind: 'motor', from: 'Kemuning Tower B', to: 'Stasiun Tebet', status: 'coming', etaMinutes: 4, fare: 18000, payment: 'wallet', tip: 0, rating: 0, review: '', ...data } });
+  ch.scenes[0].blocks.push(
+    { id: 'blk_ride_chat', type: 'ride', label: '', data: { conversationId: 'cnv_ride', messages: [
+      msg(joko, 'Mbak, saya sudah di depan gerbang ya', [22, 7, 18]),
+      msg(joko, '', [22, 7, 18], { kind: 'image', attachmentAssetId: 'ast_gerbang' }),
+      msg(kinan, 'Siap Pak, saya turun sekarang 🙏', [22, 7, 19]),
+      msg(joko, 'Baik Mbak, helm sudah saya siapkan', [22, 7, 19]),
+    ] } },
+    trip('blk_ride_datang', { time: T(22, 7, 15) }),
+    trip('blk_ride_mobil', { kind: 'mobil', vehicle: 'Toyota Avanza Silver', plate: 'B 1983 TBT', status: 'on-trip', etaMinutes: 12, fare: 42000, time: T(22, 7, 25) }),
+    trip('blk_ride_selesai', { status: 'done', etaMinutes: 0, tip: 5000, rating: 5, review: 'Ramah, helmnya wangi, nunggu di gerbang 🙏', time: T(22, 7, 40) }),
+    { id: 'blk_food', type: 'food-order', label: '', data: { ordererId: kinan.id, recipientId: bagas.id, restaurant: 'Martabak Bang Udin', items: [
+      { id: 'fi_1', name: 'Martabak Cokelat Keju', qty: 1, price: 65000 },
+      { id: 'fi_2', name: 'Teh Tarik', qty: 2, price: 15000 },
+    ], note: 'Antar ke unit 1208 ya, bukan 1207 😅', driverName: 'Pak Joko', driverPhotoAssetId: 'ast_joko', plate: 'B 4127 KMN', status: 'delivering', deliveryFee: 9000, discount: 20000, payment: 'wallet', etaMinutes: 10, time: T(22, 19, 30) } },
+    trip('blk_ride_batal', { status: 'cancelled', cancelledBy: 'driver', from: 'Stasiun Tebet', to: 'Kemuning Tower B', time: T(22, 18, 5) }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2102,6 +2137,45 @@ const appLessons = {
         await show(index, advanced);
         if (n === 5) {
           await blocks.nth(3).getByText("Tepi sungai", { exact: true }).click();
+          await sleep(1500);
+        }
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-gojek-grab"() {
+    const { ctx, p } = await studio("ride", { story: RIDE });
+    const S = (n, clip = EDITOR) => shot(p, `fake-gojek-grab/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Pesan ojol/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("gojek", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true], [5, 7, true]]) {
+        await show(index, advanced);
+        if (n === 7) {
+          await blocks.nth(5).getByRole("radio", { name: /Grab/ }).click();
           await sleep(1500);
         }
         await S(n);

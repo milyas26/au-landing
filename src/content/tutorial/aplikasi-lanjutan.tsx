@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { AppTutorial } from "./types";
 
 /** Tutorials for the remaining AU Studio applications. Screenshots come from the example story. Keywords use relevant Google Indonesia autocomplete and feature-specific search phrases. */
@@ -2725,76 +2726,136 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Gojek / Grab",
     icons: ["ride"],
     group: "Sehari-hari",
-    heading: "Cara bikin fake Gojek dan Grab untuk AU: chat driver dan pesanan",
-    description: "Cara bikin fake chat Gojek dan Grab, perjalanan ojol, GoFood atau GrabFood, nama driver, rute, status pesanan, tarif dan rating untuk AU.",
-    keywords: ["fake chat gojek", "fake chat grab", "fake gofood", "fake grabfood", "fake ojol au", "fake perjalanan gojek"],
-    summary: "Chat driver, perjalanan ojol, order makanan, status dan rating.",
-    intro: "Buat adegan perjalanan atau pesanan fiksi melalui simulasi Gojek dan Grab. Kamu dapat menampilkan percakapan driver, perjalanan, pesanan makanan serta status sampai dan rating.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat ojol", "fake grab", "fake grab booking", "fake grab driver",
+    // "fake grab order", "ss orderan gojek", "ss pesan gojek").
+    heading: "Cara bikin fake chat ojol, perjalanan Gojek / Grab, dan GoFood untuk AU",
+    description:
+      "Cara bikin fake chat ojol dan fake Grab booking untuk AU: chat driver, status perjalanan motor atau mobil, rating, pembatalan, dan GoFood untuk orang lain.",
+    keywords: ["fake chat ojol", "fake grab", "fake grab booking", "fake grab driver", "fake grab order", "ss orderan gojek"],
+    summary: "Chat driver, perjalanan motor atau mobil dengan status, tarif, tip, rating, dan pembatalan, GoFood untuk orang lain, tampilan Gojek atau Grab.",
+    intro:
+      "Fake chat ojol adalah simulasi chat dengan driver ojek online dan status perjalanannya untuk cerita fiksi seperti AU: driver yang menunggu di gerbang, perjalanan pulang yang canggung, atau makanan yang dikirim ke unit sebelah. Di AU Studio, tampilannya bisa Gojek atau Grab. Panduan ini membahas semua fitur chat driver, perjalanan, dan GoFood / GrabFood satu per satu.",
     blocks: ["ride", "ride-trip", "food-order"],
     sections: [
       {
         id: "ride",
-        title: "Fake chat driver Gojek dan Grab",
+        title: "Cara bikin fake chat ojol",
         steps: [
           {
-            title: "Tulis chat dengan driver",
-            text: (<>
-              Pilih <b>Chat driver Gojek / Grab</b>, tentukan peserta, tambah pesan teks, foto, voice note atau balasan. Atur pengirim dan waktu setiap pesan.
-            </>),
+            title: "Tiga blok ojol",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “gojek”. Ada tiga blok: <b>Chat driver Gojek / Grab</b>,{" "}
+                <b>Perjalanan Gojek / Grab</b>, dan <b>GoFood / GrabFood</b>.
+              </>
+            ),
             shot: "aplikasi/fake-gojek-grab/laptop-1",
-            alt: "Tulis chat dengan driver di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+            alt: "Menu Tambah blok dengan pencarian gojek: Chat driver, Perjalanan, dan GoFood / GrabFood",
+          },
+          {
+            title: "Chat dengan driver",
+            text: (
+              <>
+                Tambah blok <b>Chat driver Gojek / Grab</b>. Pilih driver di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu,
+                termasuk foto, seperti di <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>. Balasan cepat driver tampil di bawah chat.
+              </>
+            ),
+            shot: "aplikasi/fake-gojek-grab/laptop-2",
+            alt: "Fake chat ojol dengan driver Joko Susilo: foto gerbang dan pesan Mbak saya sudah di depan",
           },
         ],
       },
       {
         id: "ride-trip",
-        title: "Perjalanan Gojek atau Grab",
+        title: "Fake Grab booking dan perjalanan Gojek",
         steps: [
           {
-            title: "Buat perjalanan dan rute",
-            text: (<>
-              Tambah <b>Perjalanan Gojek / Grab</b>, pilih penumpang, nama driver, kendaraan, plat fiktif, asal, tujuan, status, tarif dan perkiraan tiba.
-            </>),
-            shot: "aplikasi/fake-gojek-grab/laptop-2",
-            alt: "Buat perjalanan dan rute di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+            title: "Driver menuju lokasi",
+            text: (
+              <>
+                Tambah blok <b>Perjalanan Gojek / Grab</b>. Pilih <b>Penumpang</b>, isi <b>Asal</b> dan <b>Tujuan</b>, lalu data driver: <b>Foto
+                driver</b>, <b>Nama driver</b>, <b>Plat nomor (fiktif)</b>, <b>Kendaraan</b>, dan <b>Jenis</b> (motor atau mobil). Di <b>Status</b>,
+                pilih Mencari driver, Driver menuju lokasi, Driver sudah di titik jemput, Dalam perjalanan, Selesai, atau Dibatalkan.
+              </>
+            ),
+            tip: "Pakai plat nomor fiktif, bukan plat kendaraan sungguhan.",
+            shot: "aplikasi/fake-gojek-grab/laptop-3",
+            alt: "Perjalanan GoRide: driver Pak Joko akan sampai dalam 4 menit, plat B 4127 KMN",
           },
           {
-            title: "Perjalanan selesai dan rating",
-            text: (<>
-              Ubah status menjadi selesai. Isi rating, tip atau ulasan fiktif, dan atur waktu untuk menampilkan akhir perjalanan.
-            </>),
-            shot: "aplikasi/fake-gojek-grab/laptop-3",
-            alt: "Perjalanan selesai dan rating di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+            title: "Dalam perjalanan, tarif, dan pembayaran",
+            text: (
+              <>
+                Isi <b>Perkiraan (menit)</b>, <b>Tarif</b> (0 = tidak tampil), dan <b>Pembayaran</b>: dompet digital atau tunai. Pilih jenis{" "}
+                <b>Mobil</b> untuk perjalanan GoCar atau GrabCar.
+              </>
+            ),
+            shot: "aplikasi/fake-gojek-grab/laptop-4",
+            alt: "Perjalanan mobil Toyota Avanza Silver dalam perjalanan, sampai dalam 12 menit, tarif Rp42.000",
+          },
+          {
+            title: "Selesai, rating, dan tip",
+            text: (
+              <>
+                Pilih status <b>Selesai</b>, lalu isi <b>Rating</b> (0–5), <b>Ulasan</b>, dan <b>Tip</b> untuk driver.
+              </>
+            ),
+            shot: "aplikasi/fake-gojek-grab/laptop-5",
+            alt: "Perjalanan selesai dengan rating lima bintang, ulasan, dan tip Rp5.000 untuk Pak Joko",
+          },
+          {
+            title: "Dibatalkan dan tampilan Grab",
+            text: (
+              <>
+                Pilih status <b>Dibatalkan</b>, lalu <b>Dibatalkan oleh</b> penumpang atau driver. Di <b>Tampilan</b>, pilih <b>Gojek</b> atau{" "}
+                <b>Grab</b>: pilihan ini berlaku untuk semua blok ojol di workspace.
+              </>
+            ),
+            shot: "aplikasi/fake-gojek-grab/laptop-7",
+            alt: "Tampilan Grab: GrabBike dengan pesanan dibatalkan oleh driver",
           },
         ],
       },
       {
         id: "food-order",
-        title: "Fake pesanan GoFood dan GrabFood",
+        title: "Fake GoFood / GrabFood",
         steps: [
           {
-            title: "Isi restoran, menu dan pesanan",
-            text: (<>
-              Pilih <b>GoFood / GrabFood</b>, pilih pemesan dan penerima, restoran serta daftar menu. Atur jumlah, harga fiktif, ongkir, diskon, pembayaran, catatan, driver dan waktu.
-            </>),
-            shot: "aplikasi/fake-gojek-grab/laptop-4",
-            alt: "Isi restoran, menu dan pesanan di editor AU Studio dan simulasi Gojek / Grab di HP preview",
-          },
-          {
-            title: "Tampilkan pesanan sudah sampai",
-            text: (<>
-              Pilih status sesuai tahap adegan, misalnya sedang diproses, diantar atau sampai. Sesuaikan perkiraan tiba dan waktu.
-            </>),
-            shot: "aplikasi/fake-gojek-grab/laptop-5",
-            alt: "Tampilkan pesanan sudah sampai di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+            title: "Pesan makanan untuk orang lain",
+            text: (
+              <>
+                Tambah blok <b>GoFood / GrabFood</b>. Pilih <b>Pemesan</b> dan <b>Penerima</b>: kalau berbeda, makanan dikirim untuk orang lain. Isi{" "}
+                <b>Restoran</b>, <b>Status</b>, data driver, <b>Ongkir</b>, <b>Diskon / promo</b>, dan <b>Catatan untuk driver/restoran</b>. Klik{" "}
+                <b>Tambah menu</b> untuk tiap menu: jumlah, nama, dan harga satuan.
+              </>
+            ),
+            shot: "aplikasi/fake-gojek-grab/laptop-6",
+            alt: "Fake GoFood Martabak Bang Udin dari Kinan untuk Bagas Mahendra, diantar dalam 10 menit",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisa menampilkan pesanan makanan sudah sampai?", a: "Bisa. Di blok GoFood / GrabFood, ubah status pesanan menjadi sampai dan sesuaikan waktu serta informasi driver." },
-      { q: "Bisa membuat Gojek / Grab untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Gojek / Grab yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Gojek / Grab?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake chat ojol?",
+        a: "Tambah blok Chat driver Gojek / Grab, pilih driver dari daftar karakter, lalu tulis pesannya satu per satu.",
+      },
+      {
+        q: "Bisa ganti tampilan dari Gojek ke Grab?",
+        a: "Bisa. Pilih Grab di Tampilan pada blok ojol mana saja. Pilihan ini berlaku untuk semua blok ojol di workspace.",
+      },
+      {
+        q: "Bisa bikin perjalanan yang dibatalkan?",
+        a: "Bisa. Pilih status Dibatalkan, lalu pilih apakah dibatalkan oleh penumpang atau driver.",
+      },
+      {
+        q: "Bisa kirim GoFood untuk tokoh lain?",
+        a: "Bisa. Di blok GoFood / GrabFood, pilih penerima yang berbeda dari pemesan, dan makanan tampil dikirim untuk orang itu.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat ojol jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

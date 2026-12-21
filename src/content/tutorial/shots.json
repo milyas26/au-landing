@@ -368,8 +368,8 @@
     "h": 600
   },
   "aplikasi/fake-gojek-grab/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 313
   },
   "aplikasi/fake-gojek-grab/laptop-2": {
     "w": 1300,
@@ -384,6 +384,14 @@
     "h": 852
   },
   "aplikasi/fake-gojek-grab/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-gojek-grab/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-gojek-grab/laptop-7": {
     "w": 1300,
     "h": 852
   },
