@@ -2863,38 +2863,73 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Belanja online",
     icons: ["shop"],
     group: "Sehari-hari",
-    heading: "Cara bikin fake chat seller dan pesanan belanja online untuk AU",
-    description: "Cara bikin fake chat penjual, halaman produk, pesanan belanja online, status paket dikirim, nomor resi fiktif dan lacak paket untuk AU.",
-    keywords: ["fake chat shopee", "fake chat seller", "fake belanja online", "fake pesanan shopee", "fake lacak paket", "fake produk toko online"],
-    summary: "Chat seller, produk, pesanan dan lacak paket.",
-    intro: "Buat adegan transaksi belanja online dalam AU: tokoh memilih produk, menghubungi penjual dan mengikuti perjalanan paket. Isi harga, toko, alamat dan status sebagai bagian dari cerita fiksi.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat shopee", "fake shopee", "fake shopee chat", "fake shopee seller",
+    // "fake shopee delivery", "fake shopee review").
+    heading: "Cara bikin fake chat Shopee, produk, dan lacak paket untuk AU",
+    description:
+      "Cara bikin fake chat Shopee untuk AU: chat penjual, halaman produk dengan ulasan, keranjang yang ketahuan, hadiah rahasia, dan lacak paket sampai tiba.",
+    keywords: ["fake chat shopee", "fake shopee", "fake shopee chat", "fake shopee seller", "fake shopee delivery", "fake shopee review"],
+    summary: "Chat penjual, halaman produk dengan variasi dan ulasan, keranjang tokoh lain, rincian pesanan, hadiah rahasia, dan lacak paket.",
+    intro:
+      "Fake chat Shopee adalah simulasi belanja di marketplace untuk cerita fiksi seperti AU: tanya stok ke penjual, hadiah rahasia untuk gebetan, atau keranjang belanja yang ketahuan. Di AU Studio, semuanya disusun dengan blok Chat penjual, Produk, dan Pesanan & lacak paket. Panduan ini membahas semua fiturnya satu per satu, dari laptop atau HP.",
     blocks: ["shop", "product", "shop-order"],
     sections: [
       {
         id: "shop",
-        title: "Fake chat penjual",
+        title: "Cara bikin fake chat Shopee",
         steps: [
           {
-            title: "Chat dengan toko online",
-            text: (<>
-              Pilih <b>Chat penjual</b>, tambahkan peserta, tulis pesan, pilih pengirim dan jamnya. Tambahkan foto jika karakter perlu memperlihatkan produk.
-            </>),
+            title: "Tiga blok belanja online",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “shopee”. Ada tiga blok: <b>Chat penjual</b>,{" "}
+                <b>Produk</b>, dan <b>Pesanan & lacak paket</b>.
+              </>
+            ),
             shot: "aplikasi/fake-belanja-online/laptop-1",
-            alt: "Chat dengan toko online di editor AU Studio dan simulasi Belanja online di HP preview",
+            alt: "Menu Tambah blok dengan pencarian shopee: Chat penjual, Produk, dan Pesanan dan lacak paket",
+          },
+          {
+            title: "Chat dengan penjual",
+            text: (
+              <>
+                Tambah blok <b>Chat penjual</b>. Pilih penjual di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu, termasuk foto
+                produk, seperti di <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>.
+              </>
+            ),
+            tip: "Buat penjual sebagai karakter dengan nama toko, misalnya “Daun Kecil”, supaya fotonya ikut tampil di produk dan pesanan.",
+            shot: "aplikasi/fake-belanja-online/laptop-2",
+            alt: "Fake chat Shopee Kinan dengan penjual Daun Kecil tentang monstera pot putih",
           },
         ],
       },
       {
         id: "product",
-        title: "Halaman produk toko online",
+        title: "Halaman produk dan keranjang",
         steps: [
           {
-            title: "Isi nama produk, foto, harga dan variasi",
-            text: (<>
-              Pilih <b>Produk</b>, isi foto, nama, harga fiktif dan harga coret, toko, lokasi, variasi, rating, terjual, deskripsi, ulasan dan status keranjang.
-            </>),
-            shot: "aplikasi/fake-belanja-online/laptop-2",
-            alt: "Isi nama produk, foto, harga dan variasi di editor AU Studio dan simulasi Belanja online di HP preview",
+            title: "Produk, harga, dan ulasan",
+            text: (
+              <>
+                Tambah blok <b>Produk</b>. Pasang <b>Foto produk</b>, isi <b>Nama produk</b>, <b>Harga</b>, dan <b>Harga coret</b> untuk diskon. Isi{" "}
+                <b>Toko</b>, <b>Label toko</b> (Star, Star+, atau Mall), <b>Dikirim dari</b>, <b>Variasi</b> (pisahkan dengan koma), <b>Rating</b>,{" "}
+                <b>Terjual</b>, dan <b>Deskripsi</b>. Nyalakan <b>Gratis Ongkir</b> dan <b>Bisa COD</b>, lalu klik <b>Tambah ulasan</b> untuk ulasan
+                dari karakter lain.
+              </>
+            ),
+            shot: "aplikasi/fake-belanja-online/laptop-3",
+            alt: "Halaman produk Monstera Deliciosa Pot Keramik Rp149.000 dari toko Daun Kecil dengan label Star+",
+          },
+          {
+            title: "Keranjang yang ketahuan",
+            text: (
+              <>
+                Di <b>Ada di keranjang</b>, pilih karakter yang menyimpan produk itu di keranjangnya. Cocok untuk adegan HP tokoh yang dipinjam dan
+                keranjangnya ketahuan.
+              </>
+            ),
+            shot: "aplikasi/fake-belanja-online/laptop-4",
+            alt: "Produk Rak Tanaman Kayu 3 Susun yang ada di keranjang Bagas Mahendra",
           },
         ],
       },
@@ -2903,28 +2938,54 @@ export const additionalAppTutorials: AppTutorial[] = [
         title: "Fake pesanan dan lacak paket",
         steps: [
           {
-            title: "Detail pemesanan",
-            text: (<>
-              Tambah <b>Pesanan & lacak paket</b>, isi pembeli, penerima, alamat fiktif, produk, jumlah, harga, metode bayar, ongkos kirim dan jasa kirim. Atur status dikemas atau dikirim.
-            </>),
-            shot: "aplikasi/fake-belanja-online/laptop-3",
-            alt: "Detail pemesanan di editor AU Studio dan simulasi Belanja online di HP preview",
+            title: "Rincian pesanan dan hadiah rahasia",
+            text: (
+              <>
+                Tambah blok <b>Pesanan & lacak paket</b>. Pilih <b>Status</b> (Belum Bayar, Dikemas, Dikirim, Tiba, Selesai, atau Dibatalkan), lalu isi
+                produk, <b>Pembeli</b>, <b>Penerima</b>, dan <b>Alamat</b>. Nyalakan <b>Samarkan penerima</b> untuk hadiah rahasia. Isi harga, ongkos
+                kirim, voucher, dan <b>Metode bayar</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-belanja-online/laptop-5",
+            alt: "Rincian pesanan monstera dikirim dengan nama penerima disamarkan sebagai hadiah rahasia",
           },
           {
-            title: "Lacak paket sampai diterima",
-            text: (<>
-              Di pengaturan layar ponsel pilih lacak paket, isi resi fiktif, kurir, estimasi, riwayat dan penerima. Pilih status sampai, lalu tambahkan foto bukti pengiriman bila diperlukan.
-            </>),
-            shot: "aplikasi/fake-belanja-online/laptop-4",
-            alt: "Lacak paket sampai diterima di editor AU Studio dan simulasi Belanja online di HP preview",
+            title: "Lacak paket dan bukti pengiriman",
+            text: (
+              <>
+                Di <b>Layar di ponsel</b>, pilih <b>Lacak paket</b>. Isi <b>Jasa kirim</b>, <b>No. resi (fiktif)</b>, <b>Estimasi tiba</b>,{" "}
+                <b>Nama kurir</b>, <b>Diterima oleh</b> (misalnya pos satpam), dan <b>Foto bukti pengiriman</b>. Klik <b>Tambah riwayat</b> untuk
+                langkah pengiriman sendiri.
+              </>
+            ),
+            tip: "Pakai nomor resi fiktif, bukan resi sungguhan.",
+            shot: "aplikasi/fake-belanja-online/laptop-6",
+            alt: "Lacak paket: pesanan tiba, diterima oleh pos satpam, dengan bukti pengiriman dan riwayat",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah nomor resi bisa dipakai untuk pelacakan nyata?", a: "Tidak. Nomor resi pada blok pesanan ditulis sendiri untuk simulasi fiksi." },
-      { q: "Bisa membuat Belanja online untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Belanja online yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Belanja online?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake chat Shopee?",
+        a: "Tambah blok Chat penjual, pilih penjual dari daftar karakter, lalu tulis pesannya satu per satu, termasuk foto produk.",
+      },
+      {
+        q: "Bisa bikin fake ulasan produk?",
+        a: "Bisa. Di blok Produk, klik Tambah ulasan, pilih karakter penulisnya, lalu isi bintang, variasi, isi ulasan, dan fotonya.",
+      },
+      {
+        q: "Bisa bikin pesanan hadiah rahasia?",
+        a: "Bisa. Di blok Pesanan & lacak paket, nyalakan Samarkan penerima, dan nama penerima tampil tersamar.",
+      },
+      {
+        q: "Bisa menampilkan lacak paket sampai tiba?",
+        a: "Bisa. Pilih Lacak paket di Layar di ponsel, lalu isi jasa kirim, nomor resi fiktif, kurir, penerima, foto bukti, dan riwayatnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat Shopee jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

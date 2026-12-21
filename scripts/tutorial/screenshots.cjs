@@ -1320,6 +1320,51 @@ const RIDE = [
 `,
 ].join("\n");
 
+/*
+ * Online shopping, on Kinan's phone. Block order: 0 chat with the seller · 1 product page with reviews · 2 the same kind
+ * of product found in Bagas's cart · 3 secret-gift order details · 4 parcel tracking, delivered.
+ */
+const SHOP = [
+  pic("daun", "avatars/avDaun.jpg", "avatar"),
+  pic("monstera", "photos/imgMonstera.jpg", "attachment"),
+  pic("tanaman", "photos/imgPlant1208.jpg", "attachment"),
+  pic("rak", "photos/imgShelf.jpg", "attachment"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  const daun = { ...JSON.parse(JSON.stringify(joko)), id: 'chr_daun', name: 'Daun Kecil', displayName: 'Daun Kecil', username: 'daunkecil', role: 'supporting', phone: '+62 841-7714-0606', avatarAssetId: 'ast_daun', color: '#4F9D69' };
+  pr.characters.push(daun);
+  ch.title = 'Bab 10 · Hadiah';
+  Object.assign(ch.scenes[0], { title: 'Hadiah untuk 1208', summary: 'Kinan diam-diam membelikan Bagas tanaman.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_sh' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  pr.conversations.push({ id: 'cnv_shop', app: 'shop', title: '', isGroup: false, participantIds: [kinan.id, daun.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  const product = (id, data) => ({ id, type: 'product', label: '', data: { name: 'Monstera Deliciosa Pot Keramik', price: 149000, originalPrice: 189000, photoAssetIds: ['ast_monstera', 'ast_tanaman'], shop: 'Daun Kecil', shopBadge: 'star-plus', location: 'Kota Jakarta Selatan', variants: ['Pot Putih', 'Pot Terakota'], freeShipping: true, cod: true, rating: 4.9, sold: 1240, description: 'Monstera sehat tinggi 40 cm, sudah termasuk pot keramik dan media tanam.', inCartOfId: '', time: T(23, 21, 0), reviews: [], ...data } });
+  const order = (id, data) => ({ id, type: 'shop-order', label: '', data: { buyerId: kinan.id, recipientId: bagas.id, hideRecipient: true, address: 'Kemuning Tower B, Unit 1208, Jakarta Selatan', productName: 'Monstera Deliciosa Pot Keramik', productPhotoAssetId: 'ast_monstera', variant: 'Pot Putih', qty: 1, price: 149000, shippingFee: 12000, discount: 12000, payment: 'shopeepay', shop: 'Daun Kecil', shopBadge: 'star-plus', status: 'shipped', view: 'detail', courier: 'SPX Standard', courierName: '', tracking: 'SPX8412077140', eta: '26 - 27 Des', receivedBy: '', events: [], time: T(23, 21, 30), ...data } });
+  ch.scenes[0].blocks.push(
+    { id: 'blk_shop_chat', type: 'shop', label: '', data: { conversationId: 'cnv_shop', messages: [
+      msg(kinan, 'Kak, monstera yang pot putih masih ada?', [23, 20, 41]),
+      msg(daun, 'Masih ada Kak, ini foto aslinya ya 🌿', [23, 20, 43]),
+      msg(daun, '', [23, 20, 43], { kind: 'image', attachmentAssetId: 'ast_monstera' }),
+      msg(kinan, 'Bisa kirim tanpa nama pengirim? Buat hadiah 🙈', [23, 20, 45]),
+      msg(daun, 'Bisa Kak, nanti kami samarkan ya', [23, 20, 46]),
+    ] } },
+    product('blk_produk', { reviews: [
+      { id: 'rv_1', authorId: rere.id, stars: 5, text: 'Daunnya besar dan sehat, packing aman banget!', variant: 'Pot Putih', photoAssetId: 'ast_tanaman' },
+      { id: 'rv_2', authorId: joko.id, stars: 4, text: 'Sampai cepat, potnya sedikit lecet.', variant: 'Pot Terakota' },
+    ] }),
+    product('blk_keranjang', { name: 'Rak Tanaman Kayu 3 Susun', price: 225000, originalPrice: 0, photoAssetIds: ['ast_rak'], variants: ['Natural', 'Hitam'], inCartOfId: bagas.id, rating: 4.7, sold: 310, description: 'Rak kayu pinus untuk tanaman indoor.' }),
+    order('blk_pesanan', {}),
+    order('blk_lacak', { view: 'tracking', status: 'delivered', courierName: 'Bayu', receivedBy: 'pos satpam', proofPhotoAssetId: 'ast_pintu', time: T(26, 14, 10), events: [
+      { id: 'ev_1', time: T(24, 9, 0), text: 'Pesanan diserahkan ke jasa kirim.' },
+      { id: 'ev_2', time: T(25, 22, 15), text: 'Pesanan tiba di lokasi transit Jakarta Selatan Hub.' },
+      { id: 'ev_3', time: T(26, 14, 10), text: 'Pesanan diterima oleh pos satpam.' },
+    ] }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2178,6 +2223,41 @@ const appLessons = {
           await blocks.nth(5).getByRole("radio", { name: /Grab/ }).click();
           await sleep(1500);
         }
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-belanja-online"() {
+    const { ctx, p } = await studio("shop", { story: SHOP });
+    const S = (n, clip = EDITOR) => shot(p, `fake-belanja-online/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Hadiah untuk 1208/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("shopee", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true]]) {
+        await show(index, advanced);
         await S(n);
       }
     } finally {

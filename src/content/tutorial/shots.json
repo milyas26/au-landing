@@ -24,8 +24,8 @@
     "h": 852
   },
   "aplikasi/fake-belanja-online/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 355
   },
   "aplikasi/fake-belanja-online/laptop-2": {
     "w": 1300,
@@ -36,6 +36,14 @@
     "h": 852
   },
   "aplikasi/fake-belanja-online/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-belanja-online/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-belanja-online/laptop-6": {
     "w": 1300,
     "h": 852
   },
