@@ -331,83 +331,252 @@ export const appTutorials: AppTutorial[] = [
     icons: ["messages"],
     group: "Chat",
     blocks: ["imessage"],
-    summary: "Emoji besar, tapback, batal kirim, efek pesan, polling, sampai bubble hijau SMS.",
+    summary: "Emoji besar, foto, voice note, tapback, batal kirim, efek pesan, polling grup, sampai bubble hijau SMS.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat imessage", "fake imessage", "fake imessage for au",
+    // "fake chat iphone", "bikin fake chat iphone", "aplikasi fake chat iphone", "imessage group chat fake", "fake sms iphone").
+    heading: "Cara bikin fake chat iMessage iPhone: semua fitur lengkap",
+    description:
+      "Cara bikin fake chat iMessage untuk AU: bubble biru iPhone, foto, voice note, tapback, batal kirim, efek Hantaman, polling grup, sampai SMS bubble hijau.",
+    keywords: ["fake chat imessage", "fake imessage", "fake imessage for au", "fake chat iphone", "bikin fake chat iphone", "fake chat imessage grup", "fake sms iphone"],
+    intro:
+      "Fake chat iMessage adalah simulasi chat Pesan (Messages) di iPhone untuk cerita fiksi seperti AU: bubble biru, tulisan Dibaca, tapback, sampai efek pesan. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake chat iPhone ini satu per satu, dari chat pribadi sampai bubble hijau SMS.",
     sections: [
       {
         id: "imessage",
-        title: "Chat iMessage",
+        title: "Cara bikin fake chat iMessage pribadi",
         steps: [
           {
-            title: "Tulis chat-nya",
+            title: "Tambah blok iMessage",
             text: (
               <>
-                Klik <b>Tambah blok</b>, pilih <b>iMessage</b>, lalu pilih lawan chatnya. Klik <b>Tambah pesan</b>, pilih pengirimnya, lalu tulis
-                isinya, dan atur jamnya. Pesan yang isinya emoji saja tampil besar.
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “imess”, lalu pilih <b>iMessage</b>.
               </>
             ),
+            shot: "aplikasi/imessage/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian imess dan pilihan blok iMessage",
           },
           {
-            title: "Jenis pesan",
+            title: "Pilih lawan chat dan tulis pesannya",
             text: (
               <>
-                Foto dengan keterangan, video (pakai gambar dan durasi), pesan suara, stiker, lokasi (centang <b>Live</b> kalau dibagikan langsung),
-                dokumen, lagu, dan <b>Info sistem</b>.
+                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih
+                pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. Pesan pemilik HP tampil sebagai bubble biru di kanan.
               </>
             ),
+            tip: "Pesan yang isinya satu sampai tiga emoji saja tampil besar tanpa bubble, seperti di iPhone.",
+            shot: "aplikasi/imessage/laptop-2",
+            alt: "Blok iMessage berisi tiga pesan, tampil sebagai fake chat iMessage dengan emoji besar di iPhone",
+          },
+        ],
+      },
+      {
+        id: "jenis-pesan",
+        title: "Foto, video, voice note, stiker, dan jenis pesan lain",
+        steps: [
+          {
+            title: "Foto dan video",
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi <b>Foto</b>, pilih gambarnya, lalu tulis keterangan kalau perlu. <b>Video</b> juga memakai gambar sebagai
+                cuplikan, lalu isi durasinya.
+              </>
+            ),
+            shot: "aplikasi/imessage/laptop-3",
+            alt: "Pesan foto lorong dan video hujan berdurasi di fake chat iMessage",
           },
           {
-            title: "Advanced per pesan",
+            title: "Pesan suara dan stiker",
             text: (
               <>
-                Status <b>Tidak terkirim</b> memunculkan tanda seru merah, <b>Dibaca</b> menampilkan jam dibacanya. Ada juga <b>Diedit</b>,{" "}
-                <b>Membalas pesan</b>, tapback, ukuran dan jumlah halaman dokumen, dan <b>Dibatalkan</b> untuk pesan yang batal dikirim.
+                <b>Pesan suara</b> (voice note) cukup diisi durasinya. <b>Stiker</b> tinggal pilih gambarnya.
               </>
             ),
+            shot: "aplikasi/imessage/laptop-4",
+            alt: "Pesan suara 0:11 dan stiker di fake chat iMessage",
           },
           {
-            title: "Efek pesan",
+            title: "Lokasi dan dokumen",
             text: (
               <>
-                Pilih <b>Hantaman</b>, <b>Keras</b>, atau <b>Lembut</b>, lalu klik <b>Putar Ulang</b> di HP. <b>Tinta Tidak Terlihat</b> menutup
-                pesannya sampai diketuk.
+                <b>Lokasi</b>: tulis nama tempatnya, lalu centang <b>Live</b> kalau lokasinya dibagikan langsung. <b>Dokumen</b>: tulis nama filenya.
+                Ukuran dan jumlah halaman diisi di <b>Advanced</b>.
               </>
             ),
+            shot: "aplikasi/imessage/laptop-5",
+            alt: "Lokasi Mas Bagas 1208 dan dokumen PDF Jadwal pemadaman di fake chat iMessage",
           },
+          {
+            title: "Lagu dan info sistem",
+            text: (
+              <>
+                <b>Lagu</b>: tulis judul dan artis, lalu pilih sampulnya. <b>Info sistem</b> adalah tulisan kecil di tengah chat.
+              </>
+            ),
+            shot: "aplikasi/imessage/laptop-6",
+            alt: "Kartu lagu Lampu Kota dan info sistem di fake chat iMessage",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-pesan",
+        title: "Tulisan Dibaca, tapback, balasan, dan batal kirim",
+        steps: [
+          {
+            title: "Pengaturan tiap pesan di Advanced",
+            text: (
+              <>
+                Pindah ke <b>Advanced</b>. Di bawah tiap pesan ada pengaturan tambahan:
+                <br />
+                <b>Status</b>: <b>Dibaca</b> menampilkan jam dibacanya, <b>Terkirim</b> tulisan Terkirim, dan <b>Tidak terkirim</b> tanda seru merah.
+                <br />
+                <b>Membalas pesan</b>: pesan tampil sebagai balasan untuk pesan lain.
+                <br />
+                <b>Tapback</b>: klik ikon senyum dan pilih emoji, misalnya hati.
+                <br />
+                <b>Diedit</b> untuk pesan yang sudah diubah, dan <b>Dibatalkan</b> untuk pesan yang batal dikirim: yang terlihat tinggal keterangannya.
+              </>
+            ),
+            tip: "Tulisan Terkirim atau Dibaca hanya muncul di pesan terakhir pemilik HP, sama seperti di iPhone.",
+            shot: "aplikasi/imessage/laptop-7",
+            alt: "Tab Advanced blok iMessage: balasan, tapback hati, Diedit, pesan dibatalkan, dan pesan Tidak Terkirim dengan tanda seru merah",
+          },
+        ],
+      },
+      {
+        id: "efek-pesan",
+        title: "Efek pesan: Hantaman, Keras, Lembut, dan Tinta Tidak Terlihat",
+        steps: [
+          {
+            title: "Pasang efek pesan",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih efek di bawah pesan: <b>Hantaman</b>, <b>Keras</b>, atau <b>Lembut</b>. Klik <b>Putar Ulang</b> di HP untuk
+                melihat animasinya. <b>Tinta Tidak Terlihat</b> menutup pesannya sampai diketuk.
+              </>
+            ),
+            tip: "Pesan SMS tidak punya efek pesan dan tidak bisa diedit.",
+            shot: "aplikasi/imessage/laptop-8",
+            alt: "Efek Hantaman dan Tinta Tidak Terlihat di fake chat iMessage, dengan tombol Putar Ulang",
+          },
+        ],
+      },
+      {
+        id: "keadaan-chat",
+        title: "Mengheningkan pemberitahuan, sedang mengetik, dan draf",
+        steps: [
           {
             title: "Keadaan chat",
             text: (
               <>
-                Pilih tokoh di <b>Mengheningkan pemberitahuan</b>, pilih siapa yang sedang mengetik di <b>Indikator mengetik</b>, atau tulis draf yang
-                belum berani dikirim.
+                Di <b>Advanced</b>, bagian bawah blok:
+                <br />
+                <b>Mengheningkan pemberitahuan</b>: pilih lawan chat, dan chat menampilkan bahwa dia sedang membisukan pemberitahuan, lengkap dengan
+                tombol Tetap Beri Tahu.
+                <br />
+                <b>Indikator mengetik di akhir</b>: titik-titik mengetik muncul di bawah chat.
+                <br />
+                <b>Draf belum terkirim</b>: teks yang sudah diketik tapi belum dikirim tampil di kolom ketik.
               </>
             ),
+            shot: "aplikasi/imessage/laptop-9",
+            alt: "Fake chat iMessage dengan keterangan Mas Bagas 1208 membisukan pemberitahuan, titik mengetik, dan draf di kolom ketik",
           },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup iMessage dan polling",
+        steps: [
           {
-            title: "Grup, polling, dan SMS",
+            title: "Bikin grup dan polling",
             text: (
               <>
-                Tambahkan orang lalu beri nama grupnya. Polling iMessage tidak punya pertanyaan: isi pilihannya dan siapa yang memilih. Untuk tokoh yang
-                tidak pakai iPhone, nyalakan <b>SMS</b> dan bubble-nya jadi hijau. Chat bisa disematkan atau dibisukan.
+                Tambahkan dua orang atau lebih di <b>Peserta</b>, lalu isi nama grupnya. Untuk polling, ganti jenis pesan jadi <b>Polling</b>, tambah
+                pilihan, lalu pilih siapa saja yang memilih. Chat grup juga bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
               </>
             ),
-            tip: "SMS tidak punya efek pesan dan tidak bisa diedit.",
+            tip: "Polling iMessage tidak punya pertanyaan. Tulis pertanyaannya sebagai pesan biasa sebelum polling.",
+            shot: "aplikasi/imessage/laptop-10",
+            alt: "Fake chat grup iMessage Lantai 12 dengan polling Masih di unit dan Udah di lobi",
+          },
+        ],
+      },
+      {
+        id: "sms",
+        title: "Bubble hijau SMS",
+        steps: [
+          {
+            title: "Nyalakan SMS",
+            text: (
+              <>
+                Untuk tokoh yang tidak memakai iPhone, nyalakan <b>SMS (hijau)</b> di bagian Peserta. Bubble pemilik HP berubah dari biru jadi hijau,
+                dan kolom ketiknya bertuliskan Pesan Teks · SMS.
+              </>
+            ),
+            shot: "aplikasi/imessage/laptop-11",
+            alt: "Fake SMS iPhone: chat dengan Joko Susilo memakai bubble hijau",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Pengaturan di menu Karakter",
+        title: "Nama kontak, foto profil, dan latar chat iMessage",
         steps: [
           {
-            title: "Nama kontak, latar, foto",
+            title: "Nama kontak di HP pemilik",
             text: (
               <>
-                Di tab <b>Kontak</b>, atur nama tokoh di HP pemilik. Di tab <b>Ponsel</b>, ganti latar chat. Tokoh juga bisa punya foto khusus iMessage.
+                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap tokoh seperti tersimpan di HP itu. Nama ini tampil di
+                iMessage, WhatsApp, Telepon, dan FaceTime.
+              </>
+            ),
+            shot: "aplikasi/imessage/laptop-12",
+            alt: "Tab Kontak di ponsel Kinan: Bagas disimpan sebagai Mas Bagas 1208",
+          },
+          {
+            title: "Foto profil khusus iMessage",
+            text: (
+              <>
+                Pilih tokohnya, buka tab <b>Profil</b> → <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Messages.
+              </>
+            ),
+            shot: "aplikasi/imessage/laptop-13",
+            alt: "Foto profil per aplikasi: foto khusus Messages untuk Bagas",
+          },
+          {
+            title: "Latar chat iMessage",
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu di <b>Latar chat per aplikasi</b> pasang gambar untuk iMessage.
               </>
             ),
             tip: CHARACTER_NOTE,
+            shot: "aplikasi/imessage/laptop-14",
+            alt: "Latar chat per aplikasi di ponsel Kinan: gambar latar untuk iMessage",
           },
         ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake chat iMessage ini terhubung ke iMessage asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan Pesan (Messages) di iPhone untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim.",
+      },
+      {
+        q: "Bisa bikin fake chat iMessage dari HP Android?",
+        a: "Bisa. AU Studio berjalan di browser, jadi bisa dibuka dari HP Android, iPhone, atau laptop. Versi HP ada di go.hubbit.city, dan blok iMessage-nya sama.",
+      },
+      {
+        q: "Bagaimana cara bikin bubble hijau seperti SMS?",
+        a: "Nyalakan SMS (hijau) di bagian Peserta blok iMessage. Bubble pemilik HP berubah jadi hijau, seperti chat dengan HP yang tidak memakai iMessage.",
+      },
+      {
+        q: "Bisa bikin fake chat grup iMessage?",
+        a: "Bisa. Tambahkan dua orang atau lebih di Peserta dan isi nama grupnya. Grup iMessage juga bisa diberi polling.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat iMessage jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
       },
     ],
   },

@@ -423,6 +423,80 @@ const WHATSAPP = [
 `,
 ].join("\n");
 
+/*
+ * iMessage: the night the building's lights go out, on Kinan's phone. Block order: 0 chat + big emoji · 1 photo, video ·
+ * 2 audio message, sticker · 3 location, document · 4 song, system · 5 reply, tapback, edited, unsent, not delivered ·
+ * 6 bubble effects · 7 silenced notifications, typing, draft · 8 group + poll · 9 SMS (green bubbles).
+ */
+const IMESSAGE = [
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("sampul", "covers/imgSongCover.jpg", "attachment"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("bagas-im", "avatars/avBagasDiscord.jpg", "avatar"),
+  pic("latar", "wallpapers/bgWaKinan.jpg", "wallpaper"),
+  pic("ketawa", "stickers/sticker-laugh.webp", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Lampu Padam';
+  Object.assign(ch.scenes[0], { title: 'Lampu padam', summary: 'Satu gedung gelap, cuma chat Bagas yang nyala.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-19T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_im' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'imessage', title, isGroup: people.length > 2, participantIds: people.map((c) => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_im', '', [kinan, bagas]);
+  conv('cnv_imgrup', 'Lantai 12', [kinan, bagas, rere], { pinned: true, muted: true });
+  conv('cnv_sms', '', [kinan, joko], { sms: true });
+  const im = (id, conversationId, messages, extra = {}) => ({ id, type: 'imessage', label: '', data: { conversationId, messages, ...extra } });
+  const asked = msg(kinan, 'mas punya senter?', [21, 50]);
+  ch.scenes[0].blocks.push(
+    im('blk_im_chat', 'cnv_im', [
+      msg(bagas, 'Kinan, lampu di unitmu mati juga?', [21, 40]),
+      msg(kinan, 'iya, gelap total', [21, 41]),
+      msg(kinan, '🕯️😭', [21, 41]),
+    ]),
+    im('blk_im_foto', 'cnv_im', [
+      msg(bagas, 'lorong juga gelap', [21, 42], { kind: 'image', attachmentAssetId: 'ast_pintu' }),
+      msg(kinan, 'hujannya makin deras', [21, 43], { kind: 'video', attachmentAssetId: 'ast_hujan', durationSec: 9 }),
+    ]),
+    im('blk_im_suara', 'cnv_im', [
+      msg(bagas, '', [21, 44], { kind: 'voice', durationSec: 11 }),
+      msg(kinan, '', [21, 45], { kind: 'sticker', attachmentAssetId: 'ast_ketawa' }),
+    ]),
+    im('blk_im_lokasi', 'cnv_im', [
+      msg(bagas, 'Lobi Kemuning Tower B', [21, 46], { kind: 'location', live: true }),
+      msg(kinan, 'Jadwal pemadaman.pdf', [21, 47], { kind: 'document', fileSize: '640 KB', pages: 2 }),
+    ]),
+    im('blk_im_lagu', 'cnv_im', [
+      msg(bagas, 'Lampu Kota — Sore Hari', [21, 48], { kind: 'song', attachmentAssetId: 'ast_sampul' }),
+      msg(bagas, 'Bagas membagikan lokasi', [21, 49], { kind: 'system' }),
+    ]),
+    im('blk_im_pesan', 'cnv_im', [
+      asked,
+      msg(bagas, 'ada, aku ke sana', [21, 51], { replyToId: asked.id, reactions: [{ characterId: kinan.id, emoji: '❤️' }] }),
+      msg(bagas, '5 menit lagi ya', [21, 51], { edited: true }),
+      msg(bagas, 'aku juga', [21, 52], { unsent: true }),
+      msg(kinan, 'makasih mas 🙏', [21, 52], { status: 'failed' }),
+    ]),
+    im('blk_im_efek', 'cnv_im', [
+      msg(bagas, 'JANGAN KELUAR DULU', [21, 54], { effect: 'slam' }),
+      msg(bagas, 'aku udah di depan pintu', [21, 55], { effect: 'invisible-ink' }),
+    ]),
+    im('blk_im_keadaan', 'cnv_im', [msg(kinan, 'mas?', [22, 30])], { silencedById: bagas.id, typingCharacterId: bagas.id, draft: { senderId: kinan.id, text: 'makasih ya buat tadi' } }),
+    im('blk_im_grup', 'cnv_imgrup', [
+      msg(rere, 'Siapa yang masih di unit?', [22, 0]),
+      msg(rere, '', [22, 1], { kind: 'poll', poll: { multiple: false, options: [{ id: 'opt_unit', text: 'Masih di unit', voterIds: [kinan.id] }, { id: 'opt_lobi', text: 'Udah di lobi', voterIds: [bagas.id, rere.id] }] } }),
+      msg(bagas, 'aku di lobi, bawa senter', [22, 2]),
+    ]),
+    im('blk_im_sms', 'cnv_sms', [
+      msg(joko, 'Mbak, galonnya saya taruh depan pintu ya', [22, 10]),
+      msg(kinan, 'makasih pak', [22, 11]),
+    ]),
+  );
+  kinan.device = { ...(kinan.device ?? {}), chatBackgrounds: { messages: 'ast_latar' }, contacts: { [bagas.id]: { name: 'Mas Bagas 1208', saved: true } } };
+  bagas.appAvatars = { messages: 'ast_bagas-im' };
+`,
+].join("\n");
+
 const appLessons = {
   async whatsapp() {
     const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
@@ -525,6 +599,85 @@ const appLessons = {
     await S(16, { x: 290, y: 48, width: 740, height: 560 });
     await tab(/^Profil/);
     await S(17, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    await ctx.close();
+  },
+
+  async imessage() {
+    const { ctx, p } = await studio("imessage", { story: IMESSAGE });
+    const S = (name, clip) => shot(p, `imessage/laptop-${name}`, clip, "aplikasi");
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Lampu padam/).click();
+    await sleep(1200);
+
+    const add = button(p, "Tambah blok").last();
+    await add.scrollIntoViewIfNeeded();
+    const addBox = await add.boundingBox();
+    await add.click();
+    await sleep(800);
+    await p.keyboard.type("imess", { delay: 60 });
+    await sleep(700);
+    await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+    await p.keyboard.press("Escape");
+    await sleep(500);
+
+    const blocks = p.locator("[data-block-id]");
+    const show = async (n, { advanced = false, scrollTo } = {}) => {
+      for (let i = 0; i < (await blocks.count()); i++) if (i !== n) await block(p, i, false);
+      await block(p, n);
+      if (advanced) {
+        await blocks.nth(n).getByRole("button", { name: "Advanced", exact: true }).click();
+        await sleep(800);
+      }
+      await (scrollTo ? blocks.nth(n).getByText(scrollTo).first() : blocks.nth(n)).evaluate((el) => el.scrollIntoView({ block: scrollTo ? "center" : "start" }));
+      await sleep(900);
+    };
+    for (const [n, shotNo, opts] of [
+      [0, 2],
+      [1, 3],
+      [2, 4],
+      [3, 5],
+      [4, 6],
+      [5, 7, { advanced: true }],
+      [6, 8, { advanced: true }],
+      [7, 9, { advanced: true, scrollTo: "Keadaan chat" }],
+      [8, 10],
+      [9, 11],
+    ]) {
+      await show(n, opts);
+      await S(shotNo, EDITOR);
+    }
+
+    await menu(p, "Karakter").click();
+    await sleep(1000);
+    const person = async (name) => {
+      await button(p, new RegExp(name + " @")).click();
+      await sleep(1000);
+    };
+    const tab = async (name) => {
+      await p.getByRole("tab", { name }).first().click();
+      await sleep(900);
+    };
+    const below = async (heading, height) => {
+      await p.mouse.move(660, 500);
+      for (let i = 0; i < 30; i++) {
+        const box = await heading.boundingBox();
+        if (box && box.y < 140) break;
+        await p.mouse.wheel(0, 120);
+        await sleep(120);
+      }
+      await sleep(500);
+      const box = await heading.boundingBox();
+      return { x: 290, y: Math.round(box.y - 16), width: 740, height };
+    };
+    await person("Kinanti Prameswari");
+    await tab(/^Kontak/);
+    await S(12, { x: 290, y: 48, width: 740, height: 330 });
+    await tab(/^Ponsel/);
+    await S(14, await below(p.getByText(/Latar chat per aplikasi/).first(), 222));
+    await person("Bagas Mahendra");
+    await tab(/^Profil/);
+    await S(13, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     await ctx.close();
   },
 };
