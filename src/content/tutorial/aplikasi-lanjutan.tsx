@@ -2374,54 +2374,118 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Catatan & memo suara",
     icons: ["notes", "voicememos"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake Notes iPhone dan memo suara untuk AU",
-    description: "Cara bikin fake catatan iPhone dan voice memo untuk AU: judul, isi catatan, checklist, folder, rekaman suara, durasi, lokasi dan transkrip.",
-    keywords: ["fake notes iphone", "fake catatan iphone", "fake voice memo iphone", "fake memo suara", "catatan au", "fake iphone notes maker"],
-    summary: "Notes, checklist, rekaman suara, dan transkrip.",
-    intro: "Simulasikan catatan pribadi atau rekaman suara tokoh dalam AU. Catatan bisa berisi daftar centang dan foto, sedangkan memo suara dapat menampilkan durasi rekaman serta transkrip.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake iphone notes", "fake iphone notes app", "fake notes iphone",
+    // "iphone notes app aesthetic", "fake voice memo", "fake voice memo iphone", "fake voice note").
+    heading: "Cara bikin fake iPhone notes dan fake voice memo untuk AU",
+    description:
+      "Cara bikin fake iPhone notes untuk AU: daftar centang, teks tebal, gambar, catatan terkunci, plus fake voice memo iPhone dengan transkrip yang berjalan.",
+    keywords: ["fake iphone notes", "fake iphone notes app", "fake notes iphone", "iphone notes app aesthetic", "fake voice memo", "fake voice memo iphone"],
+    summary: "Catatan iPhone dengan daftar centang, format teks, gambar, folder, pin, dan kunci, plus memo suara dengan transkrip dan status merekam.",
+    intro:
+      "Fake iPhone notes adalah simulasi app Catatan iPhone untuk cerita fiksi seperti AU: daftar belanja, curhat, atau rahasia yang dikunci tokohmu. Di AU Studio, kamu juga bisa membuat fake voice memo iPhone dengan transkrip yang berjalan saat rekaman diputar. Panduan ini membahas semua fitur blok Catatan dan Rekaman suara, dari laptop atau HP.",
     blocks: ["note", "voice-memo"],
     sections: [
       {
         id: "note",
-        title: "Fake Notes iPhone",
+        title: "Cara bikin fake iPhone notes",
         steps: [
           {
-            title: "Buat catatan pribadi atau checklist",
-            text: (<>
-              Tambah <b>Catatan</b>, isi judul, folder, waktu diubah dan isi catatan. Gunakan [ ] dan [x] untuk checklist, tanda minus untuk daftar, serta # untuk judul bagian. Tambahkan gambar jika diperlukan.
-            </>),
+            title: "Tambah blok Catatan",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “catat”, lalu pilih <b>Catatan</b> di bagian Media & dokumen.
+                Blok <b>Rekaman suara</b> ada di bagian yang sama.
+              </>
+            ),
             shot: "aplikasi/catatan-dan-memo-suara/laptop-1",
-            alt: "Buat catatan pribadi atau checklist di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+            alt: "Menu Tambah blok dengan pencarian catat: blok Catatan di bagian Media dan dokumen",
+          },
+          {
+            title: "Daftar centang dan format teks",
+            text: (
+              <>
+                Isi <b>Judul</b>, <b>Diubah</b>, dan <b>Isi catatan</b>. Tulis <b>[ ]</b> dan <b>[x]</b> untuk daftar centang, <b>-</b> untuk daftar
+                biasa, <b>#</b> untuk judul bagian, <b>**tebal**</b>, dan <b>~~dicoret~~</b>. Di <b>Advanced</b>, nyalakan <b>Dipin</b> supaya catatan
+                ada di atas daftar.
+              </>
+            ),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-2",
+            alt: "Fake iPhone notes Belanja pindahan dengan judul bagian, daftar centang, teks tebal, dan teks dicoret",
+          },
+          {
+            title: "Gambar dan folder",
+            text: (
+              <>
+                Tambahkan <b>Gambar</b> ke catatan, lalu isi <b>Folder</b> untuk mengelompokkan catatan, misalnya “Tower B”. Kosong = folder Catatan
+                bawaan.
+              </>
+            ),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-3",
+            alt: "Catatan Tetangga 1208 di folder Tower B dengan dua gambar",
+          },
+          {
+            title: "Catatan terkunci",
+            text: (
+              <>
+                Nyalakan <b>Terkunci</b>, dan HP preview hanya menampilkan “Catatan ini dikunci.” Cocok untuk rahasia yang belum boleh dibaca pembaca.
+              </>
+            ),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-4",
+            alt: "Catatan terkunci di iPhone: Catatan ini dikunci",
           },
         ],
       },
       {
         id: "voice-memo",
-        title: "Fake rekaman suara",
+        title: "Cara bikin fake voice memo iPhone",
         steps: [
           {
-            title: "Bikin rekaman suara yang selesai",
-            text: (<>
-              Pilih <b>Rekaman suara</b>, isi judul, lokasi, waktu, durasi detik, dan baris transkrip bila perlu.
-            </>),
-            shot: "aplikasi/catatan-dan-memo-suara/laptop-2",
-            alt: "Bikin rekaman suara yang selesai di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+            title: "Rekaman dan transkrip",
+            text: (
+              <>
+                Tambah blok <b>Rekaman suara</b>. Isi <b>Judul</b>, <b>Waktu</b>, <b>Durasi (detik)</b>, dan <b>Lokasi</b>. Klik <b>Tambah baris</b>{" "}
+                untuk transkrip: pilih siapa yang bicara, lalu tulis kalimatnya. Baris transkrip ikut berjalan saat rekaman diputar. Nyalakan{" "}
+                <b>Favorit</b> untuk ikon hati.
+              </>
+            ),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-5",
+            alt: "Fake voice memo iPhone Kemuning Tower B 3 dengan transkrip Kinan dan Bagas",
           },
           {
-            title: "Rekaman masih berjalan",
-            text: (<>
-              Aktifkan kondisi sedang merekam pada blok Rekaman suara, isi durasi berjalan dan transkrip. Ini berguna untuk adegan saat tokoh merekam pembicaraan.
-            </>),
-            shot: "aplikasi/catatan-dan-memo-suara/laptop-3",
-            alt: "Rekaman masih berjalan di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+            title: "Masih merekam",
+            text: (
+              <>
+                Nyalakan <b>Masih merekam</b>, dan HP preview menampilkan layar rekaman yang sedang berjalan: gelombang suara merah dan penghitung
+                waktunya.
+              </>
+            ),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-6",
+            alt: "Memo suara iPhone yang masih merekam dengan gelombang suara merah",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah memo suara harus memakai audio asli?", a: "Tidak. Isi durasi dan teks transkrip pada editor; blok menampilkan simulasi rekaman suara." },
-      { q: "Bisa membuat Catatan & memo suara untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Catatan & memo suara yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Catatan & memo suara?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake iPhone notes?",
+        a: "Tambah blok Catatan, lalu isi judul, waktu diubah, dan isinya. Catatan tampil di HP preview seperti app Catatan iPhone.",
+      },
+      {
+        q: "Bisa bikin daftar centang di catatan?",
+        a: "Bisa. Tulis [ ] untuk item yang belum dicentang dan [x] untuk yang sudah. Pakai - untuk daftar biasa dan # untuk judul bagian.",
+      },
+      {
+        q: "Bisa bikin catatan yang terkunci?",
+        a: "Bisa. Nyalakan Terkunci di Advanced blok Catatan, dan isinya tersembunyi di balik layar Catatan ini dikunci.",
+      },
+      {
+        q: "Bisa bikin fake voice memo dengan transkrip?",
+        a: "Bisa. Tambah baris transkrip di blok Rekaman suara, pilih siapa yang bicara, dan tulis kalimatnya. Baris ikut berjalan saat rekaman diputar.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake notes jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

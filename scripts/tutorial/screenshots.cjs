@@ -1217,6 +1217,33 @@ const EMAIL_WEB = [
 `,
 ].join("\n");
 
+/*
+ * Notes and Voice Memos, on Kinan's phone. Block order: 0 pinned note with a checklist and formatting · 1 note with
+ * pictures in a folder · 2 locked note · 3 voice memo with a transcript · 4 a memo still recording.
+ */
+const NOTES = [
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("tanaman", "photos/imgPlant1208.jpg", "attachment"),
+  `
+  const [kinan, bagas] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 6 · Catatan';
+  Object.assign(ch.scenes[0], { title: 'Catatan Kinan', summary: 'Catatan dan rekaman suara Kinan setelah pindahan.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const note = (id, data) => ({ id, type: 'note', label: '', data: { folder: 'Notes', ...data } });
+  ch.scenes[0].blocks.push(
+    note('blk_note_daftar', { title: 'Belanja pindahan', pinned: true, time: T(17, 19, 40), body: '# Unit 1207\\n[x] gorden kamar\\n[x] lampu meja\\n[ ] rak sepatu\\n[ ] **galon air**\\n- tanya Pak Satpam soal parkir\\n- ~~pesan martabak~~ udah dikirim tetangga' }),
+    note('blk_note_foto', { title: 'Tetangga 1208', folder: 'Tower B', time: T(18, 8, 15), body: 'Namanya Bagas. Suka tanaman, pintunya selalu ada pot monstera.', imageAssetIds: ['ast_pintu', 'ast_tanaman'] }),
+    note('blk_note_kunci', { title: 'Hal yang nggak boleh Bagas tahu', locked: true, time: T(18, 23, 5), body: 'Aku yang salah tulis nomor unit waktu pesan martabak.' }),
+    { id: 'blk_memo', type: 'voice-memo', label: '', data: { title: 'Kemuning Tower B 3', time: T(18, 22, 10), durationSec: 47, location: 'Kemuning Tower B', favorite: true, recording: false, transcript: [
+      { id: 'tr_1', speakerId: kinan.id, text: 'Oke, latihan dulu. Halo, aku Kinan dari 1207.' },
+      { id: 'tr_2', speakerId: kinan.id, text: 'Makasih ya martabaknya. Lain kali aku yang traktir.' },
+      { id: 'tr_3', speakerId: bagas.id, text: 'Kinan? Kamu ngomong sama siapa?' },
+    ] } },
+    { id: 'blk_memo_rekam', type: 'voice-memo', label: '', data: { title: 'Rekaman Baru', time: T(18, 22, 30), durationSec: 12, location: '', recording: true, transcript: [] } },
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1926,6 +1953,41 @@ const appLessons = {
         await sleep(1000);
       };
       for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5], [4, 6, true], [5, 7], [6, 8, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "catatan-dan-memo-suara"() {
+    const { ctx, p } = await studio("notes", { story: NOTES });
+    const S = (n, clip = EDITOR) => shot(p, `catatan-dan-memo-suara/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Catatan Kinan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("catat", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1000);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6, true]]) {
         await show(index, advanced);
         await S(n);
       }

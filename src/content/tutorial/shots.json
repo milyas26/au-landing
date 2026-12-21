@@ -1,13 +1,25 @@
 {
   "aplikasi/catatan-dan-memo-suara/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 340
   },
   "aplikasi/catatan-dan-memo-suara/laptop-2": {
     "w": 1300,
     "h": 852
   },
   "aplikasi/catatan-dan-memo-suara/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/catatan-dan-memo-suara/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/catatan-dan-memo-suara/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/catatan-dan-memo-suara/laptop-6": {
     "w": 1300,
     "h": 852
   },
