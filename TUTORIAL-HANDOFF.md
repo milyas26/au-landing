@@ -22,10 +22,10 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 |---|---|
 | Hub `/tutorial` | Jadi, SEO lengkap |
 | Seri dasar (`/tutorial/dasar` + 9 materi) | Jadi, SEO lengkap, 54 screenshot, video YouTube laptop + HP di tiap materi (materi 9 sekarang juga punya versi HP) |
-| Seri aplikasi, grid `/tutorial/aplikasi` | Jadi. 6 aplikasi punya halaman, 23 tampil "Segera hadir" |
-| Seri aplikasi, halaman per aplikasi | Selesai dengan screenshot dan SEO lengkap: **WhatsApp** (8 bagian, 18 screenshot), **iMessage** (8 bagian, 14 screenshot), **LINE** (6 bagian, 13 screenshot), **KakaoTalk** (7 bagian, 14 screenshot), **Instagram** (7 bagian, 19 screenshot), dan **X** (7 bagian, 22 screenshot), masing-masing dengan 5 tanya jawab (21 Des 2026). |
+| Seri aplikasi, grid `/tutorial/aplikasi` | 29 kategori memiliki halaman dan tautan aktif |
+| Seri aplikasi, halaman per aplikasi | Selesai dengan screenshot dan SEO lengkap: **WhatsApp** (8 bagian, 18 screenshot), **iMessage** (8 bagian, 14 screenshot), **LINE** (6 bagian, 13 screenshot), **KakaoTalk** (7 bagian, 14 screenshot), **Instagram** (7 bagian, 19 screenshot), dan **X** (7 bagian, 22 screenshot), masing-masing dengan 5 tanya jawab (21 Des 2026). 23 kategori berikutnya memiliki materi, metadata SEO, dan 3 FAQ per kategori di `aplikasi-lanjutan.tsx`. |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
-| Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: WhatsApp, iMessage, LINE, KakaoTalk, Instagram, dan X |
+| Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: 100 screenshot untuk 6 aplikasi awal dan 77 screenshot untuk 23 kategori tambahan |
 | Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
 | Git | Di-merge ke `main` lewat PR milyas26/au-landing#1 dan sudah live (deploy 84ce3c8f, 21 Desember 2026) |
 
@@ -34,14 +34,14 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Topik | Keputusan |
 |---|---|
 | Struktur | Hub → seri dasar (per materi) + seri aplikasi (per aplikasi) |
-| Aplikasi tanpa materi | Tetap tampil di grid dan di sidebar sebagai "Segera hadir", tanpa link |
+| Aplikasi tanpa materi | Semua kategori memiliki tutorial dan tautan aktif sesuai keputusan pemilik produk. Video dapat ditambahkan ketika sudah tersedia. |
 | Video | Halaman live dulu dengan teks + screenshot. Embed YouTube ditambah setelah videonya diupload |
 | Bahasa | Indonesia saja. `/en/guide` ikut dihapus (redirect ke `/tutorial`). `/en/tutorial` nanti |
 | Laptop/HP | Seri dasar pakai tab Laptop/HP. Seri aplikasi cukup versi laptop + kalimat "di HP bloknya sama" |
 | Tampilan | **Bukan** gaya landing (kartu besar). Gaya dokumentasi: sidebar daftar isi kiri, tree yang menjorok dan bisa dibuka-tutup |
 | URL | Slug berkata kunci, anchor dari teks judul (lihat bagian URL) |
 | SEO | Semua halaman artikel wajib punya metadata lengkap, structured data, dan teks berkata kunci |
-| Urutan kerja | Seri dasar dulu (sudah). Seri aplikasi dikerjakan bertahap, satu aplikasi per giliran |
+| Urutan kerja | Seri dasar selesai. Seluruh 29 kategori seri aplikasi memiliki materi dan screenshot. |
 
 ## Peta file
 
@@ -229,7 +229,7 @@ Kalau id-nya belum ada di `videos.ts`, build gagal. Ini disengaja, supaya data v
 
 Catatan: judul Laptop Ep 8 di YouTube berakhir dengan karakter nyasar "Ω" ("Download & PostingΩ"). Di `videos.ts` karakter itu sudah dibuang, tapi judul di YouTube-nya perlu dibetulkan oleh pemilik channel.
 
-### 3. Seri aplikasi, bertahap per aplikasi
+### 3. Pemeliharaan seri aplikasi
 
 WhatsApp jadi contoh polanya (`fake-chat-whatsapp` di `aplikasi.tsx`). Untuk tiap aplikasi berikutnya:
 1. **Kata kunci:** cek autocomplete Google Indonesia, misalnya "fake chat <app>" atau "cara bikin fake chat <app>". Kata "gratis" jangan dipakai.
@@ -238,11 +238,11 @@ WhatsApp jadi contoh polanya (`fake-chat-whatsapp` di `aplikasi.tsx`). Untuk tia
    - `app/src/types/story.ts` (skema data)
    - Simulatornya di `app/src/features/simulator/apps/<app>/`
 3. **Isi materi:** `heading`, `description` (100–160 karakter), `keywords`, `intro`, `sections` (satu langkah satu `shot` + `alt`), dan `faq`.
-4. **Screenshot:** tambahkan fungsi di `appLessons` pada `scripts/tutorial/screenshots.cjs`.
+4. **Screenshot:** enam aplikasi awal memakai fungsi di `appLessons` pada `scripts/tutorial/screenshots.cjs`. Kategori tambahan memakai `scripts/tutorial/app-examples.json` dan workspace contoh. Jalankan `DEVICE=laptop node scripts/tutorial/screenshots.cjs remaining` untuk mengambil ulang semuanya atau gunakan slug kategori untuk satu halaman.
    - Adegannya diisi langsung lewat resep seed (lihat `WHATSAPP`): satu blok per kelompok fitur, supaya HP preview menampilkan hasil blok itu.
    - Simpan dengan `shot(p, "<app>/laptop-<n>", clip, "aplikasi")`.
    - Periksa gambarnya satu per satu.
-5. **Tes:** tambahkan path-nya ke `SEO_APPS` di `scripts/check-languages.mjs`, supaya pengecekan SEO ikut berlaku.
+5. **Tes:** `scripts/check-languages.mjs` memverifikasi semua halaman aplikasi, metadata, structured data, FAQ, tautan dan screenshot kategori tambahan.
 
 Catatan teknis:
 - Panel karakter punya scroll sendiri. Pakai helper `below()` (scroll dengan roda mouse), karena `scrollIntoView` tidak menggerakkannya.
@@ -274,7 +274,7 @@ npm test
 
 Untuk melihat di browser:
 - Dev server landing: `npm run dev` di `landing/`.
-- Buka `/tutorial`, satu materi (coba tab HP dan link `#hp-…`), dan sidebar (buka-tutup "Seri dasar" dan "Segera hadir").
+- Buka `/tutorial`, satu materi (coba tab HP dan link `#hp-…`), dan sidebar (buka-tutup "Seri dasar" dan "Seri aplikasi").
 - Cek juga di lebar HP (375px). Sidebar pindah ke tombol "Daftar isi".
 
 ## Catatan teknis

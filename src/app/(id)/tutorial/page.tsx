@@ -6,7 +6,7 @@ import { INTRO_VIDEO } from "@/content/tutorial/videos";
 import { Bubble } from "@/components/bubble";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
-import { appPath, appTutorials, lessons, lessonPath, readyApps } from "@/content/tutorial";
+import { appPath, lessons, lessonPath, readyApps } from "@/content/tutorial";
 
 const TITLE = "Tutorial cara bikin AU chat dan fake chat untuk AU";
 const DESCRIPTION =
@@ -73,14 +73,14 @@ export default function TutorialHub() {
         </section>
 
         <section aria-labelledby="seri-aplikasi" className="flex flex-col rounded-[28px] border border-border bg-surface p-7 sm:p-9">
-          <p className="text-sm font-bold tracking-wide text-coral uppercase">{readyApps.length} aplikasi · {appTutorials.length - readyApps.length} lagi segera hadir</p>
+          <p className="text-sm font-bold tracking-wide text-coral uppercase">{readyApps.length} tutorial aplikasi</p>
           <h2 id="seri-aplikasi" className="mt-2 text-3xl font-extrabold tracking-tight">
             Seri aplikasi: fake chat tiap aplikasi
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             Semua fitur tiap aplikasi, dari jenis pesan sampai pengaturan Advanced: centang, reaksi, status, grup, profil, dan trik cerita.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Aplikasi yang sudah ada tutorialnya">
+          <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Daftar tutorial aplikasi">
             {readyApps.map((app) => (
               <li key={app.slug}>
                 <Link href={appPath(app.slug)} title={app.name}>

@@ -1,10 +1,10 @@
 import type { AppTutorial } from "./types";
+import { additionalAppTutorials } from "./aplikasi-lanjutan";
 
 /*
  * The app series: one page per app, like the YouTube playlist "Seri aplikasi" (plan and status in
  * youtube/seri-aplikasi.md, scripts in youtube/production/aplikasi/<app>/naskah.md). A section's id is
  * its block type, so the editor's help can link to /tutorial/aplikasi/<slug>#<block-type>.
- * Tutorials without sections are listed as "Segera hadir".
  */
 export const appGroupsOrder = ["Chat", "Media sosial", "Bawaan HP", "Sehari-hari"] as const;
 
@@ -1566,30 +1566,7 @@ export const appTutorials: AppTutorial[] = [
     ],
   },
 
-  // Coming: listed in the grid as "Segera hadir" until their sections are written.
-  { slug: "fake-chat-telegram", name: "Telegram", icons: ["telegram"], group: "Chat", blocks: ["telegram"] },
-  { slug: "fake-chat-discord", name: "Discord", icons: ["discord"], group: "Chat", blocks: ["discord", "discord-message"] },
-  { slug: "fake-chat-snapchat", name: "Snapchat", icons: ["snapchat"], group: "Chat", blocks: ["snapchat", "snap"] },
-  { slug: "fake-tiktok", name: "TikTok", icons: ["tiktok"], group: "Media sosial", blocks: ["tiktok-video"] },
-  { slug: "fake-threads", name: "Threads", icons: ["threads"], group: "Media sosial", blocks: ["threads-post"] },
-  { slug: "fake-youtube", name: "YouTube", icons: ["youtube"], group: "Media sosial", blocks: ["youtube-video"] },
-  { slug: "fake-facebook", name: "Facebook", icons: ["facebook"], group: "Media sosial", blocks: ["facebook-post"] },
-  { slug: "fake-linkedin", name: "LinkedIn", icons: ["linkedin"], group: "Media sosial", blocks: ["linkedin", "linkedin-post", "linkedin-activity"] },
-  { slug: "fake-pinterest", name: "Pinterest", icons: ["pinterest"], group: "Media sosial", blocks: ["pin", "pinterest-board"] },
-  { slug: "fake-telepon-dan-video-call", name: "Telepon & video call", icons: ["phone", "facetime"], group: "Bawaan HP", blocks: ["phone-call", "video-call"] },
-  { slug: "fake-notifikasi-dan-layar-kunci", name: "Notifikasi & layar kunci", icons: ["notification", "lock"], group: "Bawaan HP", blocks: ["notification", "lock-screen"] },
-  { slug: "foto-dan-polaroid", name: "Foto & Polaroid", icons: ["photos", "polaroid"], group: "Bawaan HP", blocks: ["image", "polaroid"] },
-  { slug: "fake-email-dan-browser", name: "Email & web", icons: ["gmail", "safari"], group: "Bawaan HP", blocks: ["email", "browser", "news-article"] },
-  { slug: "catatan-dan-memo-suara", name: "Catatan & memo suara", icons: ["notes", "voicememos"], group: "Bawaan HP", blocks: ["note", "voice-memo"] },
-  { slug: "kalender-pengingat-dan-alarm", name: "Kalender, pengingat & alarm", icons: ["calendar", "reminders", "clock"], group: "Bawaan HP", blocks: ["calendar-event", "reminder", "alarm"] },
-  { slug: "fake-lokasi", name: "Lokasi", icons: ["maps"], group: "Bawaan HP", blocks: ["location"] },
-  { slug: "fake-gojek-grab", name: "Gojek / Grab", icons: ["ride"], group: "Sehari-hari", blocks: ["ride", "ride-trip", "food-order"] },
-  { slug: "fake-belanja-online", name: "Belanja online", icons: ["shop"], group: "Sehari-hari", blocks: ["shop", "product", "shop-order"] },
-  { slug: "simulasi-bukti-pembayaran", name: "Bukti pembayaran", icons: ["bca", "gopay"], group: "Sehari-hari", blocks: ["payment-receipt"] },
-  { slug: "fake-chat-tinder-bumble", name: "Tinder / Bumble", icons: ["dating"], group: "Sehari-hari", blocks: ["dating", "dating-match"] },
-  { slug: "lagu-dan-playlist", name: "Lagu & playlist", icons: ["music"], group: "Sehari-hari", blocks: ["song", "playlist"] },
-  { slug: "fake-chat-chatgpt", name: "ChatGPT", icons: ["assistant"], group: "Sehari-hari", blocks: ["ai-chat"] },
-  { slug: "fake-zoom-meeting", name: "Zoom", icons: ["meet"], group: "Sehari-hari", blocks: ["meeting"] },
+  ...additionalAppTutorials,
 ];
 
-export const readyApps = appTutorials.filter((a) => a.sections?.length);
+export const readyApps = appTutorials;

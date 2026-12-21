@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import {
   appPath,
-  appTutorials,
   lessonPath,
   lessons,
   readyApps,
@@ -111,7 +110,6 @@ export function TutorialSidebar() {
   const [open, setOpen] = useState<Record<string, boolean>>({
     dasar: true,
     aplikasi: true,
-    segera: false,
   });
 
   // The reader's last folding comes back on the next page; the current page's branch always opens.
@@ -142,7 +140,6 @@ export function TutorialSidebar() {
         ? "bg-brand-soft font-bold text-brand"
         : "text-foreground/75 hover:bg-black/[0.04] hover:text-foreground"
     }`;
-  const coming = appTutorials.filter((a) => !a.sections?.length);
 
   return (
     <Prefix.Provider value={prefix}>
@@ -206,28 +203,7 @@ export function TutorialSidebar() {
                 </li>
               );
             })}
-            {coming.length > 0 && (
-              <Branch
-                id="segera"
-                label={`Segera hadir (${coming.length})`}
-                path={path}
-                open={open.segera}
-                onToggle={toggle}
-                level={1}
-              >
-                {coming.map((app) => (
-                  <li
-                    key={app.slug}
-                    className="flex min-h-8 items-center gap-2.5 px-2.5 text-[13.5px] text-muted-foreground"
-                  >
-                    <span className="opacity-60">
-                      <AppIcon app={app.icons[0]} size={18} />
-                    </span>
-                    {app.name}
-                  </li>
-                ))}
-              </Branch>
-            )}
+
           </Branch>
         </ul>
       </nav>

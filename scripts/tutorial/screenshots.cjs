@@ -729,7 +729,274 @@ const X = [
 `,
 ].join("\n");
 
+/* Telegram: one example per message family and state, a group, a channel, calls and character settings. */
+const TELEGRAM = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("sampul", "covers/imgSongCover.jpg", "attachment"),
+  pic("stiker", "stickers/sticker-laugh.webp", "attachment"),
+  pic("rere-tg", "avatars/avDaun.jpg", "avatar"),
+  pic("latar-tg", "wallpapers/bgLineKinan.jpg", "wallpaper"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 1 · Salah Alamat';
+  Object.assign(ch.scenes[0], { title: 'Martabak jam sebelas', povCharacterId: kinan.id, blocks: [] });
+  const T = m => '2026-12-17T22:' + String(m).padStart(2, '0');
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'telegram', title, participantIds: people.map(c => c.id), isGroup: people.length > 2, isChannel: false, pinned: false, muted: false, description: '', subscribers: 0, ...extra });
+  conv('tg_private', '', [kinan, rere]);
+  conv('tg_group', 'Warga Tower B', [kinan, bagas, rere], { pinned: true, muted: true });
+  conv('tg_channel', 'Info Kemuning', [bagas, kinan, rere], { isChannel: true, isGroup: false, subscribers: 1280, description: 'Pengumuman dan informasi warga Tower B.' });
+  let n = 0;
+  const m = (who, text, minute, extra = {}) => ({ id: 'msg_tg_' + ++n, senderId: who.id, kind: 'text', text, time: T(minute), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const tg = (id, cv, messages, extra = {}) => ({ type: 'telegram', id, label: '', data: { conversationId: cv, messages, ...extra } });
+  const question = m(rere, 'Martabaknya sampai belum?', 17);
+  ch.scenes[0].blocks.push(
+    tg('tg_text', 'tg_private', [m(rere, 'KAMU UDAH MAKAN BELUM', 1), m(kinan, 'baru mau pesan martabak', 2), m(rere, 'pesen sekarang!', 3)]),
+    tg('tg_photo', 'tg_private', [m(kinan, 'martabaknya sudah sampai', 4, { kind: 'image', attachmentAssetId: 'ast_martabak' }), m(rere, 'lihat depan pintu dulu', 5, { kind: 'video', attachmentAssetId: 'ast_pintu', durationSec: 8 })]),
+    tg('tg_round', 'tg_private', [m(rere, '', 6, { kind: 'video', attachmentAssetId: 'ast_pintu', durationSec: 7, round: true }), m(kinan, '', 7, { kind: 'voice', durationSec: 14 })]),
+    tg('tg_song', 'tg_private', [m(rere, '', 8, { kind: 'sticker', attachmentAssetId: 'ast_stiker' }), m(kinan, 'Lampu Kota — Sore Hari', 9, { kind: 'song', attachmentAssetId: 'ast_sampul' })]),
+    tg('tg_document', 'tg_private', [m(kinan, 'Daftar Titipan.pdf', 10, { kind: 'document', fileSize: '2,4 MB', pages: 2 }), m(rere, '', 11, { kind: 'contact', contactId: joko.id })]),
+    tg('tg_location', 'tg_private', [m(rere, 'Kemuning Tower B', 12, { kind: 'location' }), m(kinan, 'Menuju lobi Tower B', 13, { kind: 'location', live: true }), m(kinan, 'Rere mengganti foto profil', 14, { kind: 'system' })]),
+    tg('tg_ticks', 'tg_private', [m(kinan, 'aku turun ke lobi ya', 15, { status: 'read' }), m(kinan, 'tunggu aku', 16, { status: 'sent' }), m(kinan, 'sebentar', 16, { status: 'sending' })]),
+    tg('tg_reply', 'tg_private', [question, m(kinan, 'nyasar ke unit 1208 😭', 18, { replyToId: question.id, reactions: [{ characterId: rere.id, emoji: '😂' }] })]),
+    tg('tg_forward', 'tg_private', [m(rere, 'Lobi Tower B tutup jam 11 malam.', 19, { forwarded: true, forwardedFrom: 'Info Kemuning' }), m(kinan, 'Jangan lupa martabak!', 20, { pinned: true })]),
+    tg('tg_edit', 'tg_private', [m(kinan, 'unit 1207, bukan 1208', 21, { edited: true }), m(kinan, 'aku malu banget', 22, { unsent: true }), m(rere, 'santai, ketok aja pintunya', 23)]),
+    tg('tg_presence', 'tg_private', [m(kinan, 'aku coba hubungi dulu ya', 24)], { presence: 'last-seen', lastSeenAt: T(19) }),
+    tg('tg_typing', 'tg_private', [m(kinan, 'Rere?', 25)], { presence: 'online', typingCharacterId: rere.id }),
+    tg('tg_group_block', 'tg_group', [m(bagas, 'Malam, ada martabak di depan unit 1208.', 26), m(kinan, 'itu punya saya mas 🙏', 27), m(rere, 'KINAN. MARTABAKMU.', 28)]),
+    tg('tg_poll', 'tg_group', [m(kinan, 'Pilih martabak buat besok!', 29, { kind: 'poll', poll: { multiple: true, options: [{ id: 'tg_manis', text: 'Manis', voterIds: [kinan.id, rere.id] }, { id: 'tg_telor', text: 'Telor', voterIds: [bagas.id, rere.id] }] } })]),
+    tg('tg_channel_block', 'tg_channel', [m(bagas, 'Pengumuman: lobi Tower B tutup jam 11 malam.', 30, { views: 980, pinned: true, reactions: [{ characterId: kinan.id, emoji: '👍' }] }), m(bagas, 'Selamat akhir pekan, warga Kemuning!', 31, { views: 520, reactions: [{ characterId: rere.id, emoji: '❤️' }] })]),
+    { id: 'tg_call', type: 'phone-call', label: '', data: { app: 'telegram', callerId: rere.id, receiverId: kinan.id, state: 'ended', durationSec: 82, time: T(32), transcript: [] } },
+    { id: 'tg_video_call', type: 'video-call', label: '', data: { app: 'telegram', callerId: rere.id, receiverId: kinan.id, state: 'ongoing', durationSec: 34, time: T(34), transcript: [{ id: 'tg_say1', speakerId: rere.id, text: 'Udah ketemu martabaknya?' }, { id: 'tg_say2', speakerId: kinan.id, text: 'Udah!' }] } },
+    tg('tg_after_call', 'tg_private', [m(rere, 'akhirnya ketemu juga!', 35)]),
+    { id: 'tg_notification', type: 'notification', label: '', data: { app: 'telegram', kind: 'chat', characterId: rere.id, title: 'Rere', body: 'Martabaknya jangan lupa dibagi!', time: T(36) } },
+  );
+  rere.accounts.push({ id: 'acc_rere_tg', platform: 'telegram', handle: 'renatawjy', displayName: 'Rere', bio: 'lagi deadline ☕', verified: false, isPrivate: false, followers: 0, following: 0 });
+  kinan.accounts.push({ id: 'acc_kinan_tg', platform: 'telegram', handle: 'kinanprmswr', displayName: 'Kinan', bio: 'desain, kopi, deadline', verified: false, isPrivate: false, followers: 0, following: 0 });
+  rere.appAvatars = { telegram: 'ast_rere-tg' };
+  kinan.device = { ...(kinan.device ?? {}), chatBackgrounds: { ...(kinan.device?.chatBackgrounds ?? {}), telegram: 'ast_latar-tg' } };
+`,
+].join("\n");
+
+/* Discord: project-level server setup plus direct messages, text/voice channels and member profiles. */
+const DISCORD = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("sampul", "covers/imgSongCover.jpg", "attachment"),
+  pic("stiker", "stickers/sticker-laugh.webp", "attachment"),
+  pic("bagas-discord", "avatars/avBagasDiscord.jpg", "avatar"),
+  pic("latar-discord", "wallpapers/bgLineKinan.jpg", "wallpaper"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Hari Pertama';
+  Object.assign(ch.scenes[0], { title: 'Mabar malam', povCharacterId: bagas.id, blocks: [] });
+  const T = m => '2026-12-18T21:' + String(m).padStart(2, '0');
+  pr.discordServers = [{ id: 'discord_server', name: 'Markas Mabar', iconAssetId: 'ast_bagas-discord',
+    channels: [{ id: 'discord_umum', name: 'umum', kind: 'text', voiceMemberIds: [], speakingId: '' }, { id: 'discord_ranked', name: 'cari-tim', kind: 'text', voiceMemberIds: [], speakingId: '' }, { id: 'discord_voice', name: 'Ruang Mabar', kind: 'voice', voiceMemberIds: [bagas.id, kinan.id, rere.id], speakingId: rere.id }],
+    roles: [{ id: 'discord_admin', name: 'Admin', color: '#f1c40f' }, { id: 'discord_support', name: 'Support Andalan', color: '#5865f2' }],
+    members: [{ characterId: kinan.id, roleId: 'discord_admin', status: 'online', customStatus: 'main ranked nanti malam' }, { characterId: bagas.id, roleId: 'discord_support', status: 'dnd', customStatus: 'jangan ganggu kerja' }, { characterId: rere.id, roleId: 'discord_support', status: 'idle', customStatus: 'lagi cari tim' }, { characterId: joko.id, roleId: '', status: 'offline', customStatus: '' }]
+  }];
+  let n = 0;
+  const channelMessage = (who, text, min, extra = {}) => ({ id: 'discord_channel_' + ++n, authorId: who.id, text, time: T(min), reactions: [], ...extra });
+  const first = channelMessage(kinan, 'malam, ada yang mau mabar?', 1, { reactions: [{ emoji: '🔥', count: 3 }] });
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'discord', title, participantIds: people.map(c => c.id), isGroup: people.length > 2, isChannel: false, pinned: false, muted: false, description: '', subscribers: 0, ...extra });
+  conv('discord_dm', '', [bagas, rere]);
+  conv('discord_group', 'Tim Ranked', [bagas, rere, kinan], { pinned: true, muted: true });
+  const msg = (who, text, min, extra = {}) => ({ id: 'discord_msg_' + ++n, senderId: who.id, kind: 'text', text, time: T(min), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const dm = (id, conversationId, messages, extra = {}) => ({ id, type: 'discord', label: '', data: { conversationId, messages, ...extra } });
+  const asked = msg(rere, 'main jam 9?', 15);
+  ch.scenes[0].blocks.push(
+    { id: 'discord_channel_block', type: 'discord-message', label: '', data: { serverId: 'discord_server', channelId: 'discord_umum', messages: [first, channelMessage(rere, 'aku siap!', 2), channelMessage(bagas, 'ikut satu game ya', 3, { replyToId: first.id, reactions: [{ emoji: '😂', count: 2 }, { emoji: '🎮', count: 1 }] })] } },
+    dm('discord_text', 'discord_dm', [msg(rere, 'bagas on?', 5), msg(bagas, 'iya, tunggu sebentar', 6), msg(rere, 'oke masuk room ya', 7)]),
+    dm('discord_photo', 'discord_dm', [msg(rere, 'makan dulu', 8, { kind: 'image', attachmentAssetId: 'ast_martabak' }), msg(bagas, 'aku di depan pintu', 9, { kind: 'video', attachmentAssetId: 'ast_pintu', durationSec: 8 })]),
+    dm('discord_voice', 'discord_dm', [msg(bagas, '', 10, { kind: 'voice', durationSec: 12 }), msg(rere, '', 11, { kind: 'sticker', attachmentAssetId: 'ast_stiker' })]),
+    dm('discord_loc_song', 'discord_dm', [msg(rere, 'Kemuning Tower B', 12, { kind: 'location', live: true }), msg(bagas, 'Lampu Kota — Sore Hari', 13, { kind: 'song', attachmentAssetId: 'ast_sampul' })]),
+    dm('discord_doc', 'discord_dm', [msg(bagas, 'Jadwal Mabar.pdf', 14, { kind: 'document', fileSize: '1,2 MB', pages: 2 }), msg(rere, 'Rere bergabung dengan percakapan', 14, { kind: 'system' })]),
+    dm('discord_adv', 'discord_dm', [asked, msg(bagas, 'jam sembilan lewat sepuluh', 16, { replyToId: asked.id, reactions: [{ characterId: rere.id, emoji: '😂' }], edited: true }), msg(bagas, 'eh salah jadwal', 17, { unsent: true })], { typingCharacterId: rere.id }),
+    dm('discord_group_block', 'discord_group', [msg(kinan, 'siap main?', 18), msg(rere, 'aku support', 19), msg(bagas, 'oke, masuk room', 20)]),
+    { id: 'discord_notice', type: 'notification', label: '', data: { app: 'discord', kind: 'chat', characterId: rere.id, title: 'Rere', body: 'Ayo masuk voice channel!', time: T(21) } }
+  );
+  bagas.accounts.push({ id: 'discord_account_bagas', platform: 'discord', handle: 'bgsm', displayName: 'Bagas', bio: 'Support andalan, jangan ajak ranked jam kerja.', verified: false, isPrivate: false, followers: 0, following: 0 });
+  bagas.appAvatars = { discord: 'ast_bagas-discord' };
+  bagas.device = { ...(bagas.device ?? {}), chatBackgrounds: { ...(bagas.device?.chatBackgrounds ?? {}), discord: 'ast_latar-discord' } };
+`,
+].join("\n");
+
 const appLessons = {
+  async "fake-chat-telegram"() {
+    const { ctx, p } = await studio("telegram", { story: TELEGRAM });
+    const S = (n, clip = EDITOR) => shot(p, `fake-chat-telegram/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Martabak/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("telegram", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate(el => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus, { exact: true }).first().evaluate(el => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      const route = async (...route) => {
+        await p.evaluate(async (route) => {
+          const url = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('/features/simulator/core/simulator-store.ts'));
+          const { useSimulatorStore } = await import(url);
+          const sim = useSimulatorStore.getState();
+          sim.resetStack('telegram');
+          sim.openApp('telegram', route.length ? { route } : undefined);
+        }, route);
+        await sleep(650);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [1, 3], [2, 4, true], [3, 5], [4, 6, true], [5, 7],
+        [6, 8, true], [7, 9, true], [8, 10, true], [9, 11, true],
+        [10, 12, true, "Keterangan di bawah nama"], [11, 13, true, "Indikator mengetik di akhir"],
+        [12, 14], [13, 15], [14, 17, true], [15, 18, true], [16, 19, true], [17, 20, true],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+        if (n === 15) {
+          await route();
+          await S(16);
+        }
+      }
+      await route("info", "tg_private");
+      await S(21);
+      await show(18);
+      await S(25);
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async name => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async name => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Renata Wijaya");
+      await tab(/^Media sosial/);
+      await button(p, /^Telegram/).first().click();
+      await sleep(500);
+      await S(22, { x: 290, y: 48, width: 740, height: 530 });
+      await tab(/^Profil/);
+      await S(23, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+      await person("Kinanti Prameswari");
+      await tab(/^Ponsel/);
+      await S(24, await below(p.getByText(/Latar chat per aplikasi/).first(), 220));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-chat-discord"() {
+    const { ctx, p } = await studio("discord-full", { story: DISCORD });
+    const S = (n, clip = EDITOR) => shot(p, `fake-chat-discord/laptop-${n}`, clip, "aplikasi");
+    try {
+      const route = async (...route) => {
+        await p.evaluate(async (route) => {
+          const url = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('/features/simulator/core/simulator-store.ts'));
+          const { useSimulatorStore } = await import(url);
+          const sim = useSimulatorStore.getState();
+          sim.resetStack('discord');
+          sim.openApp('discord', route.length ? { route } : undefined);
+        }, route);
+        await sleep(650);
+      };
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Mabar malam/).click();
+      await sleep(800);
+      await menu(p, "Detail").click();
+      await route();
+      await p.getByText(/^Server Discord \(/).first().evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await sleep(650);
+      await S(1, BELOW_HEADER);
+      await p.getByText("Peran (warna nama)", { exact: true }).first().evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await route("members", "discord_server");
+      await S(2, BELOW_HEADER);
+      await p.getByText("Channel", { exact: true }).first().evaluate(el => el.scrollIntoView({ block: 'start' }));
+      await route("voice", "discord_server", "discord_voice");
+      await S(3, BELOW_HEADER);
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Mabar malam/).click();
+      await sleep(800);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("discord", { delay: 50 });
+      await sleep(500);
+      await S(4, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate(el => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus, { exact: true }).first().evaluate(el => {
+          const panel = document.querySelector("#scene-scroll"); panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(650);
+      };
+      await show(0); await route("channel", "discord_server", "discord_umum"); await S(5);
+      await show(0, true); await route("channel", "discord_server", "discord_umum"); await S(6);
+      await route("members", "discord_server"); await S(7);
+      const bagasId = await p.evaluate(async () => {
+        const url = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('/stores/workspace-store.ts'));
+        const { useWorkspaceStore } = await import(url); const st = useWorkspaceStore.getState(); return st.projects[st.activeProjectId].characters.find(c => c.displayName === 'Bagas').id;
+      });
+      await route("member", "discord_server", bagasId); await S(8);
+      for (const [index, n, advanced, focus] of [[1,9], [2,10], [3,11], [4,12], [5,13,true], [6,14,true], [6,15,true,"Indikator mengetik di akhir"], [7,16,true], [8,18]]) {
+        await show(index, advanced, focus); await S(n);
+        if (n === 16) { await route("dms"); await S(17); }
+      }
+      await menu(p, "Karakter").click();
+      await button(p, /Bagas Mahendra @/).click();
+      const tab = async name => { await p.getByRole("tab", { name }).first().click(); await sleep(600); };
+      await tab(/^Media sosial/);
+      await button(p, /^(Discord|DM Discord)/).first().click();
+      await sleep(400);
+      await S(19, { x: 290, y: 48, width: 740, height: 530 });
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox(); if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120); await sleep(110);
+        }
+        const box = await heading.boundingBox(); return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await tab(/^Profil/);
+      await S(20, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+      await tab(/^Ponsel/);
+      await S(21, await below(p.getByText(/Latar chat per aplikasi/).first(), 220));
+    } finally { await ctx.close(); }
+  },
+
   async whatsapp() {
     const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
     const S = (name, clip) => shot(p, `whatsapp/laptop-${name}`, clip, "aplikasi");
@@ -1424,16 +1691,103 @@ const phoneLessons = {
   },
 };
 
+/* The remaining apps reuse the richly populated Unit Sebelah example project. Select each
+ * example block through the workspace store, then capture the real editor and simulator.
+ * This keeps the 23 guides consistent and allows them to be regenerated in one browser. */
+const appExamples = require("./app-examples.json");
+
+async function captureAppExamples(names) {
+  const { ctx, p } = await studio("remaining-apps", { demo: true, signedIn: false });
+  try {
+    const inventory = await p.evaluate(() => {
+      const ws = window.__ws;
+      const state = ws.getState();
+      const projectId = state.activeProjectId;
+      ws.getState().updateProject(projectId, (project) => {
+        // The example project's contact details are fictional. Use the tutorial's reserved
+        // example prefix where a number may appear in the phone or editor.
+        for (const character of project.characters) {
+          if (character.phone) character.phone = character.phone.replace(/\b812(?=-)/, "841");
+        }
+        const scenes = project.chapters.flatMap(chapter => chapter.scenes);
+        const photos = scenes.flatMap(scene => scene.blocks).filter(block => block.type === "image");
+        const photoScene = scenes.find(scene => scene.blocks.some(block => block.type === "image"));
+        photoScene.blocks.push({
+          id: "blk_tutorial_polaroid", type: "polaroid", label: "Polaroid contoh", hidden: false,
+          data: { photoAssetIds: photos.slice(0, 2).map(block => block.data.assetId), topText: "Unit Sebelah", title: "Kinan & Bagas", caption: "November 2026", frame: "klasik", background: "krem" },
+        });
+        const telegramScene = scenes.find(scene => scene.blocks.some(block => block.type === "telegram"));
+        const telegram = telegramScene.blocks.find(block => block.type === "telegram");
+        const originalConversation = project.conversations.find(c => c.id === telegram.data.conversationId);
+        const conversationId = "cnv_tutorial_telegram_media";
+        project.conversations.push({ ...JSON.parse(JSON.stringify(originalConversation)), id: conversationId });
+        const [sender, receiver] = originalConversation.participantIds;
+        const message = (id, senderId, kind, text, extra = {}) => ({ id, senderId, kind, text, time: "2026-11-19T23:39", status: "read", reactions: [], edited: false, unsent: false, ...extra });
+        telegramScene.blocks.splice(telegramScene.blocks.indexOf(telegram) + 1, 0, {
+          id: "blk_tutorial_telegram_media", type: "telegram", label: "Telegram: media dan polling", hidden: false,
+          data: { conversationId, messages: [
+            message("msg_tg_photo", sender, "image", "Martabaknya masih hangat!", { attachmentAssetId: photos[1].data.assetId }),
+            message("msg_tg_voice", receiver, "voice", "", { durationSec: 12 }),
+            message("msg_tg_poll", sender, "poll", "Mau martabak manis atau telor?", { poll: { multiple: false, options: [{ id: "opt_tg_manis", text: "Manis", voterIds: [receiver] }, { id: "opt_tg_telor", text: "Telor", voterIds: [sender] }] } }),
+          ] },
+        });
+        for (const scene of scenes) for (const block of scene.blocks) {
+          if (block.type === "payment-receipt" && block.data.recipientAccount) block.data.recipientAccount = block.data.recipientAccount.replace(/^0812-/, "0841-");
+        }
+      });
+      const project = ws.getState().projects[projectId];
+      return project.chapters.flatMap(chapter => chapter.scenes.flatMap(scene => scene.blocks.map(block => ({ chapterId: chapter.id, sceneId: scene.id, blockId: block.id, type: block.type, label: block.label }))));
+    });
+    const failures = [];
+    for (const name of names) {
+      console.log(name);
+      for (const example of appExamples[name]) {
+        try {
+          const blockId = example.variant === "polaroid" ? "blk_tutorial_polaroid" : example.variant === "telegram-media" ? "blk_tutorial_telegram_media" : undefined;
+          const target = inventory.find(item => blockId ? item.blockId === blockId : item.type === example.type && (!example.label || item.label?.startsWith(example.label)));
+          if (!target) throw new Error(`Example not found: ${example.type} ${example.label ?? ""}`);
+          const { chapterId, sceneId } = target;
+          await p.evaluate(selection => window.__ws.getState().select(selection), { chapterId, sceneId, blockId: target.blockId });
+          const card = p.locator(`[data-block-id="${target.blockId}"]`);
+          await card.waitFor({ timeout: 8000 });
+          await sleep(400);
+          const mode = card.getByRole("button", { name: example.advanced ? "Advanced" : "Simple", exact: true });
+          if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+          await card.evaluate(el => el.scrollIntoView({ block: "start" }));
+          if (example.focus) {
+            const element = card.getByText(example.focus, { exact: true }).first();
+            await element.evaluate(el => {
+              const panel = document.querySelector("#scene-scroll");
+              panel.scrollTop += el.getBoundingClientRect().top - 140;
+            });
+          }
+          await p.mouse.move(1120, 48);
+          await sleep(650);
+          await shot(p, example.shot, EDITOR, "aplikasi");
+        } catch (error) {
+          failures.push(example.shot);
+          console.error(example.shot, error.message);
+        }
+      }
+    }
+    if (failures.length) throw new Error(`Failed examples: ${failures.join(", ")}`);
+  } finally {
+    await ctx.close();
+  }
+}
+
 (async () => {
   const devices = (process.env.DEVICE ?? "laptop,hp").split(",");
   const wanted = process.argv.slice(2);
   const run = [...Object.keys(lessons), ...Object.keys(appLessons)].filter((name) => !wanted.length || wanted.includes(name));
+  const examples = Object.keys(appExamples).filter(name => !appLessons[name] && (!wanted.length || wanted.includes("remaining") || wanted.includes(name)));
   if (DUMP) fs.mkdirSync(DUMP, { recursive: true });
   for (const name of run) {
     console.log(name);
     if (devices.includes("laptop")) await (lessons[name] ?? appLessons[name])();
     if (devices.includes("hp") && phoneLessons[name]) await phoneLessons[name]();
   }
+  if (devices.includes("laptop") && examples.length) await captureAppExamples(examples);
 })().catch((e) => {
   console.error(e);
   process.exit(1);

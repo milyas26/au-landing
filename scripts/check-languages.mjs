@@ -57,20 +57,23 @@ for (const [id, en] of pairs) {
   }
 }
 // Tutorial pages: Indonesian, canonical, studio links in Indonesian, every internal link exported.
-const SEO_APPS = ["/tutorial/aplikasi/fake-chat-whatsapp", "/tutorial/aplikasi/fake-chat-imessage", "/tutorial/aplikasi/fake-chat-line", "/tutorial/aplikasi/fake-chat-kakaotalk", "/tutorial/aplikasi/fake-instagram", "/tutorial/aplikasi/fake-tweet-x"];
+const exampleRecipes = JSON.parse(readFileSync(new URL("./tutorial/app-examples.json", import.meta.url), "utf8"));
+const appPages = tutorial.filter(path => path.startsWith("/tutorial/aplikasi/"));
+assert.equal(appPages.length, 29, "all 29 app tutorials are exported");
+assert.equal(Object.keys(exampleRecipes).length, 23, "all remaining categories have screenshot recipes");
+const appGrid = read("tutorial/aplikasi.html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+for (const path of appPages) assert.ok(appGrid.includes(`href="${path}"`), path + " linked on app grid");
 for (const path of tutorial) {
   const exported = read(path.slice(1) + ".html");
-  // The app series gets its SEO pass app by app: list each app here once it has it.
-  const seo = !path.startsWith("/tutorial/aplikasi") || SEO_APPS.includes(path);
   // What Google reads: one title and h1, a description of a snippet's length, Open Graph, and valid schema.org data.
   const description = exported.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
-  if (seo) assert.ok(description.length >= 100 && description.length <= 160, `${path} description is ${description.length} characters`);
+  assert.ok(description.length >= 100 && description.length <= 160, `${path} description is ${description.length} characters`);
   assert.equal(exported.match(/<h1\b/g)?.length, 1, path + " h1");
   assert.match(exported, /<meta property="og:title" content="[^"]+"/, path + " og:title");
   assert.doesNotMatch(exported, /<meta name="robots" content="noindex/, path + " indexable");
   const ld = [...exported.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
-  if (seo) assert.ok(ld.some((block) => block["@graph"]?.some((node) => node["@type"] === "BreadcrumbList")), path + " breadcrumb data");
-  if (path.startsWith("/tutorial/dasar/") || SEO_APPS.includes(path)) {
+  assert.ok(ld.some((block) => block["@graph"]?.some((node) => node["@type"] === "BreadcrumbList")), path + " breadcrumb data");
+  if (path.startsWith("/tutorial/dasar/") || appPages.includes(path)) {
     const types = ld.flatMap((block) => block["@graph"].map((node) => node["@type"]));
     assert.ok(types.includes("TechArticle") && types.includes("HowTo"), path + " article and how-to data");
   }
@@ -78,6 +81,13 @@ for (const path of tutorial) {
   assert.ok(html.includes('<html lang="id"'), path);
   assert.ok(html.includes(`rel="canonical" href="${base}${path}"`), path + " canonical");
   assert.ok(!html.includes("localhost:"), path);
+  assert.doesNotMatch(html, /segera hadir/i, path + " no pending label");
+  if (appPages.includes(path)) {
+    assert.match(exported, /<meta name="keywords" content="[^"]+"/, path + " keywords");
+    assert.ok(ld.some(block => block["@graph"]?.some(node => node["@type"] === "FAQPage")), path + " FAQ schema");
+    const slug = path.split("/").at(-1);
+    for (const recipe of exampleRecipes[slug] ?? []) assert.ok(html.includes(`src="/tutorial/aplikasi/${recipe.shot}.webp"`), path + " missing screenshot " + recipe.shot);
+  }
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "id", path + " → " + href);

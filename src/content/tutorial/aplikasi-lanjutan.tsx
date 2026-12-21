@@ -1,0 +1,1718 @@
+import type { AppTutorial } from "./types";
+
+/** Tutorials for the remaining AU Studio applications. Screenshots come from the example story. Keywords use relevant Google Indonesia autocomplete and feature-specific search phrases. */
+export const additionalAppTutorials: AppTutorial[] = [
+  {
+    slug: "fake-chat-telegram",
+    name: "Telegram",
+    icons: ["telegram"],
+    group: "Chat",
+    heading: "Cara bikin fake chat Telegram untuk AU: chat, grup, channel dan call",
+    description: "Cara bikin fake chat Telegram untuk AU: foto, video bulat, voice note, polling, centang, pesan tersemat, grup, channel, telepon dan profil.",
+    keywords: ["fake chat telegram", "fake telegram chat", "fake chat telegram iphone", "fake chat telegram maker", "fake chat grup telegram", "fake telegram channel", "fake video call telegram", "fake telegram poll"],
+    summary: "Chat pribadi, grup, channel, semua jenis pesan, status, telepon, video call, profil dan latar chat.",
+    intro: "Fake chat Telegram adalah simulasi percakapan Telegram untuk karya fiksi seperti AU. Di AU Studio, kamu dapat membuat chat pribadi atau grup, siaran channel, polling, video bulat, voice note, centang, pesan yang diteruskan, panggilan serta profil karakter. Tulis percakapannya di editor laptop atau HP, lalu lihat hasilnya di layar iPhone simulasi.",
+    blocks: ["telegram", "phone-call", "video-call", "notification"],
+    sections: [
+      {
+        id: "telegram",
+        title: "Cara membuat fake chat Telegram pribadi",
+        steps: [
+          {
+            title: "Tambah blok Telegram",
+            text: (<>
+              Buka scene dari sudut pandang pemilik HP, klik <b>Tambah blok</b>, ketik “telegram”, lalu pilih <b>Telegram</b>.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-1",
+            alt: "Pilihan Telegram pada menu Tambah blok",
+          },
+          {
+            title: "Tulis percakapan pribadi",
+            text: (<>
+              Di <b>Peserta</b>, pilih satu lawan bicara. Pemilik HP otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirim dan jenis Teks, lalu isi pesan dan waktunya. Untuk memindahkan atau menghapus pesan, gunakan panah dan ikon sampah. Tekan ⌘/Ctrl + Enter di kolom pesan untuk menambah pesan berikutnya.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-2",
+            alt: "Editor Telegram berisi percakapan pribadi Kinan dan Rere",
+          },
+        ],
+      },
+      {
+        id: "jenis-pesan",
+        title: "Semua jenis pesan Telegram",
+        steps: [
+          {
+            title: "Foto dan video",
+            text: (<>
+              Di <b>Jenis pesan</b>, pilih <b>Foto</b> atau <b>Video</b>. Pilih gambar sebagai foto atau cuplikan video, isi keterangan jika perlu, dan atur durasi video dalam detik.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-3",
+            alt: "Pesan foto martabak dan video di Telegram",
+          },
+          {
+            title: "Video bulat dan voice note",
+            text: (<>
+              Pilih Video dan isi durasi, lalu di Advanced centang <b>Video bulat</b> untuk bentuk video message khas Telegram. Untuk <b>Pesan suara</b>, pilih pengirim dan isi durasi tanpa perlu mengunggah rekaman.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-4",
+            alt: "Video bulat dan pesan suara Telegram dengan durasi",
+          },
+          {
+            title: "Stiker dan kartu lagu",
+            text: (<>
+              Pilih <b>Stiker</b>, unggah atau pilih gambar stiker dan isi teks bila perlu. Untuk <b>Lagu</b>, tulis judul dan artis dengan format judul — artis dan pilih gambar sampul.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-5",
+            alt: "Stiker dan kartu lagu Lampu Kota di chat Telegram",
+          },
+          {
+            title: "Dokumen dan kartu kontak",
+            text: (<>
+              Pilih <b>Dokumen</b>, tulis nama file, lalu di Advanced isi <b>Ukuran</b> serta <b>Halaman</b>. Untuk <b>Kontak</b>, pilih karakter yang akan dibagikan, atau isi nama kontak jika tidak memilih karakter.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-6",
+            alt: "Dokumen Daftar Titipan.pdf dan kontak Pak Joko di Telegram",
+          },
+          {
+            title: "Lokasi biasa, lokasi live dan info sistem",
+            text: (<>
+              Pilih <b>Lokasi</b> dan isi nama tempat. Centang <b>Live</b> untuk menunjukkan lokasi sedang bergerak. Untuk pemberitahuan di tengah percakapan, pilih <b>Info sistem</b> dan tulis isinya.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-7",
+            alt: "Kartu lokasi biasa, lokasi live dan info sistem di Telegram",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-pesan",
+        title: "Centang, balasan, reaksi dan pengaturan Advanced",
+        steps: [
+          {
+            title: "Centang satu, centang dua dan pesan mengirim",
+            text: (<>
+              Pindah ke <b>Advanced</b>. Pada pesan pemilik HP, pilih <b>Mengirim (jam)</b>, <b>Terkirim (satu centang)</b>, atau <b>Dibaca (dua centang)</b>. Di Telegram, dua centang menunjukkan pesan sudah dibaca.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-8",
+            alt: "Tiga status pesan Telegram: dibaca, terkirim dan mengirim",
+          },
+          {
+            title: "Membalas pesan dan menambahkan reaksi",
+            text: (<>
+              Pada pesan kedua atau berikutnya, pilih pesan sebelumnya di <b>Membalas pesan</b>. Klik ikon tambah reaksi, pilih karakter dan emoji. Klik emoji yang telah ditambahkan untuk menghapusnya.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-9",
+            alt: "Balasan Kinan dengan kutipan pesan dan reaksi emoji Telegram",
+          },
+          {
+            title: "Teruskan dan sematkan pesan",
+            text: (<>
+              Centang <b>Diteruskan</b>, isi <b>Diteruskan dari</b> dengan nama orang atau channel. Centang <b>Disematkan</b> pada pesan penting supaya muncul di bilah di bawah judul chat; pesan terakhir yang disematkan tampil di sana.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-10",
+            alt: "Pesan diteruskan dari Info Kemuning dan bilah Pesan Tersemat",
+          },
+          {
+            title: "Pesan diedit dan dibatalkan",
+            text: (<>
+              Centang <b>Diedit</b> untuk menampilkan keterangan pesan yang sudah diubah. Centang <b>Dibatalkan</b> untuk menghapus pesan dari tampilan Telegram.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-11",
+            alt: "Editor Telegram dengan pesan diedit dan dibatalkan; pesan yang ditarik tidak muncul pada preview",
+          },
+          {
+            title: "Status online dan terakhir dilihat",
+            text: (<>
+              Di bawah daftar pesan, buka <b>Keterangan di bawah nama</b>. Pilih Otomatis, Online, Terakhir dilihat atau Terakhir dilihat baru-baru ini. Jika memilih waktu tertentu, isi <b>Terakhir dilihat pada</b>.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-12",
+            alt: "Pengaturan waktu terakhir dilihat Telegram di Advanced",
+          },
+          {
+            title: "Indikator mengetik",
+            text: (<>
+              Pada <b>Indikator mengetik di akhir</b>, pilih karakter selain pemilik HP. Keterangan mengetik muncul ketika blok itu ditampilkan. Pilih Tidak ada bila tokoh berhenti mengetik.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-13",
+            alt: "Pengaturan indikator mengetik Rere pada blok Telegram",
+          },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup Telegram, polling dan daftar obrolan",
+        steps: [
+          {
+            title: "Buat grup dan beri nama",
+            text: (<>
+              Tambah blok Telegram, pilih minimal dua orang sebagai lawan chat, lalu isi <b>Nama grup</b>. Tulis pesan dari anggota yang berbeda; nama pengirim dan warna pembeda akan muncul di grup.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-14",
+            alt: "Grup Telegram Warga Tower B dengan tiga peserta",
+          },
+          {
+            title: "Buat polling dalam grup",
+            text: (<>
+              Pilih jenis <b>Polling</b>, isi pertanyaannya, lalu tambah pilihan serta tentukan siapa yang memilih masing-masing. Aktifkan <b>Boleh pilih lebih dari satu</b> agar tokoh bisa memilih beberapa jawaban; jika dimatikan satu orang hanya bisa memilih satu.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-15",
+            alt: "Polling Telegram grup dengan dua pilihan dan pemilih",
+          },
+          {
+            title: "Sematkan dan bisukan obrolan",
+            text: (<>
+              Di bagian pengaturan peserta, aktifkan <b>Disematkan</b> supaya obrolan berada di atas daftar chat, atau <b>Bisu</b> untuk membisukan obrolan. Ketuk kembali di HP preview untuk melihat daftar obrolan.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-16",
+            alt: "Daftar obrolan Telegram dengan grup disematkan dan dibisukan",
+          },
+        ],
+      },
+      {
+        id: "channel",
+        title: "Bikin fake channel Telegram",
+        steps: [
+          {
+            title: "Channel dan postingan siaran",
+            text: (<>
+              Aktifkan <b>Channel (siaran satu arah)</b>, pilih pemilik channel sebagai peserta pertama dan anggota lainnya bila perlu. Isi Nama channel, Deskripsi channel, dan Jumlah pelanggan. Tulis pesan sebagai siaran; di Advanced isi <b>Jumlah dilihat</b> per post, reaksi atau pesan tersemat. Jika jumlah dilihat dikosongkan, simulator menghitungnya dari pelanggan.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-17",
+            alt: "Channel Info Kemuning dengan pengumuman, pelanggan, tayangan dan reaksi",
+          },
+        ],
+      },
+      {
+        id: "phone-call",
+        title: "Fake telepon Telegram",
+        steps: [
+          {
+            title: "Panggilan suara Telegram",
+            text: (<>
+              Pilih <b>Telepon</b>, tentukan penelepon, penerima dan aplikasi Telegram. Pilih status masuk, keluar, berlangsung, selesai, tidak terjawab atau ditolak. Di Advanced, isi durasi detik serta dialog jika diperlukan.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-18",
+            alt: "Editor panggilan suara Telegram yang selesai",
+          },
+        ],
+      },
+      {
+        id: "video-call",
+        title: "Fake video call Telegram",
+        steps: [
+          {
+            title: "Bikin panggilan video",
+            text: (<>
+              Pilih <b>Video call</b>, tentukan penelepon dan penerima, pilih Telegram, lalu atur status dan waktu. Isi durasi dan baris <b>Dialog</b> untuk caption saat panggilan berlangsung.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-19",
+            alt: "Panggilan video Telegram dengan dialog caption",
+          },
+          {
+            title: "Riwayat panggilan di chat",
+            text: (<>
+              Setelah panggilan selesai, ditolak atau tak terjawab, buka lagi chat yang sama. Panggilan yang sudah terjadi ditampilkan sebagai bagian dari riwayat chat jika melibatkan peserta itu. Ketuk tab Panggilan dari daftar obrolan untuk melihat riwayat panggilan.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-20",
+            alt: "Riwayat panggilan Telegram dan percakapan lanjutan",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Info kontak, profil, dan latar chat Telegram",
+        steps: [
+          {
+            title: "Lihat info kontak dan media",
+            text: (<>
+              Di HP preview, ketuk nama lawan bicara di atas chat untuk melihat foto profil, nama, status, username, nomor fiktif, bio serta daftar media yang dibagikan. Untuk grup atau channel, layar info menampilkan detail anggota atau pelanggan dan deskripsi channel.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-21",
+            alt: "Layar info kontak Telegram Rere",
+          },
+          {
+            title: "Atur akun Telegram dan bio",
+            text: (<>
+              Di menu <b>Karakter</b>, pilih tokohnya, buka <b>Media sosial</b>, klik Tambah akun dan pilih Telegram. Isi Handle, Nama tampilan dan Bio. Di Profil, isi nomor telepon fiktif bila dibutuhkan; gunakan nomor contoh seperti 0841.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-22",
+            alt: "Pengaturan akun Telegram Rere di menu Karakter",
+          },
+          {
+            title: "Foto khusus Telegram",
+            text: (<>
+              Di tab <b>Profil</b>, pilih Foto profil per aplikasi, klik Tambah foto, lalu Telegram dan pilih gambar. Foto ini dipakai khusus untuk Telegram.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-23",
+            alt: "Foto profil Telegram khusus Rere",
+          },
+          {
+            title: "Latar chat Telegram",
+            text: (<>
+              Pilih tokoh pemilik HP, buka tab <b>Ponsel</b>, cari Latar chat per aplikasi dan pasang gambar Telegram. Pengaturan itu berlaku di semua percakapan Telegram pada HP milik tokoh tersebut. Klik <b>Simpan</b> jika sudah selesai.
+            </>),
+            shot: "aplikasi/fake-chat-telegram/laptop-24",
+            alt: "Pengaturan latar chat Telegram pada ponsel Kinan",
+          },
+        ],
+      },
+      {
+        id: "notification",
+        title: "Fake notifikasi Telegram di layar HP",
+        steps: [
+          {
+            title: "Notifikasi pesan Telegram",
+            text: <>Tambah blok <b>Notifikasi</b>, pilih Telegram dan tipe Chat, lalu pilih pengirim serta isi pesan dan waktunya. Notifikasi juga dapat ditambahkan pada blok Lock screen untuk menampilkan beberapa pesan sekaligus.</>,
+            shot: "aplikasi/fake-chat-telegram/laptop-25",
+            alt: "Notifikasi chat Telegram dari Rere di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah fake chat Telegram di AU Studio terhubung ke Telegram asli?", a: "Tidak. Semua pesan, channel, panggilan dan profil adalah simulasi untuk cerita fiksi. Tidak ada pesan yang dikirim ke Telegram asli." },
+      { q: "Apa beda grup dan channel Telegram?", a: "Grup berisi beberapa peserta yang mengirim pesan. Channel merupakan siaran satu arah dengan jumlah pelanggan dan tayangan post yang dapat diisi." },
+      { q: "Bisa bikin video bulat, polling dan pesan tersemat Telegram?", a: "Bisa. Pilih jenis Video dan centang Video bulat di Advanced. Untuk polling, pilih Polling sebagai jenis pesan. Centang Disematkan pada pesan penting untuk menampilkan bilah pesan tersemat." },
+      { q: "Bisa membuat fake chat Telegram dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Pengaturan blok Telegram sama dengan versi laptop." },
+      { q: "Bagaimana cara mengunduh simulasi Telegram?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-chat-discord",
+    name: "Discord",
+    icons: ["discord"],
+    group: "Chat",
+    heading: "Cara bikin fake chat Discord untuk AU: server, channel, voice dan DM",
+    description: "Cara bikin fake chat Discord untuk AU: server teks dan suara, role warna, anggota, profil, DM, grup, foto, voice note, balasan dan reaksi.",
+    keywords: ["fake chat discord", "fake discord dm", "fake discord message", "fake discord server", "fake chat discord maker", "fake discord chat editor", "fake discord voice channel", "fake discord profile"],
+    summary: "Server, channel teks dan suara, peran, status anggota, DM, jenis pesan, grup, profil dan notifikasi.",
+    intro: "Fake chat Discord adalah simulasi server dan percakapan Discord untuk AU, misalnya cerita mabar, komunitas atau teman online. AU Studio menyediakan pengaturan server, channel teks, voice channel, role berwarna, status anggota, profil, DM pribadi dan grup. Isi adegannya di editor, lalu lihat hasilnya langsung di HP preview.",
+    blocks: ["discord-message", "discord", "notification"],
+    sections: [
+      {
+        id: "server-discord",
+        title: "Cara bikin fake server Discord di halaman Detail",
+        steps: [
+          {
+            title: "Tambah server dan channel teks",
+            text: (<>
+              Buka <b>Detail</b>, gulir ke Server Discord, klik <b>Tambah server</b>, isi nama server, dan pilih ikon. Pada bagian Channel, klik tombol + Channel, pilih Teks dan beri nama seperti umum atau cari-tim. Gunakan ikon sampah untuk menghapus channel yang tidak diperlukan.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-1",
+            alt: "Pengaturan server Markas Mabar beserta ikon dan channel teks",
+          },
+          {
+            title: "Peran, warna dan status anggota",
+            text: (<>
+              Di bagian <b>Peran (warna nama)</b>, tambah peran seperti Admin atau Support, tentukan warna nama. Di <b>Anggota dan perannya</b>, pilih karakter, peran, status Online, Idle, Jangan ganggu atau Offline, serta <b>Status kustom</b>.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-2",
+            alt: "Pengaturan peran Discord dan anggota dengan status serta warna",
+          },
+          {
+            title: "Voice channel Discord dan indikator berbicara",
+            text: (<>
+              Tambah Channel, pilih <b>Suara</b> dan beri nama. Pilih siapa yang ada di dalam voice channel, lalu di <b>Sedang bicara</b> pilih karakter yang aktif berbicara atau Tidak ada yang bicara. Ketuk channel suara di HP preview untuk melihat daftar peserta dan penanda hijau.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-3",
+            alt: "Pengaturan voice channel, peserta dan karakter yang sedang berbicara",
+          },
+        ],
+      },
+      {
+        id: "discord-message",
+        title: "Chat channel Discord",
+        steps: [
+          {
+            title: "Pilih blok Chat channel Discord",
+            text: (<>
+              Buka scene dari sudut pandang tokoh, klik <b>Tambah blok</b>, cari “discord”, lalu pilih <b>Chat channel Discord</b>. Siapkan server dulu di Detail agar tersedia di pemilih.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-4",
+            alt: "Menu Tambah blok menampilkan DM Discord dan Chat channel Discord",
+          },
+          {
+            title: "Pilih server, channel dan tulis pesan",
+            text: (<>
+              Pilih Server dan Channel teks, lalu klik <b>Tambah pesan</b>. Pilih tokoh penulis, atur waktu serta isi pesan. Gunakan panah untuk mengubah urutan dan ikon sampah untuk menghapusnya. Tambahkan blok baru dengan channel sama ketika perlu melanjutkan percakapan pada waktu berbeda.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-5",
+            alt: "Pesan tiga anggota di channel teks umum Discord",
+          },
+          {
+            title: "Balasan dan reaksi pada channel teks",
+            text: (<>
+              Buka <b>Advanced</b>, pilih pesan sebelumnya di <b>Membalas</b>. Di <b>Reaksi</b>, tuliskan emoji diikuti jumlah reaksi, misalnya 🔥3 😭1, pisahkan dengan spasi. Pesan menampilkan kutipan dan angka reaksi.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-6",
+            alt: "Advanced chat channel Discord dengan kutipan balasan serta jumlah reaksi",
+          },
+          {
+            title: "Lihat daftar anggota server",
+            text: (<>
+              Ketuk ikon anggota pada header channel untuk menampilkan daftar anggota berdasarkan peran dan status. Anggota offline tampil terpisah.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-7",
+            alt: "Daftar anggota Discord dikelompokkan berdasarkan peran",
+          },
+          {
+            title: "Buka profil anggota server",
+            text: (<>
+              Ketuk nama atau foto tokoh di channel atau daftar anggota untuk membuka profil. Nama, handle, bio, peran, warna, status dan foto mengikuti pengaturan server serta karakter.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-8",
+            alt: "Profil Discord Bagas dengan role Support Andalan dan status kustom",
+          },
+        ],
+      },
+      {
+        id: "discord",
+        title: "Cara bikin fake DM Discord",
+        steps: [
+          {
+            title: "Pesan pribadi Discord",
+            text: (<>
+              Tambah blok <b>DM Discord</b>, pilih lawan bicara di Peserta. Pemilik HP otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirim dan waktu, lalu tulis teks. Kamu juga bisa menambah pesan dengan ⌘/Ctrl + Enter di kolom pesan.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-9",
+            alt: "Percakapan pribadi Discord Bagas dan Rere",
+          },
+          {
+            title: "Foto dan video",
+            text: (<>
+              Pilih Foto atau Video pada <b>Jenis pesan</b>, pilih gambar dari aset, tambahkan keterangan. Untuk Video, atur durasi dalam detik supaya tampil sebagai simulasi klip.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-10",
+            alt: "Pesan foto martabak dan video dalam DM Discord",
+          },
+          {
+            title: "Pesan suara dan stiker",
+            text: (<>
+              Pilih <b>Pesan suara</b> dan isi durasi. Untuk <b>Stiker</b>, pilih gambar stiker atau isi teks jika dibutuhkan.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-11",
+            alt: "Pesan suara dan stiker dalam DM Discord",
+          },
+          {
+            title: "Lokasi dan lagu",
+            text: (<>
+              Pilih <b>Lokasi</b>, isi nama tempat dan centang Live jika lokasi bergerak. Untuk <b>Lagu</b>, isi judul — artis dan pilih sampul.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-12",
+            alt: "DM Discord berisi lokasi dan kartu lagu",
+          },
+          {
+            title: "Dokumen dan info sistem",
+            text: (<>
+              Pilih <b>Dokumen</b>, isi nama file, ukuran dan jumlah halaman di Advanced. Pilih <b>Info sistem</b> untuk membuat keterangan peristiwa.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-13",
+            alt: "DM Discord dengan dokumen dan info sistem",
+          },
+          {
+            title: "Balasan, reaksi, status dan pesan diubah",
+            text: (<>
+              Di <b>Advanced</b>, pilih Membalas pesan untuk mengutip pesan sebelumnya. Gunakan ikon tambah reaksi untuk memilih karakter dan emoji. Isi status pengiriman; Discord tidak menampilkan centang baca seperti WhatsApp. Centang Diedit atau Dibatalkan untuk mengubah keadaan pesan.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-14",
+            alt: "Advanced DM Discord dengan balasan, reaksi dan pesan dibatalkan",
+          },
+          {
+            title: "Indikator mengetik",
+            text: (<>
+              Pada <b>Indikator mengetik di akhir</b>, pilih lawan bicara yang sedang mengetik. Pilih Tidak ada untuk menghentikannya.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-15",
+            alt: "Pengaturan penulis indikator mengetik pada DM Discord",
+          },
+          {
+            title: "Grup DM Discord",
+            text: (<>
+              Tambah blok DM Discord, pilih dua orang atau lebih sebagai lawan chat, beri nama grup dan susun percakapan dari masing-masing anggota. Aktifkan Disematkan dan Bisu sesuai alur cerita.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-16",
+            alt: "Grup Discord Tim Ranked dengan tiga tokoh",
+          },
+          {
+            title: "Daftar pesan pribadi Discord",
+            text: (<>
+              Di HP preview, kembali ke daftar server lalu ketuk ikon Pesan langsung untuk melihat DM dan grup yang sudah dibuat.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-17",
+            alt: "Daftar pesan pribadi dan grup DM Discord",
+          },
+        ],
+      },
+      {
+        id: "notification",
+        title: "Notifikasi Discord",
+        steps: [
+          {
+            title: "Notifikasi pesan Discord",
+            text: (<>
+              Pilih blok <b>Notifikasi</b>, tentukan tipe Chat, aplikasi Discord, waktu, pengirim serta isi pesan. Untuk menampilkan beberapa notifikasi sekaligus, gunakan blok Lock screen.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-18",
+            alt: "Notifikasi chat Discord dari Rere di HP preview",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Profil, foto dan latar Discord",
+        steps: [
+          {
+            title: "Nama akun Discord dan bio",
+            text: (<>
+              Pilih menu <b>Karakter</b>, buka tokoh yang diinginkan, pilih Media sosial, klik Tambah akun dan pilih Discord. Isi Handle, Nama tampilan dan Bio untuk profilnya. Peran dan status Discord diatur pada server di menu Detail.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-19",
+            alt: "Akun Discord Bagas dengan handle dan bio",
+          },
+          {
+            title: "Foto khusus Discord",
+            text: (<>
+              Di tab <b>Profil</b>, bagian Foto profil per aplikasi, klik Tambah foto dan pilih Discord. Pilih foto karakter yang ingin ditampilkan di aplikasi tersebut.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-20",
+            alt: "Foto profil khusus Discord di menu Karakter Bagas",
+          },
+          {
+            title: "Latar chat Discord",
+            text: (<>
+              Pilih pemilik HP, buka tab <b>Ponsel</b>, bagian Latar chat per aplikasi, dan tambahkan gambar Discord. Klik Simpan untuk menyimpan perubahan.
+            </>),
+            shot: "aplikasi/fake-chat-discord/laptop-21",
+            alt: "Pengaturan latar DM Discord pada ponsel Bagas",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah fake Discord ini terhubung ke Discord asli?", a: "Tidak. Semua server, profil, channel dan pesan merupakan simulasi untuk cerita fiksi seperti AU." },
+      { q: "Bagaimana cara membuat server dan voice channel Discord untuk AU?", a: "Buka Detail, tambah server, lalu buat channel teks dan suara. Untuk voice channel, pilih peserta dan siapa yang sedang bicara." },
+      { q: "Apa beda Chat channel Discord dan DM Discord?", a: "Chat channel menampilkan pesan dalam channel teks di server, dengan role, status anggota, balasan dan jumlah reaksi. DM Discord digunakan untuk pesan pribadi atau grup." },
+      { q: "Bisa membuat fake chat Discord dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok Discord dan pengaturan yang tersedia sama dengan versi laptop." },
+      { q: "Bagaimana cara mengunduh fake Discord?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-chat-snapchat",
+    name: "Snapchat",
+    icons: ["snapchat"],
+    group: "Chat",
+    heading: "Cara bikin fake chat Snapchat dan Snap untuk AU",
+    description: "Cara bikin fake chat Snapchat dan Snap untuk AU: streak, pesan dan reaksi, foto Snap, timer, screenshot, serta status sudah dibuka.",
+    keywords: ["fake chat snapchat", "fake snapchat chat", "fake snap", "fake snapchat streak", "fake snapchat story"],
+    summary: "Chat, streak, Snap foto, timer dan screenshot.",
+    intro: "Bikin adegan Snapchat dengan chat dan Snap foto yang memiliki timer, status dibuka, indikator screenshot, serta streak antartokoh. Hasilnya tampil langsung di simulator untuk digunakan dalam AU.",
+    blocks: ["snapchat", "snap"],
+    sections: [
+      {
+        id: "snapchat",
+        title: "Chat Snapchat dan streak",
+        steps: [
+          {
+            title: "Buat chat Snapchat",
+            text: (<>
+              Klik <b>Tambah blok</b>, pilih <b>Chat Snapchat</b>, tentukan lawan bicara, dan tulis pesannya. Pilih pengirim serta waktu untuk setiap pesan.
+            </>),
+            shot: "aplikasi/fake-chat-snapchat/laptop-1",
+            alt: "Buat chat Snapchat di editor AU Studio dan simulasi Snapchat di HP preview",
+          },
+          {
+            title: "Streak, reaksi dan penyimpanan pesan",
+            text: (<>
+              Di Advanced, atur streak, emoji teman, waktu hilang pesan, balasan, reaksi, dan pesan yang disimpan. Gunakan detail ini untuk adegan chat yang berulang setiap hari.
+            </>),
+            shot: "aplikasi/fake-chat-snapchat/laptop-2",
+            alt: "Streak, reaksi dan penyimpanan pesan di editor AU Studio dan simulasi Snapchat di HP preview",
+          },
+        ],
+      },
+      {
+        id: "snap",
+        title: "Buat Snap foto atau Story",
+        steps: [
+          {
+            title: "Atur foto, penerima dan timer",
+            text: (<>
+              Pilih blok <b>Snap</b>. Pilih pengirim dan penerima, pilih jenis serta foto, lalu tulis teks di atas foto. Isi <b>Timer (detik)</b> dan status di penerima. Snap juga dapat dipublikasikan sebagai story; atur siapa yang melihatnya.
+            </>),
+            shot: "aplikasi/fake-chat-snapchat/laptop-3",
+            alt: "Atur foto, penerima dan timer di editor AU Studio dan simulasi Snapchat di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah membuat screenshot Snap yang sudah dibuka?", a: "Bisa, pilih status di penerima menjadi sudah dibuka, lalu aktifkan tanda screenshot pada editor Snap." },
+      { q: "Bisa membuat Snapchat untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Snapchat yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Snapchat?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-tiktok",
+    name: "TikTok",
+    icons: ["tiktok"],
+    group: "Media sosial",
+    heading: "Cara bikin fake TikTok untuk AU: video, komentar dan DM",
+    description: "Cara bikin fake TikTok untuk AU dengan video dan caption, jumlah suka, komentar, tayangan, audio, notifikasi follow, serta DM TikTok.",
+    keywords: ["fake tiktok", "fake tiktok video", "fake tiktok post", "fake tiktok chat", "fake tiktok comment", "fake tiktok untuk au", "fake tiktok app"],
+    summary: "Video TikTok, statistik, komentar, notifikasi follow dan DM.",
+    intro: "Fake TikTok adalah simulasi video dan aktivitas sosial dalam cerita. Di AU Studio kamu dapat membuat postingan TikTok, jumlah interaksi, komentar, DM dan notifikasi pengikut tanpa membuka akun sungguhan.",
+    blocks: ["tiktok-video", "social-follow", "direct-message"],
+    sections: [
+      {
+        id: "tiktok-video",
+        title: "Video TikTok",
+        steps: [
+          {
+            title: "Buat video atau post foto",
+            text: (<>
+              Pilih <b>Video TikTok</b>, tentukan akun penulis, pilih gambar sampul, isi caption, audio atau suara, dan waktunya. Untuk mode foto, tambahkan gambar yang ditampilkan.
+            </>),
+            shot: "aplikasi/fake-tiktok/laptop-1",
+            alt: "Buat video atau post foto di editor AU Studio dan simulasi TikTok di HP preview",
+          },
+          {
+            title: "Statistik, komentar dan pengaturan video",
+            text: (<>
+              Buka Advanced untuk menentukan jumlah suka, tayangan, dibagikan dan simpan, orang yang menyukai, repost, lokasi dan pin profil. Tambah komentar, pilih penulis, isi teks dan statistiknya; gunakan Balas untuk menanggapi.
+            </>),
+            shot: "aplikasi/fake-tiktok/laptop-2",
+            alt: "Statistik, komentar dan pengaturan video di editor AU Studio dan simulasi TikTok di HP preview",
+          },
+        ],
+      },
+      {
+        id: "social-follow",
+        title: "Notifikasi follow TikTok",
+        steps: [
+          {
+            title: "Simulasi mulai mengikuti",
+            text: (<>
+              Pilih <b>Mulai mengikuti</b>, set platform TikTok, pilih siapa yang mengikuti dan siapa yang diikuti lalu atur waktunya.
+            </>),
+            shot: "aplikasi/fake-tiktok/laptop-3",
+            alt: "Simulasi mulai mengikuti di editor AU Studio dan simulasi TikTok di HP preview",
+          },
+        ],
+      },
+      {
+        id: "direct-message",
+        title: "Fake chat DM TikTok",
+        steps: [
+          {
+            title: "Tulis DM dan bagikan media",
+            text: (<>
+              Tambah <b>Direct message</b>, pilih peserta lalu set Aplikasi ke TikTok. Tulis pesan, pilih foto/video atau postingan, lalu isi durasi dan keterangan. Atur balasan dan reaksi lewat Advanced.
+            </>),
+            shot: "aplikasi/fake-tiktok/laptop-4",
+            alt: "Tulis DM dan bagikan media di editor AU Studio dan simulasi TikTok di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bagaimana membuat video TikTok untuk AU?", a: "Pakai blok Video TikTok, pilih gambar sampul, isi caption dan audio, lalu atur statistik serta komentar." },
+      { q: "Bisa membuat TikTok untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok TikTok yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi TikTok?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-threads",
+    name: "Threads",
+    icons: ["threads"],
+    group: "Media sosial",
+    heading: "Cara bikin fake Threads untuk AU: post, balasan dan kutipan",
+    description: "Cara bikin fake Threads di AU Studio: post teks dan foto, topik, statistik, balasan, polling, kutipan, repost, dan notifikasi follow untuk AU.",
+    keywords: ["fake threads", "fake threads post", "fake threads generator", "fake chat threads", "fake threads untuk au", "fake threads post generator"],
+    summary: "Post, topik, balasan, kutipan, repost dan polling Threads.",
+    intro: "Buat simulasi Threads untuk menunjukkan curhatan tokoh, balasan teman, repost atau kutipan di dalam AU. Editor memiliki pengaturan untuk media, topik, polling dan aktivitas sosial.",
+    blocks: ["threads-post", "social-follow"],
+    sections: [
+      {
+        id: "threads-post",
+        title: "Post dan interaksi Threads",
+        steps: [
+          {
+            title: "Tulis post Threads",
+            text: (<>
+              Tambah <b>Post Threads</b>, pilih akun dan waktu, lalu isi teks serta gambar. Topik dapat ditambahkan di Advanced.
+            </>),
+            shot: "aplikasi/fake-threads/laptop-1",
+            alt: "Tulis post Threads di editor AU Studio dan simulasi Threads di HP preview",
+          },
+          {
+            title: "Statistik, balasan dan polling",
+            text: (<>
+              Buka Advanced untuk atur jumlah suka, balasan, repost dan kutipan. Isi komentar serta balasannya. Tambahkan polling, pilihan jawaban dan suara untuk memperkuat adegan.
+            </>),
+            shot: "aplikasi/fake-threads/laptop-2",
+            alt: "Statistik, balasan dan polling di editor AU Studio dan simulasi Threads di HP preview",
+          },
+          {
+            title: "Repost dan kutip postingan",
+            text: (<>
+              Pilih tokoh yang me-repost pada pengaturan post, atau buat blok baru dan pilih <b>Mengutip postingan</b> untuk menampilkan post lama di bawah teks karakter.
+            </>),
+            shot: "aplikasi/fake-threads/laptop-3",
+            alt: "Repost dan kutip postingan di editor AU Studio dan simulasi Threads di HP preview",
+          },
+        ],
+      },
+      {
+        id: "social-follow",
+        title: "Notifikasi pengikut Threads",
+        steps: [
+          {
+            title: "Buat notifikasi mulai mengikuti",
+            text: (<>
+              Tambah blok <b>Mulai mengikuti</b>, pilih Threads serta tokoh pengikut dan tokoh yang diikuti, lalu tentukan waktu.
+            </>),
+            shot: "aplikasi/fake-threads/laptop-4",
+            alt: "Buat notifikasi mulai mengikuti di editor AU Studio dan simulasi Threads di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisa membuat quote post Threads?", a: "Bisa. Tambahkan Post Threads yang baru, buka Advanced dan pilih postingan yang akan dikutip." },
+      { q: "Bisa membuat Threads untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Threads yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Threads?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-youtube",
+    name: "YouTube",
+    icons: ["youtube"],
+    group: "Media sosial",
+    heading: "Cara bikin fake YouTube untuk AU: video, Shorts dan komentar",
+    description: "Cara bikin fake YouTube untuk AU dengan simulasi video, Shorts, thumbnail, tayangan, suka, komentar, balasan, dan halaman kanal YouTube.",
+    keywords: ["fake youtube", "fake youtube video", "fake youtube shorts", "fake youtube comment", "fake youtube channel", "fake youtube maker"],
+    summary: "Video/Shorts, thumbnail, komentar, dan halaman kanal.",
+    intro: "Buat simulasi video YouTube untuk cerita AU, misalnya vlog karakter, wawancara, atau berita tentang tokoh. Isi identitas kanal, detail video, statistik dan komentar sehingga tampilan HP menjadi bagian dari cerita.",
+    blocks: ["youtube-video", "social-comments", "social-profile"],
+    sections: [
+      {
+        id: "youtube-video",
+        title: "Video dan Shorts YouTube",
+        steps: [
+          {
+            title: "Bikin video atau Shorts",
+            text: (<>
+              Tambah <b>Video YouTube</b>, pilih kanal, isi judul, thumbnail, deskripsi, durasi, waktu, tayangan dan suka. Pilih <b>Jenis</b> untuk video biasa atau Shorts.
+            </>),
+            shot: "aplikasi/fake-youtube/laptop-1",
+            alt: "Bikin video atau Shorts di editor AU Studio dan simulasi YouTube di HP preview",
+          },
+          {
+            title: "Komentar awal video",
+            text: (<>
+              Isi komentar di bagian <b>Komentar awal</b>. Pilih karakter, isi komentar dan suka; gunakan Balas untuk tanggapan. Atur komentar yang disematkan lewat pengaturan video.
+            </>),
+            shot: "aplikasi/fake-youtube/laptop-2",
+            alt: "Komentar awal video di editor AU Studio dan simulasi YouTube di HP preview",
+          },
+        ],
+      },
+      {
+        id: "social-comments",
+        title: "Komentar YouTube yang datang kemudian",
+        steps: [
+          {
+            title: "Tulis komentar susulan",
+            text: (<>
+              Tambah <b>Komentar</b>, pilih platform YouTube dan video yang sudah dibuat, kemudian tambahkan komentar dan balasan baru.
+            </>),
+            shot: "aplikasi/fake-youtube/laptop-3",
+            alt: "Tulis komentar susulan di editor AU Studio dan simulasi YouTube di HP preview",
+          },
+        ],
+      },
+      {
+        id: "social-profile",
+        title: "Buat kanal YouTube",
+        steps: [
+          {
+            title: "Tampilkan halaman kanal",
+            text: (<>
+              Tambah <b>Buka profil</b>, pilih YouTube dan tokoh pemilik kanal. Isi postingan lama dari editor profil. Identitas kanal, bio dan jumlah pengikut dapat diatur di menu Karakter.
+            </>),
+            shot: "aplikasi/fake-youtube/laptop-4",
+            alt: "Tampilkan halaman kanal di editor AU Studio dan simulasi YouTube di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah membuat komentar YouTube setelah video terbit?", a: "Ya. Tambahkan blok Komentar pada bagian cerita berikutnya, pilih YouTube dan video yang menjadi tujuan." },
+      { q: "Bisa membuat YouTube untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok YouTube yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi YouTube?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-facebook",
+    name: "Facebook",
+    icons: ["facebook"],
+    group: "Media sosial",
+    heading: "Cara bikin fake Facebook post dan komentar untuk AU",
+    description: "Cara bikin fake Facebook untuk AU: postingan profil atau grup, foto, tag teman, tautan, privasi, reaksi, komentar, dan jumlah bagikan.",
+    keywords: ["fake facebook post", "fake facebook", "fake facebook comment", "fake facebook generator", "fake facebook untuk au", "fake facebook post and comments", "fake facebook post template"],
+    summary: "Post, grup, foto dan tautan, reaksi, komentar.",
+    intro: "Buat simulasi Facebook untuk adegan pengumuman warga, postingan keluarga atau obrolan di kolom komentar. Atur tokoh penulis, grup, privasi, foto, reaksi dan balasan sesuai cerita.",
+    blocks: ["facebook-post", "social-comments"],
+    sections: [
+      {
+        id: "facebook-post",
+        title: "Postingan Facebook",
+        steps: [
+          {
+            title: "Post profil atau grup warga",
+            text: (<>
+              Klik <b>Tambah blok</b>, pilih <b>Postingan Facebook</b>, isi penulis, tempat postingan, isi postingan dan waktu. Pilih foto atau album untuk memperjelas adegan.
+            </>),
+            shot: "aplikasi/fake-facebook/laptop-1",
+            alt: "Post profil atau grup warga di editor AU Studio dan simulasi Facebook di HP preview",
+          },
+          {
+            title: "Tautan, privasi, reaksi dan komentar",
+            text: (<>
+              Buka Advanced untuk menambahkan tautan dan judul, lokasi, perasaan, tag teman, latar warna, siapa yang bisa melihat, tanggapan dan bagikan. Tambahkan komentar serta balasan setiap tokoh.
+            </>),
+            shot: "aplikasi/fake-facebook/laptop-2",
+            alt: "Tautan, privasi, reaksi dan komentar di editor AU Studio dan simulasi Facebook di HP preview",
+          },
+        ],
+      },
+      {
+        id: "social-comments",
+        title: "Komentar Facebook susulan",
+        steps: [
+          {
+            title: "Tambah komentar pada waktu berikutnya",
+            text: (<>
+              Pilih blok <b>Komentar</b>, platform Facebook, lalu post tujuan. Isi komentar dari karakter yang sesuai.
+            </>),
+            shot: "aplikasi/fake-facebook/laptop-3",
+            alt: "Tambah komentar pada waktu berikutnya di editor AU Studio dan simulasi Facebook di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisa membuat post di grup Facebook?", a: "Bisa. Di Postingan Facebook, pilih grup sebagai tempat postingan; pilihan grup dan karakter berasal dari workspace cerita." },
+      { q: "Bisa membuat Facebook untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Facebook yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Facebook?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-linkedin",
+    name: "LinkedIn",
+    icons: ["linkedin"],
+    group: "Media sosial",
+    heading: "Cara bikin fake LinkedIn untuk AU: post, aktivitas profil dan pesan",
+    description: "Cara bikin fake LinkedIn untuk AU: postingan pekerjaan, pengumuman perusahaan, reaksi dan komentar, aktivitas melihat profil, serta chat pribadi.",
+    keywords: ["fake linkedin", "fake linkedin post", "fake linkedin message", "fake linkedin profile", "fake linkedin untuk au", "fake linkedin generator", "fake linkedin chat"],
+    summary: "Post profesional, aktivitas profil dan pesan LinkedIn.",
+    intro: "Gunakan simulasi LinkedIn untuk AU kantor atau karakter profesional. Kamu bisa membuat pengumuman pekerjaan, post perusahaan, aktivitas profil, dan pesan pribadi antara tokoh.",
+    blocks: ["linkedin-post", "linkedin-activity", "linkedin"],
+    sections: [
+      {
+        id: "linkedin-post",
+        title: "Post LinkedIn",
+        steps: [
+          {
+            title: "Buat pengumuman atau post perusahaan",
+            text: (<>
+              Tambah <b>Post LinkedIn</b>, pilih penulis, lalu isi post, gambar dan waktu. Tambahkan reaksi, posting ulang, komentar dan balasannya pada editor.
+            </>),
+            shot: "aplikasi/fake-linkedin/laptop-1",
+            alt: "Buat pengumuman atau post perusahaan di editor AU Studio dan simulasi LinkedIn di HP preview",
+          },
+        ],
+      },
+      {
+        id: "linkedin-activity",
+        title: "Aktivitas profil LinkedIn",
+        steps: [
+          {
+            title: "Pengumuman pekerjaan baru",
+            text: (<>
+              Pilih <b>Aktivitas profil LinkedIn</b>, pilih jenis pekerjaan baru, karakter, perusahaan, jabatan dan waktu supaya aktivitas muncul di simulator.
+            </>),
+            shot: "aplikasi/fake-linkedin/laptop-2",
+            alt: "Pengumuman pekerjaan baru di editor AU Studio dan simulasi LinkedIn di HP preview",
+          },
+          {
+            title: "Seseorang melihat profil",
+            text: (<>
+              Ubah jenis aktivitas menjadi profil dilihat, lalu pilih siapa yang melihat dan profil yang dilihat. Atur waktunya sebagai bagian dari adegan.
+            </>),
+            shot: "aplikasi/fake-linkedin/laptop-3",
+            alt: "Seseorang melihat profil di editor AU Studio dan simulasi LinkedIn di HP preview",
+          },
+        ],
+      },
+      {
+        id: "linkedin",
+        title: "Fake chat pesan LinkedIn",
+        steps: [
+          {
+            title: "Tulis pesan pribadi",
+            text: (<>
+              Pilih <b>Pesan LinkedIn</b>, tentukan lawan chat, tambah pesan dan waktu. Atur reaksi, balasan dan detail pesan lewat Advanced sesuai kebutuhan.
+            </>),
+            shot: "aplikasi/fake-linkedin/laptop-4",
+            alt: "Tulis pesan pribadi di editor AU Studio dan simulasi LinkedIn di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apa jenis aktivitas LinkedIn yang dapat dibuat?", a: "Blok Aktivitas profil LinkedIn mendukung contoh seperti jabatan baru atau seseorang melihat profil karakter lain." },
+      { q: "Bisa membuat LinkedIn untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok LinkedIn yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi LinkedIn?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-pinterest",
+    name: "Pinterest",
+    icons: ["pinterest"],
+    group: "Media sosial",
+    heading: "Cara bikin fake Pinterest untuk AU: Pin dan papan moodboard",
+    description: "Cara bikin fake Pinterest untuk AU: Pin gambar, judul, deskripsi, komentar, jumlah simpan, moodboard, papan rahasia, dan kolaborator.",
+    keywords: ["fake pinterest", "fake pinterest board", "fake pinterest pin", "pinterest moodboard au", "fake pinterest untuk au", "fake pinterest app"],
+    summary: "Pin, komentar, papan gambar dan moodboard rahasia.",
+    intro: "Buat simulasi Pinterest untuk menampilkan inspirasi, ide kamar atau moodboard karakter. Kamu dapat membuat Pin satu per satu atau menyusun satu papan berisi banyak gambar.",
+    blocks: ["pin", "pinterest-board"],
+    sections: [
+      {
+        id: "pin",
+        title: "Pin Pinterest",
+        steps: [
+          {
+            title: "Bikin Pin dengan gambar dan deskripsi",
+            text: (<>
+              Tambah <b>Pin</b>, pilih pembuat, gambar, judul, deskripsi dan papan tempat gambar disimpan. Di Advanced, isi tautan, jumlah simpan, hati, karakter yang menyimpan, serta komentar.
+            </>),
+            shot: "aplikasi/fake-pinterest/laptop-1",
+            alt: "Bikin Pin dengan gambar dan deskripsi di editor AU Studio dan simulasi Pinterest di HP preview",
+          },
+        ],
+      },
+      {
+        id: "pinterest-board",
+        title: "Papan Pinterest dan moodboard",
+        steps: [
+          {
+            title: "Susun papan dengan banyak gambar",
+            text: (<>
+              Tambah <b>Papan Pinterest</b>, pilih pemilik, beri nama dan deskripsi papan. Tambah gambar satu per satu, beri judul, dan atur bagian papan.
+            </>),
+            shot: "aplikasi/fake-pinterest/laptop-2",
+            alt: "Susun papan dengan banyak gambar di editor AU Studio dan simulasi Pinterest di HP preview",
+          },
+          {
+            title: "Papan rahasia dan kolaborator",
+            text: (<>
+              Aktifkan opsi papan rahasia jika papan hanya untuk karakter tertentu. Tambahkan kolaborator atau bagian papan, lalu susun gambar sesuai tema ceritamu.
+            </>),
+            shot: "aplikasi/fake-pinterest/laptop-3",
+            alt: "Papan rahasia dan kolaborator di editor AU Studio dan simulasi Pinterest di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah membuat papan Pinterest rahasia?", a: "Bisa. Aktifkan papan rahasia pada blok Papan Pinterest dan pilih gambar yang disimpan oleh karakter." },
+      { q: "Bisa membuat Pinterest untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Pinterest yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Pinterest?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-telepon-dan-video-call",
+    name: "Telepon & video call",
+    icons: ["phone", "facetime"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake call iPhone dan fake video call untuk AU",
+    description: "Cara bikin fake call iPhone dan fake video call untuk AU: panggilan masuk, keluar, ditolak, berlangsung, durasi, FaceTime dan dialog.",
+    keywords: ["fake call iphone", "fake phone call", "fake video call", "fake facetime", "panggilan palsu untuk au", "fake call iphone screen", "fake call iphone screenshot"],
+    summary: "Telepon masuk, keluar, ditolak, panggilan berjalan dan video call.",
+    intro: "Simulasi telepon dan video call memberi variasi pada cerita AU. Pilih penelepon, penerima, aplikasi, status dan durasi sehingga tampilan panggilan muncul di HP karakter.",
+    blocks: ["phone-call", "video-call"],
+    sections: [
+      {
+        id: "phone-call",
+        title: "Fake panggilan suara",
+        steps: [
+          {
+            title: "Panggilan masuk atau keluar",
+            text: (<>
+              Tambah blok <b>Telepon</b>, pilih penelepon dan penerima, aplikasi, waktu serta status panggilan. Gunakan status masuk atau keluar untuk adegan telepon belum dijawab.
+            </>),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-1",
+            alt: "Panggilan masuk atau keluar di editor AU Studio dan simulasi Telepon & video call di HP preview",
+          },
+          {
+            title: "Panggilan berlangsung atau selesai",
+            text: (<>
+              Atur status dan <b>Durasi (detik)</b> untuk panggilan sedang berlangsung atau sudah selesai. Gunakan dialog untuk menampilkan percakapan sebagai caption.
+            </>),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-2",
+            alt: "Panggilan berlangsung atau selesai di editor AU Studio dan simulasi Telepon & video call di HP preview",
+          },
+        ],
+      },
+      {
+        id: "video-call",
+        title: "Fake FaceTime dan video call",
+        steps: [
+          {
+            title: "Bikin video call",
+            text: (<>
+              Pilih <b>Video call</b>, tentukan penelepon, penerima serta aplikasi. Pilih status, durasi, dan gambar video bila diperlukan. Tambah dialog untuk teks percakapan yang muncul sebagai caption.
+            </>),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-3",
+            alt: "Bikin video call di editor AU Studio dan simulasi Telepon & video call di HP preview",
+          },
+          {
+            title: "Video call ditolak",
+            text: (<>
+              Pilih FaceTime atau aplikasi lain lalu ubah status menjadi ditolak/tidak terjawab sesuai adegan.
+            </>),
+            shot: "aplikasi/fake-telepon-dan-video-call/laptop-4",
+            alt: "Video call ditolak di editor AU Studio dan simulasi Telepon & video call di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah membuat panggilan dari WhatsApp atau LINE?", a: "Bisa. Di blok Telepon atau Video call, pilih aplikasi yang tersedia untuk bentuk panggilan yang kamu inginkan." },
+      { q: "Bisa membuat Telepon & video call untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Telepon & video call yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Telepon & video call?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-notifikasi-dan-layar-kunci",
+    name: "Notifikasi & layar kunci",
+    icons: ["notification", "lock"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake notifikasi dan lock screen iPhone untuk AU",
+    description: "Cara bikin fake notifikasi iPhone dan lock screen untuk AU: chat, panggilan, aplikasi, waktu, wallpaper, serta beberapa notifikasi di layar kunci.",
+    keywords: ["fake notification iphone", "fake notifikasi iphone", "fake lock screen iphone", "fake notifikasi whatsapp", "layar kunci au", "notifikasi iphone fake"],
+    summary: "Notifikasi chat atau aplikasi, wallpaper dan layar kunci.",
+    intro: "Simulasi notifikasi iPhone membantu memperlihatkan kejadian tanpa membuka aplikasi. Buat satu notifikasi atau tumpukan di layar kunci, lengkap dengan jam, wallpaper dan teksnya.",
+    blocks: ["notification", "lock-screen"],
+    sections: [
+      {
+        id: "notification",
+        title: "Notifikasi iPhone",
+        steps: [
+          {
+            title: "Bikin notifikasi aplikasi atau chat",
+            text: (<>
+              Tambah <b>Notifikasi</b>, pilih tipe dan aplikasi lalu atur waktu. Isi nama pengirim dan pesan untuk chat; untuk notifikasi biasa isi judul, subjudul bila perlu dan isi.
+            </>),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-1",
+            alt: "Bikin notifikasi aplikasi atau chat di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+          },
+        ],
+      },
+      {
+        id: "lock-screen",
+        title: "Layar kunci iPhone",
+        steps: [
+          {
+            title: "Atur jam, wallpaper dan notifikasi",
+            text: (<>
+              Pilih <b>Lock screen</b>, atur jam di layar, pilih wallpaper bila perlu, dan tambah notifikasi. Atur aplikasi, waktu dan isi setiap notifikasi.
+            </>),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-2",
+            alt: "Atur jam, wallpaper dan notifikasi di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+          },
+          {
+            title: "Tampilan tumpukan notifikasi",
+            text: (<>
+              Ganti <b>Tampilan notifikasi</b> agar notifikasi tersusun sesuai adegan. Tambahkan beberapa sumber dan pesan berbeda supaya pembaca melihat konteks sebelum membuka chat.
+            </>),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-3",
+            alt: "Tampilan tumpukan notifikasi di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisa menampilkan beberapa notifikasi sekaligus?", a: "Bisa. Gunakan blok Lock screen lalu tambahkan beberapa notifikasi dari aplikasi berbeda." },
+      { q: "Bisa membuat Notifikasi & layar kunci untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Notifikasi & layar kunci yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Notifikasi & layar kunci?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "foto-dan-polaroid",
+    name: "Foto & Polaroid",
+    icons: ["photos", "polaroid"],
+    group: "Bawaan HP",
+    heading: "Cara bikin foto dan polaroid untuk AU dengan tampilan iPhone",
+    description: "Cara menambahkan foto dan polaroid untuk AU: pilih gambar, album, keterangan, video simulasi, bingkai satu atau dua foto, judul dan tanggal.",
+    keywords: ["foto au chat", "fake foto iphone", "polaroid au", "cara bikin polaroid au", "foto cerita au"],
+    summary: "Foto, album, keterangan dan bingkai polaroid.",
+    intro: "Foto dan polaroid dapat memperlihatkan petunjuk visual di cerita AU. Pilih gambar dari pustaka, susun keterangan, atau buat kartu polaroid yang bisa langsung diunduh.",
+    blocks: ["image", "polaroid"],
+    sections: [
+      {
+        id: "image",
+        title: "Foto dan album iPhone",
+        steps: [
+          {
+            title: "Tambahkan gambar dari pustaka",
+            text: (<>
+              Pilih blok <b>Foto</b>, pilih gambar, tulis keterangan dan atur waktunya. Di Advanced, atur lokasi, album, waktu diambil, atau durasi video jika gambar menjadi simulasi video.
+            </>),
+            shot: "aplikasi/foto-dan-polaroid/laptop-1",
+            alt: "Tambahkan gambar dari pustaka di editor AU Studio dan simulasi Foto & Polaroid di HP preview",
+          },
+        ],
+      },
+      {
+        id: "polaroid",
+        title: "Bingkai foto polaroid",
+        steps: [
+          {
+            title: "Pilih gaya bingkai dan gambar",
+            text: (<>
+              Tambah <b>Polaroid</b>, pilih gaya bingkai satu atau dua foto, lalu pilih gambar. Isi nama atau judul dan keterangan di bawah foto. Atur latar dan kemiringan di Advanced.
+            </>),
+            shot: "aplikasi/foto-dan-polaroid/laptop-2",
+            alt: "Pilih gaya bingkai dan gambar di editor AU Studio dan simulasi Foto & Polaroid di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah polaroid memakai dua foto?", a: "Bisa. Pilih gaya bingkai dua foto dan isi kedua gambar, lalu sesuaikan judul serta latarnya." },
+      { q: "Bisa membuat Foto & Polaroid untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Foto & Polaroid yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Foto & Polaroid?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-email-dan-browser",
+    name: "Email & web",
+    icons: ["gmail", "safari"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake email, hasil pencarian dan artikel berita untuk AU",
+    description: "Cara bikin fake email Gmail dan browser Safari untuk AU: kotak masuk, subjek, isi, lampiran, hasil pencarian Google, halaman web, dan artikel berita.",
+    keywords: ["fake email gmail", "fake email iphone", "fake google search", "fake safari browser", "fake artikel berita", "fake email au"],
+    summary: "Email, hasil pencarian Google, halaman web dan artikel berita.",
+    intro: "Buat adegan email kerja, pencarian Google atau halaman artikel di dalam AU. Isi pengirim, subjek, hasil pencarian atau teks artikel sehingga pembaca dapat melihatnya dari HP karakter.",
+    blocks: ["email", "browser", "news-article"],
+    sections: [
+      {
+        id: "email",
+        title: "Fake email Gmail atau Mail",
+        steps: [
+          {
+            title: "Buat email masuk, terkirim atau draf",
+            text: (<>
+              Tambah blok <b>Email</b>. Pilih aplikasi, isi nama dan alamat pengirim, alamat penerima, subjek, isi serta waktu. Tentukan kotak mail dan status baca. Tambahkan lampiran beserta nama dan ukuran bila perlu.
+            </>),
+            shot: "aplikasi/fake-email-dan-browser/laptop-1",
+            alt: "Buat email masuk, terkirim atau draf di editor AU Studio dan simulasi Email & web di HP preview",
+          },
+        ],
+      },
+      {
+        id: "browser",
+        title: "Fake hasil pencarian dan website",
+        steps: [
+          {
+            title: "Buat hasil pencarian Google",
+            text: (<>
+              Tambah <b>Browser</b>, pilih mode pencarian, mesin pencari dan kata kunci. Isi daftar hasil dengan judul, alamat serta ringkasan; atur urutannya.
+            </>),
+            shot: "aplikasi/fake-email-dan-browser/laptop-2",
+            alt: "Buat hasil pencarian Google di editor AU Studio dan simulasi Email & web di HP preview",
+          },
+          {
+            title: "Buat tampilan halaman web",
+            text: (<>
+              Pilih mode halaman. Isi alamat, judul dan isi halaman, lalu tambahkan tangkapan layar atau gambar opsional.
+            </>),
+            shot: "aplikasi/fake-email-dan-browser/laptop-3",
+            alt: "Buat tampilan halaman web di editor AU Studio dan simulasi Email & web di HP preview",
+          },
+        ],
+      },
+      {
+        id: "news-article",
+        title: "Artikel berita fiksi",
+        steps: [
+          {
+            title: "Tulis headline dan isi berita",
+            text: (<>
+              Pilih <b>Artikel berita</b>, isi judul, subjudul, penulis, waktu terbit, rubrik, foto, dan isi artikel. Tambahkan keterangan gambar serta judul berita terkait untuk adegan berita fiksi.
+            </>),
+            shot: "aplikasi/fake-email-dan-browser/laptop-4",
+            alt: "Tulis headline dan isi berita di editor AU Studio dan simulasi Email & web di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah pencarian atau emailnya benar-benar dikirim?", a: "Tidak. Semua isi email, hasil pencarian dan artikel dibuat untuk cerita dan tampil sebagai simulasi di AU Studio." },
+      { q: "Bisa membuat Email & web untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Email & web yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Email & web?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "catatan-dan-memo-suara",
+    name: "Catatan & memo suara",
+    icons: ["notes", "voicememos"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake Notes iPhone dan memo suara untuk AU",
+    description: "Cara bikin fake catatan iPhone dan voice memo untuk AU: judul, isi catatan, checklist, folder, rekaman suara, durasi, lokasi dan transkrip.",
+    keywords: ["fake notes iphone", "fake catatan iphone", "fake voice memo iphone", "fake memo suara", "catatan au", "fake iphone notes maker"],
+    summary: "Notes, checklist, rekaman suara, dan transkrip.",
+    intro: "Simulasikan catatan pribadi atau rekaman suara tokoh dalam AU. Catatan bisa berisi daftar centang dan foto, sedangkan memo suara dapat menampilkan durasi rekaman serta transkrip.",
+    blocks: ["note", "voice-memo"],
+    sections: [
+      {
+        id: "note",
+        title: "Fake Notes iPhone",
+        steps: [
+          {
+            title: "Buat catatan pribadi atau checklist",
+            text: (<>
+              Tambah <b>Catatan</b>, isi judul, folder, waktu diubah dan isi catatan. Gunakan [ ] dan [x] untuk checklist, tanda minus untuk daftar, serta # untuk judul bagian. Tambahkan gambar jika diperlukan.
+            </>),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-1",
+            alt: "Buat catatan pribadi atau checklist di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+          },
+        ],
+      },
+      {
+        id: "voice-memo",
+        title: "Fake rekaman suara",
+        steps: [
+          {
+            title: "Bikin rekaman suara yang selesai",
+            text: (<>
+              Pilih <b>Rekaman suara</b>, isi judul, lokasi, waktu, durasi detik, dan baris transkrip bila perlu.
+            </>),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-2",
+            alt: "Bikin rekaman suara yang selesai di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+          },
+          {
+            title: "Rekaman masih berjalan",
+            text: (<>
+              Aktifkan kondisi sedang merekam pada blok Rekaman suara, isi durasi berjalan dan transkrip. Ini berguna untuk adegan saat tokoh merekam pembicaraan.
+            </>),
+            shot: "aplikasi/catatan-dan-memo-suara/laptop-3",
+            alt: "Rekaman masih berjalan di editor AU Studio dan simulasi Catatan & memo suara di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah memo suara harus memakai audio asli?", a: "Tidak. Isi durasi dan teks transkrip pada editor; blok menampilkan simulasi rekaman suara." },
+      { q: "Bisa membuat Catatan & memo suara untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Catatan & memo suara yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Catatan & memo suara?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "kalender-pengingat-dan-alarm",
+    name: "Kalender, pengingat & alarm",
+    icons: ["calendar", "reminders", "clock"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake kalender, reminder dan alarm iPhone untuk AU",
+    description: "Cara bikin fake kalender iPhone, reminder dan alarm untuk AU: jadwal acara, lokasi, undangan, tenggat, daftar pengingat, jam dan label alarm.",
+    keywords: ["fake calendar iphone", "fake kalender iphone", "fake reminder iphone", "fake alarm iphone", "jadwal au", "fake iphone alarm screen"],
+    summary: "Jadwal kalender, pengingat, dan alarm berbunyi.",
+    intro: "Atur jadwal karakter dalam AU dengan simulasi Kalender, Pengingat dan Alarm iPhone. Tambahkan acara rapat, tenggat, catatan tugas, atau jam alarm sesuai runtutan cerita.",
+    blocks: ["calendar-event", "reminder", "alarm"],
+    sections: [
+      {
+        id: "calendar-event",
+        title: "Fake acara kalender",
+        steps: [
+          {
+            title: "Tambah jadwal dan undangan",
+            text: (<>
+              Pilih <b>Acara kalender</b>, isi judul acara, waktu mulai, durasi, lokasi dan catatan. Atur kalender, warna, undangan, pengulangan dan peringatan bila diperlukan.
+            </>),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-1",
+            alt: "Tambah jadwal dan undangan di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+          },
+        ],
+      },
+      {
+        id: "reminder",
+        title: "Daftar pengingat iPhone",
+        steps: [
+          {
+            title: "Tambah tugas dan tenggat",
+            text: (<>
+              Tambah <b>Pengingat</b>, beri nama daftar, isi setiap item dan tenggat, catatan, prioritas serta warna. Centang tugas yang selesai.
+            </>),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-2",
+            alt: "Tambah tugas dan tenggat di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+          },
+        ],
+      },
+      {
+        id: "alarm",
+        title: "Fake alarm iPhone",
+        steps: [
+          {
+            title: "Atur alarm dan waktu berbunyi",
+            text: (<>
+              Pilih <b>Alarm</b>, isi jam, label, waktu di cerita, pengulangan bila perlu, lalu atur apakah alarm aktif atau sedang berbunyi.
+            </>),
+            shot: "aplikasi/kalender-pengingat-dan-alarm/laptop-3",
+            alt: "Atur alarm dan waktu berbunyi di editor AU Studio dan simulasi Kalender, pengingat & alarm di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah pengingat ditampilkan sudah selesai?", a: "Bisa. Centang item yang sudah selesai pada blok Pengingat agar statusnya ikut terlihat." },
+      { q: "Bisa membuat Kalender, pengingat & alarm untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Kalender, pengingat & alarm yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Kalender, pengingat & alarm?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-lokasi",
+    name: "Lokasi",
+    icons: ["maps"],
+    group: "Bawaan HP",
+    heading: "Cara bikin fake lokasi dan live location untuk AU",
+    description: "Cara bikin fake lokasi di AU Studio: nama tempat, alamat, desain peta, lokasi live, rute perjalanan, jarak, perkiraan sampai dan status tiba.",
+    keywords: ["fake lokasi iphone", "fake location iphone", "fake live location", "fake maps au", "fake lokasi untuk au"],
+    summary: "Lokasi peta, live location, rute dan status tiba.",
+    intro: "Simulasikan lokasi tokoh atau perjalanan dalam AU melalui blok Lokasi. Pilih identitas karakter, tempat, rute dan perkiraan tiba untuk memperlihatkan posisi di layar HP.",
+    blocks: ["location"],
+    sections: [
+      {
+        id: "location",
+        title: "Peta dan live location",
+        steps: [
+          {
+            title: "Tampilkan lokasi di peta",
+            text: (<>
+              Pilih <b>Lokasi</b>, tentukan siapa yang membagikan lokasi, nama tempat, alamat dan waktu. Pilih desain peta sesuai adegan.
+            </>),
+            shot: "aplikasi/fake-lokasi/laptop-1",
+            alt: "Tampilkan lokasi di peta di editor AU Studio dan simulasi Lokasi di HP preview",
+          },
+          {
+            title: "Buat lokasi live dan rute perjalanan",
+            text: (<>
+              Aktifkan lokasi Live, isi tujuan, jarak, jenis kendaraan dan perkiraan sampai. Atur kondisi sudah tiba jika karakter sampai di tujuan.
+            </>),
+            shot: "aplikasi/fake-lokasi/laptop-2",
+            alt: "Buat lokasi live dan rute perjalanan di editor AU Studio dan simulasi Lokasi di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah lokasi melacak GPS nyata?", a: "Tidak. Nama tempat dan rute diisi sendiri untuk simulasi cerita." },
+      { q: "Bisa membuat Lokasi untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Lokasi yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Lokasi?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-gojek-grab",
+    name: "Gojek / Grab",
+    icons: ["ride"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake Gojek dan Grab untuk AU: chat driver dan pesanan",
+    description: "Cara bikin fake chat Gojek dan Grab, perjalanan ojol, GoFood atau GrabFood, nama driver, rute, status pesanan, tarif dan rating untuk AU.",
+    keywords: ["fake chat gojek", "fake chat grab", "fake gofood", "fake grabfood", "fake ojol au", "fake perjalanan gojek"],
+    summary: "Chat driver, perjalanan ojol, order makanan, status dan rating.",
+    intro: "Buat adegan perjalanan atau pesanan fiksi melalui simulasi Gojek dan Grab. Kamu dapat menampilkan percakapan driver, perjalanan, pesanan makanan serta status sampai dan rating.",
+    blocks: ["ride", "ride-trip", "food-order"],
+    sections: [
+      {
+        id: "ride",
+        title: "Fake chat driver Gojek dan Grab",
+        steps: [
+          {
+            title: "Tulis chat dengan driver",
+            text: (<>
+              Pilih <b>Chat driver Gojek / Grab</b>, tentukan peserta, tambah pesan teks, foto, voice note atau balasan. Atur pengirim dan waktu setiap pesan.
+            </>),
+            shot: "aplikasi/fake-gojek-grab/laptop-1",
+            alt: "Tulis chat dengan driver di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+          },
+        ],
+      },
+      {
+        id: "ride-trip",
+        title: "Perjalanan Gojek atau Grab",
+        steps: [
+          {
+            title: "Buat perjalanan dan rute",
+            text: (<>
+              Tambah <b>Perjalanan Gojek / Grab</b>, pilih penumpang, nama driver, kendaraan, plat fiktif, asal, tujuan, status, tarif dan perkiraan tiba.
+            </>),
+            shot: "aplikasi/fake-gojek-grab/laptop-2",
+            alt: "Buat perjalanan dan rute di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+          },
+          {
+            title: "Perjalanan selesai dan rating",
+            text: (<>
+              Ubah status menjadi selesai. Isi rating, tip atau ulasan fiktif, dan atur waktu untuk menampilkan akhir perjalanan.
+            </>),
+            shot: "aplikasi/fake-gojek-grab/laptop-3",
+            alt: "Perjalanan selesai dan rating di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+          },
+        ],
+      },
+      {
+        id: "food-order",
+        title: "Fake pesanan GoFood dan GrabFood",
+        steps: [
+          {
+            title: "Isi restoran, menu dan pesanan",
+            text: (<>
+              Pilih <b>GoFood / GrabFood</b>, pilih pemesan dan penerima, restoran serta daftar menu. Atur jumlah, harga fiktif, ongkir, diskon, pembayaran, catatan, driver dan waktu.
+            </>),
+            shot: "aplikasi/fake-gojek-grab/laptop-4",
+            alt: "Isi restoran, menu dan pesanan di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+          },
+          {
+            title: "Tampilkan pesanan sudah sampai",
+            text: (<>
+              Pilih status sesuai tahap adegan, misalnya sedang diproses, diantar atau sampai. Sesuaikan perkiraan tiba dan waktu.
+            </>),
+            shot: "aplikasi/fake-gojek-grab/laptop-5",
+            alt: "Tampilkan pesanan sudah sampai di editor AU Studio dan simulasi Gojek / Grab di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisa menampilkan pesanan makanan sudah sampai?", a: "Bisa. Di blok GoFood / GrabFood, ubah status pesanan menjadi sampai dan sesuaikan waktu serta informasi driver." },
+      { q: "Bisa membuat Gojek / Grab untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Gojek / Grab yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Gojek / Grab?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-belanja-online",
+    name: "Belanja online",
+    icons: ["shop"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake chat seller dan pesanan belanja online untuk AU",
+    description: "Cara bikin fake chat penjual, halaman produk, pesanan belanja online, status paket dikirim, nomor resi fiktif dan lacak paket untuk AU.",
+    keywords: ["fake chat shopee", "fake chat seller", "fake belanja online", "fake pesanan shopee", "fake lacak paket", "fake produk toko online"],
+    summary: "Chat seller, produk, pesanan dan lacak paket.",
+    intro: "Buat adegan transaksi belanja online dalam AU: tokoh memilih produk, menghubungi penjual dan mengikuti perjalanan paket. Isi harga, toko, alamat dan status sebagai bagian dari cerita fiksi.",
+    blocks: ["shop", "product", "shop-order"],
+    sections: [
+      {
+        id: "shop",
+        title: "Fake chat penjual",
+        steps: [
+          {
+            title: "Chat dengan toko online",
+            text: (<>
+              Pilih <b>Chat penjual</b>, tambahkan peserta, tulis pesan, pilih pengirim dan jamnya. Tambahkan foto jika karakter perlu memperlihatkan produk.
+            </>),
+            shot: "aplikasi/fake-belanja-online/laptop-1",
+            alt: "Chat dengan toko online di editor AU Studio dan simulasi Belanja online di HP preview",
+          },
+        ],
+      },
+      {
+        id: "product",
+        title: "Halaman produk toko online",
+        steps: [
+          {
+            title: "Isi nama produk, foto, harga dan variasi",
+            text: (<>
+              Pilih <b>Produk</b>, isi foto, nama, harga fiktif dan harga coret, toko, lokasi, variasi, rating, terjual, deskripsi, ulasan dan status keranjang.
+            </>),
+            shot: "aplikasi/fake-belanja-online/laptop-2",
+            alt: "Isi nama produk, foto, harga dan variasi di editor AU Studio dan simulasi Belanja online di HP preview",
+          },
+        ],
+      },
+      {
+        id: "shop-order",
+        title: "Fake pesanan dan lacak paket",
+        steps: [
+          {
+            title: "Detail pemesanan",
+            text: (<>
+              Tambah <b>Pesanan & lacak paket</b>, isi pembeli, penerima, alamat fiktif, produk, jumlah, harga, metode bayar, ongkos kirim dan jasa kirim. Atur status dikemas atau dikirim.
+            </>),
+            shot: "aplikasi/fake-belanja-online/laptop-3",
+            alt: "Detail pemesanan di editor AU Studio dan simulasi Belanja online di HP preview",
+          },
+          {
+            title: "Lacak paket sampai diterima",
+            text: (<>
+              Di pengaturan layar ponsel pilih lacak paket, isi resi fiktif, kurir, estimasi, riwayat dan penerima. Pilih status sampai, lalu tambahkan foto bukti pengiriman bila diperlukan.
+            </>),
+            shot: "aplikasi/fake-belanja-online/laptop-4",
+            alt: "Lacak paket sampai diterima di editor AU Studio dan simulasi Belanja online di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah nomor resi bisa dipakai untuk pelacakan nyata?", a: "Tidak. Nomor resi pada blok pesanan ditulis sendiri untuk simulasi fiksi." },
+      { q: "Bisa membuat Belanja online untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Belanja online yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Belanja online?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "simulasi-bukti-pembayaran",
+    name: "Bukti pembayaran",
+    icons: ["bca", "gopay"],
+    group: "Sehari-hari",
+    heading: "Cara membuat simulasi bukti pembayaran untuk cerita AU",
+    description: "Cara membuat simulasi bukti pembayaran untuk AU dengan pengirim dan penerima fiktif, nominal, waktu, referensi, status transaksi dan aplikasi.",
+    keywords: ["simulasi bukti pembayaran au", "simulasi transfer untuk au", "bukti transaksi fiksi", "simulasi gopay au", "simulasi bca au"],
+    summary: "Bukti transaksi fiksi, aplikasi, nominal, dan status.",
+    intro: "Simulasi bukti pembayaran digunakan sebagai elemen cerita fiksi di AU Studio. Pilih aplikasi dan jenis transaksi, masukkan data fiktif dan tampilkan statusnya untuk melengkapi adegan pembayaran.",
+    blocks: ["payment-receipt"],
+    sections: [
+      {
+        id: "payment-receipt",
+        title: "Simulasi transaksi untuk cerita",
+        steps: [
+          {
+            title: "Pilih aplikasi dan isi transaksi fiktif",
+            text: (<>
+              Tambah <b>Bukti pembayaran</b>, pilih aplikasi dan jenis transaksi, pengirim dan penerima fiktif, nominal serta waktu. Isi rekening dan referensi fiktif jika tersedia.
+            </>),
+            shot: "aplikasi/simulasi-bukti-pembayaran/laptop-1",
+            alt: "Pilih aplikasi dan isi transaksi fiktif di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+          },
+          {
+            title: "Atur status dan detail pembayaran",
+            text: (<>
+              Pilih status berhasil, gagal, atau menunggu sesuai alur cerita. Masukkan catatan dan biaya admin fiktif. Gunakan informasi ini sebagai bagian dari karya fiksi.
+            </>),
+            shot: "aplikasi/simulasi-bukti-pembayaran/laptop-2",
+            alt: "Atur status dan detail pembayaran di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+          },
+          {
+            title: "Simulasi pembayaran dompet digital",
+            text: (<>
+              Pilih aplikasi dompet digital yang tersedia, pilih tokoh pengirim dan penerima serta nominal dalam cerita. Isi status dan waktu transaksi fiktif.
+            </>),
+            shot: "aplikasi/simulasi-bukti-pembayaran/laptop-3",
+            alt: "Simulasi pembayaran dompet digital di editor AU Studio dan simulasi Bukti pembayaran di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah bukti pembayaran ini merupakan transaksi sungguhan?", a: "Tidak. Bukti pembayaran adalah simulasi untuk cerita dan tidak memindahkan uang atau terhubung ke bank atau dompet digital." },
+      { q: "Bisa membuat Bukti pembayaran untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Bukti pembayaran yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Bukti pembayaran?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-chat-tinder-bumble",
+    name: "Tinder / Bumble",
+    icons: ["dating"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake chat Tinder dan Bumble serta match untuk AU",
+    description: "Cara bikin fake chat Tinder dan Bumble untuk AU: simulasi match karakter, percakapan, pesan dan reaksi, opening move serta detail profil.",
+    keywords: ["fake chat tinder", "fake chat bumble", "fake tinder match", "fake bumble match", "fake dating app au", "fake bumble chat generator"],
+    summary: "Simulasi match, chat dan opening move Tinder/Bumble.",
+    intro: "Buat cerita perkenalan karakter lewat simulasi aplikasi dating. Gunakan blok Match untuk momen tokoh bertemu, lalu chat untuk menunjukkan percakapan mereka sebagai adegan AU.",
+    blocks: ["dating-match", "dating"],
+    sections: [
+      {
+        id: "dating-match",
+        title: "Match Bumble atau Tinder",
+        steps: [
+          {
+            title: "Buat adegan dua tokoh match",
+            text: (<>
+              Pilih <b>Match Bumble / Tinder</b>, tentukan dua karakter, pilihan kejadian, waktu serta aplikasi yang tersedia.
+            </>),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-1",
+            alt: "Buat adegan dua tokoh match di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+          },
+        ],
+      },
+      {
+        id: "dating",
+        title: "Fake chat Tinder dan Bumble",
+        steps: [
+          {
+            title: "Mulai percakapan dating",
+            text: (<>
+              Tambah <b>Chat Bumble / Tinder</b>, tentukan lawan chat, buat pesan, pilih pengirim dan atur jamnya. Gunakan profil karakter sesuai cerita.
+            </>),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-2",
+            alt: "Mulai percakapan dating di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+          },
+          {
+            title: "Reaksi dan detail chat",
+            text: (<>
+              Atur balasan, reaksi serta detail pesan di Advanced. Opening Move dan pujian dapat diatur pada blok Match yang mendukung fitur tersebut.
+            </>),
+            shot: "aplikasi/fake-chat-tinder-bumble/laptop-3",
+            alt: "Reaksi dan detail chat di editor AU Studio dan simulasi Tinder / Bumble di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah menampilkan match sebelum menulis chat?", a: "Ya. Tambahkan blok Match Bumble / Tinder, pilih dua karakter lalu susun percakapan setelah momen match." },
+      { q: "Bisa membuat Tinder / Bumble untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Tinder / Bumble yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Tinder / Bumble?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "lagu-dan-playlist",
+    name: "Lagu & playlist",
+    icons: ["music"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake pemutar lagu dan playlist untuk AU",
+    description: "Cara bikin fake lagu dan playlist untuk AU: judul, artis, cover album, durasi, posisi putar, lirik, kolaborator dan daftar lagu karakter.",
+    keywords: ["fake spotify au", "fake lagu iphone", "fake playlist", "fake playlist spotify", "playlist au chat", "fake playlist maker", "fake playlist generator"],
+    summary: "Lagu diputar, lirik, playlist, cover, kolaborator dan status putar.",
+    intro: "Lagu dan playlist bisa menggambarkan suasana, aktivitas karakter atau pesan tersembunyi dalam AU. Buat tampilan lagu yang sedang diputar atau playlist berisi pilihan musik fiksi sendiri.",
+    blocks: ["song", "playlist"],
+    sections: [
+      {
+        id: "song",
+        title: "Fake lagu yang sedang diputar",
+        steps: [
+          {
+            title: "Isi judul, artis dan cover",
+            text: (<>
+              Tambah <b>Lagu</b>, isi judul, artis, album, sampul, durasi serta posisi putar. Pilih karakter yang memutar lagu dan atur apakah sedang diputar atau dijeda. Lirik dapat diisi per baris di Advanced.
+            </>),
+            shot: "aplikasi/lagu-dan-playlist/laptop-1",
+            alt: "Isi judul, artis dan cover di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+          },
+        ],
+      },
+      {
+        id: "playlist",
+        title: "Fake playlist karakter",
+        steps: [
+          {
+            title: "Susun daftar lagu",
+            text: (<>
+              Pilih <b>Playlist</b>, isi judul, pembuat, deskripsi dan sampul. Tambah lagu satu per satu, isi artis dan durasi, lalu tentukan lagu yang sedang diputar.
+            </>),
+            shot: "aplikasi/lagu-dan-playlist/laptop-2",
+            alt: "Susun daftar lagu di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+          },
+          {
+            title: "Kolaborator dan statistik playlist",
+            text: (<>
+              Tambahkan karakter sebagai kolaborator, isi jumlah simpan, tandai lagu eksplisit atau atur urutan daftar lagu untuk menyesuaikan cerita.
+            </>),
+            shot: "aplikasi/lagu-dan-playlist/laptop-3",
+            alt: "Kolaborator dan statistik playlist di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah lagu benar-benar diputar?", a: "Blok Lagu dan Playlist menampilkan simulasi pemutar musik berdasarkan judul, durasi, posisi putar, dan aset yang diisi." },
+      { q: "Bisa membuat Lagu & playlist untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Lagu & playlist yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Lagu & playlist?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-chat-chatgpt",
+    name: "ChatGPT",
+    icons: ["assistant"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake chat ChatGPT untuk AU: simulasi percakapan AI",
+    description: "Cara bikin fake chat ChatGPT untuk AU: judul obrolan, pesan karakter, jawaban AI, foto, kondisi mengetik serta percakapan lanjutan fiksi.",
+    keywords: ["fake chat chatgpt", "fake chatgpt conversation", "fake chat ai", "fake chatgpt untuk au", "chatgpt au", "fake chatgpt chat maker", "fake chatgpt chat generator"],
+    summary: "Simulasi percakapan AI, prompt, jawaban, gambar, dan mengetik.",
+    intro: "Tampilkan percakapan AI dalam cerita AU, misalnya karakter meminta saran atau menanyakan sesuatu. Isi pesan dan jawaban secara manual di blok ChatGPT, lalu sesuaikan kondisi jawabannya.",
+    blocks: ["ai-chat"],
+    sections: [
+      {
+        id: "ai-chat",
+        title: "Cara membuat fake chat ChatGPT",
+        steps: [
+          {
+            title: "Buat obrolan baru",
+            text: (<>
+              Pilih blok <b>ChatGPT</b>, pilih tokoh yang bertanya, isi judul obrolan dan waktu. Tambahkan pesan pengguna serta respons AI. Kamu dapat memilih foto yang dikirim ke AI bila dibutuhkan.
+            </>),
+            shot: "aplikasi/fake-chat-chatgpt/laptop-1",
+            alt: "Buat obrolan baru di editor AU Studio dan simulasi ChatGPT di HP preview",
+          },
+          {
+            title: "Atur jawaban dan obrolan lanjutan",
+            text: (<>
+              Isi jawaban fiksi, gunakan format teks yang sesuai, atur kondisi jawaban sedang diproses atau selesai, lalu tambah pesan lanjutan sesuai adegan.
+            </>),
+            shot: "aplikasi/fake-chat-chatgpt/laptop-2",
+            alt: "Atur jawaban dan obrolan lanjutan di editor AU Studio dan simulasi ChatGPT di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Apakah blok ChatGPT mengirim prompt ke AI sungguhan?", a: "Tidak. Isi pertanyaan dan jawaban yang ingin ditampilkan sendiri untuk kebutuhan cerita fiksi." },
+      { q: "Bisa membuat ChatGPT untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok ChatGPT yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi ChatGPT?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+  {
+    slug: "fake-zoom-meeting",
+    name: "Zoom",
+    icons: ["meet"],
+    group: "Sehari-hari",
+    heading: "Cara bikin fake Zoom meeting untuk AU: rapat, peserta dan chat",
+    description: "Cara bikin fake Zoom meeting untuk AU dengan host, peserta, mikrofon, kamera, tampilan galeri, pembicara, share screen, chat rapat dan caption.",
+    keywords: ["fake zoom meeting", "fake zoom call", "fake zoom meeting screenshot", "fake rapat zoom", "fake zoom au", "fake zoom meeting screen", "fake zoom meeting template"],
+    summary: "Rapat Zoom, peserta, mikrofon/kamera, share screen dan chat.",
+    intro: "Simulasi Zoom memudahkan adegan rapat kantor atau kelas dalam AU. Atur host, daftar peserta, tampilan rapat serta keadaan mikrofon, kamera, chat dan berbagi layar.",
+    blocks: ["meeting"],
+    sections: [
+      {
+        id: "meeting",
+        title: "Rapat Zoom untuk cerita",
+        steps: [
+          {
+            title: "Buat rapat dan susun peserta",
+            text: (<>
+              Tambah <b>Rapat Zoom</b>, isi judul, host, waktu dan tautan rapat fiktif. Tambah peserta, pilih karakter, lalu atur mikrofon, kamera, mengangkat tangan, dan reaksi.
+            </>),
+            shot: "aplikasi/fake-zoom-meeting/laptop-1",
+            alt: "Buat rapat dan susun peserta di editor AU Studio dan simulasi Zoom di HP preview",
+          },
+          {
+            title: "Tampilan pembicara atau galeri",
+            text: (<>
+              Pilih <b>Tampilan</b> rapat, sesuaikan pembicara aktif, jumlah peserta lain, durasi dan kondisi menunggu atau merekam.
+            </>),
+            shot: "aplikasi/fake-zoom-meeting/laptop-2",
+            alt: "Tampilan pembicara atau galeri di editor AU Studio dan simulasi Zoom di HP preview",
+          },
+          {
+            title: "Berbagi layar, chat dan caption",
+            text: (<>
+              Pada <b>Berbagi layar</b>, pilih aset dan siapa yang membagikannya. Tambah pesan di Chat rapat, atur pengirim dan penerima serta waktu. Isi teks bicara untuk caption percakapan.
+            </>),
+            shot: "aplikasi/fake-zoom-meeting/laptop-3",
+            alt: "Berbagi layar, chat dan caption di editor AU Studio dan simulasi Zoom di HP preview",
+          },
+        ],
+      },
+    ],
+    faq: [
+      { q: "Bisakah menampilkan peserta sedang berbagi layar?", a: "Bisa. Gunakan bagian Berbagi layar untuk memilih gambar yang dibagikan dan karakter yang membagikannya." },
+      { q: "Bisa membuat Zoom untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Zoom yang sesuai dengan adegan." },
+      { q: "Bagaimana cara mengunduh simulasi Zoom?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+    ],
+  },
+];

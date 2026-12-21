@@ -1,0 +1,693 @@
+{
+  "fake-chat-telegram": [
+    {
+      "shot": "fake-chat-telegram/laptop-1",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-2",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-3",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-4",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-5",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-6",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-7",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-8",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-9",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-10",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-11",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-12",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-13",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-14",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-15",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-16",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-17",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-18",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-19",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-20",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-21",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-22",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-23",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-24",
+      "type": "telegram",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-telegram/laptop-25",
+      "type": "telegram",
+      "advanced": false
+    }
+  ],
+  "fake-chat-discord": [
+    {
+      "shot": "fake-chat-discord/laptop-1",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-2",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-3",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-4",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-5",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-6",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-7",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-8",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-9",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-10",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-11",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-12",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-13",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-14",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-15",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-16",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-17",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-18",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-19",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-20",
+      "type": "discord",
+      "advanced": false
+    },
+    {
+      "shot": "fake-chat-discord/laptop-21",
+      "type": "discord",
+      "advanced": false
+    }
+  ],
+  "fake-chat-snapchat": [
+    {
+      "shot": "fake-chat-snapchat/laptop-1",
+      "type": "snapchat",
+      "advanced": false,
+      "label": "Snapchat: streak"
+    },
+    {
+      "shot": "fake-chat-snapchat/laptop-2",
+      "type": "snapchat",
+      "advanced": true,
+      "label": "Snapchat: streak"
+    },
+    {
+      "shot": "fake-chat-snapchat/laptop-3",
+      "type": "snap",
+      "advanced": true,
+      "label": "Snap dari Rere"
+    }
+  ],
+  "fake-tiktok": [
+    {
+      "shot": "fake-tiktok/laptop-1",
+      "type": "tiktok-video",
+      "advanced": false,
+      "label": "TikTok Rere"
+    },
+    {
+      "shot": "fake-tiktok/laptop-2",
+      "type": "tiktok-video",
+      "advanced": true,
+      "label": "TikTok Rere"
+    },
+    {
+      "shot": "fake-tiktok/laptop-3",
+      "type": "social-follow",
+      "advanced": false,
+      "label": "Rere follow Kinan di TikTok"
+    },
+    {
+      "shot": "fake-tiktok/laptop-4",
+      "type": "direct-message",
+      "advanced": true,
+      "label": "DM TikTok"
+    }
+  ],
+  "fake-threads": [
+    {
+      "shot": "fake-threads/laptop-1",
+      "type": "threads-post",
+      "advanced": false,
+      "label": "Threads Kinan"
+    },
+    {
+      "shot": "fake-threads/laptop-2",
+      "type": "threads-post",
+      "advanced": true,
+      "label": "Threads Kinan"
+    },
+    {
+      "shot": "fake-threads/laptop-3",
+      "type": "threads-post",
+      "advanced": true,
+      "label": "Bagas mengutip Threads Kinan"
+    },
+    {
+      "shot": "fake-threads/laptop-4",
+      "type": "social-follow",
+      "advanced": false,
+      "label": "Kinan follow Bagas di Threads"
+    }
+  ],
+  "fake-youtube": [
+    {
+      "shot": "fake-youtube/laptop-1",
+      "type": "youtube-video",
+      "advanced": false,
+      "label": "Video YouTube perusahaan"
+    },
+    {
+      "shot": "fake-youtube/laptop-2",
+      "type": "youtube-video",
+      "advanced": true,
+      "label": "Video YouTube perusahaan"
+    },
+    {
+      "shot": "fake-youtube/laptop-3",
+      "type": "social-comments",
+      "advanced": false,
+      "label": "Komentar susulan di YouTube"
+    },
+    {
+      "shot": "fake-youtube/laptop-4",
+      "type": "social-profile",
+      "advanced": false,
+      "label": "Kinan buka kanal YouTube Bagas"
+    }
+  ],
+  "fake-facebook": [
+    {
+      "shot": "fake-facebook/laptop-1",
+      "type": "facebook-post",
+      "advanced": false,
+      "label": "Facebook: pengumuman"
+    },
+    {
+      "shot": "fake-facebook/laptop-2",
+      "type": "facebook-post",
+      "advanced": true,
+      "label": "Facebook: post bertag"
+    },
+    {
+      "shot": "fake-facebook/laptop-3",
+      "type": "social-comments",
+      "advanced": false,
+      "label": "Komentar susulan di post martabak"
+    }
+  ],
+  "fake-linkedin": [
+    {
+      "shot": "fake-linkedin/laptop-1",
+      "type": "linkedin-post",
+      "advanced": true,
+      "label": "Post LinkedIn perusahaan"
+    },
+    {
+      "shot": "fake-linkedin/laptop-2",
+      "type": "linkedin-activity",
+      "advanced": false,
+      "label": "LinkedIn: Bagas pekerjaan baru"
+    },
+    {
+      "shot": "fake-linkedin/laptop-3",
+      "type": "linkedin-activity",
+      "advanced": false,
+      "label": "LinkedIn: Kinan melihat profil"
+    },
+    {
+      "shot": "fake-linkedin/laptop-4",
+      "type": "linkedin",
+      "advanced": true,
+      "label": "Pesan LinkedIn"
+    }
+  ],
+  "fake-pinterest": [
+    {
+      "shot": "fake-pinterest/laptop-1",
+      "type": "pin",
+      "advanced": true,
+      "label": "Pin"
+    },
+    {
+      "shot": "fake-pinterest/laptop-2",
+      "type": "pinterest-board",
+      "advanced": true,
+      "label": "Papan Pinterest"
+    },
+    {
+      "shot": "fake-pinterest/laptop-3",
+      "type": "pinterest-board",
+      "advanced": true,
+      "label": "Papan Pinterest rahasia"
+    }
+  ],
+  "fake-telepon-dan-video-call": [
+    {
+      "shot": "fake-telepon-dan-video-call/laptop-1",
+      "type": "phone-call",
+      "advanced": false,
+      "label": "Telepon masuk dari Bagas"
+    },
+    {
+      "shot": "fake-telepon-dan-video-call/laptop-2",
+      "type": "phone-call",
+      "advanced": true,
+      "label": "Telepon berlangsung"
+    },
+    {
+      "shot": "fake-telepon-dan-video-call/laptop-3",
+      "type": "video-call",
+      "advanced": true,
+      "label": "Video call KakaoTalk selesai"
+    },
+    {
+      "shot": "fake-telepon-dan-video-call/laptop-4",
+      "type": "video-call",
+      "advanced": false,
+      "label": "FaceTime Rere ditolak"
+    }
+  ],
+  "fake-notifikasi-dan-layar-kunci": [
+    {
+      "shot": "fake-notifikasi-dan-layar-kunci/laptop-1",
+      "type": "notification",
+      "advanced": true,
+      "variant": "notification"
+    },
+    {
+      "shot": "fake-notifikasi-dan-layar-kunci/laptop-2",
+      "type": "lock-screen",
+      "advanced": true,
+      "label": "Layar kunci Kinan"
+    },
+    {
+      "shot": "fake-notifikasi-dan-layar-kunci/laptop-3",
+      "type": "lock-screen",
+      "advanced": true,
+      "label": "Layar kunci saat padam"
+    }
+  ],
+  "foto-dan-polaroid": [
+    {
+      "shot": "foto-dan-polaroid/laptop-1",
+      "type": "image",
+      "advanced": true,
+      "label": "Foto martabak di depan pintu"
+    },
+    {
+      "shot": "foto-dan-polaroid/laptop-2",
+      "type": "polaroid",
+      "advanced": true,
+      "variant": "polaroid"
+    }
+  ],
+  "fake-email-dan-browser": [
+    {
+      "shot": "fake-email-dan-browser/laptop-1",
+      "type": "email",
+      "advanced": true,
+      "label": "Email undangan"
+    },
+    {
+      "shot": "fake-email-dan-browser/laptop-2",
+      "type": "browser",
+      "advanced": true,
+      "label": "Safari: hasil pencarian"
+    },
+    {
+      "shot": "fake-email-dan-browser/laptop-3",
+      "type": "browser",
+      "advanced": true,
+      "label": "Safari: halaman portofolio"
+    },
+    {
+      "shot": "fake-email-dan-browser/laptop-4",
+      "type": "news-article",
+      "advanced": true,
+      "label": "Artikel berita"
+    }
+  ],
+  "catatan-dan-memo-suara": [
+    {
+      "shot": "catatan-dan-memo-suara/laptop-1",
+      "type": "note",
+      "advanced": true,
+      "label": "Catatan rencana"
+    },
+    {
+      "shot": "catatan-dan-memo-suara/laptop-2",
+      "type": "voice-memo",
+      "advanced": true,
+      "label": "Rekaman suara"
+    },
+    {
+      "shot": "catatan-dan-memo-suara/laptop-3",
+      "type": "voice-memo",
+      "advanced": true,
+      "label": "Kinan merekam diam-diam"
+    }
+  ],
+  "kalender-pengingat-dan-alarm": [
+    {
+      "shot": "kalender-pengingat-dan-alarm/laptop-1",
+      "type": "calendar-event",
+      "advanced": true,
+      "label": "Acara kalender"
+    },
+    {
+      "shot": "kalender-pengingat-dan-alarm/laptop-2",
+      "type": "reminder",
+      "advanced": true,
+      "label": "Pengingat"
+    },
+    {
+      "shot": "kalender-pengingat-dan-alarm/laptop-3",
+      "type": "alarm",
+      "advanced": true,
+      "label": "Alarm berbunyi"
+    }
+  ],
+  "fake-lokasi": [
+    {
+      "shot": "fake-lokasi/laptop-1",
+      "type": "location",
+      "advanced": true,
+      "label": "Kinan tiba di kafe"
+    },
+    {
+      "shot": "fake-lokasi/laptop-2",
+      "type": "location",
+      "advanced": true,
+      "label": "Lokasi driver (live)"
+    }
+  ],
+  "fake-gojek-grab": [
+    {
+      "shot": "fake-gojek-grab/laptop-1",
+      "type": "ride",
+      "advanced": true,
+      "label": "Chat driver: foto"
+    },
+    {
+      "shot": "fake-gojek-grab/laptop-2",
+      "type": "ride-trip",
+      "advanced": true,
+      "label": "GoRide: dalam perjalanan"
+    },
+    {
+      "shot": "fake-gojek-grab/laptop-3",
+      "type": "ride-trip",
+      "advanced": true,
+      "label": "GoRide: selesai"
+    },
+    {
+      "shot": "fake-gojek-grab/laptop-4",
+      "type": "food-order",
+      "advanced": true,
+      "label": "GoFood: alamat salah ketik"
+    },
+    {
+      "shot": "fake-gojek-grab/laptop-5",
+      "type": "food-order",
+      "advanced": true,
+      "label": "GoFood: sampai"
+    }
+  ],
+  "fake-belanja-online": [
+    {
+      "shot": "fake-belanja-online/laptop-1",
+      "type": "shop",
+      "advanced": true,
+      "label": "Chat penjual"
+    },
+    {
+      "shot": "fake-belanja-online/laptop-2",
+      "type": "product",
+      "advanced": true,
+      "label": "Produk di keranjang"
+    },
+    {
+      "shot": "fake-belanja-online/laptop-3",
+      "type": "shop-order",
+      "advanced": true,
+      "label": "Pesanan hadiah rahasia"
+    },
+    {
+      "shot": "fake-belanja-online/laptop-4",
+      "type": "shop-order",
+      "advanced": true,
+      "label": "Pesanan sampai (lacak paket)"
+    }
+  ],
+  "simulasi-bukti-pembayaran": [
+    {
+      "shot": "simulasi-bukti-pembayaran/laptop-1",
+      "type": "payment-receipt",
+      "advanced": true,
+      "label": "GoPay: tip"
+    },
+    {
+      "shot": "simulasi-bukti-pembayaran/laptop-2",
+      "type": "payment-receipt",
+      "advanced": true,
+      "label": "BCA: beli token"
+    },
+    {
+      "shot": "simulasi-bukti-pembayaran/laptop-3",
+      "type": "payment-receipt",
+      "advanced": true,
+      "label": "OVO: Bagas"
+    }
+  ],
+  "fake-chat-tinder-bumble": [
+    {
+      "shot": "fake-chat-tinder-bumble/laptop-1",
+      "type": "dating-match",
+      "advanced": true,
+      "label": "Match Bumble"
+    },
+    {
+      "shot": "fake-chat-tinder-bumble/laptop-2",
+      "type": "dating",
+      "advanced": false,
+      "label": "Chat Bumble"
+    },
+    {
+      "shot": "fake-chat-tinder-bumble/laptop-3",
+      "type": "dating",
+      "advanced": true,
+      "label": "Chat Bumble"
+    }
+  ],
+  "lagu-dan-playlist": [
+    {
+      "shot": "lagu-dan-playlist/laptop-1",
+      "type": "song",
+      "advanced": true,
+      "label": "Lagu diputar"
+    },
+    {
+      "shot": "lagu-dan-playlist/laptop-2",
+      "type": "playlist",
+      "advanced": true,
+      "label": "Playlist Kinan"
+    },
+    {
+      "shot": "lagu-dan-playlist/laptop-3",
+      "type": "playlist",
+      "advanced": true,
+      "label": "Playlist Bagas"
+    }
+  ],
+  "fake-chat-chatgpt": [
+    {
+      "shot": "fake-chat-chatgpt/laptop-1",
+      "type": "ai-chat",
+      "advanced": false,
+      "label": "Asisten AI (obrolan pertama)"
+    },
+    {
+      "shot": "fake-chat-chatgpt/laptop-2",
+      "type": "ai-chat",
+      "advanced": true,
+      "label": "Asisten AI (lanjutan"
+    }
+  ],
+  "fake-zoom-meeting": [
+    {
+      "shot": "fake-zoom-meeting/laptop-1",
+      "type": "meeting",
+      "advanced": false,
+      "label": "Zoom: share layar"
+    },
+    {
+      "shot": "fake-zoom-meeting/laptop-2",
+      "type": "meeting",
+      "advanced": true,
+      "label": "Zoom: share layar"
+    },
+    {
+      "shot": "fake-zoom-meeting/laptop-3",
+      "type": "meeting",
+      "advanced": true,
+      "label": "Zoom: share layar",
+      "focus": "Berbagi layar"
+    }
+  ]
+}
