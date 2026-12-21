@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
 import { useLayoutEffect, useRef, useState } from "react";
 
 /*
@@ -10,6 +11,7 @@ import { useLayoutEffect, useRef, useState } from "react";
  */
 export function ShotSpotlight({
   src,
+  lang = "id",
   alt,
   width,
   height,
@@ -17,6 +19,7 @@ export function ShotSpotlight({
   className,
 }: {
   src: string;
+  lang?: Lang;
   alt: string;
   width: number;
   height: number;
@@ -55,7 +58,7 @@ export function ShotSpotlight({
       <button
         type="button"
         onClick={open}
-        aria-label={`Perbesar gambar: ${alt}`}
+        aria-label={`${lang === "en" ? "Enlarge image" : "Perbesar gambar"}: ${alt}`}
         className="mt-6 block w-full cursor-zoom-in text-left"
         style={{ maxWidth }}
       >
@@ -73,7 +76,7 @@ export function ShotSpotlight({
 
       <dialog
         ref={dialog}
-        aria-label={alt || "Gambar"}
+        aria-label={alt || (lang === "en" ? "Image" : "Gambar")}
         onClick={(event) => event.target === event.currentTarget && close()}
         onClose={() => {
           setZoomed(false);
@@ -110,7 +113,7 @@ export function ShotSpotlight({
         <button
           type="button"
           onClick={close}
-          aria-label="Tutup"
+          aria-label={lang === "en" ? "Close" : "Tutup"}
           className="fixed top-3 right-3 flex size-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur hover:bg-white/25 sm:top-5 sm:right-5"
         >
           <svg
@@ -128,8 +131,8 @@ export function ShotSpotlight({
         </button>
         <p className="pointer-events-none fixed bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white/90">
           {zoomed
-            ? "Klik gambar untuk kembali"
-            : "Klik gambar untuk memperbesar"}
+            ? (lang === "en" ? "Click the image to zoom out" : "Klik gambar untuk kembali")
+            : (lang === "en" ? "Click the image to zoom in" : "Klik gambar untuk memperbesar")}
         </p>
       </dialog>
     </>

@@ -4,7 +4,7 @@ import { BASE, breadcrumbLd, JsonLd, tutorialMetadata } from "@/lib/tutorial-seo
 import { Bubble } from "@/components/bubble";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
-import { appGroupsOrder, appPath, appTutorials, type AppTutorial } from "@/content/tutorial";
+import { tutorialGroups, appPath, tutorialApps, type AppTutorial } from "@/content/tutorial";
 import { tutorialHref } from "@/content/tutorial";
 import type { Lang } from "@/lib/i18n";
 
@@ -22,17 +22,26 @@ function Icons({ app }: { app: AppTutorial }) {
   );
 }
 
-/* The page itself; /en/tutorial renders it too, with the English header and footer. */
+export const englishMetadata: Metadata = tutorialMetadata({
+  title: "App series: fake chat tutorials for every app",
+  description: "Learn how to make fake chats, social media posts, notifications, orders, calls and more in AU Studio. Illustrated guides for each app.",
+  path: "/tutorial/aplikasi",
+  keywords: ["fake chat tutorial", "AU writing app", "fake iPhone chat", "AU Studio simulation"],
+  type: "website",
+  lang: "en",
+});
 export function AppSeriesPage({ lang }: { lang: Lang }) {
+  const en = lang === "en";
+  const appTutorials = tutorialApps(lang);
+  const appGroupsOrder = tutorialGroups(lang);
   return (
     <TutorialFrame crumbs={[["/tutorial", "Tutorial"]]} path={"/tutorial/aplikasi"} lang={lang}>
-      <JsonLd graph={[breadcrumbLd([["/tutorial", "Tutorial"], ["/tutorial/aplikasi", "Seri aplikasi"]]), { "@type": "CollectionPage", name: TITLE, description: DESCRIPTION, url: `${BASE}/tutorial/aplikasi`, mainEntity: { "@type": "ItemList", itemListElement: appTutorials.map((app, i) => ({ "@type": "ListItem", position: i + 1, name: app.name, url: BASE + appPath(app.slug) })) } }]} />
+      <JsonLd graph={[breadcrumbLd([["/tutorial", "Tutorial"], ["/tutorial/aplikasi", en ? "App series" : "Seri aplikasi"]], lang), { "@type": "CollectionPage", name: en ? "App series: fake chat tutorials for every app" : TITLE, description: en ? englishMetadata.description : DESCRIPTION, url: BASE + tutorialHref("/tutorial/aplikasi", lang), inLanguage: en ? "en" : "id-ID", mainEntity: { "@type": "ItemList", itemListElement: appTutorials.map((app, i) => ({ "@type": "ListItem", position: i + 1, name: app.name, url: BASE + tutorialHref(appPath(app.slug), lang) })) } }]} />
       <h1 className="max-w-4xl text-[2rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-        Seri aplikasi, <Bubble>semua fiturnya.</Bubble>
+        {en ? "App series, " : "Seri aplikasi, "}<Bubble>{en ? "every feature." : "semua fiturnya."}</Bubble>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
-        Satu tutorial untuk tiap aplikasi: jenis pesan, pengaturan Advanced, sampai pengaturan di menu Karakter. Langkahnya dari versi laptop, dan
-        di HP bloknya sama. Belum bisa dasarnya? Mulai dari <Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">seri dasar</Link>.
+        {en ? "One tutorial for each app, covering message types, Advanced settings and character settings. The steps are shown on a laptop, and the blocks work the same way on phones. New to AU Studio? Start with the " : "Satu tutorial untuk tiap aplikasi: jenis pesan, pengaturan Advanced, sampai pengaturan di menu Karakter. Langkahnya dari versi laptop, dan di HP bloknya sama. Belum bisa dasarnya? Mulai dari "}<Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">{en ? "basic series" : "seri dasar"}</Link>.
       </p>
 
       {appGroupsOrder.map((group) => (

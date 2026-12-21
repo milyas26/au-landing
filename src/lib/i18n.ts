@@ -17,7 +17,7 @@ export const routes = {
 
 export type Page = keyof typeof routes;
 
-/** The tutorial hub. Its text is Indonesian only for now; the English site shows the same pages under /en/tutorial. */
+/** The tutorial hub; its English pages are under /en/tutorial. */
 export const TUTORIAL = "/tutorial";
 export const HOME = routes.home;
 

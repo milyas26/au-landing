@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { routes, type Page } from "@/lib/i18n";
-import { tutorialPaths } from "@/content/tutorial";
+import { tutorialPaths, tutorialHref } from "@/content/tutorial";
 import { TUTORIAL_UPDATED } from "@/lib/tutorial-seo";
 
 export const dynamic = "force-static";
@@ -19,12 +19,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { id, en, "x-default": id } },
     }));
   });
-  // Indonesian only for now, so no language alternates.
-  const tutorial = tutorialPaths().map((path) => ({
-    url: BASE + path,
-    lastModified: TUTORIAL_UPDATED,
-    changeFrequency: "monthly" as const,
-    priority: path === "/tutorial" || path === "/tutorial/dasar" ? 0.8 : 0.7,
-  }));
+  const tutorial = tutorialPaths().flatMap((path) => {
+    const id = BASE + path;
+    const en = BASE + tutorialHref(path, "en");
+    return [id, en].map(url => ({
+      url,
+      lastModified: TUTORIAL_UPDATED,
+      changeFrequency: "monthly" as const,
+      priority: path === "/tutorial" || path === "/tutorial/dasar" ? 0.8 : 0.7,
+      alternates: { languages: { id, en, "x-default": id } },
+    }));
+  });
   return [...bilingual, ...tutorial];
 }

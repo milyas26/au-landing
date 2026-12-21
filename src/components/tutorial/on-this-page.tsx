@@ -1,10 +1,12 @@
+import type { Lang } from "@/lib/i18n";
+
 export type TocItem = { id: string; title: string; children?: TocItem[] };
 
 /* "Di halaman ini": the page's headings, linked by their anchors. Shown beside the content on wide screens. */
-export function OnThisPage({ items }: { items: TocItem[] }) {
+export function OnThisPage({ items, lang = "id" }: { items: TocItem[]; lang?: Lang }) {
   return (
-    <nav aria-label="Di halaman ini" className="hidden xl:sticky xl:top-20 xl:block xl:max-h-[calc(100vh-6rem)] xl:self-start xl:overflow-y-auto">
-      <p className="text-[13px] font-extrabold tracking-wide uppercase">Di halaman ini</p>
+    <nav aria-label={lang === "en" ? "On this page" : "Di halaman ini"} className="hidden xl:sticky xl:top-20 xl:block xl:max-h-[calc(100vh-6rem)] xl:self-start xl:overflow-y-auto">
+      <p className="text-[13px] font-extrabold tracking-wide uppercase">{lang === "en" ? "On this page" : "Di halaman ini"}</p>
       <ol className="mt-2 border-l border-border">
         {items.map((item) => (
           <li key={item.id}>
@@ -30,11 +32,11 @@ export function OnThisPage({ items }: { items: TocItem[] }) {
 }
 
 /* Content with its "Di halaman ini" column. */
-export function WithToc({ items, children }: { items: TocItem[]; children: React.ReactNode }) {
+export function WithToc({ items, children, lang = "id" }: { items: TocItem[]; children: React.ReactNode; lang?: Lang }) {
   return (
     <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
       <div className="min-w-0">{children}</div>
-      <OnThisPage items={items} />
+      <OnThisPage items={items} lang={lang} />
     </div>
   );
 }

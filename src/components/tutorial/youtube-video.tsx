@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
 import { useState } from "react";
 import { videos } from "@/content/tutorial/videos";
 
@@ -7,9 +8,9 @@ import { videos } from "@/content/tutorial/videos";
  * A YouTube video that loads only when it is clicked: until then it is a thumbnail and a play
  * button, so a lesson page stays light and YouTube sets no cookies (youtube-nocookie.com).
  */
-export function YouTubeVideo({ id, title }: { id: string; title?: string }) {
+export function YouTubeVideo({ id, title, lang = "id" }: { id: string; title?: string; lang?: Lang }) {
   const [playing, setPlaying] = useState(false);
-  title ??= videos[id]?.title ?? "Video tutorial AU Studio";
+  title ??= lang === "en" ? "AU Studio tutorial video (Indonesian)" : (videos[id]?.title ?? "Video tutorial AU Studio");
 
   if (playing) {
     return (
@@ -26,7 +27,7 @@ export function YouTubeVideo({ id, title }: { id: string; title?: string }) {
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      aria-label={`Putar video: ${title}`}
+      aria-label={`${lang === "en" ? "Play video" : "Putar video"}: ${title}`}
       className="group relative block aspect-video w-full overflow-hidden rounded-2xl border border-border bg-black shadow-card"
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- YouTube's own thumbnail */}

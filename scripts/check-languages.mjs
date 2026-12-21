@@ -4,8 +4,12 @@ import { existsSync, readFileSync } from "node:fs";
 
 const read = (file) => readFileSync(new URL("../out/" + file, import.meta.url), "utf8");
 const base = "https://hubbit.city";
-// Indonesian-only tutorial pages: every page in the sitemap, linked from the Indonesian pages' menus.
+// Every Indonesian tutorial page has a corresponding English page.
 const tutorial = read("sitemap.xml").match(/<loc>https:\/\/hubbit\.city\/tutorial[^<]*<\/loc>/g).map((loc) => loc.slice("<loc>https://hubbit.city".length, -"</loc>".length));
+const localizedTutorials = JSON.parse(readFileSync(new URL("../src/content/tutorial/routes.json", import.meta.url), "utf8"));
+const englishTutorials = Object.values(localizedTutorials);
+assert.deepEqual(new Set(Object.keys(localizedTutorials)), new Set(tutorial), "every tutorial has a localized route");
+assert.equal(new Set(englishTutorials).size, tutorial.length, "English routes are unique");
 const pairs = [
   ["/", "/en"],
   ["/syarat", "/en/terms"],
@@ -13,7 +17,7 @@ const pairs = [
   ["/refund", "/en/refund"],
 ];
 const sitemap = read("sitemap.xml").split("<url>").slice(1);
-assert.equal(sitemap.length, pairs.length * 2 + tutorial.length);
+assert.equal(sitemap.length, (pairs.length + tutorial.length) * 2);
 assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar") && tutorial.includes("/tutorial/aplikasi"), "tutorial pages in sitemap");
 // The old step guide (removed) answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
 const redirects = read("_redirects");
@@ -50,7 +54,7 @@ for (const [id, en] of pairs) {
     for (const target of local) assert.ok(links.includes(target), path + " missing " + target);
     if (lang === "id") assert.ok(links.includes("/tutorial"), path + " missing /tutorial");
     for (const href of links) {
-      const tutorialLink = lang === "id" ? tutorial.includes(href) : href.startsWith("/en/") && tutorial.includes(href.slice(3));
+      const tutorialLink = lang === "id" ? tutorial.includes(href) : englishTutorials.includes(href);
       if (href.startsWith("/")) assert.ok(local.includes(href) || href === other || tutorialLink, path + " → " + href);
       if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
     }
@@ -91,25 +95,62 @@ for (const path of tutorial) {
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "id", path + " → " + href);
-    if (href.startsWith("/") && href !== "/en" && href !== "/en" + path) assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
+    if (href.startsWith("/") && href !== "/en" && href !== localizedTutorials[path]) assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
     if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
   }
   for (const img of html.matchAll(/<img\b[^>]* src="(\/tutorial\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + img[1], import.meta.url)), path + " " + img[1]);
 }
-// The English site's copy of every tutorial page: same Indonesian text, English chrome, canonical on the Indonesian page.
+// English tutorials: localized text, indexable metadata, canonical and links.
 for (const path of tutorial) {
-  const html = read("en" + path + ".html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const translatedPath = localizedTutorials[path];
+  const exported = read(translatedPath.slice(1) + ".html");
+  const html = exported.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const original = read(path.slice(1) + ".html");
+  const oldEnglishPath = "/en" + path;
+  if (oldEnglishPath !== translatedPath) {
+    assert.ok(redirects.split("\n").includes(`${oldEnglishPath} ${translatedPath} 301`), oldEnglishPath + " permanent redirect");
+    assert.ok(redirects.split("\n").includes(`${oldEnglishPath}/ ${translatedPath} 301`), oldEnglishPath + " trailing slash redirect");
+    assert.ok(!existsSync(new URL("../out" + oldEnglishPath + ".html", import.meta.url)), oldEnglishPath + " old route is not exported");
+  }
+  const description = exported.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  assert.ok(description.length >= 100 && description.length <= 160, translatedPath + " description length " + description.length);
+  for (const tag of ["h2", "h3", "dt", "dd"]) {
+    const pattern = new RegExp(`<${tag}\\b`, "g");
+    assert.equal(html.match(pattern)?.length ?? 0, original.match(pattern)?.length ?? 0, translatedPath + " " + tag + " count");
+  }
+  const title = html.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1];
+  assert.ok(title && title !== original.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1], translatedPath + " translated heading");
+  assert.ok(html.includes('aria-label="Tutorial contents"'), translatedPath + " English navigation");
+  assert.match(html, /Now it’s your story’s turn\.|Now it&#x27;s your story/, translatedPath + " English CTA");
+  for (const target of [path, translatedPath]) {
+    const entry = sitemap.find(item => item.includes(`<loc>${base}${target}</loc>`));
+    assert.ok(entry, target + " sitemap");
+    for (const [lang, href] of [["id", path], ["en", translatedPath], ["x-default", path]]) {
+      const alternate = `hreflang="${lang}" href="${base}${href}"`;
+      assert.ok(entry.includes(alternate) && html.replaceAll("hrefLang", "hreflang").includes(alternate), target + " " + lang);
+    }
+  }
+  for (const image of original.matchAll(/<img\b[^>]* src="(\/tutorial\/[^"]+)"/g)) {
+    assert.ok(html.includes(`src="${image[1]}"`), translatedPath + " screenshot " + image[1]);
+  }
+  const graph = [...exported.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => JSON.parse(m[1])["@graph"] ?? []);
+  for (const node of graph.filter(n => ["TechArticle", "HowTo", "CollectionPage", "Course"].includes(n["@type"]))) {
+    if (node.inLanguage) assert.equal(node.inLanguage, "en", translatedPath + " structured language");
+  }
   assert.ok(html.includes('<html lang="en"'), "/en" + path);
-  assert.ok(html.includes('<main id="isi" lang="id"'), "/en" + path + " Indonesian text marked");
-  assert.ok(html.includes(`rel="canonical" href="${base}${path}"`), "/en" + path + " canonical");
-  assert.match(html, /Indonesian for now/, "/en" + path + " notice");
+  assert.ok(html.includes('<main id="isi" lang="en"'), translatedPath + " English content");
+  assert.ok(html.includes(`rel="canonical" href="${base}${translatedPath}"`), translatedPath + " canonical");
+  assert.doesNotMatch(html, /Indonesian for now|Daftar isi tutorial|Seri dasar · Materi/i, translatedPath + " old Indonesian copy");
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
-  assert.ok(links.includes(path), "/en" + path + " language switch");
+  const languageLink = (page, target) => [...page.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${target}"`) && tag.includes('aria-label="View in Indonesian"'));
+  assert.ok(languageLink(html, path), translatedPath + " language switch");
+  assert.ok([...original.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${translatedPath}"`) && tag.includes('aria-label="Beralih ke bahasa Inggris"')), path + " language switch");
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "en", "/en" + path + " → " + href);
-    if (href.startsWith("/") && href !== path) assert.ok((href.startsWith("/en/") && tutorial.includes(href.slice(3))) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
+    if (href.startsWith("/") && href !== path) assert.ok(englishTutorials.includes(href) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
+    if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), translatedPath + href);
   }
 }
-assert.ok(!read("sitemap.xml").includes(base + "/en/tutorial"), "English copies stay out of the sitemap");
+
 for (const old of ["panduan.html", "en/guide.html"]) assert.ok(!existsSync(new URL("../out/" + old, import.meta.url)), old + " should be gone");
 console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages (and their English-site copies), and the redirects.`);

@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n";
 import type { Device, TutorialStep } from "@/content/tutorial";
 import shots from "@/content/tutorial/shots.json";
 import { ShotSpotlight } from "./shot-spotlight";
@@ -11,7 +12,7 @@ const sizes: Record<string, { w: number; h: number }> = shots;
  * size it has in the app) up to the column's width; a phone screen at most 300px wide. Clicking it
  * opens the spotlight (shot-spotlight.tsx) to see it larger.
  */
-export function StepList({ steps, ids, device = "laptop" }: { steps: TutorialStep[]; ids: string[]; device?: Device }) {
+export function StepList({ steps, ids, device = "laptop", lang = "id" }: { steps: TutorialStep[]; ids: string[]; device?: Device; lang?: Lang }) {
   return (
     <ol className="flex flex-col gap-12 md:gap-14">
       {steps.map((step, i) => {
@@ -25,7 +26,7 @@ export function StepList({ steps, ids, device = "laptop" }: { steps: TutorialSte
             <div>
               <h3 id={ids[i]} className="group scroll-mt-16 text-lg leading-snug font-extrabold tracking-tight text-balance sm:text-xl lg:text-2xl">
                 {step.title}
-                <a href={`#${ids[i]}`} aria-label={`Tautan ke ${step.title}`} className="ml-2 text-brand opacity-0 group-hover:opacity-100 focus-visible:opacity-100">
+                <a href={`#${ids[i]}`} aria-label={`${lang === "en" ? "Link to" : "Tautan ke"} ${step.title}`} className="ml-2 text-brand opacity-0 group-hover:opacity-100 focus-visible:opacity-100">
                   #
                 </a>
               </h3>
@@ -33,6 +34,7 @@ export function StepList({ steps, ids, device = "laptop" }: { steps: TutorialSte
               {step.tip && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">{step.tip}</p>}
               {step.shot && size && (
                 <ShotSpotlight
+                  lang={lang}
                   src={`/tutorial/${step.shot}.webp`}
                   alt={step.alt ?? ""}
                   width={size.w}

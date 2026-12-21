@@ -1,6 +1,8 @@
 import { isValidElement, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { OG_IMAGE } from "@/lib/og";
+import { tutorialHref } from "@/content/tutorial";
+import type { Lang } from "@/lib/i18n";
 import { videos } from "@/content/tutorial/videos";
 
 /*
@@ -10,7 +12,7 @@ import { videos } from "@/content/tutorial/videos";
 export const BASE = "https://hubbit.city";
 /** Date the tutorial text was written and last changed: bump it when a page's text changes. */
 export const TUTORIAL_PUBLISHED = "2026-12-21";
-export const TUTORIAL_UPDATED = "2026-12-21";
+export const TUTORIAL_UPDATED = "2026-12-22";
 
 const HUBBIT = { "@type": "Organization", name: "Hubbit", url: BASE, logo: `${BASE}/logomark.png` };
 
@@ -29,26 +31,28 @@ export function tutorialMetadata({
   path,
   keywords,
   type = "article",
+  lang = "id",
 }: {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
   type?: "article" | "website";
+  lang?: Lang;
 }): Metadata {
   return {
     title: `${title} · AU Studio`,
     description,
     keywords,
-    alternates: { canonical: path },
+    alternates: { canonical: tutorialHref(path, lang), languages: { id: path, en: tutorialHref(path, "en"), "x-default": path } },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: {
       type,
       siteName: "AU Studio by Hubbit",
-      locale: "id_ID",
+      locale: lang === "en" ? "en_US" : "id_ID",
       title,
       description,
-      url: path,
+      url: tutorialHref(path, lang),
       images: [OG_IMAGE],
       ...(type === "article" && { publishedTime: TUTORIAL_PUBLISHED, modifiedTime: TUTORIAL_UPDATED, section: "Tutorial" }),
     },
@@ -56,43 +60,43 @@ export function tutorialMetadata({
   };
 }
 
-export function breadcrumbLd(crumbs: [path: string, name: string][]) {
+export function breadcrumbLd(crumbs: [path: string, name: string][], lang: Lang = "id") {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: crumbs.map(([path, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + path })),
+    itemListElement: crumbs.map(([path, name], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + tutorialHref(path, lang) })),
   };
 }
 
-export function articleLd({ title, description, path, keywords }: { title: string; description: string; path: string; keywords?: string[] }) {
+export function articleLd({ title, description, path, keywords, lang = "id" }: { title: string; description: string; path: string; keywords?: string[]; lang?: Lang }) {
   return {
     "@type": "TechArticle",
     headline: title,
     description,
     keywords: keywords?.join(", "),
-    inLanguage: "id-ID",
+    inLanguage: lang === "en" ? "en" : "id-ID",
     datePublished: TUTORIAL_PUBLISHED,
     dateModified: TUTORIAL_UPDATED,
     image: BASE + OG_IMAGE.url,
     author: HUBBIT,
     publisher: HUBBIT,
-    mainEntityOfPage: BASE + path,
+    mainEntityOfPage: BASE + tutorialHref(path, lang),
     about: { "@type": "SoftwareApplication", name: "AU Studio", applicationCategory: "DesignApplication", operatingSystem: "Web", url: "https://app.hubbit.city" },
   };
 }
 
-export function howToLd({ name, description, path, steps }: { name: string; description: string; path: string; steps: { id: string; title: string; text: ReactNode }[] }) {
+export function howToLd({ name, description, path, steps, lang = "id" }: { name: string; description: string; path: string; lang?: Lang; steps: { id: string; title: string; text: ReactNode }[] }) {
   return {
     "@type": "HowTo",
     name,
     description,
-    inLanguage: "id-ID",
+    inLanguage: lang === "en" ? "en" : "id-ID",
     tool: { "@type": "HowToTool", name: "AU Studio (hubbit.city)" },
     step: steps.map((step, i) => ({
       "@type": "HowToStep",
       position: i + 1,
       name: step.title,
       text: nodeText(step.text).replace(/\s+/g, " ").trim(),
-      url: `${BASE}${path}#${step.id}`,
+      url: `${BASE}${tutorialHref(path, lang)}#${step.id}`,
     })),
   };
 }
@@ -121,14 +125,4 @@ export function JsonLd({ graph }: { graph: object[] }) {
   return (
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c") }} />
   );
-}
-
-/*
- * Metadata of a page's copy under /en/tutorial. The text is still Indonesian, so the canonical stays
- * on the Indonesian page and only that one goes in the sitemap; the copy keeps the English site's
- * header, footer and language switch for readers who browse in English.
- */
-export function englishCopy(meta: Metadata): Metadata {
-  const path = String(meta.alternates?.canonical ?? "/tutorial");
-  return { ...meta, alternates: { canonical: path }, openGraph: meta.openGraph && { ...meta.openGraph, url: `/en${path}` } };
 }

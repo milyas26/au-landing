@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Lang } from "@/lib/i18n";
 import type { Device } from "@/content/tutorial";
 import { OnThisPage, type TocItem } from "./on-this-page";
 
@@ -14,7 +15,7 @@ export type DevicePanel = { content: React.ReactNode; toc: TocItem[] };
  * are in the HTML (search engines read both, and an #hp-… link opens the HP tab); the choice is
  * remembered so the next lesson opens on the same device.
  */
-export function DeviceTabs({ panels }: { panels: Partial<Record<Device, DevicePanel>> }) {
+export function DeviceTabs({ panels, lang = "id" }: { panels: Partial<Record<Device, DevicePanel>>; lang?: Lang }) {
   const devices = (Object.keys(labels) as Device[]).filter((d) => panels[d]);
   const [active, setActive] = useState<Device>(devices[0]);
 
@@ -40,7 +41,7 @@ export function DeviceTabs({ panels }: { panels: Partial<Record<Device, DevicePa
     <div className="grid gap-12 xl:grid-cols-[minmax(0,1fr)_13rem]">
       <div className="min-w-0">
         {devices.length > 1 && (
-          <div role="tablist" aria-label="Perangkat" className="mb-10 inline-flex rounded-2xl border border-border bg-surface p-1">
+          <div role="tablist" aria-label={lang === "en" ? "Device" : "Perangkat"} className="mb-10 inline-flex rounded-2xl border border-border bg-surface p-1">
             {devices.map((device) => (
               <button
                 key={device}
@@ -54,7 +55,7 @@ export function DeviceTabs({ panels }: { panels: Partial<Record<Device, DevicePa
                   active === device ? "bg-brand text-brand-foreground" : "text-foreground/70 hover:text-foreground"
                 }`}
               >
-                {labels[device]}
+                {lang === "en" && device === "hp" ? "Phone" : labels[device]}
               </button>
             ))}
           </div>
@@ -71,7 +72,7 @@ export function DeviceTabs({ panels }: { panels: Partial<Record<Device, DevicePa
           </div>
         ))}
       </div>
-      <OnThisPage items={panels[active]!.toc} />
+      <OnThisPage items={panels[active]!.toc} lang={lang} />
     </div>
   );
 }

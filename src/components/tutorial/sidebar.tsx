@@ -4,18 +4,19 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AppIcon } from "@/components/app-icon/AppIcon";
+import type { Lang } from "@/lib/i18n";
 import {
   appPath,
   lessonPath,
-  lessons,
-  readyApps,
+  tutorialLessons,
+  tutorialApps,
+  tutorialHref,
 } from "@/content/tutorial";
 
 const KEY = "hubbit:tutorial-tree";
 /* The sidebar is on the page twice (wide screens and the phone's "Daftar isi"), so branch ids get a prefix. */
 const Prefix = createContext("");
-/* "/en" on the English copy of the tutorial (/en/tutorial…), so links stay on the reader's side of the site. */
-const Base = createContext("");
+const Language = createContext<Lang>("id");
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -58,7 +59,7 @@ function Branch({
   children: React.ReactNode;
 }) {
   const controls = `${useContext(Prefix)}cabang-${id}`;
-  const base = useContext(Base);
+  const en = useContext(Language) === "en";
   const current = href && path === href;
   const text =
     level === 0
@@ -72,14 +73,14 @@ function Branch({
           onClick={() => onToggle(id)}
           aria-expanded={open}
           aria-controls={controls}
-          aria-label={open ? "Tutup bagian ini" : "Buka bagian ini"}
+          aria-label={en ? (open ? "Collapse section" : "Expand section") : (open ? "Tutup bagian ini" : "Buka bagian ini")}
           className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-black/[0.04] hover:text-foreground"
         >
           <Chevron open={open} />
         </button>
         {href ? (
           <Link
-            href={base + href}
+            href={href}
             aria-current={current ? "page" : undefined}
             className={`flex min-h-9 flex-1 items-center rounded-lg px-1.5 ${text} ${current ? "text-brand" : "text-foreground/90 hover:text-brand"}`}
           >
@@ -107,10 +108,14 @@ function Branch({
 }
 
 /* The tutorial's table of contents as a tree: every lesson and every app, the current page marked. */
-export function TutorialSidebar() {
-  const raw = usePathname().replace(/\/$/, "") || "/";
-  const base = raw === "/en/tutorial" || raw.startsWith("/en/tutorial/") ? "/en" : "";
-  const path = raw.slice(base.length);
+export function TutorialSidebar({ lang }: { lang: Lang }) {
+  const lessons = tutorialLessons(lang);
+  const readyApps = tutorialApps(lang);
+  const en = lang === "en";
+  const path = usePathname().replace(/\/$/, "") || "/";
+  const hub = tutorialHref("/tutorial", lang);
+  const basics = tutorialHref("/tutorial/dasar", lang);
+  const apps = tutorialHref("/tutorial/aplikasi", lang);
   const prefix = useId().replace(/:/g, "");
   const [open, setOpen] = useState<Record<string, boolean>>({
     dasar: true,
@@ -123,14 +128,14 @@ export function TutorialSidebar() {
     try {
       saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
     } catch {}
-    const here: Record<string, boolean> = path.startsWith("/tutorial/dasar")
+    const here: Record<string, boolean> = path.startsWith(basics)
       ? { dasar: true }
-      : path.startsWith("/tutorial/aplikasi")
+      : path.startsWith(apps)
         ? { aplikasi: true }
         : {};
     // eslint-disable-next-line react-hooks/set-state-in-effect -- restored after hydration so the static HTML is the same for everyone
     setOpen((o) => ({ ...o, ...saved, ...here }));
-  }, [path]);
+  }, [path, basics, apps]);
 
   const toggle = (id: string) =>
     setOpen((o) => {
@@ -147,32 +152,32 @@ export function TutorialSidebar() {
     }`;
 
   return (
-    <Base.Provider value={base}>
+    <Language.Provider value={lang}>
     <Prefix.Provider value={prefix}>
-      <nav aria-label="Daftar isi tutorial" className="text-sm">
+      <nav aria-label={en ? "Tutorial contents" : "Daftar isi tutorial"} className="text-sm">
         <Link
-          href={base + "/tutorial"}
-          aria-current={path === "/tutorial" ? "page" : undefined}
-          className={item("/tutorial")}
+          href={hub}
+          aria-current={path === hub ? "page" : undefined}
+          className={item(hub)}
         >
-          Semua tutorial
+          {en ? "All tutorials" : "Semua tutorial"}
         </Link>
 
         <ul className="mt-3 flex flex-col gap-2">
           <Branch
             id="dasar"
-            label="Seri dasar"
-            href="/tutorial/dasar"
+            label={en ? "Basic series" : "Seri dasar"}
+            href={basics}
             path={path}
             open={open.dasar}
             onToggle={toggle}
           >
             {lessons.map((lesson, i) => {
-              const href = lessonPath(lesson.slug);
+              const href = tutorialHref(lessonPath(lesson.slug), lang);
               return (
                 <li key={lesson.slug}>
                   <Link
-                    href={base + href}
+                    href={href}
                     aria-current={path === href ? "page" : undefined}
                     className={item(href)}
                   >
@@ -188,18 +193,18 @@ export function TutorialSidebar() {
 
           <Branch
             id="aplikasi"
-            label="Seri aplikasi"
-            href="/tutorial/aplikasi"
+            label={en ? "App series" : "Seri aplikasi"}
+            href={apps}
             path={path}
             open={open.aplikasi}
             onToggle={toggle}
           >
             {readyApps.map((app) => {
-              const href = appPath(app.slug);
+              const href = tutorialHref(appPath(app.slug), lang);
               return (
                 <li key={app.slug}>
                   <Link
-                    href={base + href}
+                    href={href}
                     aria-current={path === href ? "page" : undefined}
                     className={item(href)}
                   >
@@ -214,6 +219,6 @@ export function TutorialSidebar() {
         </ul>
       </nav>
     </Prefix.Provider>
-    </Base.Provider>
+    </Language.Provider>
   );
 }
