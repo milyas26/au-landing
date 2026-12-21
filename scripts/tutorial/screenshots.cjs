@@ -5,11 +5,12 @@
  * 393×852 phone, a dummy account (never a real one), and the story "Unit Sebelah" seeded per lesson.
  *
  * Each shot is cropped to the part the step talks about, saved as public/tutorial/dasar/<lesson>/<device>-<n>.webp
+ * (basic series) or public/tutorial/aplikasi/<app>/laptop-<n>.webp (app series)
  * (2× the css size), and its css size is written to src/content/tutorial/shots.json so the page shows it at a
  * readable width. Steps reference shots by name in src/content/tutorial/dasar.tsx.
  *
  * Usage (studio and Lite dev servers running):
- *   node scripts/tutorial/screenshots.cjs [lesson ...]     e.g. `kenalan karakter`; no argument = all
+ *   node scripts/tutorial/screenshots.cjs [lesson ...]     e.g. `kenalan karakter whatsapp`; no argument = all
  *   DEVICE=hp node scripts/tutorial/screenshots.cjs          only the HP (Lite) shots; DEVICE=laptop for the studio
  *   STUDIO=http://localhost:3001 LITE=http://localhost:3200 node scripts/tutorial/screenshots.cjs
  */
@@ -26,7 +27,7 @@ const L = require(path.join(PROD, "dummy-login.cjs"));
 
 const STUDIO = (process.env.STUDIO ?? "http://localhost:3001").replace(/\/$/, "");
 const LITE = (process.env.LITE ?? "http://localhost:3200").replace(/\/$/, "");
-const OUT = path.resolve(__dirname, "../../public/tutorial/dasar");
+const OUT = path.resolve(__dirname, "../../public/tutorial");
 const MANIFEST = path.resolve(__dirname, "../../src/content/tutorial/shots.json");
 const AVATARS = path.resolve(__dirname, "../../../app/public/demo/avatars");
 const DUMP = process.env.DUMP; // a folder: also save every full screen there, for finding crop areas
@@ -47,14 +48,14 @@ async function around(p, targets, pad = 24) {
 }
 
 /** Saves one shot: the clip (css px) at 2× as webp, and its css size in the manifest. */
-async function shot(p, name, clip) {
-  if (DUMP) await p.screenshot({ path: path.join(DUMP, name.replace(/\//g, "_") + ".full.png"), scale: "css" });
+async function shot(p, name, clip, series = "dasar") {
+  if (DUMP) await p.screenshot({ path: path.join(DUMP, `${series}_${name}`.replace(/\//g, "_") + ".full.png"), scale: "css" });
   const area = clip ?? { x: 0, y: 0, ...p.viewportSize() };
   const png = await p.screenshot({ clip: area, scale: "device" });
-  const file = path.join(OUT, name + ".webp");
+  const file = path.join(OUT, series, name + ".webp");
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await sharp(png).resize({ width: Math.round(area.width * 2) }).webp({ quality: 86 }).toFile(file);
-  manifest[`dasar/${name}`] = { w: area.width, h: area.height };
+  manifest[`${series}/${name}`] = { w: area.width, h: area.height };
   saveManifest(); // after every shot, so a run that stops halfway keeps what it took
   console.log("  ✓", name, `${area.width}×${area.height}`);
 }
@@ -334,6 +335,200 @@ const lessons = {
   },
 };
 
+
+/* ---------- app series (laptop only) ---------- */
+
+const DEMO = path.resolve(__dirname, "../../../app/public/demo");
+/** A picture from the app's demo assets, as a recipe line that adds it to the project's library. */
+const pic = (id, file, tag) =>
+  `pr.assets.push({ id: 'ast_${id}', kind: 'image', name: '${id}', src: 'data:image/${file.endsWith(".webp") ? "webp" : "jpeg"};base64,${fs.readFileSync(path.join(DEMO, file)).toString("base64")}', tags: ['${tag}'], width: 800, height: 800 });`;
+
+/*
+ * WhatsApp: the evening after the martabak, on Kinan's phone. One block per group of features, so each block's
+ * screenshot shows its editor next to the phone at that point of the chat (a later block continues the same chat).
+ * Block order: 0 chat · 1 photo+album · 2 video, voice note, sticker · 3 location, document · 4 contact, song, system ·
+ * 5 ticks, reply, reaction, edited, forwarded, view once · 6 status · 7 status reply · 8 group + poll ·
+ * 9 admins only + left · 10 video call · 11 deleted, online, typing, disappearing, draft · 12 block question.
+ */
+const WHATSAPP = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("sampul", "covers/imgSongCover.jpg", "attachment"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("bagas-wa", "avatars/avBagasDiscord.jpg", "avatar"),
+  pic("latar", "wallpapers/bgWaKinan.jpg", "wallpaper"),
+  pic("ketawa", "stickers/sticker-laugh.webp", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Nomor Baru';
+  Object.assign(ch.scenes[0], { title: 'Chat pertama', summary: 'Bagas akhirnya punya nomor Kinan.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-18T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_wa' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'whatsapp', title, isGroup: people.length > 2, participantIds: people.map((c) => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_wa', '', [kinan, bagas]);
+  conv('cnv_wagrup', 'Warga Tower B', [kinan, bagas, rere, joko], { pinned: true, muted: true });
+  const wa = (id, conversationId, messages, extra = {}) => ({ id, type: 'whatsapp', label: '', data: { conversationId, messages, ...extra } });
+  const asked = msg(kinan, 'mas, besok bisa titip beli galon?', [19, 20], { status: 'delivered' });
+  ch.scenes[0].blocks.push(
+    wa('blk_wa_chat', 'cnv_wa', [
+      msg(bagas, 'Kinan, ini Bagas yang unit 1208 😅', [19, 5]),
+      msg(kinan, 'eh mas Bagas! makasih ya martabaknya kemarin', [19, 6]),
+      msg(bagas, 'sama-sama. yang keju masih ada separuh tuh', [19, 7]),
+    ]),
+    wa('blk_wa_foto', 'cnv_wa', [
+      msg(bagas, 'masih utuh separuh 😂', [19, 8], { kind: 'image', attachmentAssetId: 'ast_martabak' }),
+      msg(kinan, 'hujan dari tadi sore', [19, 10], { kind: 'image', attachmentAssetId: 'ast_hujan', albumAssetIds: ['ast_pintu', 'ast_martabak', 'ast_sampul'], albumMore: 3 }),
+    ]),
+    wa('blk_wa_suara', 'cnv_wa', [
+      msg(bagas, 'deras banget dari balkon', [19, 11], { kind: 'video', attachmentAssetId: 'ast_hujan', durationSec: 12 }),
+      msg(kinan, '', [19, 12], { kind: 'voice', durationSec: 14 }),
+      msg(bagas, '', [19, 12], { kind: 'sticker', attachmentAssetId: 'ast_ketawa' }),
+    ]),
+    wa('blk_wa_lokasi', 'cnv_wa', [
+      msg(bagas, 'Kemuning Tower B', [19, 14], { kind: 'location', live: true }),
+      msg(kinan, 'Menu martabak.pdf', [19, 15], { kind: 'document', fileSize: '1,2 MB', pages: 3 }),
+    ]),
+    wa('blk_wa_kontak', 'cnv_wa', [
+      msg(bagas, '', [19, 16], { kind: 'contact', contactId: joko.id }),
+      msg(kinan, 'Lampu Kota — Sore Hari', [19, 17], { kind: 'song', attachmentAssetId: 'ast_sampul' }),
+      msg(bagas, 'Bagas menyematkan pesan', [19, 18], { kind: 'system' }),
+    ]),
+    wa('blk_wa_pesan', 'cnv_wa', [
+      asked,
+      msg(bagas, 'bisa dong', [19, 21], { replyToId: asked.id, reactions: [{ characterId: kinan.id, emoji: '❤️' }] }),
+      msg(kinan, 'makasih mas 🙏', [19, 21], { edited: true }),
+      msg(bagas, 'Info: air mati besok jam 09.00–12.00', [19, 22], { forwarded: true }),
+      msg(bagas, '', [19, 23], { kind: 'image', attachmentAssetId: 'ast_pintu', viewOnce: true }),
+      msg(kinan, 'eh itu foto apa?', [19, 24], { status: 'sent' }),
+    ]),
+    { id: 'blk_wa_status', type: 'whatsapp-status', label: '', data: { authorId: bagas.id, kind: 'text', text: 'akhirnya kenal tetangga sebelah 🌧️', background: '#1F7A6C', font: 'serif', time: T(20, 0), viewerIds: [kinan.id], viewerCount: 12 } },
+    wa('blk_wa_balas', 'cnv_wa', [msg(kinan, 'cie tetangga sebelah 👀', [20, 5], { statusBlockId: 'blk_wa_status' })]),
+    wa('blk_wa_grup', 'cnv_wagrup', [
+      msg(rere, 'Malam semua! Ada yang mau patungan galon minggu ini?', [20, 30]),
+      msg(rere, 'Patungan galon minggu ini?', [20, 31], { kind: 'poll', poll: { multiple: false, options: [{ id: 'opt_ya', text: 'Ikut', voterIds: [kinan.id, bagas.id] }, { id: 'opt_tidak', text: 'Nggak dulu', voterIds: [joko.id] }] } }),
+      msg(bagas, 'ikut 🙋', [20, 32]),
+    ]),
+    wa('blk_wa_admin', 'cnv_wagrup', [msg(rere, 'Grup ini khusus info ya, ngobrol lewat japri 🙏', [20, 40])], { adminsOnly: true, leftIds: [joko.id] }),
+    { id: 'blk_wa_call', type: 'video-call', label: '', data: { app: 'whatsapp', callerId: bagas.id, receiverId: kinan.id, state: 'ended', durationSec: 312, time: T(21, 0), transcript: [] } },
+    wa('blk_wa_keadaan', 'cnv_wa', [msg(kinan, 'tadi aku mau ngomong sesuatu', [21, 40], { unsent: true })], {
+      presence: 'online', typingCharacterId: bagas.id, disappearing: '24h', draft: { senderId: kinan.id, text: 'tadi mau ngomong apa, mas?' },
+    }),
+    wa('blk_wa_blokir', 'cnv_wa', [msg(bagas, 'kok pesannya dihapus?', [23, 10])], { blockDialog: true }),
+  );
+  // Kinan's phone: Bagas saved under his own name, a chat background; Bagas: a WhatsApp photo and profile info.
+  kinan.device = { ...(kinan.device ?? {}), chatBackgrounds: { whatsapp: 'ast_latar' }, contacts: { [bagas.id]: { name: 'Mas Bagas 1208', saved: true } } };
+  bagas.appAvatars = { whatsapp: 'ast_bagas-wa' };
+  bagas.accounts.push({ id: 'acc_bagas_wa', platform: 'whatsapp', handle: '', displayName: 'Bagas', bio: 'Di kantor sampai malam', verified: false, isPrivate: false, followers: 0, following: 0 });
+`,
+].join("\n");
+
+const appLessons = {
+  async whatsapp() {
+    const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
+    const S = (name, clip) => shot(p, `whatsapp/laptop-${name}`, clip, "aplikasi");
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Chat pertama/).click();
+    await sleep(1200);
+
+    // 1: the Add block menu, searched for WhatsApp.
+    const add = button(p, "Tambah blok").last();
+    await add.scrollIntoViewIfNeeded();
+    const addBox = await add.boundingBox();
+    await add.click();
+    await sleep(800);
+    await p.keyboard.type("whats", { delay: 60 });
+    await sleep(700);
+    await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+    await p.keyboard.press("Escape");
+    await sleep(500);
+
+    const blocks = p.locator("[data-block-id]");
+    const show = async (n, { advanced = false, scrollTo } = {}) => {
+      for (let i = 0; i < (await blocks.count()); i++) if (i !== n) await block(p, i, false);
+      await block(p, n);
+      if (advanced) {
+        await blocks.nth(n).getByRole("button", { name: "Advanced", exact: true }).click();
+        await sleep(800);
+      }
+      await (scrollTo ? blocks.nth(n).getByText(scrollTo).first() : blocks.nth(n)).evaluate((el) => el.scrollIntoView({ block: scrollTo ? "center" : "start" }));
+      await sleep(900);
+    };
+    // 2–6: one block per group of message kinds.
+    await show(0);
+    await S(2, EDITOR);
+    await show(1);
+    await S(3, EDITOR);
+    await show(2);
+    await S(4, EDITOR);
+    await show(3);
+    await S(5, EDITOR);
+    await show(4);
+    await S(6, EDITOR);
+    // 7: per-message settings in Advanced.
+    await show(5, { advanced: true });
+    await S(7, EDITOR);
+    // 8–9: status, and a reply to it.
+    await show(6);
+    await S(8, EDITOR);
+    await show(7, { advanced: true });
+    await S(9, EDITOR);
+    // 10–11: group with a poll; admins only and a member who left.
+    await show(8);
+    await S(10, EDITOR);
+    await show(9, { advanced: true, scrollTo: "Keadaan chat" });
+    await S(11, EDITOR);
+    // 12: video call, shown in the chat afterwards.
+    await show(10);
+    await S(12, EDITOR);
+    // 13–14: chat state (deleted, online, typing, disappearing, draft), then the block question.
+    await show(11, { advanced: true, scrollTo: "Keadaan chat" });
+    await S(13, EDITOR);
+    await show(12, { advanced: true, scrollTo: "Keadaan chat" });
+    await S(14, EDITOR);
+
+    // 15–18: settings in the Characters menu. Contacts and chat background belong to the phone's owner (Kinan);
+    // the WhatsApp photo and profile info to Bagas.
+    await menu(p, "Karakter").click();
+    await sleep(1000);
+    const person = async (name) => {
+      await button(p, new RegExp(name + " @")).click();
+      await sleep(1000);
+    };
+    // The character panel scrolls on its own: wheel over it until the heading sits near the top, then crop from it down.
+    const below = async (heading, height) => {
+      await p.mouse.move(660, 500);
+      for (let i = 0; i < 30; i++) {
+        const box = await heading.boundingBox();
+        if (box && box.y < 140) break;
+        await p.mouse.wheel(0, 120);
+        await sleep(120);
+      }
+      await sleep(500);
+      const box = await heading.boundingBox();
+      return { x: 290, y: Math.round(box.y - 16), width: 740, height: height };
+    };
+    const tab = async (name) => {
+      await p.getByRole("tab", { name }).first().click();
+      await sleep(900);
+    };
+    await person("Kinanti Prameswari");
+    await tab(/^Kontak/);
+    await S(15, { x: 290, y: 48, width: 740, height: 330 });
+    await tab(/^Ponsel/);
+    await S(18, await below(p.getByText(/Latar chat per aplikasi/).first(), 222));
+    await person("Bagas Mahendra");
+    await tab(/^Media sosial/);
+    await button(p, /^WhatsApp/).first().click();
+    await sleep(900);
+    await S(16, { x: 290, y: 48, width: 740, height: 560 });
+    await tab(/^Profil/);
+    await S(17, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    await ctx.close();
+  },
+};
+
 /* ---------- lessons, HP (AU Studio Lite in a 393×852 phone; whole screens) ---------- */
 
 async function phone(name, { signedIn = true, story } = {}) {
@@ -464,11 +659,11 @@ const phoneLessons = {
 (async () => {
   const devices = (process.env.DEVICE ?? "laptop,hp").split(",");
   const wanted = process.argv.slice(2);
-  const run = Object.keys(lessons).filter((name) => !wanted.length || wanted.includes(name));
+  const run = [...Object.keys(lessons), ...Object.keys(appLessons)].filter((name) => !wanted.length || wanted.includes(name));
   if (DUMP) fs.mkdirSync(DUMP, { recursive: true });
   for (const name of run) {
     console.log(name);
-    if (devices.includes("laptop")) await lessons[name]();
+    if (devices.includes("laptop")) await (lessons[name] ?? appLessons[name])();
     if (devices.includes("hp") && phoneLessons[name]) await phoneLessons[name]();
   }
 })().catch((e) => {

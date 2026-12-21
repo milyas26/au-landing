@@ -57,10 +57,11 @@ for (const [id, en] of pairs) {
   }
 }
 // Tutorial pages: Indonesian, canonical, studio links in Indonesian, every internal link exported.
+const SEO_APPS = ["/tutorial/aplikasi/fake-chat-whatsapp"];
 for (const path of tutorial) {
   const exported = read(path.slice(1) + ".html");
-  // The app series gets its SEO pass app by app; until then only its links are checked.
-  const seo = !path.startsWith("/tutorial/aplikasi");
+  // The app series gets its SEO pass app by app: list each app here once it has it.
+  const seo = !path.startsWith("/tutorial/aplikasi") || SEO_APPS.includes(path);
   // What Google reads: one title and h1, a description of a snippet's length, Open Graph, and valid schema.org data.
   const description = exported.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
   if (seo) assert.ok(description.length >= 100 && description.length <= 160, `${path} description is ${description.length} characters`);
@@ -69,7 +70,7 @@ for (const path of tutorial) {
   assert.doesNotMatch(exported, /<meta name="robots" content="noindex/, path + " indexable");
   const ld = [...exported.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   if (seo) assert.ok(ld.some((block) => block["@graph"]?.some((node) => node["@type"] === "BreadcrumbList")), path + " breadcrumb data");
-  if (path.startsWith("/tutorial/dasar/")) {
+  if (path.startsWith("/tutorial/dasar/") || SEO_APPS.includes(path)) {
     const types = ld.flatMap((block) => block["@graph"].map((node) => node["@type"]));
     assert.ok(types.includes("TechArticle") && types.includes("HowTo"), path + " article and how-to data");
   }

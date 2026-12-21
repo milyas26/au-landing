@@ -18,100 +18,309 @@ export const appTutorials: AppTutorial[] = [
     icons: ["whatsapp"],
     group: "Chat",
     blocks: ["whatsapp", "whatsapp-status"],
-    summary: "Chat pribadi dan grup, semua jenis pesan, centang, pesan dihapus, status, sampai nama kontak dan latar chat.",
+    summary: "Chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, status WA, video call, sampai nama kontak dan latar chat.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat wa", "fake chat whatsapp", "fake chat wa iphone",
+    // "fake chat grup wa iphone", "fake chat whatsapp status", "fake status wa", "fake chat whatsapp pc", "template fake chat wa").
+    heading: "Cara bikin fake chat WhatsApp: chat pribadi, grup, dan status",
+    description:
+      "Cara bikin fake chat WA di AU Studio: chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, fake status WA, sampai video call. Tampilan iPhone.",
+    keywords: ["fake chat wa", "fake chat whatsapp", "cara bikin fake chat wa", "fake chat wa iphone", "fake chat grup wa", "fake status wa", "fake chat wa au"],
+    intro:
+      "Fake chat WhatsApp (fake chat WA) adalah simulasi tampilan chat WhatsApp untuk cerita fiksi seperti AU. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone lengkap dengan centang biru, foto, voice note, sampai status WA. Panduan ini membahas semua fiturnya satu per satu, dari chat pribadi dan grup sampai trik pesan dihapus.",
     sections: [
       {
         id: "whatsapp",
-        title: "Chat pribadi",
+        title: "Cara bikin fake chat WA pribadi",
         steps: [
           {
-            title: "Tulis chat-nya",
+            title: "Tambah blok WhatsApp",
             text: (
               <>
-                Klik <b>Tambah blok</b>, pilih <b>WhatsApp</b>, lalu pilih lawan chatnya. Klik <b>Tambah pesan</b>, pilih pengirimnya, lalu tulis
-                isinya. Jam tiap pesan bisa kamu atur.
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “whats”, lalu pilih <b>WhatsApp</b>. Di menu yang sama ada juga{" "}
+                <b>Status WhatsApp</b> dan <b>Video call</b>.
               </>
             ),
+            shot: "aplikasi/whatsapp/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian whats: blok WhatsApp, Status WhatsApp, dan Video call",
           },
           {
-            title: "Jenis pesan",
+            title: "Pilih lawan chat dan tulis pesannya",
             text: (
               <>
-                Selain teks, pesan bisa berupa <b>Foto</b> (tambah foto lagi jadi album), video, pesan suara (isi durasinya), stiker, lokasi (centang{" "}
-                <b>Live</b> kalau sedang di jalan), dokumen, kontak, lagu (judul, artis, dan sampul), dan <b>Info sistem</b> untuk tulisan kecil di
-                tengah chat.
+                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih
+                pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. HP preview di kanan langsung menampilkan fake chat WA di iPhone, lengkap dengan
+                label “Hari ini” dan pemberitahuan enkripsi.
               </>
             ),
+            tip: "Blok WhatsApp berikutnya di scene itu otomatis melanjutkan chat yang sama, jadi satu percakapan panjang bisa dipecah jadi beberapa layar.",
+            shot: "aplikasi/whatsapp/laptop-2",
+            alt: "Blok WhatsApp berisi tiga pesan antara Kinan dan Bagas, tampil sebagai fake chat WA di iPhone",
+          },
+        ],
+      },
+      {
+        id: "jenis-pesan",
+        title: "Foto, video, voice note, stiker, dan jenis pesan lain",
+        steps: [
+          {
+            title: "Foto dan album",
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi <b>Foto</b>, pilih gambarnya, lalu tulis keterangan kalau perlu. Tambahkan foto kedua sampai keempat supaya jadi
+                album. Isi <b>Foto lainnya</b> untuk menampilkan “+3” di foto terakhir, seperti album WhatsApp asli.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-3",
+            alt: "Pesan foto martabak dan album empat foto dengan tanda +3 di fake chat WhatsApp",
           },
           {
-            title: "Advanced per pesan",
+            title: "Video, voice note, dan stiker",
             text: (
               <>
-                Centang bisa terkirim, diterima, atau dibaca. Ada juga <b>Diedit</b>, reaksi, balasan untuk pesan lain, ukuran dan jumlah halaman
-                dokumen, <b>Diteruskan</b>, dan <b>Sekali lihat</b> untuk foto.
+                <b>Video</b> memakai gambar sebagai cuplikan, lalu isi durasinya. <b>Pesan suara</b> (voice note) cukup diisi durasinya. <b>Stiker</b>{" "}
+                tinggal pilih gambarnya, dan tampil tanpa balon chat.
               </>
             ),
+            shot: "aplikasi/whatsapp/laptop-4",
+            alt: "Pesan video berdurasi, voice note 0:14, dan stiker di fake chat WhatsApp",
           },
           {
-            title: "Keadaan chat",
+            title: "Lokasi dan dokumen",
             text: (
               <>
-                Di bagian bawah, atur lawan chat sedang online atau terakhir dilihat jam berapa, nyalakan pesan sementara, tulis draf yang belum
-                dikirim, atau munculkan pertanyaan blokir.
+                <b>Lokasi</b>: tulis nama tempatnya, lalu centang <b>Live</b> untuk lokasi terkini yang sedang dibagikan. <b>Dokumen</b>: tulis nama
+                filenya, misalnya “Menu martabak.pdf”. Ukuran file dan jumlah halaman diisi di <b>Advanced</b>.
               </>
             ),
-            tip: "Trik cerita: centang Dibatalkan supaya pesannya jadi dihapus, lalu pilih lawan chat di Indikator mengetik. Dihapus, lalu mengetik lagi.",
+            shot: "aplikasi/whatsapp/laptop-5",
+            alt: "Lokasi terkini Kemuning Tower B dan dokumen PDF tiga halaman di fake chat WhatsApp",
           },
           {
-            title: "Grup",
+            title: "Kontak, lagu, dan info sistem",
             text: (
               <>
-                Tambahkan orang ke blok WhatsApp, lalu beri nama grupnya. Di grup ada polling (pertanyaan, pilihan, dan siapa yang memilih), pengaturan
-                hanya admin yang boleh mengirim pesan, dan anggota yang keluar. Chat bisa disematkan atau dibisukan.
+                <b>Kontak</b>: pilih tokoh yang kontaknya dibagikan, dan muncul tombol Kirim pesan. <b>Lagu</b>: tulis judul dan artis, lalu pilih
+                sampulnya. <b>Info sistem</b> adalah tulisan kecil di tengah chat, misalnya “Bagas menyematkan pesan”.
               </>
             ),
+            shot: "aplikasi/whatsapp/laptop-6",
+            alt: "Kontak Joko Susilo, kartu lagu, dan info sistem di tengah fake chat WhatsApp",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-pesan",
+        title: "Centang biru, balasan, reaksi, dan pesan diteruskan",
+        steps: [
+          {
+            title: "Pengaturan tiap pesan di Advanced",
+            text: (
+              <>
+                Pindah ke <b>Advanced</b>. Di bawah tiap pesan ada pengaturan tambahan:
+                <br />
+                <b>Status</b>: Mengirim (ikon jam), Terkirim (satu centang), Diterima (dua centang abu), atau Dibaca (centang biru).
+                <br />
+                <b>Membalas pesan</b>: pesan tampil dengan kutipan pesan yang dibalas.
+                <br />
+                <b>Reaksi</b>: klik ikon senyum dan pilih emoji.
+                <br />
+                <b>Diedit</b>, <b>Diteruskan</b>, dan <b>Sekali lihat</b> untuk foto atau video yang hanya bisa dibuka sekali.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-7",
+            alt: "Tab Advanced blok WhatsApp: status centang, balasan, reaksi hati, label Diedit, pesan diteruskan, dan foto sekali lihat",
           },
         ],
       },
       {
         id: "whatsapp-status",
-        title: "Status WhatsApp",
+        title: "Fake status WA dan balasan status",
         steps: [
           {
-            title: "Bikin status",
+            title: "Bikin status WhatsApp",
             text: (
               <>
-                Tambah blok <b>Status WhatsApp</b> dan pilih pembuatnya. Isinya bisa teks berwarna atau foto. Siapa saja yang sudah melihat juga bisa
-                diisi.
+                Tambah blok <b>Status WhatsApp</b>, lalu pilih pembuat status dan waktunya. Jenisnya bisa <b>Teks berwarna</b> atau <b>Foto</b>. Untuk
+                teks, pilih warna latar dan font (Sans, Serif, sampai tulisan tangan), lalu geser teksnya langsung di HP. Isi <b>Dilihat oleh</b> dan{" "}
+                <b>Jumlah dilihat</b> untuk daftar yang sudah melihat.
+              </>
+            ),
+            tip: "Daftar Dilihat oleh hanya tampil di HP pembuat status, sama seperti di WhatsApp.",
+            shot: "aplikasi/whatsapp/laptop-8",
+            alt: "Editor Status WhatsApp dengan teks berwarna hijau dan font Serif, tampil sebagai fake status WA di iPhone",
+          },
+          {
+            title: "Balas status di chat",
+            text: (
+              <>
+                Tambah blok WhatsApp, tulis pesannya, lalu di <b>Advanced</b> pilih statusnya di <b>Membalas status</b>. Di chat, pesan tampil dengan
+                cuplikan status yang dibalas.
+              </>
+            ),
+            tip: "Membalas status hanya ada di chat pribadi, dan hanya kalau lawan chat sudah punya status di cerita.",
+            shot: "aplikasi/whatsapp/laptop-9",
+            alt: "Pesan balasan status di fake chat WhatsApp, dengan cuplikan status Bagas di atasnya",
+          },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup WA dan polling",
+        steps: [
+          {
+            title: "Bikin grup dan polling",
+            text: (
+              <>
+                Tambahkan dua orang atau lebih di <b>Peserta</b>, dan chat-nya otomatis jadi grup. Isi nama grupnya. Untuk polling, ganti jenis pesan jadi{" "}
+                <b>Polling</b>, tulis pertanyaannya, tambah pilihan, lalu pilih siapa saja yang memilih tiap pilihan. Nyalakan{" "}
+                <b>Boleh pilih lebih dari satu</b> kalau perlu. Chat grup juga bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-10",
+            alt: "Fake chat grup WA Warga Tower B dengan polling Patungan galon minggu ini",
+          },
+          {
+            title: "Hanya admin dan anggota yang keluar",
+            text: (
+              <>
+                Di <b>Advanced</b> → <b>Keadaan chat</b>, pilih anggota di <b>Sudah keluar dari grup</b>, dan chat menampilkan bahwa dia keluar. Nyalakan{" "}
+                <b>Hanya admin yang bisa mengirim pesan</b> untuk grup pengumuman.
+              </>
+            ),
+            tip: "Pemberitahuan hanya admin tampil di HP anggota lain, bukan di HP orang pertama di daftar peserta (pembuat grup).",
+            shot: "aplikasi/whatsapp/laptop-11",
+            alt: "Pengaturan Keadaan chat grup: Pak Joko sudah keluar dan Hanya admin yang bisa mengirim pesan",
+          },
+        ],
+      },
+      {
+        id: "video-call",
+        title: "Telepon dan video call WhatsApp",
+        steps: [
+          {
+            title: "Video call dan telepon WA",
+            text: (
+              <>
+                Tambah blok <b>Video call</b> atau <b>Telepon</b>, pilih penelepon dan penerimanya, lalu ganti <b>Aplikasi</b> jadi WhatsApp. Atur status
+                panggilannya, misalnya Selesai, dan isi durasinya. Dialog bisa ditambahkan sebagai teks di bawah layar. Setelah itu, riwayat
+                panggilannya ikut muncul di chat WhatsApp.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-12",
+            alt: "Blok Video call dengan aplikasi WhatsApp: layar panggilan video berakhir dari Mas Bagas 1208",
+          },
+        ],
+      },
+      {
+        id: "keadaan-chat",
+        title: "Pesan dihapus, sedang mengetik, online, dan pesan sementara",
+        steps: [
+          {
+            title: "Pesan dihapus dan sedang mengetik",
+            text: (
+              <>
+                Centang <b>Dibatalkan</b> di sebuah pesan, dan pesannya berubah jadi pesan yang dihapus. Pilih tokoh di{" "}
+                <b>Indikator mengetik di akhir</b> supaya titik-titik mengetik muncul di bawah chat. Di <b>Keterangan di bawah nama</b>, pilih online
+                atau terakhir dilihat pada jam tertentu.
+              </>
+            ),
+            tip: "Trik cerita: pesan dihapus lalu lawan chat langsung mengetik bikin pembaca penasaran.",
+            shot: "aplikasi/whatsapp/laptop-13",
+            alt: "Fake chat WA dengan pesan dihapus, pesan sementara 24 jam, riwayat video call, titik mengetik, dan draf di kolom ketik",
+          },
+          {
+            title: "Pesan sementara dan draf",
+            text: (
+              <>
+                Di <b>Keadaan chat</b>, nyalakan <b>Pesan sementara</b> (24 jam, 7 hari, atau 90 hari), dan pemberitahuannya muncul di chat.{" "}
+                <b>Draf belum terkirim</b> menampilkan teks yang sudah diketik tapi belum dikirim di kolom ketik HP pemilik.
               </>
             ),
           },
           {
-            title: "Balas status",
+            title: "Blokir",
             text: (
               <>
-                Tambah blok WhatsApp, tulis pesannya, lalu di <b>Advanced</b> pilih statusnya di <b>Membalas status</b>.
+                Di <b>Blokir</b>, pilih siapa yang memblokir siapa, atau nyalakan <b>Tampilkan pertanyaan “Blokir?” di atas chat</b> untuk adegan yang
+                masih ragu-ragu.
               </>
             ),
-            tip: "Membalas status hanya ada di chat pribadi, dan hanya kalau lawan chat sudah punya status.",
+            shot: "aplikasi/whatsapp/laptop-14",
+            alt: "Pertanyaan Blokir Mas Bagas 1208 muncul di atas fake chat WhatsApp",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Pengaturan di menu Karakter",
+        title: "Nama kontak, foto profil, info, dan latar chat WA",
         steps: [
           {
-            title: "Nama kontak, latar, foto, info",
+            title: "Nama kontak di HP pemilik",
             text: (
               <>
-                Di tab <b>Kontak</b>, atur nama tokoh di HP pemilik. Di tab <b>Ponsel</b>, ganti latar chat. Tokoh juga bisa punya foto khusus
-                WhatsApp, dan info profil lewat <b>Media sosial</b> → <b>Tambah akun</b> → WhatsApp.
+                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap tokoh seperti tersimpan di HP itu, misalnya
+                “Mas Bagas 1208”. Matikan <b>Tersimpan</b> supaya yang tampil nomor teleponnya.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-15",
+            alt: "Tab Kontak di ponsel Kinan: Bagas disimpan sebagai Mas Bagas 1208",
+          },
+          {
+            title: "Info profil WhatsApp",
+            text: (
+              <>
+                Pilih tokohnya, buka <b>Media sosial</b> → <b>Tambah akun</b> → WhatsApp, lalu isi <b>Bio</b>. Teks ini tampil sebagai info di profil
+                kontaknya.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-16",
+            alt: "Akun WhatsApp Bagas dengan bio Di kantor sampai malam",
+          },
+          {
+            title: "Foto profil khusus WhatsApp",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → WhatsApp. Foto ini hanya dipakai di WhatsApp; aplikasi
+                lain tetap memakai foto utama.
+              </>
+            ),
+            shot: "aplikasi/whatsapp/laptop-17",
+            alt: "Foto profil per aplikasi: foto khusus WhatsApp untuk Bagas",
+          },
+          {
+            title: "Latar chat WhatsApp",
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu di <b>Latar chat per aplikasi</b> pasang gambar untuk WhatsApp.
               </>
             ),
             tip: CHARACTER_NOTE,
+            shot: "aplikasi/whatsapp/laptop-18",
+            alt: "Latar chat per aplikasi di ponsel Kinan: gambar latar untuk WhatsApp",
           },
         ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake chat WhatsApp ini terhubung ke WhatsApp asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan WhatsApp untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun WhatsApp yang dipakai.",
+      },
+      {
+        q: "Bisa bikin fake chat WA dari HP?",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok WhatsApp-nya sama dengan versi laptop, termasuk semua pengaturan Advanced.",
+      },
+      {
+        q: "Tampilannya WhatsApp iPhone atau Android?",
+        a: "iPhone. HP preview di AU Studio memakai tampilan iPhone, jadi fake chat WA-nya mengikuti tampilan WhatsApp di iOS.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat WA jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
+      {
+        q: "Bisa bikin fake chat grup WA?",
+        a: "Bisa. Tambahkan dua orang atau lebih di Peserta, isi nama grupnya, dan kamu bisa menambah polling, anggota yang keluar, sampai grup yang hanya bisa diisi admin.",
       },
     ],
   },

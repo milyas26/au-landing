@@ -23,7 +23,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Hub `/tutorial` | Jadi, SEO lengkap |
 | Seri dasar (`/tutorial/dasar` + 9 materi) | Jadi, SEO lengkap, 54 screenshot, video YouTube laptop + HP di tiap materi (materi 9 sekarang juga punya versi HP) |
 | Seri aplikasi, grid `/tutorial/aplikasi` | Jadi. 6 aplikasi punya halaman, 23 tampil "Segera hadir" |
-| Seri aplikasi, halaman per aplikasi | Teks jadi untuk WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X. **SEO belum dikerjakan** (sengaja, bertahap per aplikasi) |
+| Seri aplikasi, halaman per aplikasi | **WhatsApp selesai** (21 Des 2026): 8 bagian, 18 screenshot, 5 tanya jawab, SEO lengkap (TechArticle, HowTo, VideoObject, FAQPage). iMessage, LINE, KakaoTalk, Instagram, X: teks saja, SEO belum |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
 | Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: belum |
 | Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
@@ -231,12 +231,22 @@ Catatan: judul Laptop Ep 8 di YouTube berakhir dengan karakter nyasar "Ω" ("Dow
 
 ### 3. Seri aplikasi, bertahap per aplikasi
 
-Untuk tiap aplikasi:
-- Beri `heading`, `description`, `keywords`, dan `intro` seperti seri dasar. Field ini belum ada di tipe `AppTutorial`, jadi tambahkan.
-- Pakai `tutorialMetadata` dan JSON-LD.
-- Screenshot: tambahkan fungsi per aplikasi di `scripts/tutorial/screenshots.cjs` (simpan di `public/tutorial/aplikasi/…`; `shot()` sekarang menulis ke folder `dasar/`, jadi parameter foldernya perlu ditambah).
-- Hapus pengecualian `seo` untuk `/tutorial/aplikasi` di `scripts/check-languages.mjs` setelah semua aplikasi selesai, atau ubah pengecualiannya per aplikasi.
-- Aplikasi baru cukup diberi `summary` + `sections`, maka otomatis keluar dari "Segera hadir", dapat halaman, dan masuk sitemap.
+WhatsApp jadi contoh polanya (`fake-chat-whatsapp` di `aplikasi.tsx`). Untuk tiap aplikasi berikutnya:
+1. **Kata kunci:** cek autocomplete Google Indonesia, misalnya "fake chat <app>" atau "cara bikin fake chat <app>". Kata "gratis" jangan dipakai.
+2. **Daftar fitur dari kode,** bukan dari ingatan:
+   - `app/src/features/content-blocks/editors/` (chat-editor, chat-fields, social-editors, conversation-picker)
+   - `app/src/types/story.ts` (skema data)
+   - Simulatornya di `app/src/features/simulator/apps/<app>/`
+3. **Isi materi:** `heading`, `description` (100–160 karakter), `keywords`, `intro`, `sections` (satu langkah satu `shot` + `alt`), dan `faq`.
+4. **Screenshot:** tambahkan fungsi di `appLessons` pada `scripts/tutorial/screenshots.cjs`.
+   - Adegannya diisi langsung lewat resep seed (lihat `WHATSAPP`): satu blok per kelompok fitur, supaya HP preview menampilkan hasil blok itu.
+   - Simpan dengan `shot(p, "<app>/laptop-<n>", clip, "aplikasi")`.
+   - Periksa gambarnya satu per satu.
+5. **Tes:** tambahkan path-nya ke `SEO_APPS` di `scripts/check-languages.mjs`, supaya pengecekan SEO ikut berlaku.
+
+Catatan teknis:
+- Panel karakter punya scroll sendiri. Pakai helper `below()` (scroll dengan roda mouse), karena `scrollIntoView` tidak menggerakkannya.
+- Nama kontak dan latar chat milik **pemilik HP**. Foto per aplikasi dan bio milik **tokoh lawan chat**.
 
 ### 4. Tombol bantuan di editor app
 

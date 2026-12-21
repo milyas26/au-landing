@@ -51,7 +51,17 @@ export interface AppTutorial {
   /** Block types the page covers (anchors on the page). */
   blocks: string[];
   summary?: string;
-  intro?: ReactNode;
+  /*
+   * SEO, filled app by app (like the basic series): the page's h1 and title tag, the meta description
+   * (about 150 characters), the searches it answers, and the opening paragraph. Without them the page
+   * falls back to "Cara bikin fake chat <name>: semua fiturnya" and the summary.
+   */
+  heading?: string;
+  description?: string;
+  keywords?: string[];
+  intro?: string;
   youtube?: string;
   sections?: AppSection[];
+  /** Questions people ask about this app, shown at the end and given to Google as FAQPage data. */
+  faq?: { q: string; a: string }[];
 }

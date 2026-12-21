@@ -6,28 +6,32 @@ import { AppIcon } from "@/components/app-icon/AppIcon";
 import { StepList } from "@/components/tutorial/step-list";
 import { WithToc } from "@/components/tutorial/on-this-page";
 import { anchorFor } from "@/lib/slug";
-import { JsonLd, videoLd } from "@/lib/tutorial-seo";
+import { articleLd, breadcrumbLd, howToLd, JsonLd, TUTORIAL_UPDATED, tutorialMetadata, videoLd } from "@/lib/tutorial-seo";
 import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
 import { YouTubeVideo } from "@/components/tutorial/youtube-video";
-import { appPath, lessonPath, readyApps } from "@/content/tutorial";
+import { appPath, lessonPath, readyApps, type AppTutorial } from "@/content/tutorial";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => readyApps.map((a) => ({ slug: a.slug }));
 
 type Props = { params: Promise<{ slug: string }> };
 
-const titleOf = (name: string) => `Cara bikin fake chat ${name}: semua fiturnya`;
+/* Apps not yet given their SEO pass (heading, description…) fall back to these. */
+const headingOf = (app: AppTutorial) => app.heading ?? `Cara bikin fake chat ${app.name}: semua fiturnya`;
+const descriptionOf = (app: AppTutorial) => app.description ?? app.summary ?? headingOf(app);
+const formatDate = (iso: string) => new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const app = readyApps.find((a) => a.slug === slug);
   if (!app) return {};
   const path = appPath(app.slug);
+  if (app.heading) return tutorialMetadata({ title: headingOf(app), description: descriptionOf(app), path, keywords: app.keywords });
   return {
-    title: `${titleOf(app.name)} · Tutorial AU Studio`,
-    description: app.summary,
+    title: `${headingOf(app)} · Tutorial AU Studio`,
+    description: descriptionOf(app),
     alternates: { canonical: path },
-    openGraph: { title: titleOf(app.name), description: app.summary, url: path, images: [OG_IMAGE] },
+    openGraph: { title: headingOf(app), description: descriptionOf(app), url: path, images: [OG_IMAGE] },
   };
 }
 
@@ -36,53 +40,100 @@ export default async function AppPage({ params }: Props) {
   const app = readyApps.find((a) => a.slug === slug);
   if (!app?.sections) notFound();
   const sections = app.sections;
+  const path = appPath(app.slug);
+  const heading = headingOf(app);
+  const description = descriptionOf(app);
   const others = readyApps.filter((a) => a.slug !== app.slug);
   // Sections keep their block type as anchor (the editor links to #<block-type>); steps get their heading.
   const used = new Set(sections.map((section) => section.id));
   const stepIds = sections.map((section) => section.steps.map((step) => anchorFor(step.title, used, section.title)));
-  const toc = sections.map((section, i) => ({
-    id: section.id,
-    title: section.title,
-    children: section.steps.map((step, j) => ({ id: stepIds[i][j], title: step.title })),
-  }));
+  const toc = [
+    ...sections.map((section, i) => ({
+      id: section.id,
+      title: section.title,
+      children: section.steps.map((step, j) => ({ id: stepIds[i][j], title: step.title })),
+    })),
+    ...(app.faq ? [{ id: "tanya-jawab", title: "Tanya jawab" }] : []),
+  ];
+  const crumbs: [string, string][] = [
+    ["/tutorial", "Tutorial"],
+    ["/tutorial/aplikasi", "Seri aplikasi"],
+  ];
+  const graph: object[] = [breadcrumbLd([...crumbs, [path, app.name]])];
+  if (app.heading) {
+    graph.push(
+      articleLd({ title: heading, description, path, keywords: app.keywords }),
+      howToLd({
+        name: heading,
+        description,
+        path,
+        steps: sections.flatMap((section, i) => section.steps.map((step, j) => ({ id: stepIds[i][j], title: step.title, text: step.text }))),
+      }),
+    );
+  }
+  if (app.youtube) graph.push(videoLd(app.youtube, description));
+  if (app.faq) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: app.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    });
+  }
 
   return (
-    <TutorialFrame
-      crumbs={[
-        ["/tutorial", "Tutorial"],
-        ["/tutorial/aplikasi", "Seri aplikasi"],
-      ]}
-    >
-      <div className="flex items-center gap-5">
-        <AppIcon app={app.icons[0]} size={72} />
-        <h1 className="max-w-3xl text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl">{titleOf(app.name)}</h1>
-      </div>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        {app.summary} Langkahnya dari versi laptop. Di HP, bloknya sama. Belum pernah menambah blok? Lihat dulu{" "}
-        <Link href={lessonPath("cara-bikin-chat-pertama")} className="font-semibold text-brand underline underline-offset-2">
-          materi chat pertama
-        </Link>
-        .
-      </p>
+    <TutorialFrame crumbs={crumbs}>
+      <JsonLd graph={graph} />
+      <article>
+        <p className="text-sm font-bold tracking-wide text-coral uppercase">Seri aplikasi · {app.name}</p>
+        <div className="mt-3 flex items-start gap-5">
+          <AppIcon app={app.icons[0]} size={72} className="mt-1 shrink-0" />
+          <h1 className="max-w-3xl text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl">{heading}</h1>
+        </div>
+        {app.heading && (
+          <p className="mt-3 text-sm font-medium text-muted-foreground">
+            Terakhir diperbarui <time dateTime={TUTORIAL_UPDATED}>{formatDate(TUTORIAL_UPDATED)}</time> · Langkah dari versi laptop, di HP bloknya sama
+          </p>
+        )}
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {app.intro ?? `${app.summary} Langkahnya dari versi laptop. Di HP, bloknya sama.`} Belum pernah menambah blok? Lihat dulu{" "}
+          <Link href={lessonPath("cara-bikin-chat-pertama")} className="font-semibold text-brand underline underline-offset-2">
+            materi chat pertama
+          </Link>
+          .
+        </p>
 
-      <div className="mt-12">
-        <WithToc items={toc}>
-          {app.youtube && (
-            <div className="mb-14 max-w-3xl">
-              <YouTubeVideo id={app.youtube} />
-              <JsonLd graph={[videoLd(app.youtube, app.summary ?? titleOf(app.name))]} />
-            </div>
-          )}
-          {sections.map((section, i) => (
-            <section key={section.id} aria-labelledby={section.id} className={i ? "mt-20" : ""}>
-              <h2 id={section.id} className="mb-8 scroll-mt-16 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {section.title}
-              </h2>
-              <StepList steps={section.steps} ids={stepIds[i]} />
-            </section>
-          ))}
-        </WithToc>
-      </div>
+        <div className="mt-12">
+          <WithToc items={toc}>
+            {app.youtube && (
+              <div className="mb-14 max-w-3xl">
+                <YouTubeVideo id={app.youtube} />
+              </div>
+            )}
+            {sections.map((section, i) => (
+              <section key={section.id} aria-labelledby={section.id} className={i ? "mt-20" : ""}>
+                <h2 id={section.id} className="mb-8 scroll-mt-16 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  {section.title}
+                </h2>
+                <StepList steps={section.steps} ids={stepIds[i]} />
+              </section>
+            ))}
+            {app.faq && (
+              <section aria-labelledby="tanya-jawab" className="mt-20">
+                <h2 id="tanya-jawab" className="scroll-mt-16 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Tanya jawab
+                </h2>
+                <dl className="mt-6 max-w-2xl divide-y divide-border border-y border-border">
+                  {app.faq.map(({ q, a }) => (
+                    <div key={q} className="py-5">
+                      <dt className="text-lg font-bold">{q}</dt>
+                      <dd className="mt-1.5 leading-relaxed text-muted-foreground">{a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+          </WithToc>
+        </div>
+      </article>
 
       <section aria-labelledby="aplikasi-lain" className="mt-20 border-t border-border pt-8">
         <h2 id="aplikasi-lain" className="text-xl font-extrabold">
