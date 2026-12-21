@@ -716,14 +716,22 @@
     "h": 170
   },
   "aplikasi/fake-zoom-meeting/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 203
   },
   "aplikasi/fake-zoom-meeting/laptop-2": {
     "w": 1300,
     "h": 852
   },
   "aplikasi/fake-zoom-meeting/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-zoom-meeting/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-zoom-meeting/laptop-5": {
     "w": 1300,
     "h": 852
   },

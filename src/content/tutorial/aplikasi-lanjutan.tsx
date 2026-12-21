@@ -3422,48 +3422,106 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Zoom",
     icons: ["meet"],
     group: "Sehari-hari",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake zoom meeting screen", "fake zoom call", "fake zoom meeting template",
+    // "fake zoom meeting screen phone", "fake zoom call screen", "fake zoom meeting camera off").
     heading: "Cara bikin fake Zoom meeting untuk AU: rapat, peserta dan chat",
-    description: "Cara bikin fake Zoom meeting untuk AU dengan host, peserta, mikrofon, kamera, tampilan galeri, pembicara, share screen, chat rapat dan caption.",
-    keywords: ["fake zoom meeting", "fake zoom call", "fake zoom meeting screenshot", "fake rapat zoom", "fake zoom au", "fake zoom meeting screen", "fake zoom meeting template"],
-    summary: "Rapat Zoom, peserta, mikrofon/kamera, share screen dan chat.",
-    intro: "Simulasi Zoom memudahkan adegan rapat kantor atau kelas dalam AU. Atur host, daftar peserta, tampilan rapat serta keadaan mikrofon, kamera, chat dan berbagi layar.",
+    description:
+      "Cara bikin fake Zoom meeting screen untuk AU: peserta dengan mik dan kamera, angkat tangan, reaksi, berbagi layar, merekam, chat rapat, dan ruang tunggu.",
+    keywords: ["fake zoom meeting screen", "fake zoom call", "fake zoom meeting template", "fake zoom meeting screen phone", "fake zoom call screen", "fake zoom meeting camera off"],
+    summary: "Rapat Zoom dengan host, peserta, mik, kamera, angkat tangan, reaksi, tampilan galeri atau pembicara, berbagi layar, rekaman, chat, teks bicara, ruang tunggu.",
+    intro:
+      "Fake Zoom meeting adalah simulasi rapat atau kelas online di HP untuk cerita fiksi seperti AU: rapat warga yang canggung, kelas pagi dengan kamera mati, atau chat pribadi yang terkirim saat orang lain berbagi layar. Panduan ini membahas semua fitur blok Rapat Zoom satu per satu, dari laptop atau HP.",
     blocks: ["meeting"],
     sections: [
       {
         id: "meeting",
-        title: "Rapat Zoom untuk cerita",
+        title: "Cara bikin fake Zoom meeting screen",
         steps: [
           {
-            title: "Buat rapat dan susun peserta",
-            text: (<>
-              Tambah <b>Rapat Zoom</b>, isi judul, host, waktu dan tautan rapat fiktif. Tambah peserta, pilih karakter, lalu atur mikrofon, kamera, mengangkat tangan, dan reaksi.
-            </>),
+            title: "Tambah blok Rapat Zoom",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “zoom”, lalu pilih <b>Rapat Zoom</b>.
+              </>
+            ),
             shot: "aplikasi/fake-zoom-meeting/laptop-1",
-            alt: "Buat rapat dan susun peserta di editor AU Studio dan simulasi Zoom di HP preview",
+            alt: "Menu Tambah blok dengan pencarian zoom: blok Rapat Zoom",
           },
           {
-            title: "Tampilan pembicara atau galeri",
-            text: (<>
-              Pilih <b>Tampilan</b> rapat, sesuaikan pembicara aktif, jumlah peserta lain, durasi dan kondisi menunggu atau merekam.
-            </>),
+            title: "Host, peserta, mik, dan kamera",
+            text: (
+              <>
+                Isi <b>Judul rapat</b>, <b>Host</b>, <b>Durasi berjalan</b>, <b>Waktu</b>, dan <b>Tautan rapat (fiktif)</b>. Klik{" "}
+                <b>Tambah peserta</b>, lalu atur <b>Mik</b>, <b>Kamera</b>, <b>Angkat tangan</b>, dan <b>Reaksi</b> tiap peserta. Isi{" "}
+                <b>Peserta lain (jumlah)</b> untuk peserta tanpa karakter. Tampilan <b>Galeri</b> menampilkan semua peserta dalam kotak-kotak.
+              </>
+            ),
             shot: "aplikasi/fake-zoom-meeting/laptop-2",
-            alt: "Tampilan pembicara atau galeri di editor AU Studio dan simulasi Zoom di HP preview",
+            alt: "Fake Zoom meeting Rapat Warga Tower B dalam tampilan galeri dengan reaksi dan angkat tangan",
+          },
+        ],
+      },
+      {
+        id: "share",
+        title: "Berbagi layar, rekaman, dan chat rapat",
+        steps: [
+          {
+            title: "Pembicara aktif, berbagi layar, dan merekam",
+            text: (
+              <>
+                Pilih <b>Tampilan</b> = <b>Pembicara aktif</b> dan tokohnya di <b>Pembicara aktif</b>. Di <b>Berbagi layar</b>, pasang gambar layar
+                dan pilih <b>Yang berbagi</b>. Nyalakan <b>Rapat sedang direkam</b> untuk tanda merah “Merekam” di atas.
+              </>
+            ),
+            shot: "aplikasi/fake-zoom-meeting/laptop-3",
+            alt: "Rapat Zoom dengan Joko Susilo berbagi layar dan tanda Merekam",
           },
           {
-            title: "Berbagi layar, chat dan caption",
-            text: (<>
-              Pada <b>Berbagi layar</b>, pilih aset dan siapa yang membagikannya. Tambah pesan di Chat rapat, atur pengirim dan penerima serta waktu. Isi teks bicara untuk caption percakapan.
-            </>),
-            shot: "aplikasi/fake-zoom-meeting/laptop-3",
-            alt: "Berbagi layar, chat dan caption di editor AU Studio dan simulasi Zoom di HP preview",
+            title: "Chat rapat dan teks bicara",
+            text: (
+              <>
+                Klik <b>Tambah pesan</b> di <b>Chat rapat</b>, pilih pengirim, lalu <b>Ke semua</b> atau ke satu peserta untuk pesan pribadi. Klik{" "}
+                <b>Tambah baris</b> di <b>Teks bicara</b> untuk kalimat yang tampil sebagai teks di bawah video.
+              </>
+            ),
+            shot: "aplikasi/fake-zoom-meeting/laptop-4",
+            alt: "Chat rapat Zoom ke semua dan pesan pribadi Bagas ke Kinan, dengan teks bicara Joko",
+          },
+          {
+            title: "Ruang tunggu",
+            text: (
+              <>
+                Nyalakan <b>Pemilik ponsel masih di ruang tunggu</b>, dan HP preview menampilkan layar “Mohon tunggu, host rapat akan segera
+                mengizinkan Anda masuk”.
+              </>
+            ),
+            shot: "aplikasi/fake-zoom-meeting/laptop-5",
+            alt: "Ruang tunggu Zoom: mohon tunggu, host rapat akan segera mengizinkan Anda masuk",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah menampilkan peserta sedang berbagi layar?", a: "Bisa. Gunakan bagian Berbagi layar untuk memilih gambar yang dibagikan dan karakter yang membagikannya." },
-      { q: "Bisa membuat Zoom untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Zoom yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Zoom?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake Zoom meeting?",
+        a: "Tambah blok Rapat Zoom, isi judul dan host, lalu tambahkan peserta dengan mik, kamera, dan reaksinya.",
+      },
+      {
+        q: "Bisa menampilkan peserta dengan kamera mati?",
+        a: "Bisa. Matikan Kamera di baris peserta itu, dan kotaknya menampilkan foto profil.",
+      },
+      {
+        q: "Bisa menampilkan orang yang berbagi layar?",
+        a: "Bisa. Pasang gambar di Berbagi layar dan pilih siapa yang berbagi. Pakai tampilan Pembicara aktif supaya layarnya tampil besar.",
+      },
+      {
+        q: "Bisa bikin pesan pribadi di chat rapat?",
+        a: "Bisa. Di Chat rapat, pilih penerima satu peserta, bukan Ke semua.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Zoom meeting jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
 ];

@@ -1482,6 +1482,33 @@ const AI_CHAT = [
 `,
 ].join("\n");
 
+/*
+ * Zoom, on Kinan's phone. Block order: 0 gallery meeting with mic/camera/reactions/hand raised · 1 speaker view with
+ * screen sharing, recording, chat and captions · 2 waiting in the lobby.
+ */
+const MEETING = [
+  pic("layar", "photos/imgScreenShare.jpg", "photo"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 15 · Rapat warga';
+  Object.assign(ch.scenes[0], { title: 'Rapat warga online', summary: 'Rapat warga Tower B pindah ke Zoom karena hujan.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const pp = (id, c, extra = {}) => ({ id, characterId: c.id, micOn: false, camOn: true, handRaised: false, reaction: '', ...extra });
+  const people = [pp('pt_1', joko, { micOn: true }), pp('pt_2', kinan), pp('pt_3', bagas, { reaction: '👏' }), pp('pt_4', rere, { camOn: false, handRaised: true })];
+  const meet = (id, data) => ({ id, type: 'meeting', label: '', data: { title: 'Rapat Warga Tower B', hostId: joko.id, participants: people, extraGuests: 0, layout: 'gallery', activeSpeakerId: '', screenSharerId: '', waiting: false, recording: false, link: 'zoom.example/j/84107714', durationSec: 600, chat: [], transcript: [], ...data } });
+  ch.scenes[0].blocks.push(
+    meet('blk_rapat', { extraGuests: 14, activeSpeakerId: joko.id, durationSec: 754, time: T(27, 19, 30) }),
+    meet('blk_rapat_layar', { layout: 'speaker', activeSpeakerId: joko.id, screenShareAssetId: 'ast_layar', screenSharerId: joko.id, recording: true, extraGuests: 14, durationSec: 1320, time: T(27, 19, 42),
+      chat: [
+        { id: 'ch_1', fromId: rere.id, toId: '', text: 'genset dicek jam berapa, Pak?', time: T(27, 19, 41) },
+        { id: 'ch_2', fromId: bagas.id, toId: kinan.id, text: 'habis ini martabak?', time: T(27, 19, 42) },
+      ],
+      transcript: [{ id: 'tx_1', speakerId: joko.id, text: 'Perawatan genset dimulai Sabtu pukul sembilan pagi.' }] }),
+    meet('blk_rapat_tunggu', { waiting: true, time: T(27, 19, 28) }),
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2534,6 +2561,46 @@ const appLessons = {
       for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true]]) {
         await show(index, advanced);
         await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-zoom-meeting"() {
+    const { ctx, p } = await studio("meeting", { story: MEETING });
+    const S = (n, clip = EDITOR) => shot(p, `fake-zoom-meeting/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Rapat warga online/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("zoom", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 5, true]]) {
+        await show(index, advanced);
+        await S(n);
+        if (n === 3) {
+          await p.locator("#scene-scroll").evaluate((el) => el.scrollBy(0, 560));
+          await sleep(900);
+          await S(4);
+        }
       }
     } finally {
       await ctx.close();
