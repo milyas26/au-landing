@@ -677,6 +677,58 @@ const INSTAGRAM = [
 `,
 ].join("\n");
 
+/* X: the story of Kinan's plant, from the feed and replies to DM and the profile. */
+const X = [
+  pic("tanaman", "photos/imgPlant1208.jpg", "post"),
+  pic("pintu", "photos/imgDoor1208.jpg", "post"),
+  pic("hujan", "photos/imgRainWindow.jpg", "cover"),
+  pic("sampul", "covers/imgSongCover.jpg", "attachment"),
+  pic("bagas-x", "avatars/avBagasDiscord.jpg", "avatar"),
+  pic("ketawa", "stickers/sticker-laugh.webp", "attachment"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Unit sebelah';
+  Object.assign(ch.scenes[0], { title: 'Tanaman titipan', summary: 'Titipan untuk unit 1208.', povCharacterId: kinan.id, blocks: [] });
+  const acc = (c, handle, followers, following, bio, extra = {}) => c.accounts.push({ id: 'acc_x_' + c.id, platform: 'x', handle, displayName: c.name, bio, verified: false, isPrivate: false, followers, following, ...extra });
+  acc(kinan, 'kinanprmswr', 1204, 388, 'desain, kopi, deadline');
+  acc(bagas, 'bagas1208', 538, 214, 'tetangga 1208 · suka tanaman', { verified: true, badge: 'blue', coverAssetId: 'ast_hujan', location: 'Kemuning Tower B', website: 'https://contoh.com', joined: '2024-03', posts: ['Pagi pertama di tower baru.', 'akhirnya bisa punya tanaman sendiri.', 'hujan dari tadi, enaknya kopi.'].map((text, i) => ({ id: 'old_x_' + i, text, assetId: i === 1 ? 'ast_tanaman' : undefined })) });
+  acc(rere, 'renatawjy', 2310, 601, 'sahabat Kinan sejak SMA');
+  acc(joko, 'martabakpakjoko', 8912, 12, 'Martabak manis & telor', { verified: true, badge: 'gold' });
+  bagas.appAvatars = { x: 'ast_bagas-x' };
+  const T = m => '2026-12-19T19:' + String(m).padStart(2, '0');
+  let n = 0;
+  const comment = (who, text, m, extra = {}) => ({ id: 'x_comment_' + ++n, authorId: who.id, text, time: T(m), likes: 0, ...extra });
+  const reply = comment(kinan, 'itu punyaku! tolong siram dulu ya 🌱', 6, { likes: 83, views: 880, reposts: 2, replies: 1 });
+  const block = (id, type, data) => ({ id, type, label: '', data });
+  const tweet = (id, who, text, m, extra = {}) => block(id, 'tweet', { authorId: who.id, text, time: T(m), mediaAssetIds: [], replies: 0, retweets: 0, quotes: 0, views: 0, likes: 0, likedByIds: [], replyThread: [], ...extra });
+  const conv = (id, people, title = '', extra = {}) => pr.conversations.push({ id, app: 'x', title, isGroup: people.length > 2, participantIds: people.map(c => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_x', [kinan, bagas]);
+  conv('cnv_x_group', [kinan, bagas, rere], 'Penjaga Tanaman', { pinned: true, muted: true });
+  conv('cnv_x_request', [kinan, joko], '', { requestById: joko.id });
+  const msg = (who, text, m, extra = {}) => ({ id: 'x_msg_' + ++n, senderId: who.id, kind: 'text', text, time: T(m), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const dm = (id, cv, messages, extra = {}) => block(id, 'direct-message', { conversationId: cv, messages, ...extra });
+  const asked = msg(bagas, 'Ini tanaman kamu?', 33, { kind: 'post', postBlockId: 'blk_x_post' });
+  ch.scenes[0].blocks.push(
+    tweet('blk_x_post', bagas, 'Ada tanaman di depan unit 1208. Punya siapa? #TanamanKemuning', 5, { mediaAssetIds: ['ast_tanaman', 'ast_pintu'], replies: 14, retweets: 32, quotes: 4, views: 2400, likes: 128, bookmarks: 9, retweetedById: rere.id, likedByIds: [kinan.id, rere.id], replyAccess: 'following', communityNote: 'Tanamannya titipan penghuni lama.', pinned: true, replyThread: [reply, comment(bagas, 'siap! sudah kusiram', 7, { replyToId: reply.id, mediaAssetId: 'ast_tanaman', likes: 12 })] }),
+    tweet('blk_x_long', kinan, 'Tadi aku ninggalin tanaman di depan pintu sebelum berangkat kerja. Pulang-pulang, potnya hilang. Ternyata aku salah lantai, salah unit, dan tetangga yang baru pindah malah sudah menyiramnya. Sekarang tiap pagi dia kirim laporan: daun baru tumbuh satu. Kayaknya bukan cuma tanaman yang betah di sana. Aku jadi ingin kenalan lebih dekat dengan tetangga sebelah.', 9),
+    tweet('blk_x_video', bagas, 'Update tanaman hari ini 🌱', 11, { mediaAssetIds: ['ast_tanaman'], videoDurationSec: 8, likes: 28 }),
+    tweet('blk_x_thread', bagas, 'Update: ternyata punya tetangga sebelah. Aman, sudah kusiram.', 13, { replyToBlockId: 'blk_x_post', likes: 34 }),
+    tweet('blk_x_quote', rere, 'KOK TANAMAN AJA BISA JADI ALASAN KENALAN', 15, { quoteOfBlockId: 'blk_x_post', deletedAt: T(58), likes: 74 }),
+    tweet('blk_x_poll', kinan, 'Siapa yang jaga tanaman pas aku mudik?', 17, { poll: { multiple: false, options: [{ id: 'x_bagas', text: 'Bagas', votes: 23, voterIds: [rere.id] }, { id: 'x_rere', text: 'Rere', votes: 7, voterIds: [bagas.id] }, { id: 'x_joko', text: 'Pak Joko', votes: 4, voterIds: [joko.id] }] }, pollEndsAt: '2026-12-20T19:17' }),
+    block('blk_x_comment', 'social-comments', { platform: 'x', targetBlockId: 'blk_x_post', comments: [comment(joko, 'Tanaman aman, martabak juga aman.', 20)] }),
+    block('blk_x_trend', 'x-trending', { location: 'Indonesia', time: T(22), topics: [{ id: 'x_trend_1', title: '#TanamanKemuning', category: 'Hiburan', posts: 1280, related: 'Unit 1208' }, { id: 'x_trend_2', title: 'Tetangga Sebelah', category: 'Tren', posts: 560 }] }),
+    block('blk_x_follow', 'social-follow', { platform: 'x', followerId: bagas.id, followedId: kinan.id, time: T(24) }),
+    dm('blk_x_dm', 'cnv_x', [msg(bagas, 'Halo, tetangga!', 30), asked, msg(kinan, 'iya, makasih sudah siram!', 34)]),
+    dm('blk_x_media', 'cnv_x', [msg(bagas, 'daunnya baru tumbuh', 35, { kind: 'image', attachmentAssetId: 'ast_tanaman' }), msg(bagas, 'lihat ini', 36, { kind: 'video', attachmentAssetId: 'ast_tanaman', durationSec: 8 }), msg(kinan, '', 37, { kind: 'voice', durationSec: 9 }), msg(kinan, '', 38, { kind: 'sticker', attachmentAssetId: 'ast_ketawa' })]),
+    dm('blk_x_other', 'cnv_x', [msg(bagas, 'Kemuning Tower B', 39, { kind: 'location' }), msg(kinan, 'Lampu Kota — Sore Hari', 40, { kind: 'song', attachmentAssetId: 'ast_sampul' }), msg(bagas, 'Jadwal siram.pdf', 41, { kind: 'document', fileSize: '2,4 MB', pages: 2 }), msg(kinan, 'Panggilan tak terjawab', 42, { kind: 'system' })]),
+    dm('blk_x_adv', 'cnv_x', [msg(kinan, 'iya, jangan lupa ya', 43, { replyToId: asked.id, reactions: [{ characterId: bagas.id, emoji: '😂' }], edited: true }), msg(kinan, 'mau ngopi?', 44, { unsent: true }), msg(kinan, 'eh, makasih ya', 45)], { typingCharacterId: bagas.id }),
+    dm('blk_x_request', 'cnv_x_request', [msg(joko, 'Kalau perlu pot baru, kabari ya', 47)]),
+    dm('blk_x_group', 'cnv_x_group', [msg(rere, 'Jadwal siramnya gimana?', 48), msg(bagas, 'aku pagi', 49), msg(kinan, 'aku sore!', 50)]),
+    block('blk_x_profile', 'social-profile', { platform: 'x', characterId: bagas.id, time: T(52) })
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async whatsapp() {
     const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
@@ -1124,6 +1176,122 @@ const appLessons = {
     await button(p, /^Instagram/).first().click();
     await sleep(700);
     await S(19, await below(p.getByText("Isi deretan story").first()));
+    await ctx.close();
+  },
+
+  async x() {
+    const { ctx, p } = await studio("x", { story: X });
+    const S = (name, clip = EDITOR) => shot(p, `x/laptop-${name}`, clip, "aplikasi");
+    await menu(p, "Cerita").click();
+    await button(p, /^1 Tanaman titipan/).click();
+    await sleep(1200);
+    const add = button(p, "Tambah blok").last();
+    await add.scrollIntoViewIfNeeded();
+    const addBox = await add.boundingBox();
+    await add.click();
+    await p.keyboard.type("tweet", { delay: 50 });
+    await sleep(700);
+    await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+    await p.keyboard.press("Escape");
+    const blocks = p.locator("[data-block-id]");
+    let previous = 0;
+    const show = async (n, advanced = false) => {
+      if (previous !== n) await block(p, previous, false);
+      previous = n;
+      await block(p, n);
+      const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+      if ((await mode.count()) && (await mode.getAttribute("aria-pressed")) !== "true") {
+        await mode.click();
+        await sleep(600);
+      }
+      await blocks.nth(n).evaluate(el => el.scrollIntoView({ block: "start" }));
+      await sleep(800);
+    };
+    const route = async (name, id) => {
+      await p.evaluate(async ([name, id]) => {
+        const url = performance.getEntriesByType('resource').map(e => e.name).find(n => n.includes('/features/simulator/core/simulator-store.ts'));
+        const { useSimulatorStore } = await import(url);
+        const sim = useSimulatorStore.getState();
+        sim.resetStack('x');
+        sim.openApp('x', name ? { route: id ? [name, id] : [name] } : undefined);
+      }, [name, id]);
+      await sleep(700);
+    };
+    await show(0);
+    await S(2);
+    await show(0, true);
+    await S(3);
+    await blocks.nth(0).getByText("Catatan komunitas", { exact: true }).evaluate(el => {
+      const panel = document.querySelector("#scene-scroll");
+      panel.scrollTop += el.getBoundingClientRect().top - 280;
+    });
+    await sleep(500);
+    await S(4);
+    await route('post', 'blk_x_post');
+    await blocks.nth(0).getByText(/^Balasan \(/).scrollIntoViewIfNeeded();
+    await sleep(500);
+    await S(5);
+    await show(1);
+    await route();
+    await S(6);
+    await show(2);
+    await S(7);
+    await show(3);
+    await S(8);
+    await show(4, true);
+    await blocks.nth(4).getByText("Dihapus penulisnya", { exact: true }).evaluate(el => {
+      const panel = document.querySelector("#scene-scroll");
+      panel.scrollTop += el.getBoundingClientRect().top - 540;
+    });
+    await sleep(500);
+    await S(9);
+    await show(5, true);
+    await blocks.nth(5).getByText("Berakhir pada", { exact: true }).scrollIntoViewIfNeeded();
+    await sleep(500);
+    await S(10);
+    await show(6);
+    await S(11);
+    await show(7, true);
+    await S(12);
+    await show(8);
+    await S(13);
+    await show(9);
+    await S(14);
+    await show(10);
+    await S(15);
+    await show(11, true);
+    await S(16);
+    await show(12, true);
+    await S(17);
+    await show(13, true);
+    await S(18);
+    await show(14, true);
+    await S(19);
+    await show(15);
+    await S(20);
+    await menu(p, "Karakter").click();
+    await sleep(700);
+    const person = async name => { await button(p, new RegExp(name + " @")).click(); await sleep(600); };
+    const tab = async name => { await p.getByRole("tab", { name }).first().click(); await sleep(600); };
+    const below = async heading => {
+      await p.mouse.move(660, 500);
+      for (let i = 0; i < 30; i++) {
+        const box = await heading.boundingBox();
+        if (box && box.y < 140) break;
+        await p.mouse.wheel(0, 120);
+        await sleep(120);
+      }
+      await sleep(400);
+      const box = await heading.boundingBox();
+      return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height: 170 };
+    };
+    await person("Bagas Mahendra");
+    await tab(/^Media sosial/);
+    await button(p, /^X/).first().click();
+    await sleep(700);
+    await S(21, { x: 290, y: 48, width: 740, height: 800 });
+    await tab(/^Profil/);
+    await S(22, await below(p.getByText("Foto profil per aplikasi").first()));
     await ctx.close();
   },
 

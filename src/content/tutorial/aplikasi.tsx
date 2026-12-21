@@ -1273,149 +1273,295 @@ export const appTutorials: AppTutorial[] = [
     group: "Media sosial",
     blocks: ["tweet", "social-comments", "x-trending", "social-follow", "direct-message", "social-profile"],
     summary: "Post dengan foto dan statistik, utas, kutipan, polling, trending, DM, sampai profil dengan centang.",
+    // Google autocomplete Indonesia: fake tweet iPhone, generator, web, fake Twitter untuk AU, post, chat.
+    heading: "Cara bikin fake tweet X (Twitter) untuk AU: post, thread, dan DM",
+    description: "Cara bikin fake tweet X atau Twitter untuk AU: post dengan foto, thread, kutipan, polling, trending, fake chat DM, dan profil dengan centang biru.",
+    keywords: ["fake tweet", "fake tweet generator", "fake tweet iphone", "fake tweet web", "fake twitter untuk au", "fake twitter post", "fake twitter generator", "fake twitter chat", "fake tweet ios"],
+    intro: "Fake tweet adalah simulasi postingan X (Twitter) untuk cerita fiksi seperti AU. Di AU Studio, kamu bisa membuat fake Twitter post dengan foto, balasan, thread, kutipan, polling, daftar trending, serta fake chat DM dan profil tokoh. Tulis isi ceritanya di editor dan hasilnya langsung tampil di layar iPhone.",
     sections: [
       {
         id: "tweet",
-        title: "Post",
+        title: "Cara bikin fake tweet X (Twitter)",
         steps: [
           {
-            title: "Tulis post",
+            title: "Tambah blok Tweet",
             text: (
               <>
-                Klik <b>Tambah blok</b>, cari <b>Tweet</b>, lalu pilih akunnya. Tulis isinya, tambahkan tagar, dan atur waktunya. Post lebih dari 280
-                karakter dipotong di beranda dengan <b>Tampilkan lebih banyak</b>.
+                Buka scene di HP tokohmu, klik <b>Tambah blok</b>, cari “tweet”, lalu pilih <b>Tweet</b>.
               </>
             ),
+            shot: "aplikasi/x/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian Tweet dan pilihan blok X",
           },
           {
-            title: "Media",
+            title: "Tulis post dengan foto",
             text: (
               <>
-                Klik kotak <b>Media</b> dan pilih gambarnya. Isi durasi supaya jadi video, atau nol untuk foto. Maksimal empat gambar.
+                Pilih tokoh di <b>Akun</b>, tulis postingan dan tagar di <b>Isi</b>, lalu atur waktunya. Klik kotak <b>Media</b> dan pilih gambar. Satu postingan bisa memiliki sampai empat foto.
               </>
             ),
+            shot: "aplikasi/x/laptop-2",
+            alt: "Editor Tweet Bagas dengan dua foto tanaman dan tampilan post X",
           },
           {
-            title: "Advanced",
+            title: "Atur statistik di Advanced",
             text: (
               <>
-                Jumlah balasan, repost, kutipan, suka, tayangan, dan markah. <b>Di-repost oleh</b>, siapa yang boleh membalas, siapa yang menyukai,
-                catatan komunitas, dan <b>Disematkan di profil</b>.
+                Pindah ke <b>Advanced</b>. Isi jumlah <b>Balasan</b>, <b>Repost</b>, <b>Kutipan</b>, <b>Suka</b>, <b>Dilihat</b>, dan <b>Markah</b>. Pilih tokoh di <b>Di-repost oleh</b> untuk menampilkan repost.
               </>
             ),
+            shot: "aplikasi/x/laptop-3",
+            alt: "Advanced Tweet dengan statistik dan preview postingan X",
           },
           {
-            title: "Balasan",
+            title: "Izin membalas, catatan komunitas, dan sematkan post",
             text: (
               <>
-                Klik <b>Tambah balasan</b>, pilih akunnya, lalu tulis. Tiap balasan punya waktu dan statistik sendiri, bisa pakai foto, dan bisa
-                dibalas lagi lewat <b>Balas</b>.
+                Di <b>Yang bisa membalas</b>, pilih semua orang, akun yang diikuti penulis, akun terverifikasi, atau akun yang disebut. Pilih <b>Disukai oleh</b> untuk memunculkan notifikasi bagi penulisnya. Isi <b>Catatan komunitas</b>, dan aktifkan <b>Disematkan di profil</b> jika post harus muncul paling atas.
               </>
             ),
+            shot: "aplikasi/x/laptop-4",
+            alt: "Pengaturan Advanced X untuk catatan komunitas, izin membalas, dan post disematkan",
           },
           {
-            title: "Utas, kutipan, polling",
+            title: "Tambah balasan dan balas komentar",
             text: (
               <>
-                Untuk utas, tambah Tweet dengan akun yang sama dan pilih post pertama di <b>Membalas postingan</b>. Untuk mengutip, pilih{" "}
-                <b>Mengutip postingan</b> di Advanced. Nyalakan <b>Polling</b> untuk sampai empat pilihan, jumlah suara, pemilih, dan{" "}
-                <b>Berakhir pada</b>. <b>Dihapus penulisnya</b> membuat post menghilang.
+                Di bagian <b>Balasan</b>, klik <b>Tambah balasan</b>, pilih penulisnya dan isi teks. Atur tanggal, jam, statistik, dan foto tiap balasan. Klik <b>Balas</b> untuk membalas balasan tertentu. Di HP, ketuk <b>Relevan</b> untuk mengurutkan balasan.
               </>
             ),
+            shot: "aplikasi/x/laptop-5",
+            alt: "Balasan Kinan dan balasan Bagas pada detail fake tweet",
+          },
+          {
+            title: "Post panjang lebih dari 280 karakter",
+            text: (
+              <>
+                Tulis isi panjang di blok Tweet. Saat lebih dari 280 karakter, di beranda pembaca dapat mengetuk <b>Tampilkan lebih banyak</b> untuk membaca teks selengkapnya.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-6",
+            alt: "Fake tweet X berisi cerita panjang di editor dan beranda",
+          },
+          {
+            title: "Media video",
+            text: (
+              <>
+                Pilih satu gambar pada <b>Media</b>, lalu isi <b>Durasi video (detik)</b> untuk menampilkannya sebagai simulasi video. Isi nol untuk foto biasa.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-7",
+            alt: "Editor Tweet dengan satu gambar tanaman dan durasi video",
+          },
+          {
+            title: "Bikin thread atau utas Twitter",
+            text: (
+              <>
+                Tambah blok <b>Tweet</b> lagi dari akun penulis yang sama. Di <b>Membalas postingan</b>, pilih postingan pertama agar tampil sebagai utas. Pilih penulis lain jika ingin menampilkan balasan dari orang lain.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-8",
+            alt: "Editor utas dengan Tweet Bagas yang membalas postingan sebelumnya",
+          },
+          {
+            title: "Kutip atau hapus tweet",
+            text: (
+              <>
+                Untuk membuat quote tweet, tulis isi postingan baru lalu pilih <b>Mengutip postingan</b> di Advanced. Aktifkan <b>Dihapus penulisnya</b> dan atur waktunya agar post menghilang pada waktu tersebut dalam cerita.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-9",
+            alt: "Editor quote tweet Rere dengan pengaturan kutipan dan penghapusan",
+          },
+          {
+            title: "Bikin polling Twitter",
+            text: (
+              <>
+                Tulis pertanyaan di <b>Isi</b>, aktifkan <b>Polling</b> di Advanced, lalu isi dua hingga empat pilihan, jumlah suara, dan pemilihnya. Satu karakter hanya dapat memilih satu jawaban. Atur waktu penutupan di <b>Berakhir pada</b>.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-10",
+            alt: "Polling fake tweet Kinan dengan pilihan Bagas, Rere, dan Pak Joko",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Balasan yang datang belakangan",
+        title: "Balasan fake tweet yang datang belakangan",
         steps: [
           {
             title: "Blok Komentar",
             text: (
               <>
-                Tambah blok <b>Komentar</b> di adegan berikutnya, pilih X dan post tujuannya, lalu tambahkan komentarnya.
+                Tambah blok <b>Komentar</b> pada bagian cerita berikutnya. Pilih X dan postingan yang dituju, lalu tulis balasan.
               </>
             ),
+            shot: "aplikasi/x/laptop-11",
+            alt: "Editor Komentar X yang merujuk ke tweet tanaman Bagas",
           },
         ],
       },
       {
         id: "x-trending",
-        title: "Trending",
+        title: "Bikin fake trending X (Twitter)",
         steps: [
           {
-            title: "Blok Trending",
+            title: "Trending X",
             text: (
               <>
-                Isi lokasi, waktu, judul topik, dan kategori. Di Advanced, isi jumlah post dan tren terkait. Tambah topik lain, lalu atur peringkat
-                dengan panah. Ketuk topiknya di HP untuk melihat hasil pencarian.
+                Tambah blok <b>Trending X</b>. Isi lokasi, waktu, nama topik, dan kategori. Di <b>Advanced</b>, isi jumlah post dan tren terkait. Tambah atau pindahkan topik dengan panah untuk mengatur peringkat. Ketuk topik di HP preview untuk melihat hasil pencarian.
               </>
             ),
+            shot: "aplikasi/x/laptop-12",
+            alt: "Editor Trending X dan daftar tren #TanamanKemuning di Indonesia",
           },
         ],
       },
       {
         id: "social-follow",
-        title: "Notifikasi pengikut",
+        title: "Notifikasi pengikut di X",
         steps: [
           {
             title: "Mulai mengikuti",
             text: (
               <>
-                Pilih blok <b>Mulai mengikuti</b>, lalu X. Notifikasinya muncul di HP tokoh yang diikuti.
+                Tambah blok <b>Mulai mengikuti</b>, pilih X, lalu pilih siapa yang mengikuti dan siapa yang diikuti. Atur waktu. Notifikasi muncul di HP tokoh yang diikuti.
               </>
             ),
+            shot: "aplikasi/x/laptop-13",
+            alt: "Notifikasi Bagas mulai mengikuti Kinan di X",
           },
         ],
       },
       {
         id: "direct-message",
-        title: "DM X",
+        title: "Cara bikin fake chat DM X (Twitter)",
         steps: [
           {
-            title: "Tulis DM",
+            title: "Tulis DM dan bagikan post",
             text: (
               <>
-                Tambah <b>Direct message</b>, pilih peserta dulu, baru ganti aplikasinya ke X. Pesan bisa berupa teks, postingan yang dibagikan, foto,
-                video, pesan suara, stiker, lokasi, lagu, dokumen, atau <b>Info sistem</b>.
+                Tambah blok <b>Direct message</b>, pilih peserta, lalu pilih X di <b>Aplikasi</b>. Klik <b>Tambah pesan</b>, pilih pengirim, isi pesan dan jamnya. Pilih jenis <b>Postingan</b> untuk membagikan tweet yang sudah dibuat.
               </>
             ),
+            shot: "aplikasi/x/laptop-14",
+            alt: "Editor DM X dengan pesan pribadi dan tweet yang dibagikan",
           },
           {
-            title: "Advanced",
+            title: "Foto, video, pesan suara, dan stiker",
             text: (
               <>
-                Balasan, status pengiriman, <b>Diedit</b>, reaksi, <b>Dibatalkan</b>, indikator mengetik, dan <b>Permintaan pesan</b>. Tambah peserta
-                ketiga untuk grup DM. Percakapan bisa disematkan atau dibisukan.
+                Pilih jenis <b>Foto</b> dan gambarnya, isi keterangan bila perlu. Untuk <b>Video</b>, pilih gambar pratinjau dan durasinya. <b>Pesan suara</b> diisi durasi. Pilih gambar untuk <b>Stiker</b>.
               </>
             ),
+            shot: "aplikasi/x/laptop-15",
+            alt: "DM X berisi foto tanaman, video, pesan suara, dan stiker",
+          },
+          {
+            title: "Lokasi, lagu, dokumen, dan info sistem",
+            text: (
+              <>
+                Pilih <b>Lokasi</b> dan isi nama tempat, atau <b>Lagu</b> dan tulis judul serta artis. Untuk <b>Dokumen</b>, isi nama file, ukuran dan halaman di Advanced. Pakai <b>Info sistem</b> untuk keterangan seperti panggilan tak terjawab.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-16",
+            alt: "DM X dengan lokasi, lagu, dokumen, dan info sistem",
+          },
+          {
+            title: "Balasan, reaksi, status, dan indikator mengetik",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih pesan yang dibalas, atur status pengiriman, centang <b>Diedit</b>, klik ikon senyum untuk memberi reaksi, atau centang <b>Dibatalkan</b> untuk menarik pesan. Pilih tokoh pada <b>Indikator mengetik</b>.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-17",
+            alt: "Advanced DM X berisi balasan, reaksi, pesan diedit dan indikator mengetik",
+          },
+          {
+            title: "Permintaan pesan",
+            text: (
+              <>
+                Aktifkan <b>Permintaan pesan</b> pada chat dari orang asing. Penerima akan melihat permintaan pesan sebelum menerima percakapan.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-18",
+            alt: "Simulasi permintaan pesan DM X dari Pak Joko",
+          },
+          {
+            title: "Grup DM X",
+            text: (
+              <>
+                Tambahkan dua orang atau lebih sebagai lawan chat dan beri nama grup. Percakapan bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-19",
+            alt: "Editor grup DM X Penjaga Tanaman dengan tiga peserta",
           },
         ],
       },
       {
         id: "social-profile",
-        title: "Profil",
+        title: "Fake profil X (Twitter)",
         steps: [
           {
-            title: "Buka profil",
+            title: "Buka profil dan postingan lama",
             text: (
               <>
-                Tambah <b>Buka profil</b>, pilih X dan akunnya. Klik <b>Isi otomatis</b> untuk postingan lama, atau <b>Tulis banyak</b>: satu baris jadi
-                satu post.
+                Tambah blok <b>Buka profil</b>, pilih X, lalu pilih tokoh. Klik <b>Isi otomatis</b> untuk menambah postingan lama tanpa blok baru. Atau unggah foto, pilih aset, dan gunakan <b>Tulis banyak</b> untuk membuat satu post per baris.
               </>
             ),
-          },
-          {
-            title: "Di menu Karakter",
-            text: (
-              <>
-                Di <b>Media sosial</b>, isi handle, nama tampilan, bio, pengikut, dan yang diikuti. Nyalakan <b>Terverifikasi</b> (biru, emas, atau
-                abu-abu) atau <b>Privat</b>. Isi foto sampul, lokasi, tautan, dan bulan bergabung.
-              </>
-            ),
-            tip: CHARACTER_NOTE,
+            shot: "aplikasi/x/laptop-20",
+            alt: "Halaman profil X Bagas dan daftar postingan lama di editor",
           },
         ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Akun X, centang biru, dan foto profil",
+        steps: [
+          {
+            title: "Akun, centang verifikasi, dan sampul",
+            text: (
+              <>
+                Buka <b>Karakter</b> → <b>Media sosial</b> → akun X. Isi handle, nama tampilan, bio, jumlah pengikut dan diikuti. Aktifkan <b>Terverifikasi</b> dan pilih centang biru, emas, atau abu-abu, atau aktifkan <b>Privat</b>. Isi foto sampul, lokasi, tautan, serta bulan bergabung.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-21",
+            alt: "Pengaturan akun X Bagas dengan centang biru, bio, pengikut dan sampul",
+          },
+          {
+            title: "Foto profil khusus X",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → X dan pilih gambar. Klik <b>Simpan</b> setelah selesai.
+              </>
+            ),
+            shot: "aplikasi/x/laptop-22",
+            alt: "Pengaturan foto profil X khusus Bagas",
+          },
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake tweet di AU Studio terhubung ke X asli?",
+        a: "Tidak. Semua postingan, profil dan DM dibuat sebagai simulasi untuk cerita fiksi seperti AU. Tidak ada yang diposting ke X asli.",
+      },
+      {
+        q: "Bagaimana cara membuat fake Twitter thread atau utas?",
+        a: "Buat beberapa blok Tweet dengan akun penulis yang sama, lalu pilih postingan sebelumnya di Membalas postingan. Post akan tampil sebagai utas.",
+      },
+      {
+        q: "Bisa bikin fake tweet dengan foto dan polling?",
+        a: "Bisa. Tambahkan foto melalui Media, atau aktifkan Polling di Advanced untuk menentukan pilihan, suara, dan waktu berakhir.",
+      },
+      {
+        q: "Bisa membuat fake tweet dari HP?",
+        a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok Tweet, Direct message dan pengaturan profil X sama dengan versi laptop.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake tweet jadi gambar?",
+        a: "Klik Unduh PNG pada HP preview dan pilih ukuran gambar. Untuk seluruh bab sekaligus, gunakan Preview → Satu bab dan unduh sebagai ZIP.",
       },
     ],
   },

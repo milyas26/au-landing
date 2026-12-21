@@ -57,7 +57,7 @@ for (const [id, en] of pairs) {
   }
 }
 // Tutorial pages: Indonesian, canonical, studio links in Indonesian, every internal link exported.
-const SEO_APPS = ["/tutorial/aplikasi/fake-chat-whatsapp", "/tutorial/aplikasi/fake-chat-imessage", "/tutorial/aplikasi/fake-chat-line", "/tutorial/aplikasi/fake-chat-kakaotalk", "/tutorial/aplikasi/fake-instagram"];
+const SEO_APPS = ["/tutorial/aplikasi/fake-chat-whatsapp", "/tutorial/aplikasi/fake-chat-imessage", "/tutorial/aplikasi/fake-chat-line", "/tutorial/aplikasi/fake-chat-kakaotalk", "/tutorial/aplikasi/fake-instagram", "/tutorial/aplikasi/fake-tweet-x"];
 for (const path of tutorial) {
   const exported = read(path.slice(1) + ".html");
   // The app series gets its SEO pass app by app: list each app here once it has it.

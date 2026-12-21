@@ -23,9 +23,9 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Hub `/tutorial` | Jadi, SEO lengkap |
 | Seri dasar (`/tutorial/dasar` + 9 materi) | Jadi, SEO lengkap, 54 screenshot, video YouTube laptop + HP di tiap materi (materi 9 sekarang juga punya versi HP) |
 | Seri aplikasi, grid `/tutorial/aplikasi` | Jadi. 6 aplikasi punya halaman, 23 tampil "Segera hadir" |
-| Seri aplikasi, halaman per aplikasi | Selesai dengan screenshot dan SEO lengkap: **WhatsApp** (8 bagian, 18 screenshot), **iMessage** (8 bagian, 14 screenshot), **LINE** (6 bagian, 13 screenshot), **KakaoTalk** (7 bagian, 14 screenshot), dan **Instagram** (7 bagian, 19 screenshot), masing-masing dengan 5 tanya jawab (21 Des 2026). X: teks saja, SEO belum |
+| Seri aplikasi, halaman per aplikasi | Selesai dengan screenshot dan SEO lengkap: **WhatsApp** (8 bagian, 18 screenshot), **iMessage** (8 bagian, 14 screenshot), **LINE** (6 bagian, 13 screenshot), **KakaoTalk** (7 bagian, 14 screenshot), **Instagram** (7 bagian, 19 screenshot), dan **X** (7 bagian, 22 screenshot), masing-masing dengan 5 tanya jawab (21 Des 2026). |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
-| Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: WhatsApp, iMessage, LINE, KakaoTalk, dan Instagram |
+| Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: WhatsApp, iMessage, LINE, KakaoTalk, Instagram, dan X |
 | Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
 | Git | Di-merge ke `main` lewat PR milyas26/au-landing#1 dan sudah live (deploy 84ce3c8f, 21 Desember 2026) |
 
