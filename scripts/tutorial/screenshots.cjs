@@ -995,6 +995,43 @@ const YOUTUBE = [
 `,
 ].join("\n");
 
+/*
+ * Facebook: the building's Facebook, on Kinan's phone. Block order: 0 Rere's text post on a colour with feeling and
+ * reactions · 1 Bagas's post with photos in the residents' group, tagging Kinan · 2 Kinan shares a link, friends only ·
+ * 3 a comment added later · 4 Bagas sends a friend request · 5 Messenger chat.
+ */
+const FACEBOOK = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("bagas-fb", "avatars/avBagasDiscord.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere, joko] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 3 · Grup Warga';
+  Object.assign(ch.scenes[0], { title: 'Heboh di grup', summary: 'Martabak nyasar jadi bahan obrolan di Facebook.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-20T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const c = (id, who, text, at, likes, extra = {}) => ({ id, authorId: who.id, text, time: T(...at), likes, ...extra });
+  const R = (r = {}) => ({ like: 0, love: 0, care: 0, haha: 0, wow: 0, sad: 0, angry: 0, ...r });
+  const fb = (id, data) => ({ id, type: 'facebook-post', label: '', data: { text: '', photoAssetIds: [], linkUrl: '', linkTitle: '', groupId: '', taggedIds: [], feeling: '', location: '', privacy: 'public', background: 'none', shares: 0, comments: [], reactions: R(), ...data } });
+  pr.facebookGroups = [{ id: 'fbg_tower', name: 'Warga Kemuning Tower B', coverAssetId: 'ast_hujan', memberIds: [kinan.id, bagas.id, rere.id, joko.id], adminIds: [joko.id], extraMembers: 240, isPrivate: true }];
+  ch.scenes[0].blocks.push(
+    fb('blk_fb_teks', { authorId: rere.id, text: 'siapa yang martabaknya nyasar semalem? 😂', background: 'purple', feeling: '😆 merasa geli', time: T(9, 0), reactions: R({ like: 40, haha: 85, love: 12 }), shares: 3,
+      comments: [c('cm_fb1', bagas, 'saya yang kebagian 🙋', [9, 10], 22), c('cm_fb2', kinan, 'RERE.', [9, 12], 31, { replyToId: 'cm_fb1' })] }),
+    fb('blk_fb_grup', { authorId: bagas.id, groupId: 'fbg_tower', text: 'Info: ada martabak nyasar di depan unit 1208, pemiliknya sudah ketemu 🙏', photoAssetIds: ['ast_pintu', 'ast_martabak'], taggedIds: [kinan.id], location: 'Kemuning Tower B', time: T(10, 0), reactions: R({ like: 120, care: 8, haha: 30 }), shares: 6 }),
+    fb('blk_fb_tautan', { authorId: kinan.id, text: 'yang di Tower B, cek jadwal ini ya', linkUrl: 'kemuningtower.id/info-air', linkTitle: 'Jadwal pemadaman air Tower B minggu ini', privacy: 'friends', time: T(11, 0), reactions: R({ like: 14 }) }),
+    { id: 'blk_fb_komentar', type: 'social-comments', label: '', data: { platform: 'facebook', targetBlockId: 'blk_fb_grup', comments: [c('cm_fb3', joko, 'Mantap mas, saling jaga ya 👍', [12, 0], 18)] } },
+    { id: 'blk_fb_teman', type: 'social-follow', label: '', data: { platform: 'facebook', followerId: bagas.id, followedId: kinan.id, time: T(12, 30) } },
+  );
+  pr.conversations.push({ id: 'cnv_fb', app: 'messenger', title: '', isGroup: false, participantIds: [kinan.id, bagas.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, chatColor: 'purple', quickEmoji: '🧡' });
+  ch.scenes[0].blocks.push({ id: 'blk_fb_messenger', type: 'direct-message', label: '', data: { conversationId: 'cnv_fb', messages: [
+    { id: 'msg_fb1', senderId: bagas.id, kind: 'text', text: 'Halo Kinan, maaf ya postingannya bikin heboh 😅', time: T(13, 0), status: 'read', reactions: [], edited: false, unsent: false },
+    { id: 'msg_fb2', senderId: kinan.id, kind: 'text', text: 'gapapa mas, tapi martabaknya tetap diganti ya', time: T(13, 2), status: 'read', reactions: [{ characterId: bagas.id, emoji: '😂' }], edited: false, unsent: false },
+  ] } });
+  bagas.accounts.push({ id: 'acc_bagas_fb', platform: 'facebook', handle: 'bagas.mahendra', displayName: 'Bagas Mahendra', bio: 'UI designer · Kemuning Tower B', verified: false, isPrivate: false, followers: 640, following: 0 });
+  bagas.appAvatars = { facebook: 'ast_bagas-fb' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1358,6 +1395,69 @@ const appLessons = {
       await S(8, { x: 290, y: 48, width: 740, height: 560 });
       await tab(/^Profil/);
       await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-facebook"() {
+    const { ctx, p } = await studio("facebook", { story: FACEBOOK });
+    const S = (n, clip = EDITOR) => shot(p, `fake-facebook/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Heboh di grup/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("facebook", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, "Tanggapan dan bagikan"], [1, 4, true], [2, 5, true], [3, 6], [4, 7], [5, 8, true],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Bagas Mahendra");
+      await tab(/^Media sosial/);
+      await button(p, /^Facebook/).first().click();
+      await sleep(500);
+      await S(9, { x: 290, y: 48, width: 740, height: 600 });
+      await tab(/^Profil/);
+      await S(10, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {
       await ctx.close();
     }

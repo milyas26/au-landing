@@ -300,8 +300,12 @@
     "h": 852
   },
   "aplikasi/fake-facebook/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 203
+  },
+  "aplikasi/fake-facebook/laptop-10": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-facebook/laptop-2": {
     "w": 1300,
@@ -310,6 +314,30 @@
   "aplikasi/fake-facebook/laptop-3": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-8": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-facebook/laptop-9": {
+    "w": 740,
+    "h": 600
   },
   "aplikasi/fake-gojek-grab/laptop-1": {
     "w": 1300,

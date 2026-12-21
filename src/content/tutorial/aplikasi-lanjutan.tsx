@@ -1260,56 +1260,188 @@ export const additionalAppTutorials: AppTutorial[] = [
   {
     slug: "fake-facebook",
     name: "Facebook",
-    icons: ["facebook"],
+    icons: ["facebook", "messenger"],
     group: "Media sosial",
-    heading: "Cara bikin fake Facebook post dan komentar untuk AU",
-    description: "Cara bikin fake Facebook untuk AU: postingan profil atau grup, foto, tag teman, tautan, privasi, reaksi, komentar, dan jumlah bagikan.",
-    keywords: ["fake facebook post", "fake facebook", "fake facebook comment", "fake facebook generator", "fake facebook untuk au", "fake facebook post and comments", "fake facebook post template"],
-    summary: "Post, grup, foto dan tautan, reaksi, komentar.",
-    intro: "Buat simulasi Facebook untuk adegan pengumuman warga, postingan keluarga atau obrolan di kolom komentar. Atur tokoh penulis, grup, privasi, foto, reaksi dan balasan sesuai cerita.",
-    blocks: ["facebook-post", "social-comments"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake facebook post", "fake facebook post and comments",
+    // "fake facebook post for au", "fake facebook comment", "fake facebook group post", "fake facebook messenger chat", "fake fb post").
+    heading: "Cara bikin fake post Facebook: grup, komentar, dan Messenger",
+    description:
+      "Cara bikin fake post Facebook untuk AU: post dengan foto atau latar warna, grup, tanggapan, komentar bertingkat, permintaan pertemanan, sampai chat Messenger.",
+    keywords: ["fake facebook post", "fake facebook post and comments", "fake facebook post for au", "fake facebook comment", "fake facebook group post", "fake facebook messenger chat", "fake fb post"],
+    summary: "Post dengan foto, tautan, atau latar warna, post di grup, tanggapan, komentar bertingkat, permintaan pertemanan, sampai Messenger.",
+    intro:
+      "Fake post Facebook adalah simulasi tampilan Facebook untuk cerita fiksi seperti AU: post di profil atau grup warga, tanggapan Suka sampai Haha, komentar bertingkat, sampai chat Messenger. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Facebook satu per satu.",
+    blocks: ["facebook-post"],
     sections: [
       {
         id: "facebook-post",
-        title: "Postingan Facebook",
+        title: "Cara bikin fake post Facebook",
         steps: [
           {
-            title: "Post profil atau grup warga",
-            text: (<>
-              Klik <b>Tambah blok</b>, pilih <b>Postingan Facebook</b>, isi penulis, tempat postingan, isi postingan dan waktu. Pilih foto atau album untuk memperjelas adegan.
-            </>),
+            title: "Tambah blok Postingan Facebook",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “facebook”, lalu pilih <b>Postingan Facebook</b>.
+              </>
+            ),
             shot: "aplikasi/fake-facebook/laptop-1",
-            alt: "Post profil atau grup warga di editor AU Studio dan simulasi Facebook di HP preview",
+            alt: "Menu Tambah blok dengan pencarian facebook dan pilihan Postingan Facebook",
           },
           {
-            title: "Tautan, privasi, reaksi dan komentar",
-            text: (<>
-              Buka Advanced untuk menambahkan tautan dan judul, lokasi, perasaan, tag teman, latar warna, siapa yang bisa melihat, tanggapan dan bagikan. Tambahkan komentar serta balasan setiap tokoh.
-            </>),
+            title: "Penulis, isi, dan latar warna",
+            text: (
+              <>
+                Pilih <b>Penulis</b>, <b>Tempat postingan</b> (profil penulis atau grup), dan <b>Waktu</b>, lalu tulis <b>Isi postingan</b>. Untuk post
+                tanpa foto dan tautan, pilih <b>Latar warna</b> (biru, ungu, merah, oranye, atau hijau): teksnya tampil besar di tengah, seperti status
+                Facebook berwarna.
+              </>
+            ),
             shot: "aplikasi/fake-facebook/laptop-2",
-            alt: "Tautan, privasi, reaksi dan komentar di editor AU Studio dan simulasi Facebook di HP preview",
+            alt: "Fake post Facebook Rere dengan latar ungu dan perasaan merasa geli, tampil di iPhone",
+          },
+          {
+            title: "Tanggapan, bagikan, dan komentar bertingkat",
+            text: (
+              <>
+                Di <b>Tanggapan dan bagikan</b>, isi jumlah tiap tanggapan: Suka, Super, Peduli, Haha, Wow, Sedih, dan Marah, lalu jumlah dibagikan.
+                Di <b>Komentar</b>, klik <b>Tambah komentar</b>, lalu klik <b>Balas</b> untuk balasan bertingkat.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-3",
+            alt: "Pengaturan tanggapan Facebook dan komentar Bagas dengan balasan Kinan",
+          },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake post grup Facebook",
+        steps: [
+          {
+            title: "Post di grup dengan foto dan tandai teman",
+            text: (
+              <>
+                Di <b>Tempat postingan</b>, pilih grupnya, misalnya Warga Kemuning Tower B. Tambahkan <b>Foto / album</b>, pilih tokoh di{" "}
+                <b>Tandai teman</b>, lalu isi <b>Lokasi</b> dan <b>Perasaan</b> (misalnya “🙏 merasa berterima kasih”). Di HP, nama penulis tampil
+                “bersama” teman yang ditandai, lengkap dengan lokasi dan nama grupnya.
+              </>
+            ),
+            tip: "Post di grup memakai privasi grupnya.",
+            shot: "aplikasi/fake-facebook/laptop-4",
+            alt: "Fake post grup Facebook Bagas di Warga Kemuning Tower B dengan dua foto dan menandai Kinan",
+          },
+          {
+            title: "Tautan dan privasi",
+            text: (
+              <>
+                Isi <b>Tautan (opsional)</b> dan <b>Judul tautan</b> untuk membagikan link. Di <b>Siapa yang bisa melihat</b>, pilih <b>Publik</b>,{" "}
+                <b>Teman</b>, atau <b>Hanya saya</b>: ikon kecilnya tampil di samping waktu post.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-5",
+            alt: "Post Facebook Kinan dengan tautan Jadwal pemadaman air dan privasi Teman",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Komentar Facebook susulan",
+        title: "Fake komentar Facebook yang datang belakangan",
         steps: [
           {
-            title: "Tambah komentar pada waktu berikutnya",
-            text: (<>
-              Pilih blok <b>Komentar</b>, platform Facebook, lalu post tujuan. Isi komentar dari karakter yang sesuai.
-            </>),
-            shot: "aplikasi/fake-facebook/laptop-3",
-            alt: "Tambah komentar pada waktu berikutnya di editor AU Studio dan simulasi Facebook di HP preview",
+            title: "Blok Komentar",
+            text: (
+              <>
+                Tambah blok <b>Komentar</b>, pilih <b>Facebook</b> dan post yang dikomentari, lalu tulis komentarnya. HP preview menampilkan post itu
+                dengan komentar barunya di bagian Paling relevan.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-6",
+            alt: "Komentar Joko Susilo muncul di bawah post grup Bagas",
+          },
+        ],
+      },
+      {
+        id: "social-follow",
+        title: "Permintaan pertemanan Facebook",
+        steps: [
+          {
+            title: "Kirim permintaan pertemanan",
+            text: (
+              <>
+                Tambah blok <b>Mulai mengikuti</b> dan pilih <b>Facebook (permintaan pertemanan)</b>, lalu tokoh yang mengirim dan yang menerima. Kalau
+                penerimanya pemilik HP, tab <b>Teman</b> dan <b>Notifikasi</b> di beranda Facebook menampilkan tanda baru.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-7",
+            alt: "Beranda Facebook di iPhone dengan tanda baru di tab Teman dan Notifikasi",
+          },
+        ],
+      },
+      {
+        id: "messenger",
+        title: "Fake chat Messenger",
+        steps: [
+          {
+            title: "Chat Messenger",
+            text: (
+              <>
+                Tambah blok <b>Direct message</b>, ganti <b>Aplikasi</b> jadi Messenger, lalu pilih lawan chat. Pilih <b>Warna chat</b> untuk bubble
+                pemilik HP dan <b>Emoji cepat</b> di samping kolom ketik. Seperti chat lain, pesan bisa diberi reaksi, balasan, dan status.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-8",
+            alt: "Fake chat Messenger Kinan dan Bagas dengan bubble ungu dan emoji cepat hati oranye",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Akun Facebook dan foto profil",
+        steps: [
+          {
+            title: "Akun Facebook di menu Karakter",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Facebook. Isi nama tampilan, bio,{" "}
+                <b>Foto sampul</b>, <b>Status hubungan</b>, <b>Bekerja di</b>, dan <b>Sekolah / kampus</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-9",
+            alt: "Akun Facebook Bagas dengan bio, Foto sampul, Status hubungan, Bekerja di, dan Sekolah",
+          },
+          {
+            title: "Foto profil khusus Facebook",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Facebook. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-facebook/laptop-10",
+            alt: "Foto profil per aplikasi: foto khusus Facebook untuk Bagas",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisa membuat post di grup Facebook?", a: "Bisa. Di Postingan Facebook, pilih grup sebagai tempat postingan; pilihan grup dan karakter berasal dari workspace cerita." },
-      { q: "Bisa membuat Facebook untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Facebook yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Facebook?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake post Facebook ini terhubung ke Facebook asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan Facebook untuk karya fiksi seperti AU. Tidak ada post yang diunggah ke Facebook.",
+      },
+      {
+        q: "Bisa bikin fake post grup Facebook?",
+        a: "Bisa. Di blok Postingan Facebook, pilih grupnya di Tempat postingan. Post grup memakai privasi grup dan menampilkan nama grup di atas post.",
+      },
+      {
+        q: "Bagaimana cara bikin fake komentar Facebook?",
+        a: "Tulis komentarnya di bagian Komentar blok Postingan Facebook, lalu klik Balas untuk balasan bertingkat. Untuk komentar yang muncul belakangan, pakai blok Komentar.",
+      },
+      {
+        q: "Bisa bikin fake chat Messenger?",
+        a: "Bisa. Tambah blok Direct message, ganti aplikasinya jadi Messenger, lalu atur warna chat dan emoji cepatnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake post Facebook jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 1:1 untuk feed Facebook. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
