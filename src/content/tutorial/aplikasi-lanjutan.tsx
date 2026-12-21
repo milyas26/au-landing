@@ -1449,68 +1449,160 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "LinkedIn",
     icons: ["linkedin"],
     group: "Media sosial",
-    heading: "Cara bikin fake LinkedIn untuk AU: post, aktivitas profil dan pesan",
-    description: "Cara bikin fake LinkedIn untuk AU: postingan pekerjaan, pengumuman perusahaan, reaksi dan komentar, aktivitas melihat profil, serta chat pribadi.",
-    keywords: ["fake linkedin", "fake linkedin post", "fake linkedin message", "fake linkedin profile", "fake linkedin untuk au", "fake linkedin generator", "fake linkedin chat"],
-    summary: "Post profesional, aktivitas profil dan pesan LinkedIn.",
-    intro: "Gunakan simulasi LinkedIn untuk AU kantor atau karakter profesional. Kamu bisa membuat pengumuman pekerjaan, post perusahaan, aktivitas profil, dan pesan pribadi antara tokoh.",
-    blocks: ["linkedin-post", "linkedin-activity", "linkedin"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake linkedin post", "fake linkedin post generator", "fake linkedin message",
+    // "fake linkedin profile", "fake linkedin chat", "fake linkedin notification").
+    heading: "Cara bikin fake LinkedIn: post, notifikasi, dan pesan",
+    description:
+      "Cara bikin fake LinkedIn untuk AU: post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, sampai Pesan LinkedIn.",
+    keywords: ["fake linkedin", "fake linkedin post", "fake linkedin message", "fake linkedin profile", "fake linkedin chat", "fake linkedin notification"],
+    summary: "Post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, sampai Pesan LinkedIn.",
+    intro:
+      "Fake LinkedIn adalah simulasi tampilan LinkedIn untuk cerita fiksi seperti AU, terutama AU kantoran: post pengumuman kerja baru, notifikasi “melihat profil Anda”, sampai pesan dari rekruter. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake LinkedIn satu per satu.",
+    blocks: ["linkedin", "linkedin-post", "linkedin-activity"],
     sections: [
       {
         id: "linkedin-post",
-        title: "Post LinkedIn",
+        title: "Cara bikin fake post LinkedIn",
         steps: [
           {
-            title: "Buat pengumuman atau post perusahaan",
-            text: (<>
-              Tambah <b>Post LinkedIn</b>, pilih penulis, lalu isi post, gambar dan waktu. Tambahkan reaksi, posting ulang, komentar dan balasannya pada editor.
-            </>),
+            title: "Tambah blok Post LinkedIn",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “linkedin”, lalu pilih <b>Post LinkedIn</b>. Di menu yang sama
+                ada <b>Pesan LinkedIn</b> dan <b>Aktivitas profil LinkedIn</b>.
+              </>
+            ),
             shot: "aplikasi/fake-linkedin/laptop-1",
-            alt: "Buat pengumuman atau post perusahaan di editor AU Studio dan simulasi LinkedIn di HP preview",
+            alt: "Menu Tambah blok dengan pencarian linkedin: Pesan LinkedIn, Post LinkedIn, dan Aktivitas profil LinkedIn",
+          },
+          {
+            title: "Penulis, isi, dan gambar",
+            text: (
+              <>
+                Pilih <b>Penulis</b> dan <b>Waktu</b>, tulis <b>Isi post</b>, lalu tambahkan <b>Gambar (opsional)</b>. HP preview langsung menampilkan
+                post LinkedIn lengkap dengan nama dan foto penulisnya.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-2",
+            alt: "Blok Post LinkedIn Bagas soal pekerjaan baru di Lumbung, tampil dengan gambar di iPhone",
+          },
+          {
+            title: "Reaksi, posting ulang, dan komentar",
+            text: (
+              <>
+                Di <b>Advanced</b>, isi jumlah <b>Reaksi</b> dan <b>Posting ulang</b>. Di <b>Komentar</b>, klik <b>Tambah komentar</b>, pilih penulisnya,
+                lalu tulis isinya.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-3",
+            alt: "Komentar Rere dan Kinan di post LinkedIn Bagas",
           },
         ],
       },
       {
         id: "linkedin-activity",
-        title: "Aktivitas profil LinkedIn",
+        title: "Fake notifikasi LinkedIn",
         steps: [
           {
-            title: "Pengumuman pekerjaan baru",
-            text: (<>
-              Pilih <b>Aktivitas profil LinkedIn</b>, pilih jenis pekerjaan baru, karakter, perusahaan, jabatan dan waktu supaya aktivitas muncul di simulator.
-            </>),
-            shot: "aplikasi/fake-linkedin/laptop-2",
-            alt: "Pengumuman pekerjaan baru di editor AU Studio dan simulasi LinkedIn di HP preview",
+            title: "Melihat profil Anda",
+            text: (
+              <>
+                Tambah blok <b>Aktivitas profil LinkedIn</b>, pilih <b>Jenis</b> = <b>Melihat profil</b>, lalu tokoh di <b>Siapa</b> dan{" "}
+                <b>Profil yang dilihat</b>. Kalau yang dilihat pemilik HP, notifikasi “melihat profil Anda” muncul di tab Notifikasi.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-4",
+            alt: "Notifikasi LinkedIn: Bagas Mahendra melihat profil Anda",
           },
           {
-            title: "Seseorang melihat profil",
-            text: (<>
-              Ubah jenis aktivitas menjadi profil dilihat, lalu pilih siapa yang melihat dan profil yang dilihat. Atur waktunya sebagai bagian dari adegan.
-            </>),
-            shot: "aplikasi/fake-linkedin/laptop-3",
-            alt: "Seseorang melihat profil di editor AU Studio dan simulasi LinkedIn di HP preview",
+            title: "Kerja baru",
+            text: (
+              <>
+                Pilih <b>Jenis</b> = <b>Kerja baru</b>, lalu isi <b>Perusahaan</b> dan <b>Jabatan</b>. Notifikasinya mengajak mengucapkan selamat,
+                lengkap dengan tombol Beri selamat.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-5",
+            alt: "Notifikasi LinkedIn: ucapkan selamat kepada Bagas atas posisi barunya sebagai Lead UI Designer di Lumbung",
+          },
+          {
+            title: "Bergabung dengan perusahaan",
+            text: (
+              <>
+                Pilih <b>Jenis</b> = <b>Bergabung dengan perusahaan</b>, lalu isi perusahaannya. Notifikasinya tampil sebagai “baru bergabung dengan…”.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-6",
+            alt: "Notifikasi LinkedIn: Renata Wijaya baru bergabung dengan Studio Teras",
           },
         ],
       },
       {
         id: "linkedin",
-        title: "Fake chat pesan LinkedIn",
+        title: "Fake pesan LinkedIn",
         steps: [
           {
-            title: "Tulis pesan pribadi",
-            text: (<>
-              Pilih <b>Pesan LinkedIn</b>, tentukan lawan chat, tambah pesan dan waktu. Atur reaksi, balasan dan detail pesan lewat Advanced sesuai kebutuhan.
-            </>),
-            shot: "aplikasi/fake-linkedin/laptop-4",
-            alt: "Tulis pesan pribadi di editor AU Studio dan simulasi LinkedIn di HP preview",
+            title: "Pesan LinkedIn",
+            text: (
+              <>
+                Tambah blok <b>Pesan LinkedIn</b>, pilih lawan chat di <b>Peserta</b>, lalu klik <b>Tambah pesan</b> dan tulis isinya. Di{" "}
+                <b>Advanced</b>, atur status pesan, balasan, reaksi, Diedit, dan Dibatalkan.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-7",
+            alt: "Fake pesan LinkedIn dari Bagas yang menawari Kinan posisi UI designer",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Profil LinkedIn di menu Karakter",
+        steps: [
+          {
+            title: "Akun LinkedIn",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LinkedIn. Isi nama tampilan, bio,{" "}
+                <b>Headline</b>, <b>Perusahaan sekarang</b>, <b>Pendidikan</b>, dan <b>Riwayat kerja</b> (satu baris: Jabatan | Perusahaan | Tahun).
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-8",
+            alt: "Akun LinkedIn Bagas dengan Headline, Perusahaan sekarang, Pendidikan, dan Riwayat kerja",
+          },
+          {
+            title: "Foto profil khusus LinkedIn",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → LinkedIn. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-linkedin/laptop-9",
+            alt: "Foto profil per aplikasi: foto khusus LinkedIn untuk Bagas",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apa jenis aktivitas LinkedIn yang dapat dibuat?", a: "Blok Aktivitas profil LinkedIn mendukung contoh seperti jabatan baru atau seseorang melihat profil karakter lain." },
-      { q: "Bisa membuat LinkedIn untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok LinkedIn yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi LinkedIn?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake LinkedIn ini terhubung ke LinkedIn asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan LinkedIn untuk karya fiksi seperti AU. Tidak ada post atau pesan yang dikirim.",
+      },
+      {
+        q: "Bisa bikin notifikasi “melihat profil Anda” di LinkedIn?",
+        a: "Bisa. Tambah blok Aktivitas profil LinkedIn, pilih jenis Melihat profil, lalu pilih pemilik HP sebagai profil yang dilihat.",
+      },
+      {
+        q: "Bisa bikin fake pesan LinkedIn dari rekruter?",
+        a: "Bisa. Tambah blok Pesan LinkedIn, pilih tokoh rekruternya sebagai peserta, lalu tulis pesannya seperti chat biasa.",
+      },
+      {
+        q: "Bisa bikin AU kantoran dengan LinkedIn?",
+        a: "Bisa. Gabungkan Post LinkedIn untuk pengumuman kerja baru, Aktivitas profil untuk notifikasi, dan Pesan LinkedIn untuk obrolan profesional antartokoh.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake LinkedIn jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 16:9 untuk LinkedIn. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

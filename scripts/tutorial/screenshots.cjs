@@ -1032,6 +1032,37 @@ const FACEBOOK = [
 `,
 ].join("\n");
 
+/*
+ * LinkedIn: Bagas changes jobs, on Kinan's phone. Block order: 0 Bagas's post with photo, reactions and comments ·
+ * 1 Bagas viewed Kinan's profile · 2 Bagas's new job · 3 Rere joined a company · 4 LinkedIn message.
+ */
+const LINKEDIN = [
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("bagas-li", "avatars/avBagasDiscord.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 4 · Kantor Baru';
+  Object.assign(ch.scenes[0], { title: 'Kabar di LinkedIn', summary: 'Bagas pindah kerja, Kinan mengintip profilnya.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-21T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const c = (id, who, text, at, likes, extra = {}) => ({ id, authorId: who.id, text, time: T(...at), likes, ...extra });
+  const act = (id, data) => ({ id, type: 'linkedin-activity', label: '', data: { targetId: '', company: '', title: '', ...data } });
+  ch.scenes[0].blocks.push(
+    { id: 'blk_li_post', type: 'linkedin-post', label: '', data: { authorId: bagas.id, text: 'Senang bisa bergabung dengan Lumbung sebagai Lead UI Designer. Terima kasih untuk tim lama, dan untuk tetangga yang selalu tanya "kerja di mana sih?" 😄', photoAssetId: 'ast_hujan', reactions: 230, reposts: 12, time: T(8, 0),
+      comments: [c('cm_li1', rere, 'Selamat Mas Bagas! 🎉', [8, 30], 14), c('cm_li2', kinan, 'selamat, tetangga 👏', [9, 0], 9)] } },
+    act('blk_li_lihat', { kind: 'viewed-profile', actorId: bagas.id, targetId: kinan.id, time: T(9, 30) }),
+    act('blk_li_kerja', { kind: 'new-job', actorId: bagas.id, company: 'Lumbung', title: 'Lead UI Designer', time: T(10, 0) }),
+    act('blk_li_gabung', { kind: 'joined', actorId: rere.id, company: 'Studio Teras', title: 'Content Strategist', time: T(10, 30) }),
+  );
+  pr.conversations.push({ id: 'cnv_li', app: 'linkedin', title: '', isGroup: false, participantIds: [kinan.id, bagas.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  ch.scenes[0].blocks.push({ id: 'blk_li_pesan', type: 'linkedin', label: '', data: { conversationId: 'cnv_li', messages: [
+    { id: 'msg_li1', senderId: bagas.id, kind: 'text', text: 'Halo Kinan, tadi saya lihat portofoliomu. Di Lumbung lagi cari UI designer, tertarik?', time: T(11, 0), status: 'read', reactions: [], edited: false, unsent: false },
+    { id: 'msg_li2', senderId: kinan.id, kind: 'text', text: 'Halo Mas Bagas, boleh, saya kirim CV ya', time: T(11, 5), status: 'read', reactions: [], edited: false, unsent: false },
+  ] } });
+  bagas.accounts.push({ id: 'acc_bagas_li', platform: 'linkedin', handle: 'bagasmahendra', displayName: 'Bagas Mahendra', bio: 'Lead UI Designer di Lumbung', verified: false, isPrivate: false, followers: 1200, following: 0 });
+  bagas.appAvatars = { linkedin: 'ast_bagas-li' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1458,6 +1489,69 @@ const appLessons = {
       await S(9, { x: 290, y: 48, width: 740, height: 600 });
       await tab(/^Profil/);
       await S(10, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-linkedin"() {
+    const { ctx, p } = await studio("linkedin", { story: LINKEDIN });
+    const S = (n, clip = EDITOR) => shot(p, `fake-linkedin/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Kabar di LinkedIn/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("linkedin", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, /^Komentar \(/], [1, 4], [2, 5], [3, 6], [4, 7, true],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Bagas Mahendra");
+      await tab(/^Media sosial/);
+      await button(p, /^LinkedIn/).first().click();
+      await sleep(500);
+      await S(8, { x: 290, y: 48, width: 740, height: 600 });
+      await tab(/^Profil/);
+      await S(9, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {
       await ctx.close();
     }

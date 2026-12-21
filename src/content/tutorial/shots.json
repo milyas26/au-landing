@@ -360,8 +360,8 @@
     "h": 852
   },
   "aplikasi/fake-linkedin/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 314
   },
   "aplikasi/fake-linkedin/laptop-2": {
     "w": 1300,
@@ -374,6 +374,26 @@
   "aplikasi/fake-linkedin/laptop-4": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-linkedin/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-linkedin/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-linkedin/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-linkedin/laptop-8": {
+    "w": 740,
+    "h": 600
+  },
+  "aplikasi/fake-linkedin/laptop-9": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-lokasi/laptop-1": {
     "w": 1300,
