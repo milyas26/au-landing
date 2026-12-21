@@ -564,6 +564,69 @@ const LINE = [
 `,
 ].join("\n");
 
+const KAKAO = [
+  pic("martabak", "photos/imgTiktokRere.jpg", "attachment"),
+  pic("hujan", "photos/imgTiktokRere.jpg", "photo"),
+  pic("sampul", "covers/imgPlaylistKinan.jpg", "attachment"),
+  pic("rere-kakao", "photos/imgRereHeadphones.jpg", "avatar"),
+  pic("latar", "wallpapers/bgKakaoBagas.jpg", "wallpaper"),
+  pic("ketawa", "stickers/sticker-shocked.webp", "attachment"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 5 · Titipan';
+  Object.assign(ch.scenes[0], { title: 'Titipan Seoul', summary: 'Rere lagi di Seoul, semua orang nitip.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-18T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_kk' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'kakaotalk', title, isGroup: people.length > 2, participantIds: people.map((c) => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_kk', '', [kinan, rere]);
+  conv('cnv_kkgrup', 'Titipan Seoul', [kinan, rere, bagas], { pinned: true });
+  const kk = (id, conversationId, messages, extra = {}) => ({ id, type: 'kakaotalk', label: '', data: { conversationId, messages, ...extra } });
+  const asked = msg(kinan, 'eh ramyeonnya 20 bungkus deh', [21, 20], { status: 'sent' });
+  ch.scenes[0].blocks.push(
+    kk('blk_kk_chat', 'cnv_kk', [
+      msg(rere, 'KINAN. aku sudah sampai Seoul!', [21, 5]),
+      msg(kinan, 'titip ramyeon dong', [21, 6]),
+      msg(rere, 'oke, berapa bungkus?', [21, 6]),
+    ]),
+    kk('blk_kk_foto', 'cnv_kk', [
+      msg(rere, 'malam pertama di Myeongdong', [21, 8], { kind: 'image', attachmentAssetId: 'ast_martabak' }),
+      msg(kinan, 'jalan-jalan di Seoul', [21, 9], { kind: 'video', attachmentAssetId: 'ast_hujan', durationSec: 8 }),
+    ]),
+    kk('blk_kk_suara', 'cnv_kk', [
+      msg(kinan, '', [21, 10], { kind: 'voice', durationSec: 9 }),
+      msg(rere, '', [21, 11], { kind: 'sticker', attachmentAssetId: 'ast_ketawa' }),
+    ]),
+    kk('blk_kk_lokasi', 'cnv_kk', [
+      msg(rere, 'Myeongdong, Seoul', [21, 12], { kind: 'location', live: true }),
+      msg(kinan, 'Daftar Titipan.pdf', [21, 13], { kind: 'document', fileSize: '2,4 MB' }),
+    ]),
+    kk('blk_kk_lagu', 'cnv_kk', [
+      msg(rere, 'Salju Pertama — Sore Hari', [21, 14], { kind: 'song', attachmentAssetId: 'ast_sampul' }),
+      msg(rere, 'Rere mengganti foto profil', [21, 15], { kind: 'system' }),
+    ]),
+    kk('blk_kk_pesan', 'cnv_kk', [
+      asked,
+      msg(rere, 'DUA PULUH?!', [21, 21], { replyToId: asked.id, reactions: [{ characterId: kinan.id, emoji: '😂' }] }),
+      msg(kinan, 'eh, yang pedas ya', [21, 22], { edited: true }),
+      msg(kinan, 'sekalian kulkasnya', [21, 23], { unsent: true }),
+      msg(kinan, 'udah ah', [21, 23]),
+    ]),
+    { id: 'blk_kk_call', type: 'video-call', label: '', data: { app: 'kakaotalk', callerId: rere.id, receiverId: kinan.id, state: 'ended', durationSec: 204, time: T(21, 25), transcript: [] } },
+    { id: 'blk_kk_phone', type: 'phone-call', label: '', data: { app: 'kakaotalk', callerId: rere.id, receiverId: kinan.id, state: 'ended', durationSec: 86, time: T(21, 28), transcript: [] } },
+    kk('blk_kk_grup', 'cnv_kkgrup', [
+      msg(rere, 'Tulis titipan sebelum jam 9!', [21, 40], { pinned: true }),
+      msg(bagas, 'ikut', [21, 41]),
+      msg(kinan, 'ikut juga', [21, 42], { status: 'sent' }),
+    ]),
+    kk('blk_kk_typing', 'cnv_kk', [msg(kinan, 'jadi bawa berapa bungkus?', [21, 44])], { typingCharacterId: rere.id }),
+  );
+  kinan.device = { ...(kinan.device ?? {}), chatBackgrounds: { kakaotalk: 'ast_latar' } };
+  rere.appAvatars = { kakaotalk: 'ast_rere-kakao' };
+  rere.accounts.push({ id: 'acc_rere_kakao', platform: 'kakaotalk', handle: '', displayName: 'Rere 🍓', bio: 'lagi di Seoul 🇰🇷', verified: false, isPrivate: false, followers: 0, following: 0 });
+`,
+].join("\n");
+
 const appLessons = {
   async whatsapp() {
     const { ctx, p } = await studio("whatsapp", { story: WHATSAPP });
@@ -825,6 +888,88 @@ const appLessons = {
     await person("Kinanti Prameswari");
     await tab(/^Ponsel/);
     await S(13, await below(p.getByText(/Latar chat per aplikasi/).first(), 222));
+    await ctx.close();
+  },
+  async kakaotalk() {
+    const { ctx, p } = await studio("kakaotalk", { story: KAKAO });
+    const S = (name, clip) => shot(p, `kakaotalk/laptop-${name}`, clip, "aplikasi");
+    await menu(p, "Cerita").click();
+    await sleep(900);
+    await button(p, /^1 Titipan Seoul/).click();
+    await sleep(1200);
+
+    const add = button(p, "Tambah blok").last();
+    await add.scrollIntoViewIfNeeded();
+    const addBox = await add.boundingBox();
+    await add.click();
+    await sleep(800);
+    await p.keyboard.type("kakaotalk", { delay: 60 });
+    await sleep(700);
+    await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+    await p.keyboard.press("Escape");
+    await sleep(500);
+
+    const blocks = p.locator("[data-block-id]");
+    let previous = 0;
+    const show = async (n, { advanced = false } = {}) => {
+      if (previous !== n) await block(p, previous, false);
+      previous = n;
+      await block(p, n);
+      if (advanced) {
+        await blocks.nth(n).getByRole("button", { name: "Advanced", exact: true }).click();
+        await sleep(800);
+      }
+      await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+      await sleep(900);
+    };
+    for (const [n, shotNo, opts] of [
+      [0, 2],
+      [1, 3],
+      [2, 4],
+      [3, 5],
+      [4, 6],
+      [5, 7, { advanced: true }],
+      [6, 8],
+      [7, 9],
+      [8, 10, { advanced: true }],
+      [9, 11, { advanced: true }],
+    ]) {
+      await show(n, opts);
+      await S(shotNo, EDITOR);
+    }
+
+    await menu(p, "Karakter").click();
+    await sleep(1000);
+    const person = async (name) => {
+      await button(p, new RegExp(name + " @")).click();
+      await sleep(1000);
+    };
+    const tab = async (name) => {
+      await p.getByRole("tab", { name }).first().click();
+      await sleep(900);
+    };
+    const below = async (heading, height) => {
+      await p.mouse.move(660, 500);
+      for (let i = 0; i < 30; i++) {
+        const box = await heading.boundingBox();
+        if (box && box.y < 140) break;
+        await p.mouse.wheel(0, 120);
+        await sleep(120);
+      }
+      await sleep(500);
+      const box = await heading.boundingBox();
+      return { x: 290, y: Math.round(box.y - 16), width: 740, height };
+    };
+    await person("Renata Wijaya");
+    await tab(/^Media sosial/);
+    await button(p, /^KakaoTalk/).first().click();
+    await sleep(900);
+    await S(12, { x: 290, y: 48, width: 740, height: 530 });
+    await tab(/^Profil/);
+    await S(13, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+    await person("Kinanti Prameswari");
+    await tab(/^Ponsel/);
+    await S(14, await below(p.getByText(/Latar chat per aplikasi/).first(), 222));
     await ctx.close();
   },
 };

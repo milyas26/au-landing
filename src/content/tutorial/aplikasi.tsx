@@ -815,88 +815,183 @@ export const appTutorials: AppTutorial[] = [
     icons: ["kakaotalk"],
     group: "Chat",
     blocks: ["kakaotalk", "phone-call", "video-call"],
-    summary: "Angka 1 kuning untuk pesan yang belum dibaca, stiker besar, indikator mengetik, telepon, sampai grup dengan Pengumuman.",
+    summary: "Angka 1 kuning, stiker besar, indikator mengetik, telepon, video call, sampai grup dengan Pengumuman.",
+    // Google autocomplete Indonesia: fake chat kakaotalk, fake kakaotalk chat maker, generator, app, iOS.
+    heading: "Cara bikin fake chat KakaoTalk: chat, grup, telepon, dan video call",
+    description: "Cara bikin fake chat KakaoTalk untuk AU dengan angka 1 kuning, stiker, pesan suara, Pengumuman grup, telepon, video call, dan latar chat.",
+    keywords: ["fake chat kakaotalk", "fake kakaotalk chat maker", "fake kakaotalk chat generator", "fake kakaotalk chat app", "kakaotalk fake chat ios", "fake video call kakaotalk"],
+    intro: "Fake chat KakaoTalk adalah simulasi percakapan KakaoTalk untuk AU, lengkap dengan angka kuning saat pesan belum dibaca, stiker besar, dan Pengumuman grup. Di AU Studio, kamu bisa menulis chat pribadi maupun grup, membuat telepon dan video call, serta mengatur profil karakter dari laptop atau HP.",
     sections: [
       {
         id: "kakaotalk",
-        title: "Chat KakaoTalk",
+        title: "Cara bikin fake chat KakaoTalk pribadi",
         steps: [
           {
-            title: "Tulis chat-nya",
+            title: "Tambah blok KakaoTalk",
             text: (
               <>
-                Klik <b>Tambah blok</b>, pilih <b>KakaoTalk</b>, lalu pilih lawan chatnya. Klik <b>Tambah pesan</b>, pilih pengirimnya, tulis isinya,
-                dan atur jamnya.
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “kakaotalk”, lalu pilih <b>KakaoTalk</b>.
               </>
             ),
+            shot: "aplikasi/kakaotalk/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian kakaotalk dan pilihan blok KakaoTalk",
           },
           {
-            title: "Jenis pesan",
+            title: "Pilih lawan chat dan tulis pesannya",
             text: (
               <>
-                Foto dengan keterangan, video, pesan suara, stiker yang tampil besar tanpa balon chat, lokasi (centang <b>Live</b>), dokumen, lagu, dan{" "}
-                <b>Info sistem</b>.
+                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih
+                pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. Pesan pemilik HP tampil dalam balon kuning di kanan.
               </>
             ),
+            shot: "aplikasi/kakaotalk/laptop-2",
+            alt: "Blok KakaoTalk berisi tiga pesan antara Kinan dan Rere, tampil sebagai fake chat KakaoTalk di iPhone",
+          },
+        ],
+      },
+      {
+        id: "jenis-pesan",
+        title: "Foto, video, voice note, stiker, dan jenis pesan lain",
+        steps: [
+          {
+            title: "Foto dan video",
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi <b>Foto</b>, pilih gambarnya, lalu tulis keterangan kalau perlu. <b>Video</b> juga memakai gambar sebagai
+                cuplikan, lalu isi durasinya.
+              </>
+            ),
+            shot: "aplikasi/kakaotalk/laptop-3",
+            alt: "Pesan foto Myeongdong dan video di fake chat KakaoTalk",
           },
           {
-            title: "Angka 1 kuning",
+            title: "Voice note dan stiker besar",
             text: (
               <>
-                Ganti status pesan jadi <b>Terkirim</b>, dan angka 1 kuning muncul: artinya belum dibaca. Ganti ke <b>Dibaca</b>, angkanya hilang. Di
-                grup, angkanya menghitung berapa orang yang belum membaca.
+                <b>Pesan suara</b> (voice note) cukup diisi durasinya. <b>Stiker</b> tinggal pilih gambarnya, dan tampil besar tanpa bubble, khas KakaoTalk.
               </>
             ),
+            shot: "aplikasi/kakaotalk/laptop-4",
+            alt: "Voice note dan stiker besar di fake chat KakaoTalk",
           },
           {
-            title: "Advanced lainnya",
+            title: "Lokasi dan dokumen",
             text: (
               <>
-                <b>Diedit</b>, <b>Membalas pesan</b>, reaksi, ukuran dokumen, dan <b>Dibatalkan</b>. Pilih tokoh di <b>Indikator mengetik</b> supaya
-                titik-titiknya muncul.
+                <b>Lokasi</b>: tulis nama tempatnya, lalu centang <b>Live</b> kalau orangnya sedang di jalan. <b>Dokumen</b>: tulis nama filenya.
+                Ukuran file diisi di <b>Advanced</b>.
               </>
             ),
+            shot: "aplikasi/kakaotalk/laptop-5",
+            alt: "Lokasi Live Myeongdong, Seoul dan dokumen PDF di fake chat KakaoTalk",
           },
           {
-            title: "Grup dan Pengumuman",
+            title: "Lagu dan info sistem",
             text: (
               <>
-                Tambahkan orang lalu beri nama grupnya. Centang <b>Pengumuman</b> supaya pesannya menempel di atas chat. Chat yang disematkan naik ke
-                paling atas.
+                <b>Lagu</b>: tulis judul dan artis, lalu pilih sampulnya. <b>Info sistem</b> adalah tulisan kecil di tengah chat, misalnya “Rere mengganti
+                foto profil”.
               </>
             ),
+            shot: "aplikasi/kakaotalk/laptop-6",
+            alt: "Kartu lagu Salju Pertama dan info sistem di fake chat KakaoTalk",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-pesan",
+        title: "Angka 1 kuning, balasan, reaksi, dan pesan dibatalkan",
+        steps: [
+          {
+            title: "Angka 1 kuning dan pengaturan pesan di Advanced",
+            text: <>
+              Pindah ke <b>Advanced</b>. Pada pesan pemilik HP, pilih status <b>Terkirim</b> supaya angka 1 kuning muncul. Pilih <b>Dibaca</b> supaya angkanya hilang.
+              <br />Centang <b>Diedit</b> untuk pesan yang diubah, pilih <b>Membalas pesan</b> untuk membalas pesan tertentu, atau klik ikon senyum untuk memberi reaksi.
+              <br />Centang <b>Dibatalkan</b> untuk menarik isi pesan. Ukuran file dokumen juga dapat diisi di Advanced.
+            </>,
+            shot: "aplikasi/kakaotalk/laptop-7",
+            alt: "Pengaturan Advanced dan fake chat KakaoTalk dengan angka kuning, balasan, reaksi, pesan diedit dan dibatalkan",
           },
         ],
       },
       {
         id: "phone-call",
-        title: "Telepon dan video call KakaoTalk",
+        title: "Telepon KakaoTalk",
+        steps: [{ title: "Bikin panggilan suara KakaoTalk", text: <>Tambah blok <b>Telepon</b>, pilih penelepon dan penerima, ganti <b>Aplikasi</b> menjadi KakaoTalk, lalu atur status dan durasinya.</>, shot: "aplikasi/kakaotalk/laptop-9", alt: "Editor panggilan suara KakaoTalk dan layar telepon" }],
+      },
+      {
+        id: "video-call",
+        title: "Fake video call KakaoTalk",
+        steps: [{ title: "Bikin video call KakaoTalk", text: <>Tambah blok <b>Video call</b>, pilih penelepon dan penerima, pilih KakaoTalk di <b>Aplikasi</b>, lalu atur status dan durasinya.</>, shot: "aplikasi/kakaotalk/laptop-8", alt: "Editor video call KakaoTalk dengan layar panggilan video" }],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup KakaoTalk dan Pengumuman",
         steps: [
-          {
-            title: "Telepon",
-            text: (
-              <>
-                Tambah blok <b>Telepon</b> atau <b>Video call</b>, pilih penelepon dan penerimanya, lalu ganti aplikasinya jadi KakaoTalk.
-              </>
-            ),
-          },
+          { title: "Grup dan Pengumuman", text: <>Pilih dua orang atau lebih sebagai lawan chat, lalu beri nama grup. Di <b>Advanced</b>, centang <b>Pengumuman</b> di sebuah pesan agar menempel di atas chat. Angka kuning pada pesan pemilik HP menunjukkan jumlah anggota lain yang belum membaca. Aktifkan <b>Disematkan</b> untuk menaikkan chat ke atas daftar.</>, shot: "aplikasi/kakaotalk/laptop-10", alt: "Fake chat grup KakaoTalk Titipan Seoul dengan Pengumuman dan angka kuning" },
+          { title: "Indikator mengetik", text: <>Di <b>Advanced</b>, pilih tokoh di <b>Indikator mengetik</b> agar titik-titik muncul di chat yang sedang berlangsung.</>, tip: "Indikator tampil saat blok tersebut menjadi blok terakhir yang sedang ditampilkan.", shot: "aplikasi/kakaotalk/laptop-11", alt: "Pengaturan indikator mengetik Rere di blok KakaoTalk" },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Pengaturan di menu Karakter",
+        title: "Nama, pesan status, foto profil, dan latar chat KakaoTalk",
         steps: [
           {
-            title: "Nama, pesan status, foto, latar",
+            title: "Nama dan pesan status KakaoTalk",
             text: (
               <>
-                Di <b>Media sosial</b>, tambah akun KakaoTalk lalu isi nama dan pesan statusnya. Di <b>Profil</b>, pasang foto khusus KakaoTalk. Di{" "}
-                <b>Ponsel</b>, ganti latar chat.
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → KakaoTalk. Isi <b>Nama tampilan</b> dan{" "}
+                <b>Bio</b> sebagai pesan status.
+              </>
+            ),
+            tip: "Nama dan pesan status akun KakaoTalk ditampilkan pada profil tokoh.",
+            shot: "aplikasi/kakaotalk/laptop-12",
+            alt: "Akun KakaoTalk Renata Wijaya dengan nama tampilan Rere dan pesan status lagi di Seoul",
+          },
+          {
+            title: "Foto profil khusus KakaoTalk",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → KakaoTalk.
+              </>
+            ),
+            shot: "aplikasi/kakaotalk/laptop-13",
+            alt: "Foto profil per aplikasi: foto khusus KakaoTalk untuk Rere",
+          },
+          {
+            title: "Latar chat KakaoTalk",
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu di <b>Latar chat per aplikasi</b> pasang gambar untuk KakaoTalk.
               </>
             ),
             tip: CHARACTER_NOTE,
+            shot: "aplikasi/kakaotalk/laptop-14",
+            alt: "Latar chat per aplikasi di ponsel Kinan: gambar latar Seoul untuk KakaoTalk",
           },
         ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake chat KakaoTalk ini terhubung ke KakaoTalk asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan KakaoTalk untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun KakaoTalk yang dipakai.",
+      },
+      {
+        q: "Bisa bikin fake video call KakaoTalk?",
+        a: "Bisa. Tambah blok Video call, ganti aplikasinya jadi KakaoTalk, lalu atur penelepon, status, dan durasinya. Untuk panggilan suara, pakai blok Telepon.",
+      },
+      {
+        q: "Apa arti angka 1 kuning di fake chat KakaoTalk?",
+        a: "Angka 1 berarti lawan chat belum membaca pesan pemilik HP. Di grup, angkanya menunjukkan jumlah anggota lain yang belum membaca. Pilih status Dibaca untuk menghilangkan angka.",
+      },
+      {
+        q: "Bisa bikin fake chat KakaoTalk dari HP?",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok KakaoTalk-nya sama dengan versi laptop, termasuk semua pengaturan Advanced.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat KakaoTalk jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
       },
     ],
   },
