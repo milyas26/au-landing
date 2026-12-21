@@ -14,7 +14,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
   - Sidebar kiri berisi daftar isi berbentuk tree, bisa dibuka-tutup.
   - Kolom "Di halaman ini" di kanan.
   - URL dan anchor yang SEO friendly.
-- Status: kode jadi, build dan tes lulus, screenshot seri dasar sudah ada. **Belum di-commit, belum di-deploy.**
+- Status: **live di hubbit.city sejak 21 Desember 2026** (PR #1 di-merge ke main, deploy 84ce3c8f).
 
 ## Status sekarang
 
@@ -27,7 +27,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
 | Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: belum |
 | Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
-| Git | Branch `feat/tutorial-page` di repo `landing/`. Sebagian file sudah di-stage, **belum ada commit** |
+| Git | Di-merge ke `main` lewat PR milyas26/au-landing#1 dan sudah live (deploy 84ce3c8f, 21 Desember 2026) |
 
 ## Keputusan dari pemilik produk (jangan diubah tanpa tanya)
 
@@ -218,19 +218,13 @@ DUMP=/tmp/dump node scripts/tutorial/screenshots.cjs narasi  # simpan juga layar
 
 ## Yang belum dikerjakan (urutan disarankan)
 
-### 1. Commit
+### 1. Setelah live
 
-Commit di branch `feat/tutorial-page`, lalu minta pemilik produk mereview halaman di dev server.
-
-### 2. Deploy
-
-`npm run deploy` di `landing/` (build + `wrangler deploy` ke hubbit.city). **Hanya kalau pemilik produk minta.**
-
-Setelah live:
-- Redirect `/panduan` → `/tutorial`.
+- Redirect permanen `/panduan` → `/tutorial` (dan `/en/guide`), lalu hapus halaman serta klip lamanya.
 - Kirim sitemap ke Google Search Console.
+- Deploy berikutnya: `npm run deploy` di `landing/` (build + `wrangler deploy` ke hubbit.city), hanya kalau pemilik produk minta.
 
-### 3. Video baru
+### 2. Video baru
 
 Video YouTube sudah terpasang (diambil dari youtube.com/@hubbitcity/playlists, 21 Desember 2026). Untuk video yang diupload nanti:
 1. Tambahkan datanya ke `src/content/tutorial/videos.ts`: judul, waktu upload, dan durasi dalam detik. Data ini dipakai untuk `VideoObject` yang dibaca Google.
@@ -240,7 +234,7 @@ Kalau id-nya belum ada di `videos.ts`, build gagal. Ini disengaja, supaya data v
 
 Catatan: judul Laptop Ep 8 di YouTube berakhir dengan karakter nyasar "Ω" ("Download & PostingΩ"). Di `videos.ts` karakter itu sudah dibuang, tapi judul di YouTube-nya perlu dibetulkan oleh pemilik channel.
 
-### 4. Seri aplikasi, bertahap per aplikasi
+### 3. Seri aplikasi, bertahap per aplikasi
 
 Untuk tiap aplikasi:
 - Beri `heading`, `description`, `keywords`, dan `intro` seperti seri dasar. Field ini belum ada di tipe `AppTutorial`, jadi tambahkan.
@@ -249,11 +243,11 @@ Untuk tiap aplikasi:
 - Hapus pengecualian `seo` untuk `/tutorial/aplikasi` di `scripts/check-languages.mjs` setelah semua aplikasi selesai, atau ubah pengecualiannya per aplikasi.
 - Aplikasi baru cukup diberi `summary` + `sections`, maka otomatis keluar dari "Segera hadir", dapat halaman, dan masuk sitemap.
 
-### 5. Tombol bantuan di editor app
+### 4. Tombol bantuan di editor app
 
 Di app, tambahkan link per jenis blok ke `/tutorial/aplikasi/<slug>#<jenis-blok>`. Ini ada di tiket P0, bagian "block-type → tutorial map".
 
-### 6. Versi Inggris
+### 5. Versi Inggris
 
 `/en/tutorial` nanti. Sekarang tombol bahasa di halaman tutorial mengarah ke `/en`.
 
