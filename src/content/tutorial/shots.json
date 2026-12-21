@@ -120,8 +120,24 @@
     "h": 852
   },
   "aplikasi/fake-chat-snapchat/laptop-1": {
+    "w": 380,
+    "h": 271
+  },
+  "aplikasi/fake-chat-snapchat/laptop-10": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-11": {
+    "w": 740,
+    "h": 530
+  },
+  "aplikasi/fake-chat-snapchat/laptop-12": {
+    "w": 740,
+    "h": 170
+  },
+  "aplikasi/fake-chat-snapchat/laptop-13": {
+    "w": 740,
+    "h": 220
   },
   "aplikasi/fake-chat-snapchat/laptop-2": {
     "w": 1300,
@@ -130,6 +146,30 @@
   "aplikasi/fake-chat-snapchat/laptop-3": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-chat-snapchat/laptop-8": {
+    "w": 480,
+    "h": 780
+  },
+  "aplikasi/fake-chat-snapchat/laptop-9": {
+    "w": 480,
+    "h": 780
   },
   "aplikasi/fake-chat-telegram/laptop-1": {
     "w": 380,

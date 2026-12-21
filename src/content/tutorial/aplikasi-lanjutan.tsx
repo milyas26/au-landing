@@ -499,54 +499,221 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Snapchat",
     icons: ["snapchat"],
     group: "Chat",
-    heading: "Cara bikin fake chat Snapchat dan Snap untuk AU",
-    description: "Cara bikin fake chat Snapchat dan Snap untuk AU: streak, pesan dan reaksi, foto Snap, timer, screenshot, serta status sudah dibuka.",
-    keywords: ["fake chat snapchat", "fake snapchat chat", "fake snap", "fake snapchat streak", "fake snapchat story"],
-    summary: "Chat, streak, Snap foto, timer dan screenshot.",
-    intro: "Bikin adegan Snapchat dengan chat dan Snap foto yang memiliki timer, status dibuka, indikator screenshot, serta streak antartokoh. Hasilnya tampil langsung di simulator untuk digunakan dalam AU.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake snapchat", "fake snapchat streak", "fake snapchat streak screenshot",
+    // "fake snapchat story", "fake snapchat screenshot", "snapchat fake group chat", "fake snapchat text caption").
+    heading: "Cara bikin fake Snapchat: chat, streak, Snap, dan Story",
+    description:
+      "Cara bikin fake Snapchat untuk AU: chat dengan streak 🔥 dan emoji teman, Snap foto dan video, tangkapan layar, Story dengan penonton, sampai chat grup.",
+    keywords: ["fake snapchat", "fake snapchat chat", "fake snapchat streak", "fake snapchat story", "fake snapchat screenshot", "snapchat fake group chat", "fake snapchat text caption"],
+    summary: "Chat dengan streak dan emoji teman, Snap foto dan video, tangkapan layar, Story, chat hilang, sampai grup.",
+    intro:
+      "Fake Snapchat adalah simulasi tampilan Snapchat untuk cerita fiksi seperti AU: chat yang hilang setelah dilihat, streak 🔥, emoji teman, Snap yang dibuka atau di-screenshot, sampai Story. Di AU Studio, kamu menulis semuanya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Snapchat satu per satu.",
     blocks: ["snapchat", "snap"],
     sections: [
       {
         id: "snapchat",
-        title: "Chat Snapchat dan streak",
+        title: "Cara bikin fake chat Snapchat dengan streak",
         steps: [
           {
-            title: "Buat chat Snapchat",
-            text: (<>
-              Klik <b>Tambah blok</b>, pilih <b>Chat Snapchat</b>, tentukan lawan bicara, dan tulis pesannya. Pilih pengirim serta waktu untuk setiap pesan.
-            </>),
+            title: "Tambah blok Chat Snapchat",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “snap”, lalu pilih <b>Chat Snapchat</b>. Blok <b>Snap</b> untuk
+                foto dan video ada di menu yang sama.
+              </>
+            ),
             shot: "aplikasi/fake-chat-snapchat/laptop-1",
-            alt: "Buat chat Snapchat di editor AU Studio dan simulasi Snapchat di HP preview",
+            alt: "Menu Tambah blok dengan pencarian snap: Chat Snapchat dan Snap",
           },
           {
-            title: "Streak, reaksi dan penyimpanan pesan",
-            text: (<>
-              Di Advanced, atur streak, emoji teman, waktu hilang pesan, balasan, reaksi, dan pesan yang disimpan. Gunakan detail ini untuk adegan chat yang berulang setiap hari.
-            </>),
+            title: "Peserta, streak, emoji teman, dan chat hilang",
+            text: (
+              <>
+                Pilih lawan chat di <b>Peserta</b>, lalu tulis pesannya. Di baris yang sama, isi <b>Streak 🔥</b> (jumlah hari), nyalakan{" "}
+                <b>Hampir habis ⌛</b> kalau streak-nya mau putus, dan pilih <b>Emoji teman</b>, misalnya 💛 Saling #1. <b>Chat hilang</b> mengatur kapan
+                chat terhapus: setelah dilihat, 24 jam, 7 hari, atau tidak pernah.
+              </>
+            ),
+            tip: "Streak dan emoji teman tampil di daftar chat dan di profil teman.",
             shot: "aplikasi/fake-chat-snapchat/laptop-2",
-            alt: "Streak, reaksi dan penyimpanan pesan di editor AU Studio dan simulasi Snapchat di HP preview",
+            alt: "Blok Chat Snapchat dengan streak 128, emoji teman Saling #1, dan Chat hilang 24 jam",
           },
         ],
       },
       {
         id: "snap",
-        title: "Buat Snap foto atau Story",
+        title: "Fake Snap: foto, video, tangkapan layar, dan Story",
         steps: [
           {
-            title: "Atur foto, penerima dan timer",
-            text: (<>
-              Pilih blok <b>Snap</b>. Pilih pengirim dan penerima, pilih jenis serta foto, lalu tulis teks di atas foto. Isi <b>Timer (detik)</b> dan status di penerima. Snap juga dapat dipublikasikan sebagai story; atur siapa yang melihatnya.
-            </>),
+            title: "Kirim Snap foto",
+            text: (
+              <>
+                Tambah blok <b>Snap</b>. Pilih <b>Pengirim</b>, penerima di <b>Dikirim ke</b>, lalu foto Snap-nya. Tulis <b>Teks di atas foto</b>, dan
+                atur <b>Timer (detik)</b>: 0 berarti tanpa batas. Snap yang belum dibuka tampil sebagai “Snap Baru” di daftar chat penerima.
+              </>
+            ),
             shot: "aplikasi/fake-chat-snapchat/laptop-3",
-            alt: "Atur foto, penerima dan timer di editor AU Studio dan simulasi Snapchat di HP preview",
+            alt: "Snap foto martabak dari Rere, tampil sebagai Snap Baru di daftar chat Snapchat Kinan",
+          },
+          {
+            title: "Dibuka dan tangkapan layar",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih <b>Status di penerima</b>: Terkirim belum dibuka, Sudah dibuka, Diputar ulang, atau Tertunda (belum berteman).
+                Nyalakan <b>Penerima mengambil tangkapan layar</b>, dan chat pengirim menampilkan pemberitahuan screenshot. <b>Disimpan di chat</b>{" "}
+                menyimpan Snap-nya di chat.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-4",
+            alt: "Snap yang sudah dibuka dan di-screenshot: Renata mengambil tangkapan layar Snap",
+          },
+          {
+            title: "Snap video dan teks besar",
+            text: (
+              <>
+                Ganti <b>Jenis</b> jadi <b>Video dengan suara</b> (ikon ungu) atau <b>Video tanpa suara</b> (ikon merah, seperti foto). Di{" "}
+                <b>Gaya teks</b>, pilih <b>Strip gelap</b> khas Snapchat atau <b>Teks besar</b>, lalu geser teksnya langsung di HP.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-5",
+            alt: "Snap video dengan suara dan teks besar, tampil di chat sebagai Snap yang diputar ulang",
+          },
+          {
+            title: "Snap ke Story",
+            text: (
+              <>
+                Kosongkan <b>Dikirim ke</b> dan nyalakan <b>Ke Story (24 jam)</b>, atau nyalakan <b>Juga ke Story</b> untuk Snap yang dikirim ke teman
+                sekaligus. Di <b>Advanced</b>, isi <b>Sudah dilihat oleh</b>: daftar penonton tampil saat pengirim membuka Story-nya sendiri.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-6",
+            alt: "Fake Snapchat Story milik Kinan dengan teks hujan terus dan 2 penonton",
+          },
+        ],
+      },
+      {
+        id: "pesan",
+        title: "Pesan disimpan, dihapus, dan sedang mengetik",
+        steps: [
+          {
+            title: "Jenis pesan dan pengaturannya",
+            text: (
+              <>
+                Selain teks, pesan di chat Snapchat bisa berupa foto, video, voice note, stiker, lokasi, lagu, atau dokumen. Di <b>Advanced</b>, centang{" "}
+                <b>Disimpan</b> supaya pesan tidak hilang, <b>Diedit</b> untuk pesan yang diubah, dan <b>Dibatalkan</b> untuk pesan yang dihapus:
+                chat menampilkan “Kamu menghapus Chat”. Pilih tokoh di <b>Indikator mengetik di akhir</b> untuk tanda sedang mengetik.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-7",
+            alt: "Chat Snapchat dengan foto yang disimpan, voice note, stiker, pesan Diedit, Kamu menghapus Chat, dan tanda mengetik",
+          },
+        ],
+      },
+      {
+        id: "layar-snapchat",
+        title: "Daftar chat dan profil teman",
+        steps: [
+          {
+            title: "Daftar chat dengan streak",
+            text: (
+              <>
+                Di HP preview, buka tab Chat Snapchat. Tiap baris menampilkan status terakhir (Snap Baru, Sedang mengetik, Dibuka), waktu, jumlah
+                streak 🔥, dan emoji teman.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-8",
+            alt: "Fake daftar chat Snapchat: Renata Wijaya sedang mengetik dengan streak 128 dan emoji kuning",
+          },
+          {
+            title: "Profil teman",
+            text: (
+              <>
+                Ketuk nama teman di bagian atas chat untuk membuka profilnya: tombol Snap, Chat, Telepon, Video, foto yang <b>Disimpan di Chat</b>, dan
+                Charms seperti jumlah hari streak dan Besties.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-9",
+            alt: "Profil Snapchat Renata Wijaya dengan Disimpan di Chat dan Charms 128 hari streak",
+          },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup Snapchat",
+        steps: [
+          {
+            title: "Bikin grup",
+            text: (
+              <>
+                Tambahkan dua orang atau lebih di <b>Peserta</b>, lalu isi nama grupnya. Nama pengirim tampil berwarna di atas tiap pesan, seperti di
+                Snapchat.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-10",
+            alt: "Fake chat grup Snapchat Kos Lama dengan pesan dari Rere, Bagas, dan Kinan",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-karakter",
+        title: "Akun Snapchat, foto profil, dan latar chat",
+        steps: [
+          {
+            title: "Akun Snapchat",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Snapchat. Isi username (handle), nama
+                tampilan, dan <b>Snapscore</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-11",
+            alt: "Akun Snapchat Renata Wijaya dengan handle rere.wjy, nama tampilan Rere, dan Snapscore",
+          },
+          {
+            title: "Foto profil khusus Snapchat",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Snapchat.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-12",
+            alt: "Foto profil per aplikasi: foto khusus Snapchat untuk Rere",
+          },
+          {
+            title: "Latar chat Snapchat",
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu di <b>Latar chat per aplikasi</b> pasang gambar untuk Chat Snapchat. Jangan lupa klik{" "}
+                <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-chat-snapchat/laptop-13",
+            alt: "Latar chat per aplikasi di ponsel Kinan: gambar untuk Chat Snapchat",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisakah membuat screenshot Snap yang sudah dibuka?", a: "Bisa, pilih status di penerima menjadi sudah dibuka, lalu aktifkan tanda screenshot pada editor Snap." },
-      { q: "Bisa membuat Snapchat untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Snapchat yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Snapchat?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake Snapchat ini terhubung ke Snapchat asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan Snapchat untuk karya fiksi seperti AU. Tidak ada Snap atau chat yang dikirim.",
+      },
+      {
+        q: "Bagaimana cara bikin fake streak Snapchat?",
+        a: "Di blok Chat Snapchat, isi Streak 🔥 dengan jumlah harinya. Nyalakan Hampir habis ⌛ kalau streak-nya hampir putus. Angkanya tampil di daftar chat dan di profil teman.",
+      },
+      {
+        q: "Bisa bikin pemberitahuan screenshot Snapchat?",
+        a: "Bisa. Di blok Snap, buka Advanced, pilih status Sudah dibuka, lalu nyalakan Penerima mengambil tangkapan layar. Chat pengirim menampilkan pemberitahuannya.",
+      },
+      {
+        q: "Bisa bikin fake Snapchat Story?",
+        a: "Bisa. Tambah blok Snap, nyalakan Ke Story (24 jam), lalu isi Sudah dilihat oleh untuk daftar penontonnya.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Snapchat jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

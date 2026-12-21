@@ -822,6 +822,59 @@ const DISCORD = [
 `,
 ].join("\n");
 
+/*
+ * Snapchat: Rere and Kinan keep their streak going, on Kinan's phone. Block order: 0 chat with streak and friend emoji ·
+ * 1 Snap from Rere, not opened yet · 2 Snap Kinan sent: opened, screenshot · 3 video Snap with big text, replayed ·
+ * 4 Snap to Kinan's story · 5 chat kinds, saved, edited, deleted, typing · 6 group chat.
+ */
+const SNAPCHAT = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("rere-snap", "avatars/avDaun.jpg", "avatar"),
+  pic("latar-snap", "wallpapers/bgLineKinan.jpg", "wallpaper"),
+  pic("ketawa", "stickers/sticker-laugh.webp", "attachment"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Runtunan';
+  Object.assign(ch.scenes[0], { title: 'Snap malam', summary: 'Rere dan Kinan menjaga streak, sambil kepo soal Bagas.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-18T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  let n = 0;
+  const msg = (who, text, at, extra = {}) => ({ id: 'msg_sc' + ++n, senderId: who.id, kind: 'text', text, time: T(...at), status: 'read', reactions: [], edited: false, unsent: false, ...extra });
+  const conv = (id, title, people, extra = {}) => pr.conversations.push({ id, app: 'snapchat', title, isGroup: people.length > 2, participantIds: people.map((c) => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0, ...extra });
+  conv('cnv_sc', '', [kinan, rere], { streak: 128, friendEmoji: '💛', deleteAfter: '24h' });
+  conv('cnv_scgrup', 'Kos Lama 🏠', [kinan, rere, bagas]);
+  const sc = (id, conversationId, messages, extra = {}) => ({ id, type: 'snapchat', label: '', data: { conversationId, messages, ...extra } });
+  const snap = (id, data) => ({ id, type: 'snap', label: '', data: { receiverIds: [], toStory: false, media: 'photo', caption: '', timerSec: 5, opened: false, screenshot: false, ...data } });
+  ch.scenes[0].blocks.push(
+    sc('blk_sc_chat', 'cnv_sc', [
+      msg(rere, 'KINAN', [21, 0]),
+      msg(kinan, 'apaa', [21, 1]),
+      msg(rere, 'buka snap aku sekarang', [21, 1]),
+    ]),
+    snap('blk_sc_masuk', { senderId: rere.id, receiverIds: [kinan.id], assetId: 'ast_martabak', caption: 'martabak siapa nih 👀', time: T(21, 2) }),
+    snap('blk_sc_kirim', { senderId: kinan.id, receiverIds: [rere.id], assetId: 'ast_pintu', caption: 'unit sebelah', opened: true, screenshot: true, time: T(21, 4) }),
+    snap('blk_sc_video', { senderId: kinan.id, receiverIds: [rere.id], media: 'video', assetId: 'ast_hujan', caption: 'MALAM INI HUJAN', captionStyle: 'big', timerSec: 0, opened: true, replayed: true, time: T(21, 6) }),
+    snap('blk_sc_story', { senderId: kinan.id, toStory: true, assetId: 'ast_hujan', caption: 'hujan terus 🌧️', timerSec: 0, viewerIds: [rere.id, bagas.id], time: T(21, 8) }),
+    sc('blk_sc_pesan', 'cnv_sc', [
+      msg(kinan, 'nih buktinya', [21, 10], { kind: 'image', attachmentAssetId: 'ast_martabak', saved: true }),
+      msg(rere, '', [21, 11], { kind: 'voice', durationSec: 7 }),
+      msg(rere, '', [21, 11], { kind: 'sticker', attachmentAssetId: 'ast_ketawa' }),
+      msg(kinan, 'cuma tetangga, beneran', [21, 12], { edited: true }),
+      msg(kinan, 'tapi dia lucu sih', [21, 13], { unsent: true }),
+    ], { typingCharacterId: rere.id }),
+    sc('blk_sc_grup', 'cnv_scgrup', [
+      msg(rere, 'GUYS. Kinan punya tetangga baru', [21, 20]),
+      msg(bagas, 'halo, saya tetangganya 👋', [21, 21]),
+      msg(kinan, 'RERE.', [21, 21]),
+    ]),
+  );
+  rere.accounts.push({ id: 'acc_rere_sc', platform: 'snapchat', handle: 'rere.wjy', displayName: 'Rere', bio: '', verified: false, isPrivate: false, followers: 0, following: 0 });
+  rere.appAvatars = { snapchat: 'ast_rere-snap' };
+  kinan.device = { ...(kinan.device ?? {}), chatBackgrounds: { snapchat: 'ast_latar-snap' } };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -905,6 +958,96 @@ const appLessons = {
       await person("Kinanti Prameswari");
       await tab(/^Ponsel/);
       await S(24, await below(p.getByText(/Latar chat per aplikasi/).first(), 220));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-chat-snapchat"() {
+    const { ctx, p } = await studio("snapchat", { story: SNAPCHAT });
+    const S = (n, clip = EDITOR) => shot(p, `fake-chat-snapchat/laptop-${n}`, clip, "aplikasi");
+    const PHONE = { x: 1120, y: 120, width: 480, height: 780 };
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Snap malam/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("snap", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      const route = async (...route) => {
+        await p.evaluate(async (route) => {
+          const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => n.includes("/features/simulator/core/simulator-store.ts"));
+          const { useSimulatorStore } = await import(url);
+          const sim = useSimulatorStore.getState();
+          sim.resetStack("snapchat");
+          sim.openApp("snapchat", route.length ? { route } : undefined);
+        }, route);
+        await sleep(700);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [1, 3], [2, 4, true, "Status di penerima"], [3, 5], [4, 6, true], [5, 7, true], [6, 10],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      // The phone's own screens: the chat list with streaks, then Rere's profile.
+      await show(5);
+      await route();
+      await S(8, PHONE);
+      const rereId = await p.evaluate(async () => {
+        const url = performance.getEntriesByType("resource").map((e) => e.name).find((n) => n.includes("/src/stores/workspace-store.ts"));
+        const { useWorkspaceStore } = await import(url);
+        const st = useWorkspaceStore.getState();
+        return st.projects[st.activeProjectId].characters.find((c) => c.name === "Renata Wijaya").id;
+      });
+      await route("profile", rereId);
+      await S(9, PHONE);
+
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Renata Wijaya");
+      await tab(/^Media sosial/);
+      await button(p, /^Snapchat/).first().click();
+      await sleep(500);
+      await S(11, { x: 290, y: 48, width: 740, height: 530 });
+      await tab(/^Profil/);
+      await S(12, await below(p.getByText("Foto profil per aplikasi").first(), 170));
+      await person("Kinanti Prameswari");
+      await tab(/^Ponsel/);
+      await S(13, await below(p.getByText(/Latar chat per aplikasi/).first(), 220));
     } finally {
       await ctx.close();
     }
