@@ -1119,6 +1119,42 @@ const CALLS = [
 `,
 ].join("\n");
 
+/*
+ * Notifications and the Lock Screen, on Kinan's phone. Block order: 0 WhatsApp chat notification · 1 group chat
+ * notification · 2 app notification with a subtitle (email) · 3 hidden preview · 4 Lock Screen, stacked ·
+ * 5 Lock Screen as a list · 6 Lock Screen as a count.
+ */
+const NOTIFICATIONS = [
+  pic("kunci", "wallpapers/wallKinanLock.jpg", "wallpaper"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Notifikasi';
+  Object.assign(ch.scenes[0], { title: 'Layar kunci Kinan', summary: 'HP Kinan penuh notifikasi soal martabak.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-18T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const conv = (id, title, people) => pr.conversations.push({ id, app: 'whatsapp', title, isGroup: people.length > 2, participantIds: people.map((c) => c.id), muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  conv('cnv_n_bagas', '', [kinan, bagas]);
+  conv('cnv_n_grup', 'Warga Tower B', [kinan, bagas, rere]);
+  const notif = (id, data) => ({ id, type: 'notification', label: '', data: { keepBanner: true, ...data } });
+  const items = [
+    { id: 'ls_1', app: 'whatsapp', kind: 'chat', conversationId: 'cnv_n_bagas', characterId: bagas.id, title: '', body: 'martabaknya udah aku taruh depan pintu ya', time: T(22, 41) },
+    { id: 'ls_2', app: 'whatsapp', kind: 'chat', conversationId: 'cnv_n_grup', characterId: rere.id, title: '', body: 'siapa yang pesen martabak ke 1208?', time: T(22, 43) },
+    { id: 'ls_3', app: 'instagram', kind: 'app', title: '', body: 'bagasmahendra mulai mengikuti Anda.', time: T(22, 45) },
+    { id: 'ls_4', app: 'mail', kind: 'app', title: 'Pengelola Tower B', subtitle: 'Jadwal pemadaman listrik', body: 'Besok pukul 09.00–12.00 listrik Tower B dipadamkan.', time: T(22, 50) },
+  ];
+  const lock = (id, layout) => ({ id, type: 'lock-screen', label: '', data: { time: T(23, 0), wallpaperAssetId: 'ast_kunci', notifications: items, layout } });
+  ch.scenes[0].blocks.push(
+    notif('blk_n_chat', { app: 'whatsapp', kind: 'chat', conversationId: 'cnv_n_bagas', characterId: bagas.id, title: '', body: 'martabaknya udah aku taruh depan pintu ya', time: T(22, 41) }),
+    notif('blk_n_grup', { app: 'whatsapp', kind: 'chat', conversationId: 'cnv_n_grup', characterId: rere.id, title: '', body: 'siapa yang pesen martabak ke 1208?', time: T(22, 43) }),
+    notif('blk_n_app', { app: 'mail', kind: 'app', title: 'Pengelola Tower B', subtitle: 'Jadwal pemadaman listrik', body: 'Besok pukul 09.00–12.00 listrik Tower B dipadamkan.', time: T(22, 50) }),
+    notif('blk_n_rahasia', { app: 'messages', kind: 'chat', characterId: bagas.id, title: 'Bagas', body: 'aku boleh minta nomor kamu?', hidePreview: true, time: T(22, 55) }),
+    lock('blk_ls_tumpuk', 'stack'),
+    lock('blk_ls_daftar', 'list'),
+    lock('blk_ls_jumlah', 'count'),
+  );
+  kinan.device = { ...(kinan.device ?? {}), lockWallpaperAssetId: 'ast_kunci' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1719,6 +1755,48 @@ const appLessons = {
           await S(6, PHONE);
         }
       }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-notifikasi-dan-layar-kunci"() {
+    const { ctx, p } = await studio("notifications", { story: NOTIFICATIONS });
+    const S = (n, clip = EDITOR) => shot(p, `fake-notifikasi-dan-layar-kunci/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Layar kunci Kinan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("notif", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(900);
+      };
+      for (const [index, n, advanced] of [[0, 2], [1, 3], [2, 4, true], [3, 5, true], [4, 6], [5, 7, true], [6, 8, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      await button(p, /Kinanti Prameswari @/).click();
+      await sleep(650);
+      await p.getByRole("tab", { name: /^Ponsel/ }).first().click();
+      await sleep(650);
+      await S(9, { x: 290, y: 48, width: 740, height: 420 });
     } finally {
       await ctx.close();
     }

@@ -1937,54 +1937,151 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Notifikasi & layar kunci",
     icons: ["notification", "lock"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake notifikasi dan lock screen iPhone untuk AU",
-    description: "Cara bikin fake notifikasi iPhone dan lock screen untuk AU: chat, panggilan, aplikasi, waktu, wallpaper, serta beberapa notifikasi di layar kunci.",
-    keywords: ["fake notification iphone", "fake notifikasi iphone", "fake lock screen iphone", "fake notifikasi whatsapp", "layar kunci au", "notifikasi iphone fake"],
-    summary: "Notifikasi chat atau aplikasi, wallpaper dan layar kunci.",
-    intro: "Simulasi notifikasi iPhone membantu memperlihatkan kejadian tanpa membuka aplikasi. Buat satu notifikasi atau tumpukan di layar kunci, lengkap dengan jam, wallpaper dan teksnya.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake iphone notification", "fake notification iphone", "fake lock screen iphone",
+    // "fake iphone lock screen notifications", "fake whatsapp notification iphone", "fake text message notification iphone", "fake lockscreen").
+    heading: "Cara bikin fake notifikasi iPhone dan layar kunci",
+    description:
+      "Cara bikin fake notifikasi iPhone untuk AU: banner chat WhatsApp, grup, email, isi tersembunyi, sampai fake lock screen iPhone dengan tumpukan notifikasi.",
+    keywords: ["fake iphone notification", "fake notification iphone", "fake lock screen iphone", "fake iphone lock screen notifications", "fake whatsapp notification iphone", "fake lockscreen"],
+    summary: "Banner notifikasi chat, grup, panggilan, dan aplikasi, isi tersembunyi, sampai layar kunci dengan tumpukan, daftar, atau jumlah notifikasi.",
+    intro:
+      "Fake notifikasi iPhone adalah simulasi banner notifikasi dan layar kunci iPhone untuk cerita fiksi seperti AU: pesan WhatsApp yang masuk, email penting, sampai layar kunci yang penuh notifikasi. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur notifikasi dan fake lock screen iPhone.",
     blocks: ["notification", "lock-screen"],
     sections: [
       {
         id: "notification",
-        title: "Notifikasi iPhone",
+        title: "Cara bikin fake notifikasi iPhone",
         steps: [
           {
-            title: "Bikin notifikasi aplikasi atau chat",
-            text: (<>
-              Tambah <b>Notifikasi</b>, pilih tipe dan aplikasi lalu atur waktu. Isi nama pengirim dan pesan untuk chat; untuk notifikasi biasa isi judul, subjudul bila perlu dan isi.
-            </>),
+            title: "Tambah blok Notifikasi",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “notif”, lalu pilih <b>Notifikasi</b>. Blok <b>Lock screen</b>{" "}
+                ada di menu yang sama.
+              </>
+            ),
             shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-1",
-            alt: "Bikin notifikasi aplikasi atau chat di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+            alt: "Menu Tambah blok dengan pencarian notif: Notifikasi dan Lock screen",
+          },
+          {
+            title: "Notifikasi chat",
+            text: (
+              <>
+                Pilih <b>Tipe</b> = <b>Chat</b>, <b>Aplikasi</b>, dan <b>Waktu</b>. Di <b>Dari</b>, pilih chat atau karakter, atau ketik nama apa saja,
+                lalu tulis <b>Isi pesan</b>. Banner-nya muncul di atas layar HP, lengkap dengan foto pengirim.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-2",
+            alt: "Fake notifikasi WhatsApp iPhone dari Bagas Mahendra di atas layar utama",
+          },
+          {
+            title: "Notifikasi grup",
+            text: (
+              <>
+                Pilih chat grup di <b>Dari</b>, lalu pengirimnya di sebelahnya. Banner menampilkan nama grup sebagai judul dan “Nama:” di depan pesan.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-3",
+            alt: "Notifikasi grup WhatsApp Warga Tower B: Renata bertanya siapa yang pesan martabak",
+          },
+          {
+            title: "Notifikasi aplikasi dan email",
+            text: (
+              <>
+                Pilih <b>Tipe</b> = <b>Pemberitahuan</b> untuk notifikasi aplikasi. Isi <b>Judul</b> (kosong = nama app), <b>Subjudul</b> (misalnya
+                subjek email), dan <b>Isi</b>. Nyalakan <b>Tetap tampil</b> supaya banner tidak menutup sendiri saat diambil gambarnya.
+              </>
+            ),
+            tip: "Tipe Panggilan untuk notifikasi telepon tak terjawab dibahas di tutorial telepon dan video call.",
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-4",
+            alt: "Notifikasi Mail dari Pengelola Tower B dengan subjudul Jadwal pemadaman listrik",
+          },
+          {
+            title: "Sembunyikan isi",
+            text: (
+              <>
+                Nyalakan <b>Sembunyikan isi</b>, dan banner hanya menampilkan nama app dan “Pemberitahuan”, seperti iPhone yang mengatur pratinjau
+                notifikasi jadi tidak pernah. Cocok untuk pesan yang bikin penasaran.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-5",
+            alt: "Notifikasi Pesan dengan isi tersembunyi: hanya Pesan dan Pemberitahuan",
           },
         ],
       },
       {
         id: "lock-screen",
-        title: "Layar kunci iPhone",
+        title: "Cara bikin fake lock screen iPhone",
         steps: [
           {
-            title: "Atur jam, wallpaper dan notifikasi",
-            text: (<>
-              Pilih <b>Lock screen</b>, atur jam di layar, pilih wallpaper bila perlu, dan tambah notifikasi. Atur aplikasi, waktu dan isi setiap notifikasi.
-            </>),
-            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-2",
-            alt: "Atur jam, wallpaper dan notifikasi di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+            title: "Jam dan daftar notifikasi",
+            text: (
+              <>
+                Tambah blok <b>Lock screen</b>. Atur <b>Jam di layar</b>, lalu klik <b>Tambah notifikasi</b> untuk tiap notifikasi: tipe, aplikasi,
+                waktu, pengirim, dan isinya. Tombol <b>Transfer masuk</b> (myBCA, OVO, GoPay) menambahkan notifikasi uang masuk dengan cepat.
+              </>
+            ),
+            tip: "Notifikasi dari blok Notifikasi sebelumnya di scene yang sama ikut tampil di layar kunci.",
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-6",
+            alt: "Fake lock screen iPhone pukul 23.00 dengan tumpukan notifikasi WhatsApp, Mail, dan Instagram",
           },
           {
-            title: "Tampilan tumpukan notifikasi",
-            text: (<>
-              Ganti <b>Tampilan notifikasi</b> agar notifikasi tersusun sesuai adegan. Tambahkan beberapa sumber dan pesan berbeda supaya pembaca melihat konteks sebelum membuka chat.
-            </>),
-            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-3",
-            alt: "Tampilan tumpukan notifikasi di editor AU Studio dan simulasi Notifikasi & layar kunci di HP preview",
+            title: "Wallpaper dan tampilan notifikasi",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih <b>Wallpaper</b> (kosong = wallpaper workspace), lalu <b>Tampilan notifikasi</b>: <b>Tumpukan</b> (bawaan
+                iPhone, dikelompokkan per app), <b>Daftar</b>, atau <b>Jumlah</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-7",
+            alt: "Layar kunci iPhone dengan notifikasi dalam tampilan Daftar",
+          },
+          {
+            title: "Tampilan Jumlah",
+            text: (
+              <>
+                Dengan <b>Jumlah</b>, layar kunci hanya menampilkan angka notifikasi di bagian bawah, misalnya “8 Pemberitahuan”, untuk adegan HP yang
+                dibiarkan tanpa dibuka.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-8",
+            alt: "Layar kunci iPhone dengan tampilan Jumlah: 8 Pemberitahuan",
+          },
+          {
+            title: "Wallpaper bawaan tiap tokoh",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu tab <b>Ponsel</b>. Pasang <b>Layar kunci</b> dan <b>Layar utama</b>: wallpaper ini
+                dipakai di setiap scene yang memakai HP tokoh itu, kecuali blok Lock screen memilih wallpaper sendiri.
+              </>
+            ),
+            shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-9",
+            alt: "Tab Ponsel Kinan dengan wallpaper Layar kunci dan Layar utama",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bisa menampilkan beberapa notifikasi sekaligus?", a: "Bisa. Gunakan blok Lock screen lalu tambahkan beberapa notifikasi dari aplikasi berbeda." },
-      { q: "Bisa membuat Notifikasi & layar kunci untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Notifikasi & layar kunci yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Notifikasi & layar kunci?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake notifikasi WhatsApp di iPhone?",
+        a: "Tambah blok Notifikasi, pilih tipe Chat dan aplikasi WhatsApp, lalu pilih pengirimnya dan tulis isi pesannya. Banner-nya muncul di atas layar iPhone.",
+      },
+      {
+        q: "Bisa bikin fake lock screen iPhone dengan banyak notifikasi?",
+        a: "Bisa. Tambah blok Lock screen, atur jamnya, lalu tambahkan notifikasi satu per satu. Pilih tampilan Tumpukan, Daftar, atau Jumlah di Advanced.",
+      },
+      {
+        q: "Bagaimana supaya banner tidak hilang saat diunduh?",
+        a: "Nyalakan Tetap tampil di Advanced blok Notifikasi. Banner tidak menutup sendiri, jadi bisa diunduh sebagai gambar.",
+      },
+      {
+        q: "Bisa bikin notifikasi dengan isi tersembunyi?",
+        a: "Bisa. Nyalakan Sembunyikan isi, dan notifikasi hanya menampilkan nama aplikasi dan Pemberitahuan.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake notifikasi jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
