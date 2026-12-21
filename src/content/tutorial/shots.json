@@ -412,8 +412,20 @@
     "h": 852
   },
   "aplikasi/fake-tiktok/laptop-1": {
+    "w": 380,
+    "h": 356
+  },
+  "aplikasi/fake-tiktok/laptop-10": {
     "w": 1300,
     "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-11": {
+    "w": 740,
+    "h": 560
+  },
+  "aplikasi/fake-tiktok/laptop-12": {
+    "w": 740,
+    "h": 170
   },
   "aplikasi/fake-tiktok/laptop-2": {
     "w": 1300,
@@ -424,6 +436,26 @@
     "h": 852
   },
   "aplikasi/fake-tiktok/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-8": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-tiktok/laptop-9": {
     "w": 1300,
     "h": 852
   },

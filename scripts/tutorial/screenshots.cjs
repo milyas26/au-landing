@@ -875,6 +875,55 @@ const SNAPCHAT = [
 `,
 ].join("\n");
 
+/*
+ * TikTok: Bagas posts about the martabak at his door, on Kinan's phone. Block order: 0 Bagas's video with stats and
+ * comments · 1 Kinan's photo-mode post, pinned · 2 Bagas answers a comment with a video · 3 a comment added later ·
+ * 4 TikTok DM sharing the video · 5 Bagas follows Kinan · 6 Kinan opens Bagas's profile.
+ */
+const TIKTOK = [
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("hujan", "photos/imgRainWindow.jpg", "photo"),
+  pic("pintu", "photos/imgDoor1208.jpg", "attachment"),
+  pic("bagas-tt", "avatars/avBagasDiscord.jpg", "avatar"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 2 · Viral';
+  Object.assign(ch.scenes[0], { title: 'Masuk FYP', summary: 'Video Bagas soal martabak nyasar masuk FYP.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (h, m) => '2026-12-19T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const c = (id, who, text, at, likes, extra = {}) => ({ id, authorId: who.id, text, time: T(...at), likes, ...extra });
+  const video = (id, data) => ({ id, type: 'tiktok-video', label: '', data: { sound: '', likes: 0, shares: 0, saves: 0, comments: [], ...data } });
+  ch.scenes[0].blocks.push(
+    video('blk_tt_video', {
+      authorId: bagas.id, coverAssetId: 'ast_pintu', caption: 'tetangga baru pesen martabak, nyampenya ke unit gue 😭 #tetangga #martabak', sound: 'suara asli - bagasmahendra',
+      time: T(19, 0), likes: 12400, shares: 320, saves: 890, views: 98000, commentCount: 412, location: 'Jakarta',
+      likedByIds: [kinan.id], repostedByIds: [rere.id],
+      comments: [c('cm_tt1', rere, 'INI KINAN BUKAN SIH 😭', [19, 5], 230), c('cm_tt2', bagas, 'siapa tuh 👀', [19, 6], 88, { replyToId: 'cm_tt1' }), c('cm_tt3', kinan, 'martabaknya enak ga mas', [19, 8], 41)],
+    }),
+    video('blk_tt_foto', {
+      authorId: kinan.id, coverAssetId: 'ast_hujan', photoAssetIds: ['ast_martabak', 'ast_pintu'], caption: 'photo dump minggu ini 🌧️', sound: 'Lampu Kota - Sore Hari',
+      time: T(20, 0), likes: 340, shares: 4, saves: 12, pinned: true,
+    }),
+    video('blk_tt_balas', {
+      authorId: bagas.id, coverAssetId: 'ast_martabak', caption: 'jawaban buat yang nanya martabaknya punya siapa', sound: 'suara asli - bagasmahendra',
+      time: T(20, 30), likes: 8900, shares: 150, saves: 300, replyTo: { authorId: rere.id, text: 'INI KINAN BUKAN SIH 😭' },
+    }),
+    { id: 'blk_tt_komentar', type: 'social-comments', label: '', data: { platform: 'tiktok', targetBlockId: 'blk_tt_video', comments: [c('cm_tt4', kinan, 'itu martabak aku ya mas 😤', [21, 0], 1200)] } },
+  );
+  pr.conversations.push({ id: 'cnv_tt', app: 'tiktok', title: '', isGroup: false, participantIds: [kinan.id, bagas.id], muted: false, pinned: false, isChannel: false, description: '', subscribers: 0 });
+  ch.scenes[0].blocks.push(
+    { id: 'blk_tt_dm', type: 'direct-message', label: '', data: { conversationId: 'cnv_tt', messages: [
+      { id: 'msg_tt1', senderId: kinan.id, kind: 'post', text: 'ini kamu ya mas?', postBlockId: 'blk_tt_video', time: T(21, 5), status: 'read', reactions: [], edited: false, unsent: false },
+      { id: 'msg_tt2', senderId: bagas.id, kind: 'text', text: 'maaf ya, viral 🙏', time: T(21, 6), status: 'read', reactions: [{ characterId: kinan.id, emoji: '😂' }], edited: false, unsent: false },
+    ] } },
+    { id: 'blk_tt_follow', type: 'social-follow', label: '', data: { platform: 'tiktok', followerId: bagas.id, followedId: kinan.id, time: T(21, 10) } },
+    { id: 'blk_tt_profil', type: 'social-profile', label: '', data: { platform: 'tiktok', characterId: bagas.id, time: T(21, 15) } },
+  );
+  bagas.accounts.push({ id: 'acc_bagas_tt', platform: 'tiktok', handle: 'bagasmahendra', displayName: 'Bagas', bio: 'UI designer · unit 1208', verified: false, isPrivate: false, followers: 12300, following: 210 });
+  kinan.accounts.push({ id: 'acc_kinan_tt', platform: 'tiktok', handle: 'kinanprmswr', displayName: 'Kinan', bio: 'desain, kopi, deadline', verified: false, isPrivate: false, followers: 820, following: 300 });
+  bagas.appAvatars = { tiktok: 'ast_bagas-tt' };
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1048,6 +1097,70 @@ const appLessons = {
       await person("Kinanti Prameswari");
       await tab(/^Ponsel/);
       await S(13, await below(p.getByText(/Latar chat per aplikasi/).first(), 220));
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-tiktok"() {
+    const { ctx, p } = await studio("tiktok", { story: TIKTOK });
+    const S = (n, clip = EDITOR) => shot(p, `fake-tiktok/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Masuk FYP/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("tiktok", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false, focus) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        if (focus) await blocks.nth(n).getByText(focus).first().evaluate((el) => {
+          const panel = document.querySelector("#scene-scroll");
+          panel.scrollTop += el.getBoundingClientRect().top - 170;
+        });
+        await sleep(750);
+      };
+      for (const [index, n, advanced, focus] of [
+        [0, 2], [0, 3, true, "Disukai oleh"], [0, 4, false, /^Komentar \(/], [1, 5, true], [2, 6, true, "Balasan untuk komentar"],
+        [3, 7], [4, 8], [5, 9], [6, 10],
+      ]) {
+        await show(index, advanced, focus);
+        await S(n);
+      }
+      await menu(p, "Karakter").click();
+      await sleep(650);
+      const person = async (name) => { await button(p, new RegExp(name + " @")).click(); await sleep(650); };
+      const tab = async (name) => { await p.getByRole("tab", { name }).first().click(); await sleep(650); };
+      const below = async (heading, height) => {
+        await p.mouse.move(660, 500);
+        for (let i = 0; i < 30; i++) {
+          const box = await heading.boundingBox();
+          if (box && box.y < 140) break;
+          await p.mouse.wheel(0, 120);
+          await sleep(110);
+        }
+        const box = await heading.boundingBox();
+        return { x: 290, y: Math.max(48, Math.round(box.y - 16)), width: 740, height };
+      };
+      await person("Bagas Mahendra");
+      await tab(/^Media sosial/);
+      await button(p, /^TikTok/).first().click();
+      await sleep(500);
+      await S(11, { x: 290, y: 48, width: 740, height: 560 });
+      await tab(/^Profil/);
+      await S(12, await below(p.getByText("Foto profil per aplikasi").first(), 170));
     } finally {
       await ctx.close();
     }

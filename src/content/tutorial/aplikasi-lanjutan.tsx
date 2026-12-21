@@ -721,32 +721,121 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "TikTok",
     icons: ["tiktok"],
     group: "Media sosial",
-    heading: "Cara bikin fake TikTok untuk AU: video, komentar dan DM",
-    description: "Cara bikin fake TikTok untuk AU dengan video dan caption, jumlah suka, komentar, tayangan, audio, notifikasi follow, serta DM TikTok.",
-    keywords: ["fake tiktok", "fake tiktok video", "fake tiktok post", "fake tiktok chat", "fake tiktok comment", "fake tiktok untuk au", "fake tiktok app"],
-    summary: "Video TikTok, statistik, komentar, notifikasi follow dan DM.",
-    intro: "Fake TikTok adalah simulasi video dan aktivitas sosial dalam cerita. Di AU Studio kamu dapat membuat postingan TikTok, jumlah interaksi, komentar, DM dan notifikasi pengikut tanpa membuka akun sungguhan.",
-    blocks: ["tiktok-video", "social-follow", "direct-message"],
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake tiktok", "fake tiktok video", "fake tiktok post", "fake tiktok comment",
+    // "fake tiktok comment section", "fake tiktok comment reply", "fake tiktok dm", "fake tiktok profile", "fake tiktok for au").
+    heading: "Cara bikin fake TikTok: video, komentar, DM, dan profil",
+    description:
+      "Cara bikin fake TikTok untuk AU: video FYP dengan like dan komentar, balasan komentar, mode foto, video balasan, DM TikTok, notifikasi follow, sampai profil.",
+    keywords: ["fake tiktok", "fake tiktok video", "fake tiktok post", "fake tiktok comment", "fake tiktok dm", "fake tiktok profile", "fake tiktok for au"],
+    summary: "Video FYP dengan statistik, komentar dan balasan, mode foto, video balasan komentar, DM, notifikasi follow, sampai profil.",
+    intro:
+      "Fake TikTok adalah simulasi tampilan TikTok untuk cerita fiksi seperti AU: video di For You lengkap dengan like, komentar, dan repost, sampai DM dan profil kreator. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake TikTok satu per satu, dari video pertama sampai halaman profil.",
+    blocks: ["tiktok-video"],
     sections: [
       {
         id: "tiktok-video",
-        title: "Video TikTok",
+        title: "Cara bikin fake video TikTok",
         steps: [
           {
-            title: "Buat video atau post foto",
-            text: (<>
-              Pilih <b>Video TikTok</b>, tentukan akun penulis, pilih gambar sampul, isi caption, audio atau suara, dan waktunya. Untuk mode foto, tambahkan gambar yang ditampilkan.
-            </>),
+            title: "Tambah blok Video TikTok",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “tiktok”, lalu pilih <b>Video TikTok</b>. Di menu yang sama ada{" "}
+                <b>Direct message</b>, <b>Mulai mengikuti</b>, dan <b>Buka profil</b>.
+              </>
+            ),
             shot: "aplikasi/fake-tiktok/laptop-1",
-            alt: "Buat video atau post foto di editor AU Studio dan simulasi TikTok di HP preview",
+            alt: "Menu Tambah blok dengan pencarian tiktok: Direct message, Video TikTok, Mulai mengikuti, dan Buka profil",
           },
           {
-            title: "Statistik, komentar dan pengaturan video",
-            text: (<>
-              Buka Advanced untuk menentukan jumlah suka, tayangan, dibagikan dan simpan, orang yang menyukai, repost, lokasi dan pin profil. Tambah komentar, pilih penulis, isi teks dan statistiknya; gunakan Balas untuk menanggapi.
-            </>),
+            title: "Sampul, kreator, dan keterangan",
+            text: (
+              <>
+                Pilih <b>Sampul</b> (gambar videonya), <b>Kreator</b>, dan <b>Waktu</b>. Tulis <b>Keterangan</b> lengkap dengan #tagar dan @nama
+                pengguna. HP preview langsung menampilkan video di For You dengan nama kreator, keterangan, dan suaranya.
+              </>
+            ),
             shot: "aplikasi/fake-tiktok/laptop-2",
-            alt: "Statistik, komentar dan pengaturan video di editor AU Studio dan simulasi TikTok di HP preview",
+            alt: "Blok Video TikTok Bagas dengan sampul pintu unit 1208, tampil sebagai fake video TikTok di iPhone",
+          },
+          {
+            title: "Suka, repost, dan statistik",
+            text: (
+              <>
+                Di <b>Advanced</b>, isi <b>Suara</b>, <b>Lokasi</b>, dan angka <b>Interaksi</b>: suka, komentar, favorit, dibagikan, dan tayangan.
+                Pilih tokoh di <b>Diposting ulang oleh</b> (tampil di atas nama kreator) dan <b>Disukai oleh</b> (kreatornya dapat notifikasi).
+                Nyalakan <b>Disematkan di profil</b> untuk video yang dipin.
+              </>
+            ),
+            tip: "Komentar 0 berarti sesuai jumlah komentar yang ditulis. Tayangan 0 dihitung dari jumlah suka.",
+            shot: "aplikasi/fake-tiktok/laptop-3",
+            alt: "Tab Advanced Video TikTok: Diposting ulang oleh Rere, Disukai oleh Kinan, dan pengaturan komentar",
+          },
+          {
+            title: "Komentar dan balasannya",
+            text: (
+              <>
+                Di bagian <b>Komentar</b>, klik <b>Tambah komentar</b>, pilih penulisnya, lalu tulis isinya. Klik <b>Balas</b> di sebuah komentar untuk
+                membuat balasan. Di Advanced, atur jumlah suka tiap komentar, <b>Disukai kreator</b>, dan <b>Disematkan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-4",
+            alt: "Daftar komentar video TikTok: komentar Rere, balasan Bagas, dan komentar Kinan",
+          },
+          {
+            title: "Mode foto",
+            text: (
+              <>
+                Tambahkan gambar di <b>Foto tambahan</b>, dan videonya berubah jadi postingan mode foto yang bisa digeser.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-5",
+            alt: "Postingan mode foto TikTok Kinan dengan tiga foto dan suara Lampu Kota",
+          },
+          {
+            title: "Video balasan komentar",
+            text: (
+              <>
+                Nyalakan <b>Balasan untuk komentar</b>, lalu pilih penulis dan isi komentarnya. Komentar itu tampil sebagai stiker di video, seperti
+                video jawaban di TikTok.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-6",
+            alt: "Video TikTok balasan komentar dengan stiker komentar INI KINAN BUKAN SIH",
+          },
+        ],
+      },
+      {
+        id: "social-comments",
+        title: "Fake komentar TikTok yang datang belakangan",
+        steps: [
+          {
+            title: "Blok Komentar",
+            text: (
+              <>
+                Kalau komentar baru muncul di adegan berikutnya, tambah blok <b>Komentar</b>, pilih <b>TikTok</b> dan video yang dikomentari, lalu tulis
+                komentarnya. HP preview membuka lembar komentar video itu, lengkap dengan jumlah komentarnya.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-7",
+            alt: "Blok Komentar untuk video TikTok Bagas, tampil sebagai lembar 412 komentar di iPhone",
+          },
+        ],
+      },
+      {
+        id: "direct-message",
+        title: "Fake DM TikTok",
+        steps: [
+          {
+            title: "Kirim pesan dan bagikan video",
+            text: (
+              <>
+                Tambah blok <b>Direct message</b>, ganti <b>Aplikasi</b> jadi TikTok, lalu pilih lawan chat. Ganti jenis pesan jadi <b>Postingan</b> untuk
+                membagikan video TikTok di cerita. DM TikTok juga punya <b>Runtunan 🔥</b>, <b>Permintaan pesan</b>, reaksi, dan balasan.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-8",
+            alt: "Fake DM TikTok Kinan dan Bagas yang membagikan video, dengan reaksi tertawa",
           },
         ],
       },
@@ -755,34 +844,78 @@ export const additionalAppTutorials: AppTutorial[] = [
         title: "Notifikasi follow TikTok",
         steps: [
           {
-            title: "Simulasi mulai mengikuti",
-            text: (<>
-              Pilih <b>Mulai mengikuti</b>, set platform TikTok, pilih siapa yang mengikuti dan siapa yang diikuti lalu atur waktunya.
-            </>),
-            shot: "aplikasi/fake-tiktok/laptop-3",
-            alt: "Simulasi mulai mengikuti di editor AU Studio dan simulasi TikTok di HP preview",
+            title: "Mulai mengikuti",
+            text: (
+              <>
+                Tambah blok <b>Mulai mengikuti</b>, pilih TikTok, lalu tokoh yang mengikuti dan yang diikuti. Kalau yang diikuti pemilik HP, notifikasi
+                “mulai mengikuti kamu” muncul di Kotak Masuk TikTok.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-9",
+            alt: "Notifikasi Pengikut baru di TikTok: Bagas mulai mengikuti kamu",
           },
         ],
       },
       {
-        id: "direct-message",
-        title: "Fake chat DM TikTok",
+        id: "social-profile",
+        title: "Fake profil TikTok",
         steps: [
           {
-            title: "Tulis DM dan bagikan media",
-            text: (<>
-              Tambah <b>Direct message</b>, pilih peserta lalu set Aplikasi ke TikTok. Tulis pesan, pilih foto/video atau postingan, lalu isi durasi dan keterangan. Atur balasan dan reaksi lewat Advanced.
-            </>),
-            shot: "aplikasi/fake-tiktok/laptop-4",
-            alt: "Tulis DM dan bagikan media di editor AU Studio dan simulasi TikTok di HP preview",
+            title: "Buka profil",
+            text: (
+              <>
+                Tambah blok <b>Buka profil</b>, pilih TikTok dan tokohnya. Profil menampilkan jumlah mengikuti, pengikut, dan suka, bio, serta grid video.
+                Klik <b>Isi otomatis</b> atau <b>Unggah banyak foto</b> untuk mengisi video lama tanpa membuat blok baru.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-10",
+            alt: "Fake profil TikTok Bagas dengan 211 mengikuti, 12,3K pengikut, dan grid video",
+          },
+          {
+            title: "Akun TikTok di menu Karakter",
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → TikTok. Isi handle, nama tampilan, bio,
+                tautan, jumlah pengikut, dan yang diikuti. Nyalakan <b>Terverifikasi</b> atau <b>Privat</b> kalau perlu.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-11",
+            alt: "Akun TikTok Bagas: handle bagasmahendra, 12.300 pengikut, dan bio UI designer",
+          },
+          {
+            title: "Foto profil khusus TikTok",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → TikTok. Jangan lupa klik <b>Simpan</b>.
+              </>
+            ),
+            shot: "aplikasi/fake-tiktok/laptop-12",
+            alt: "Foto profil per aplikasi: foto khusus TikTok untuk Bagas",
           },
         ],
       },
     ],
     faq: [
-      { q: "Bagaimana membuat video TikTok untuk AU?", a: "Pakai blok Video TikTok, pilih gambar sampul, isi caption dan audio, lalu atur statistik serta komentar." },
-      { q: "Bisa membuat TikTok untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok TikTok yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi TikTok?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Apakah fake TikTok ini terhubung ke TikTok asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan TikTok untuk karya fiksi seperti AU. Tidak ada video yang diunggah ke TikTok.",
+      },
+      {
+        q: "Bagaimana cara bikin fake komentar TikTok?",
+        a: "Tulis komentarnya di bagian Komentar blok Video TikTok, lalu klik Balas untuk balasan. Untuk komentar yang muncul belakangan di cerita, pakai blok Komentar dan pilih videonya.",
+      },
+      {
+        q: "Bisa bikin fake DM TikTok?",
+        a: "Bisa. Tambah blok Direct message dan ganti aplikasinya jadi TikTok. Pesannya bisa berupa teks, foto, atau video TikTok yang dibagikan.",
+      },
+      {
+        q: "Bisa bikin fake profil TikTok lengkap dengan video?",
+        a: "Bisa. Blok Buka profil menampilkan profil tokoh lengkap dengan grid videonya. Isi otomatis atau Unggah banyak foto menambahkan video lama tanpa membuat blok baru.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake TikTok jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
