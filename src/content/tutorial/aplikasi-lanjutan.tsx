@@ -2757,7 +2757,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Tambah blok <b>Chat driver Gojek / Grab</b>. Pilih driver di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu,
-                termasuk foto, seperti di <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>. Balasan cepat driver tampil di bawah chat.
+                termasuk foto, seperti di <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>. Balasan cepat driver tampil di bawah chat.
               </>
             ),
             shot: "aplikasi/fake-gojek-grab/laptop-2",
@@ -2894,7 +2894,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Tambah blok <b>Chat penjual</b>. Pilih penjual di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu, termasuk foto
-                produk, seperti di <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>.
+                produk, seperti di <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>.
               </>
             ),
             tip: "Buat penjual sebagai karakter dengan nama toko, misalnya “Daun Kecil”, supaya fotonya ikut tampil di produk dan pesanan.",
@@ -3174,7 +3174,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Tambah blok <b>Chat Bumble / Tinder</b>, pilih match-nya di <b>Peserta</b>, lalu tulis pesannya satu per satu, seperti di{" "}
-                <Link href="/tutorial/aplikasi/fake-chat-whatsapp">fake chat WhatsApp</Link>. Opening Move tampil di atas chat.
+                <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>. Opening Move tampil di atas chat.
               </>
             ),
             shot: "aplikasi/fake-chat-tinder-bumble/laptop-4",

@@ -1,0 +1,62 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { BASE, breadcrumbLd, JsonLd, tutorialMetadata } from "@/lib/tutorial-seo";
+import { Bubble } from "@/components/bubble";
+import { AppIcon } from "@/components/app-icon/AppIcon";
+import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
+import { appGroupsOrder, appPath, appTutorials, type AppTutorial } from "@/content/tutorial";
+import { tutorialHref } from "@/content/tutorial";
+import type { Lang } from "@/lib/i18n";
+
+const TITLE = "Seri aplikasi: semua fitur fake chat tiap aplikasi";
+const DESCRIPTION = "Cara bikin fake chat, post media sosial, notifikasi, pesanan, telepon dan berbagai simulasi di AU Studio. Panduan tiap aplikasi lengkap dengan gambar.";
+export const metadata: Metadata = tutorialMetadata({ title: TITLE, description: DESCRIPTION, path: "/tutorial/aplikasi", keywords: ["tutorial fake chat", "aplikasi untuk membuat AU", "fake chat iphone", "simulasi AU Studio"], type: "website" });
+
+function Icons({ app }: { app: AppTutorial }) {
+  return (
+    <span className="flex -space-x-2">
+      {app.icons.map((icon) => (
+        <AppIcon key={icon} app={icon} size={44} className="rounded-[22%] ring-2 ring-background" />
+      ))}
+    </span>
+  );
+}
+
+/* The page itself; /en/tutorial renders it too, with the English header and footer. */
+export function AppSeriesPage({ lang }: { lang: Lang }) {
+  return (
+    <TutorialFrame crumbs={[["/tutorial", "Tutorial"]]} path={"/tutorial/aplikasi"} lang={lang}>
+      <JsonLd graph={[breadcrumbLd([["/tutorial", "Tutorial"], ["/tutorial/aplikasi", "Seri aplikasi"]]), { "@type": "CollectionPage", name: TITLE, description: DESCRIPTION, url: `${BASE}/tutorial/aplikasi`, mainEntity: { "@type": "ItemList", itemListElement: appTutorials.map((app, i) => ({ "@type": "ListItem", position: i + 1, name: app.name, url: BASE + appPath(app.slug) })) } }]} />
+      <h1 className="max-w-4xl text-[2.6rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-6xl">
+        Seri aplikasi, <Bubble>semua fiturnya.</Bubble>
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        Satu tutorial untuk tiap aplikasi: jenis pesan, pengaturan Advanced, sampai pengaturan di menu Karakter. Langkahnya dari versi laptop, dan
+        di HP bloknya sama. Belum bisa dasarnya? Mulai dari <Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">seri dasar</Link>.
+      </p>
+
+      {appGroupsOrder.map((group) => (
+        <section key={group} aria-labelledby={`grup-${group}`} className="mt-14">
+          <h2 id={`grup-${group}`} className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+            {group}
+          </h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {appTutorials
+              .filter((app) => app.group === group)
+              .map((app) => (
+                <li key={app.slug}>
+                  <Link href={tutorialHref(appPath(app.slug), lang)} className="group flex h-full items-center gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-brand">
+                    <Icons app={app} />
+                    <span>
+                      <span className="block text-lg font-extrabold group-hover:text-brand">{app.name}</span>
+                      <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-muted-foreground">{app.summary}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </TutorialFrame>
+  );
+}

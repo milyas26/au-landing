@@ -248,6 +248,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     nav: [
       ["#demo", "Demo"],
       ["#aplikasi", "Apps"],
+      ["/en/tutorial", "Tutorial"],
       ["#harga", "Pricing"],
       ["#tanya", "FAQ"],
     ],

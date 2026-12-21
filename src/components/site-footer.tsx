@@ -43,6 +43,7 @@ const words = {
     chat: "WhatsApp chat",
     nav: "Footer links",
     pages: [
+      ["/en/tutorial", "Tutorial"],
       [routes.apps.en, "AU writing apps"],
       [routes.glossary.en, "What is an AU?"],
       ...legalPages("en").map((p) => [p.href, p.label]),

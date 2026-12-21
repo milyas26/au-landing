@@ -2,5 +2,5 @@
 # The guide's clips (/panduan/*.mp4) are not redirected: the Worker serves them (run_worker_first).
 /panduan /tutorial 301
 /panduan/ /tutorial 301
-/en/guide /tutorial 301
-/en/guide/ /tutorial 301
+/en/guide /en/tutorial 301
+/en/guide/ /en/tutorial 301

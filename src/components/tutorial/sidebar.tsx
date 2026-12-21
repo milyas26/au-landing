@@ -14,6 +14,8 @@ import {
 const KEY = "hubbit:tutorial-tree";
 /* The sidebar is on the page twice (wide screens and the phone's "Daftar isi"), so branch ids get a prefix. */
 const Prefix = createContext("");
+/* "/en" on the English copy of the tutorial (/en/tutorial…), so links stay on the reader's side of the site. */
+const Base = createContext("");
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -56,6 +58,7 @@ function Branch({
   children: React.ReactNode;
 }) {
   const controls = `${useContext(Prefix)}cabang-${id}`;
+  const base = useContext(Base);
   const current = href && path === href;
   const text =
     level === 0
@@ -76,7 +79,7 @@ function Branch({
         </button>
         {href ? (
           <Link
-            href={href}
+            href={base + href}
             aria-current={current ? "page" : undefined}
             className={`flex min-h-9 flex-1 items-center rounded-lg px-1.5 ${text} ${current ? "text-brand" : "text-foreground/90 hover:text-brand"}`}
           >
@@ -105,7 +108,9 @@ function Branch({
 
 /* The tutorial's table of contents as a tree: every lesson and every app, the current page marked. */
 export function TutorialSidebar() {
-  const path = usePathname().replace(/\/$/, "") || "/";
+  const raw = usePathname().replace(/\/$/, "") || "/";
+  const base = raw === "/en/tutorial" || raw.startsWith("/en/tutorial/") ? "/en" : "";
+  const path = raw.slice(base.length);
   const prefix = useId().replace(/:/g, "");
   const [open, setOpen] = useState<Record<string, boolean>>({
     dasar: true,
@@ -142,10 +147,11 @@ export function TutorialSidebar() {
     }`;
 
   return (
+    <Base.Provider value={base}>
     <Prefix.Provider value={prefix}>
       <nav aria-label="Daftar isi tutorial" className="text-sm">
         <Link
-          href="/tutorial"
+          href={base + "/tutorial"}
           aria-current={path === "/tutorial" ? "page" : undefined}
           className={item("/tutorial")}
         >
@@ -166,7 +172,7 @@ export function TutorialSidebar() {
               return (
                 <li key={lesson.slug}>
                   <Link
-                    href={href}
+                    href={base + href}
                     aria-current={path === href ? "page" : undefined}
                     className={item(href)}
                   >
@@ -193,7 +199,7 @@ export function TutorialSidebar() {
               return (
                 <li key={app.slug}>
                   <Link
-                    href={href}
+                    href={base + href}
                     aria-current={path === href ? "page" : undefined}
                     className={item(href)}
                   >
@@ -208,5 +214,6 @@ export function TutorialSidebar() {
         </ul>
       </nav>
     </Prefix.Provider>
+    </Base.Provider>
   );
 }

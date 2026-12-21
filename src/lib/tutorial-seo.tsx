@@ -122,3 +122,13 @@ export function JsonLd({ graph }: { graph: object[] }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c") }} />
   );
 }
+
+/*
+ * Metadata of a page's copy under /en/tutorial. The text is still Indonesian, so the canonical stays
+ * on the Indonesian page and only that one goes in the sitemap; the copy keeps the English site's
+ * header, footer and language switch for readers who browse in English.
+ */
+export function englishCopy(meta: Metadata): Metadata {
+  const path = String(meta.alternates?.canonical ?? "/tutorial");
+  return { ...meta, alternates: { canonical: path }, openGraph: meta.openGraph && { ...meta.openGraph, url: `/en${path}` } };
+}

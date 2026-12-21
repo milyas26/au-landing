@@ -19,7 +19,8 @@ assert.equal(sitemap.length, pairs.length * 2 + tutorial.length);
 assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar") && tutorial.includes("/tutorial/aplikasi"), "tutorial pages in sitemap");
 // The old step guide (removed) answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
 const redirects = read("_redirects");
-for (const from of ["/panduan", "/en/guide"]) assert.match(redirects, new RegExp(`^${from} /tutorial 301$`, "m"), from + " redirect");
+assert.match(redirects, /^\/panduan \/tutorial 301$/m, "/panduan redirect");
+assert.match(redirects, /^\/en\/guide \/en\/tutorial 301$/m, "/en/guide redirect");
 assert.match(read("llms.txt"), /bahasa Indonesia dan Inggris/i);
 
 for (const [id, en] of pairs) {
@@ -51,7 +52,8 @@ for (const [id, en] of pairs) {
     for (const target of local) assert.ok(links.includes(target), path + " missing " + target);
     if (lang === "id") assert.ok(links.includes("/tutorial"), path + " missing /tutorial");
     for (const href of links) {
-      if (href.startsWith("/")) assert.ok(local.includes(href) || href === other || (lang === "id" && tutorial.includes(href)), path + " → " + href);
+      const tutorialLink = lang === "id" ? tutorial.includes(href) : href.startsWith("/en/") && tutorial.includes(href.slice(3));
+      if (href.startsWith("/")) assert.ok(local.includes(href) || href === other || tutorialLink, path + " → " + href);
       if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
     }
   }
@@ -91,10 +93,25 @@ for (const path of tutorial) {
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "id", path + " → " + href);
-    if (href.startsWith("/") && href !== "/en") assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
+    if (href.startsWith("/") && href !== "/en" && href !== "/en" + path) assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
     if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
   }
   for (const img of html.matchAll(/<img\b[^>]* src="(\/tutorial\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + img[1], import.meta.url)), path + " " + img[1]);
 }
+// The English site's copy of every tutorial page: same Indonesian text, English chrome, canonical on the Indonesian page.
+for (const path of tutorial) {
+  const html = read("en" + path + ".html").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  assert.ok(html.includes('<html lang="en"'), "/en" + path);
+  assert.ok(html.includes('<main id="isi" lang="id"'), "/en" + path + " Indonesian text marked");
+  assert.ok(html.includes(`rel="canonical" href="${base}${path}"`), "/en" + path + " canonical");
+  assert.match(html, /Indonesian for now/, "/en" + path + " notice");
+  const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
+  assert.ok(links.includes(path), "/en" + path + " language switch");
+  for (const href of links) {
+    if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "en", "/en" + path + " → " + href);
+    if (href.startsWith("/") && href !== path) assert.ok((href.startsWith("/en/") && tutorial.includes(href.slice(3))) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
+  }
+}
+assert.ok(!read("sitemap.xml").includes(base + "/en/tutorial"), "English copies stay out of the sitemap");
 for (const old of ["panduan.html", "en/guide.html"]) assert.ok(!existsSync(new URL("../out/" + old, import.meta.url)), old + " should be gone");
-console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages, and the /panduan redirect.`);
+console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages (and their English-site copies), and the redirects.`);

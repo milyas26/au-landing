@@ -284,3 +284,7 @@ Untuk melihat di browser:
 - **Sidebar dirender dua kali** (desktop dan "Daftar isi" HP). Id cabang diberi prefix lewat `useId` supaya tidak dobel.
 - **Pilihan tersimpan:** tab Laptop/HP dan status tree dipulihkan setelah hydration. HTML statis selalu mulai dari Laptop dan tree default.
 - **Kedua versi perangkat ada di HTML:** versi HP disembunyikan dengan atribut `hidden`, supaya mesin pencari membaca dua-duanya.
+
+## Versi Inggris (/en/tutorial)
+
+Sejak 22 Des 2026 semua halaman tutorial juga ada di `/en/tutorial/...` dengan header, footer, dan tombol bahasa versi Inggris. Isinya masih bahasa Indonesia (ada catatan kecil di atas, dan `<main lang="id">`). Tombol bahasa sekarang pindah ke halaman yang sama, tidak dilempar ke beranda. Canonical halaman `/en` menunjuk ke halaman Indonesia, dan sitemap hanya berisi versi Indonesia. Isi halaman ada di `src/components/tutorial/pages/*` (prop `lang`); `page.tsx` di `(id)` dan `en` cuma pembungkus. Link antar-tutorial pakai `tutorialHref(path, lang)`, atau href relatif di dalam konten (misalnya `href="fake-chat-whatsapp"`). Untuk menambah teks bahasa Inggris nanti, isi teks per `lang` di komponen itu dan konten di `src/content/tutorial`, lalu ganti canonical di `englishCopy` (`src/lib/tutorial-seo.tsx`) ke URL `/en` dan masukkan ke sitemap.
