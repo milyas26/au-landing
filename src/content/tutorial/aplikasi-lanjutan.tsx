@@ -2225,68 +2225,148 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Email & web",
     icons: ["gmail", "safari"],
     group: "Bawaan HP",
-    heading: "Cara bikin fake email, hasil pencarian dan artikel berita untuk AU",
-    description: "Cara bikin fake email Gmail dan browser Safari untuk AU: kotak masuk, subjek, isi, lampiran, hasil pencarian Google, halaman web, dan artikel berita.",
-    keywords: ["fake email gmail", "fake email iphone", "fake google search", "fake safari browser", "fake artikel berita", "fake email au"],
-    summary: "Email, hasil pencarian Google, halaman web dan artikel berita.",
-    intro: "Buat adegan email kerja, pencarian Google atau halaman artikel di dalam AU. Isi pengirim, subjek, hasil pencarian atau teks artikel sehingga pembaca dapat melihatnya dari HP karakter.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake email iphone", "fake iphone email screenshot", "fake gmail message",
+    // "fake email message generator", "fake news article generator", "fake berita").
+    heading: "Cara bikin fake email iPhone, Gmail, pencarian Google, dan artikel berita",
+    description:
+      "Cara bikin fake email iPhone dan Gmail untuk AU: lampiran, kotak masuk, email terkirim, plus fake pencarian Google, halaman web, dan artikel berita.",
+    keywords: ["fake email iphone", "fake iphone email screenshot", "fake gmail message", "fake email message generator", "fake news article generator", "fake berita"],
+    summary: "Email di Mail dan Gmail (lampiran, Cc, kotak masuk, terkirim), pencarian Google atau Bing, halaman web, dan artikel berita.",
+    intro:
+      "Fake email iPhone adalah simulasi email di app Mail atau Gmail untuk cerita fiksi seperti AU: pengumuman, surat penting, atau balasan yang ditunggu tokohmu. Di AU Studio, kamu juga bisa membuat simulasi pencarian Google, halaman web di Safari, dan artikel berita. Panduan ini membahas semua fitur blok Email, Browser, dan Artikel berita satu per satu.",
     blocks: ["email", "browser", "news-article"],
     sections: [
       {
         id: "email",
-        title: "Fake email Gmail atau Mail",
+        title: "Cara bikin fake email iPhone dan Gmail",
         steps: [
           {
-            title: "Buat email masuk, terkirim atau draf",
-            text: (<>
-              Tambah blok <b>Email</b>. Pilih aplikasi, isi nama dan alamat pengirim, alamat penerima, subjek, isi serta waktu. Tentukan kotak mail dan status baca. Tambahkan lampiran beserta nama dan ukuran bila perlu.
-            </>),
-            shot: "aplikasi/fake-email-dan-browser/laptop-1",
-            alt: "Buat email masuk, terkirim atau draf di editor AU Studio dan simulasi Email & web di HP preview",
+            title: "Email di app Mail",
+            text: (
+              <>
+                Tambah blok <b>Email</b>, lalu pilih <b>Aplikasi</b> = <b>Mail</b>. Isi <b>Nama pengirim</b>, <b>Alamat pengirim</b>, <b>Kepada</b>,{" "}
+                <b>Cc</b>, <b>Subjek</b>, <b>Waktu</b>, dan <b>Isi</b>. Nyalakan <b>Belum dibaca</b> dan <b>Dibenderai</b> untuk email yang belum dibuka
+                dan ditandai.
+              </>
+            ),
+            tip: "Email dengan subjek yang sama, atau diawali Re:, digabung jadi satu utas.",
+            shot: "aplikasi/fake-email-dan-browser/laptop-2",
+            alt: "Fake email iPhone di app Mail dari Pengelola Tower B tentang jadwal pemadaman listrik",
+          },
+          {
+            title: "Email Gmail dengan lampiran",
+            text: (
+              <>
+                Pilih <b>Aplikasi</b> = <b>Gmail</b>, lalu <b>Tab kotak masuk</b>: Utama, Sosial, Promosi, Info Terbaru, atau Forum. Klik{" "}
+                <b>Tambah lampiran</b> untuk menambahkan file dengan nama, ukuran, dan gambarnya. Nyalakan <b>Penting</b> untuk penanda kuning Gmail.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-3",
+            alt: "Fake email Gmail dari Bagas Mahendra dengan lampiran struk-martabak.jpg",
+          },
+          {
+            title: "Email terkirim dan draf",
+            text: (
+              <>
+                Di <b>Kotak mail</b>, pilih <b>Terkirim</b> atau <b>Draf</b> untuk email yang ditulis pemilik HP, atau <b>Spam</b> (Junk di Mail) untuk email sampah.
+                Balasan dengan subjek “Re:” tampil dalam satu utas dengan email aslinya.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-4",
+            alt: "Utas Gmail: email Bagas dan balasan Kinan di kotak Terkirim",
           },
         ],
       },
       {
         id: "browser",
-        title: "Fake hasil pencarian dan website",
+        title: "Fake pencarian Google dan halaman web",
         steps: [
           {
-            title: "Buat hasil pencarian Google",
-            text: (<>
-              Tambah <b>Browser</b>, pilih mode pencarian, mesin pencari dan kata kunci. Isi daftar hasil dengan judul, alamat serta ringkasan; atur urutannya.
-            </>),
-            shot: "aplikasi/fake-email-dan-browser/laptop-2",
-            alt: "Buat hasil pencarian Google di editor AU Studio dan simulasi Email & web di HP preview",
+            title: "Tambah blok Browser",
+            text: (
+              <>
+                Klik <b>Tambah blok</b>, ketik “web”, lalu pilih <b>Browser</b>. Blok <b>Artikel berita</b> ada di bagian <b>Web & berita</b> yang sama.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian web: blok Browser di bagian Web dan berita",
           },
           {
-            title: "Buat tampilan halaman web",
-            text: (<>
-              Pilih mode halaman. Isi alamat, judul dan isi halaman, lalu tambahkan tangkapan layar atau gambar opsional.
-            </>),
-            shot: "aplikasi/fake-email-dan-browser/laptop-3",
-            alt: "Buat tampilan halaman web di editor AU Studio dan simulasi Email & web di HP preview",
+            title: "Hasil pencarian Google",
+            text: (
+              <>
+                Pilih <b>Hasil pencarian</b>, isi <b>Kata kunci</b>, lalu klik <b>Tambah hasil</b> untuk tiap hasil: judul, alamat situs, dan cuplikan.
+                HP preview menampilkan halaman hasil pencarian Google di Safari.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-5",
+            alt: "Fake pencarian Google martabak manis dekat Kemuning Tower dengan tiga hasil",
+          },
+          {
+            title: "Mesin pencari, gambar, dan tab pribadi",
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih <b>Mesin pencari</b>: Google, Bing, DuckDuckGo, atau Yahoo. Tambahkan <b>Gambar di hasil pencarian</b>, lalu
+                nyalakan <b>Tab pribadi</b> untuk Penelusuran Pribadi Safari yang berwarna gelap.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-6",
+            alt: "Pencarian Bing di tab pribadi Safari dengan gambar di hasil pencarian",
+          },
+          {
+            title: "Halaman web",
+            text: (
+              <>
+                Pilih <b>Halaman web</b>, lalu isi <b>URL</b>, <b>Judul halaman</b>, dan <b>Isi halaman</b>. Kamu juga bisa memasang tangkapan layar
+                halaman sebagai gantinya.
+              </>
+            ),
+            shot: "aplikasi/fake-email-dan-browser/laptop-7",
+            alt: "Halaman web pengumuman pemadaman listrik Tower B di Safari",
           },
         ],
       },
       {
         id: "news-article",
-        title: "Artikel berita fiksi",
+        title: "Cara bikin fake artikel berita",
         steps: [
           {
-            title: "Tulis headline dan isi berita",
-            text: (<>
-              Pilih <b>Artikel berita</b>, isi judul, subjudul, penulis, waktu terbit, rubrik, foto, dan isi artikel. Tambahkan keterangan gambar serta judul berita terkait untuk adegan berita fiksi.
-            </>),
-            shot: "aplikasi/fake-email-dan-browser/laptop-4",
-            alt: "Tulis headline dan isi berita di editor AU Studio dan simulasi Email & web di HP preview",
+            title: "Artikel berita",
+            text: (
+              <>
+                Tambah blok <b>Artikel berita</b>. Isi <b>Media</b> (nama media fiktif), <b>Penulis</b>, <b>Terbit</b>, <b>Rubrik</b>, <b>Judul</b>,{" "}
+                <b>Subjudul</b>, <b>Gambar</b> dengan keterangannya, <b>URL</b>, dan <b>Isi artikel</b>. Isi <b>Baca juga</b> dengan satu judul per
+                baris untuk berita terkait di bawah artikel.
+              </>
+            ),
+            tip: "Pakai nama media fiktif, bukan nama media sungguhan.",
+            shot: "aplikasi/fake-email-dan-browser/laptop-8",
+            alt: "Fake artikel berita Kabar Kota rubrik Megapolitan tentang warga apartemen saat pemadaman listrik",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah pencarian atau emailnya benar-benar dikirim?", a: "Tidak. Semua isi email, hasil pencarian dan artikel dibuat untuk cerita dan tampil sebagai simulasi di AU Studio." },
-      { q: "Bisa membuat Email & web untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Email & web yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Email & web?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake email iPhone?",
+        a: "Tambah blok Email, pilih aplikasi Mail atau Gmail, lalu isi pengirim, penerima, subjek, waktu, dan isinya. Email tampil di HP preview seperti di iPhone.",
+      },
+      {
+        q: "Bisa menambahkan lampiran di fake email?",
+        a: "Bisa. Klik Tambah lampiran, lalu isi nama file, ukuran, dan gambarnya.",
+      },
+      {
+        q: "Bisa bikin fake pencarian Google?",
+        a: "Bisa. Tambah blok Browser, pilih Hasil pencarian, isi kata kunci, lalu tambahkan hasilnya. Mesin pencari bisa diganti ke Bing, DuckDuckGo, atau Yahoo.",
+      },
+      {
+        q: "Bisa bikin fake artikel berita untuk AU?",
+        a: "Bisa. Tambah blok Artikel berita, lalu isi media, judul, penulis, gambar, dan isinya. Pakai nama media fiktif.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake email jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {

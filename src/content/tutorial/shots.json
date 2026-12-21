@@ -284,8 +284,8 @@
     "h": 852
   },
   "aplikasi/fake-email-dan-browser/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 203
   },
   "aplikasi/fake-email-dan-browser/laptop-2": {
     "w": 1300,
@@ -296,6 +296,22 @@
     "h": 852
   },
   "aplikasi/fake-email-dan-browser/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-email-dan-browser/laptop-5": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-email-dan-browser/laptop-6": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-email-dan-browser/laptop-7": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/fake-email-dan-browser/laptop-8": {
     "w": 1300,
     "h": 852
   },

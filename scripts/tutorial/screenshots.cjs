@@ -1183,6 +1183,40 @@ const PHOTOS = [
 `,
 ].join("\n");
 
+/*
+ * Email and the web, on Kinan's phone. Block order: 0 Mail inbox email (cc, flagged, unread) · 1 Gmail email with an
+ * attachment, important · 2 Gmail sent email · 3 Google search with results · 4 private Bing search with pictures ·
+ * 5 a web page · 6 news article.
+ */
+const EMAIL_WEB = [
+  pic("berita", "photos/imgNews.jpg", "photo"),
+  pic("martabak", "photos/imgMartabak.jpg", "attachment"),
+  pic("genset", "photos/imgGenset.jpg", "attachment"),
+  `
+  const [kinan] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 5 · Kotak masuk';
+  Object.assign(ch.scenes[0], { title: 'Email dan browser Kinan', summary: 'Kinan mencari tahu soal pemadaman listrik.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const mail = (id, data) => ({ id, type: 'email', label: '', data: { unread: true, ...data } });
+  const web = (id, data) => ({ id, type: 'browser', label: '', data: { query: '', pageTitle: '', body: '', results: [], ...data } });
+  ch.scenes[0].blocks.push(
+    mail('blk_mail_masuk', { fromName: 'Pengelola Tower B', fromAddress: 'pengelola@kemuningtower.example', toAddress: 'kinan@surel.example', cc: 'warga@kemuningtower.example', subject: 'Jadwal pemadaman listrik', body: 'Yth. Penghuni Tower B,\\n\\nBesok, Sabtu 19 Desember 2026, listrik dipadamkan pukul 09.00–12.00 untuk perawatan genset.\\n\\nTerima kasih,\\nPengelola Kemuning Tower', time: T(18, 9, 12), flagged: true }),
+    mail('blk_mail_gmail', { app: 'gmail', important: true, fromName: 'Bagas Mahendra', fromAddress: 'bagas.m@surel.example', toAddress: 'kinan@surel.example', subject: 'Struk martabak semalam', body: 'Kinan, ini struknya ya. Nggak usah diganti, anggap salam kenal dari 1208.', time: T(18, 10, 4), attachments: [{ id: 'att_1', name: 'struk-martabak.jpg', size: '214 KB', assetId: 'ast_martabak' }] }),
+    mail('blk_mail_kirim', { app: 'gmail', mailbox: 'sent', unread: false, fromName: 'Kinanti Prameswari', fromAddress: 'kinan@surel.example', toAddress: 'bagas.m@surel.example', subject: 'Re: Struk martabak semalam', body: 'Makasih banyak, Bagas. Lain kali aku yang traktir ya.', time: T(18, 10, 30) }),
+    web('blk_web_cari', { mode: 'search', engine: 'google', url: 'google.com', query: 'martabak manis dekat kemuning tower', results: [
+      { id: 'res_1', title: 'Martabak Bang Udin – Martabak Manis Legendaris', url: 'martabakbangudin.example', snippet: 'Buka 17.00–24.00. Martabak cokelat keju, ketan hitam, dan green tea. Antar ke apartemen sekitar.' },
+      { id: 'res_2', title: '10 Martabak Manis Terenak di Jakarta Selatan', url: 'kulinerkota.example/martabak', snippet: 'Daftar martabak manis favorit warga, dari yang klasik sampai topping kekinian.' },
+      { id: 'res_3', title: 'Kemuning Tower – Fasilitas dan Kuliner Sekitar', url: 'kemuningtower.example/sekitar', snippet: 'Kuliner malam di sekitar Kemuning Tower: martabak, nasi goreng, dan sate.' },
+    ] }),
+    web('blk_web_pribadi', { mode: 'search', engine: 'bing', url: 'bing.com', query: 'cara pakai genset apartemen', privateTab: true, imageAssetIds: ['ast_genset', 'ast_berita'], results: [
+      { id: 'res_4', title: 'Cara Kerja Genset di Gedung Apartemen', url: 'rumahkita.example/genset', snippet: 'Genset menyala otomatis beberapa detik setelah listrik PLN padam.' },
+    ] }),
+    web('blk_web_halaman', { mode: 'page', url: 'kemuningtower.example/pengumuman', pageTitle: 'Pengumuman Pemadaman Listrik Tower B', body: 'Sabtu, 19 Desember 2026, pukul 09.00–12.00, listrik Tower B dipadamkan untuk perawatan genset. Lift tidak beroperasi selama pemadaman. Mohon cabut peralatan elektronik sebelum pukul 09.00.' }),
+    { id: 'blk_berita', type: 'news-article', label: '', data: { outlet: 'Kabar Kota', category: 'Megapolitan', headline: 'Warga Apartemen di Jakarta Selatan Kompak Hadapi Pemadaman Listrik', subheadline: 'Penghuni saling berbagi makanan dan powerbank selama tiga jam.', author: 'Dinda Lestari', time: T(19, 14, 20), imageAssetId: 'ast_berita', imageCaption: 'Rangga, penghuni Tower B, saat listrik padam. (Kabar Kota)', url: 'kabarkota.example/megapolitan/pemadaman-tower-b', body: 'Pemadaman listrik selama tiga jam di sebuah apartemen di Jakarta Selatan justru membuat warganya makin akrab. Penghuni saling berbagi makanan, powerbank, dan cerita di lorong.', related: 'Jadwal pemadaman listrik Jakarta pekan ini\\nTips menyimpan makanan saat listrik padam' } },
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -1857,6 +1891,41 @@ const appLessons = {
         await sleep(1000);
       };
       for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true], [4, 6], [5, 7, true], [6, 8, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "fake-email-dan-browser"() {
+    const { ctx, p } = await studio("email-web", { story: EMAIL_WEB });
+    const S = (n, clip = EDITOR) => shot(p, `fake-email-dan-browser/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Email dan browser Kinan/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("web", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1000);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5], [4, 6, true], [5, 7], [6, 8, true]]) {
         await show(index, advanced);
         await S(n);
       }
