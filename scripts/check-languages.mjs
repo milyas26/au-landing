@@ -8,8 +8,6 @@ const base = "https://hubbit.city";
 const tutorial = read("sitemap.xml").match(/<loc>https:\/\/hubbit\.city\/tutorial[^<]*<\/loc>/g).map((loc) => loc.slice("<loc>https://hubbit.city".length, -"</loc>".length));
 const pairs = [
   ["/", "/en"],
-  ["/au-adalah", "/en/what-is-an-au"],
-  ["/rekomendasi-aplikasi-bikin-au", "/en/au-writing-apps"],
   ["/syarat", "/en/terms"],
   ["/privasi", "/en/privacy"],
   ["/refund", "/en/refund"],

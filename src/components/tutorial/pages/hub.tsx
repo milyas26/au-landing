@@ -46,10 +46,10 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
           },
         ]}
       />
-      <h1 className="max-w-4xl text-[2.6rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-6xl">
+      <h1 className="max-w-4xl text-[2rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Tutorial cara bikin <Bubble>AU chat.</Bubble>
       </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
         Belajar membuat AU chat dan fake chat untuk AU di AU Studio, dari laptop atau HP. Baru mulai? Ikuti seri dasar dari atas: dari workspace kosong
         sampai satu bab siap diposting ke X (Twitter), TikTok, atau Instagram. Sudah bisa dasarnya? Buka seri aplikasi untuk cara bikin fake chat
         WhatsApp, iMessage, LINE, Instagram, dan aplikasi lain.
@@ -62,7 +62,7 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
       <div className="mt-12 grid gap-6 xl:grid-cols-2">
         <section aria-labelledby="seri-dasar" className="flex flex-col rounded-[28px] border border-border bg-surface p-7 sm:p-9">
           <p className="text-sm font-bold tracking-wide text-coral uppercase">{lessons.length} materi · laptop dan HP</p>
-          <h2 id="seri-dasar" className="mt-2 text-3xl font-extrabold tracking-tight">
+          <h2 id="seri-dasar" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
             Seri dasar: AU chat dari nol
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
@@ -77,7 +77,7 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
 
         <section aria-labelledby="seri-aplikasi" className="flex flex-col rounded-[28px] border border-border bg-surface p-7 sm:p-9">
           <p className="text-sm font-bold tracking-wide text-coral uppercase">{readyApps.length} tutorial aplikasi</p>
-          <h2 id="seri-aplikasi" className="mt-2 text-3xl font-extrabold tracking-tight">
+          <h2 id="seri-aplikasi" className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
             Seri aplikasi: fake chat tiap aplikasi
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">

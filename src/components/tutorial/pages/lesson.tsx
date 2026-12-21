@@ -87,11 +87,11 @@ export function LessonView({ slug, lang }: { slug: string; lang: Lang }) {
         <p className="text-sm font-bold tracking-wide text-coral uppercase">
           Seri dasar · Materi {index + 1} dari {lessons.length}
         </p>
-        <h1 className="mt-2 max-w-3xl text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl">{lesson.heading}</h1>
+        <h1 className="mt-2 max-w-3xl text-[1.75rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">{lesson.heading}</h1>
         <p className="mt-3 text-sm font-medium text-muted-foreground">
           Terakhir diperbarui <time dateTime={TUTORIAL_UPDATED}>{formatDate(TUTORIAL_UPDATED)}</time> · {lesson.hp ? "Versi laptop dan HP" : "Versi laptop"}
         </p>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{lesson.intro}</p>
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{lesson.intro}</p>
 
         <div className="mt-10">
           <DeviceTabs panels={panels} />

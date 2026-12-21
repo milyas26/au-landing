@@ -27,17 +27,17 @@ export function AppSeriesPage({ lang }: { lang: Lang }) {
   return (
     <TutorialFrame crumbs={[["/tutorial", "Tutorial"]]} path={"/tutorial/aplikasi"} lang={lang}>
       <JsonLd graph={[breadcrumbLd([["/tutorial", "Tutorial"], ["/tutorial/aplikasi", "Seri aplikasi"]]), { "@type": "CollectionPage", name: TITLE, description: DESCRIPTION, url: `${BASE}/tutorial/aplikasi`, mainEntity: { "@type": "ItemList", itemListElement: appTutorials.map((app, i) => ({ "@type": "ListItem", position: i + 1, name: app.name, url: BASE + appPath(app.slug) })) } }]} />
-      <h1 className="max-w-4xl text-[2.6rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-6xl">
+      <h1 className="max-w-4xl text-[2rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Seri aplikasi, <Bubble>semua fiturnya.</Bubble>
       </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
         Satu tutorial untuk tiap aplikasi: jenis pesan, pengaturan Advanced, sampai pengaturan di menu Karakter. Langkahnya dari versi laptop, dan
         di HP bloknya sama. Belum bisa dasarnya? Mulai dari <Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">seri dasar</Link>.
       </p>
 
       {appGroupsOrder.map((group) => (
         <section key={group} aria-labelledby={`grup-${group}`} className="mt-14">
-          <h2 id={`grup-${group}`} className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+          <h2 id={`grup-${group}`} className="text-xl font-extrabold tracking-tight sm:text-3xl">
             {group}
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

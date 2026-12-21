@@ -44,10 +44,10 @@ export function BasicSeriesPage({ lang }: { lang: Lang }) {
           },
         ]}
       />
-      <h1 className="max-w-4xl text-[2.6rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-6xl">
+      <h1 className="max-w-4xl text-[2rem] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
         Cara bikin AU chat <Bubble>dari nol.</Bubble>
       </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
         Seri dasar ini mengajarkan cara membuat AU chat di AU Studio dalam {lessons.length} materi, dari membuka studio sampai satu bab fake chat siap
         diunggah sebagai thread X (Twitter), carousel TikTok, atau post Instagram. Ikuti dari atas ke bawah. Contohnya cerita{" "}
         <span className="font-serif text-foreground/80 italic">Unit Sebelah</span>: martabak Kinan nyasar ke unit Bagas, tetangga yang belum pernah
@@ -58,7 +58,7 @@ export function BasicSeriesPage({ lang }: { lang: Lang }) {
         {lessons.map((lesson, i) => (
           <li key={lesson.slug}>
             <Link href={tutorialHref(lessonPath(lesson.slug), lang)} className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-3 py-6 sm:grid-cols-[3.5rem_1fr]">
-              <span className="text-3xl font-extrabold text-coral tabular-nums">{i + 1}</span>
+              <span className="text-2xl font-extrabold text-coral tabular-nums sm:text-3xl">{i + 1}</span>
               <span>
                 <span className="block text-xl font-extrabold tracking-tight group-hover:text-brand sm:text-2xl">{lesson.heading}</span>
                 <span className="mt-1 block leading-relaxed text-muted-foreground">{lesson.description}</span>

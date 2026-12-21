@@ -85,16 +85,21 @@ export function AppView({ slug, lang }: { slug: string; lang: Lang }) {
       <JsonLd graph={graph} />
       <article>
         <p className="text-sm font-bold tracking-wide text-coral uppercase">Seri aplikasi · {app.name}</p>
-        <div className="mt-3 flex items-start gap-5">
-          <AppIcon app={app.icons[0]} size={72} className="mt-1 shrink-0" />
-          <h1 className="max-w-3xl text-4xl leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl">{heading}</h1>
+        <div className="mt-3 flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
+          <span className="shrink-0 sm:hidden">
+            <AppIcon app={app.icons[0]} size={56} />
+          </span>
+          <span className="mt-1 hidden shrink-0 sm:block">
+            <AppIcon app={app.icons[0]} size={72} />
+          </span>
+          <h1 className="max-w-3xl text-[1.75rem] leading-[1.2] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">{heading}</h1>
         </div>
         {app.heading && (
           <p className="mt-3 text-sm font-medium text-muted-foreground">
             Terakhir diperbarui <time dateTime={TUTORIAL_UPDATED}>{formatDate(TUTORIAL_UPDATED)}</time> · Langkah dari versi laptop, di HP bloknya sama
           </p>
         )}
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           {app.intro ?? `${app.summary} Langkahnya dari versi laptop. Di HP, bloknya sama.`} Belum pernah menambah blok? Lihat dulu{" "}
           <Link href={tutorialHref(lessonPath("cara-bikin-chat-pertama"), lang)} className="font-semibold text-brand underline underline-offset-2">
             materi chat pertama
@@ -110,8 +115,8 @@ export function AppView({ slug, lang }: { slug: string; lang: Lang }) {
               </div>
             )}
             {sections.map((section, i) => (
-              <section key={section.id} aria-labelledby={section.id} className={i ? "mt-20" : ""}>
-                <h2 id={section.id} className="mb-8 scroll-mt-16 text-3xl font-extrabold tracking-tight sm:text-4xl">
+              <section key={section.id} aria-labelledby={section.id} className={i ? "mt-14 sm:mt-20" : ""}>
+                <h2 id={section.id} className="mb-6 sm:mb-8 scroll-mt-16 text-2xl leading-tight font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
                   {section.title}
                 </h2>
                 <StepList steps={section.steps} ids={stepIds[i]} />
@@ -119,13 +124,13 @@ export function AppView({ slug, lang }: { slug: string; lang: Lang }) {
             ))}
             {app.faq && (
               <section aria-labelledby="tanya-jawab" className="mt-20">
-                <h2 id="tanya-jawab" className="scroll-mt-16 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                <h2 id="tanya-jawab" className="scroll-mt-16 text-2xl leading-tight font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
                   Tanya jawab
                 </h2>
                 <dl className="mt-6 max-w-2xl divide-y divide-border border-y border-border">
                   {app.faq.map(({ q, a }) => (
                     <div key={q} className="py-5">
-                      <dt className="text-lg font-bold">{q}</dt>
+                      <dt className="text-base font-bold sm:text-lg">{q}</dt>
                       <dd className="mt-1.5 leading-relaxed text-muted-foreground">{a}</dd>
                     </div>
                   ))}

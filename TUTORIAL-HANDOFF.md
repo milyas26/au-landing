@@ -288,3 +288,9 @@ Untuk melihat di browser:
 ## Versi Inggris (/en/tutorial)
 
 Sejak 22 Des 2026 semua halaman tutorial juga ada di `/en/tutorial/...` dengan header, footer, dan tombol bahasa versi Inggris. Isinya masih bahasa Indonesia (ada catatan kecil di atas, dan `<main lang="id">`). Tombol bahasa sekarang pindah ke halaman yang sama, tidak dilempar ke beranda. Canonical halaman `/en` menunjuk ke halaman Indonesia, dan sitemap hanya berisi versi Indonesia. Isi halaman ada di `src/components/tutorial/pages/*` (prop `lang`); `page.tsx` di `(id)` dan `en` cuma pembungkus. Link antar-tutorial pakai `tutorialHref(path, lang)`, atau href relatif di dalam konten (misalnya `href="fake-chat-whatsapp"`). Untuk menambah teks bahasa Inggris nanti, isi teks per `lang` di komponen itu dan konten di `src/content/tutorial`, lalu ganti canonical di `englishCopy` (`src/lib/tutorial-seo.tsx`) ke URL `/en` dan masukkan ke sitemap.
+
+## Spotlight gambar dan mobile (22 Des 2026)
+
+Screenshot tutorial bisa diklik untuk dibuka di spotlight (`src/components/tutorial/shot-spotlight.tsx`, `<dialog>` modal). Klik gambar di dalam spotlight untuk zoom ke resolusi penuh di titik yang diklik, lalu klik lagi untuk kembali. Tutup dengan Esc, tombol ×, atau klik latar. Gambar besarnya baru dirender saat spotlight dibuka. Judul, subjudul, nomor langkah, dan teks di semua halaman tutorial punya ukuran khusus mobile (`text-[1.75rem]`/`text-[2rem]` lalu naik di `sm:` dan `lg:`). Di HP, ikon aplikasi pindah ke atas judul.
+
+Artikel `/au-adalah`, `/rekomendasi-aplikasi-bikin-au`, dan versi Inggrisnya dihapus (nanti dipindah ke blog). Alamat lamanya di-302 ke beranda (`public/_redirects`); arahkan ke postingan blog kalau sudah ada.

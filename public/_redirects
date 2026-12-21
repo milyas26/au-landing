@@ -4,3 +4,10 @@
 /panduan/ /tutorial 301
 /en/guide /en/tutorial 301
 /en/guide/ /en/tutorial 301
+
+# The AU glossary and the app comparison were taken down (22 Dec 2026) to come back on the blog.
+# Temporary (302) so the old addresses can point at the blog posts once they exist.
+/au-adalah / 302
+/rekomendasi-aplikasi-bikin-au / 302
+/en/what-is-an-au /en 302
+/en/au-writing-apps /en 302

@@ -10,8 +10,6 @@ export function studioUrl(lang: Lang, target: "home" | "start" | "pricing" = "ho
 
 export const routes = {
   home: { id: "/", en: "/en" },
-  glossary: { id: "/au-adalah", en: "/en/what-is-an-au" },
-  apps: { id: "/rekomendasi-aplikasi-bikin-au", en: "/en/au-writing-apps" },
   terms: { id: "/syarat", en: "/en/terms" },
   privacy: { id: "/privasi", en: "/en/privacy" },
   refund: { id: "/refund", en: "/en/refund" },

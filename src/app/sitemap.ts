@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return [id, en].map((url) => ({
       url,
       changeFrequency: page === "home" ? "weekly" : legal ? "yearly" : "monthly",
-      priority: page === "home" ? 1 : legal ? 0.2 : page === "glossary" ? 0.7 : 0.8,
+      priority: page === "home" ? 1 : legal ? 0.2 : 0.8,
       alternates: { languages: { id, en, "x-default": id } },
     }));
   });

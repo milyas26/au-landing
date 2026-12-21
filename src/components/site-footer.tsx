@@ -31,8 +31,6 @@ const words = {
     nav: "Tautan bawah",
     pages: [
       ["/tutorial", "Tutorial"],
-      ["/rekomendasi-aplikasi-bikin-au", "Rekomendasi aplikasi AU"],
-      ["/au-adalah", "AU adalah"],
       ...legalPages("id").map((p) => [p.href, p.label]),
     ],
   },
@@ -44,8 +42,6 @@ const words = {
     nav: "Footer links",
     pages: [
       ["/en/tutorial", "Tutorial"],
-      [routes.apps.en, "AU writing apps"],
-      [routes.glossary.en, "What is an AU?"],
       ...legalPages("en").map((p) => [p.href, p.label]),
     ],
   },

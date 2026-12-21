@@ -17,8 +17,6 @@ Fakta utama:
 
 - [Beranda](https://hubbit.city/): demo, daftar aplikasi, info prelaunch, dan tanya jawab
 - [Tutorial](https://hubbit.city/tutorial): seri dasar (dari tampilan studio sampai mengunduh satu bab) dan seri aplikasi (semua fitur tiap aplikasi), versi laptop dan HP
-- [Rekomendasi aplikasi buat bikin AU chat](https://hubbit.city/rekomendasi-aplikasi-bikin-au): perbandingan AU Studio, FauxChat, Faker 2, MeMi Message, TryMyPost, dan fakedetail
-- [AU adalah apa?](https://hubbit.city/au-adalah): arti alternate universe dan istilah AU
 
 ## Kebijakan
 
