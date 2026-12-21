@@ -588,80 +588,223 @@ export const appTutorials: AppTutorial[] = [
     group: "Chat",
     blocks: ["line", "video-call"],
     summary: "Stiker besar, tulisan Dibaca, pesan dibatalkan, video call LINE, sampai grup dengan Pengumuman.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat line", "aplikasi fake chat line", "fake line chat",
+    // "fake line chat generator", "fake video call line", "fake line call", "fake line message").
+    heading: "Cara bikin fake chat LINE: chat, grup, dan video call",
+    description:
+      "Cara bikin fake chat LINE untuk AU: tulisan Dibaca, stiker besar, pesan dibatalkan, Pengumuman grup, fake video call LINE, sampai nama dan pesan status.",
+    keywords: ["fake chat line", "aplikasi fake chat line", "fake line chat", "fake chat line au", "fake video call line", "fake line call", "fake chat grup line"],
+    intro:
+      "Fake chat LINE adalah simulasi tampilan chat LINE untuk cerita fiksi seperti AU: tulisan Dibaca, stiker besar, Pengumuman di grup, sampai riwayat video call. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake chat LINE satu per satu, dari chat pribadi sampai nama dan pesan status akun LINE.",
     sections: [
       {
         id: "line",
-        title: "Chat LINE",
+        title: "Cara bikin fake chat LINE pribadi",
         steps: [
           {
-            title: "Tulis chat-nya",
+            title: "Tambah blok LINE",
             text: (
               <>
-                Klik <b>Tambah blok</b>, pilih <b>LINE</b>, lalu pilih lawan chatnya. Klik <b>Tambah pesan</b>, pilih pengirimnya, tulis isinya, dan
-                atur jamnya.
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “line”, lalu pilih <b>LINE</b>.
               </>
             ),
+            shot: "aplikasi/line/laptop-1",
+            alt: "Menu Tambah blok dengan pencarian line dan pilihan blok LINE",
           },
           {
-            title: "Jenis pesan",
+            title: "Pilih lawan chat dan tulis pesannya",
             text: (
               <>
-                Foto dengan keterangan, video (pakai gambar dan durasi), pesan suara, stiker yang tampil besar khas LINE, lokasi (centang <b>Live</b>),
-                dokumen, lagu, dan <b>Info sistem</b>.
+                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih
+                pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. Pesan pemilik HP tampil sebagai bubble hijau di kanan, seperti di LINE.
               </>
             ),
+            shot: "aplikasi/line/laptop-2",
+            alt: "Blok LINE berisi tiga pesan antara Kinan dan Rere, tampil sebagai fake chat LINE di iPhone",
+          },
+        ],
+      },
+      {
+        id: "jenis-pesan",
+        title: "Foto, video, voice note, stiker, dan jenis pesan lain",
+        steps: [
+          {
+            title: "Foto dan video",
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi <b>Foto</b>, pilih gambarnya, lalu tulis keterangan kalau perlu. <b>Video</b> juga memakai gambar sebagai
+                cuplikan, lalu isi durasinya.
+              </>
+            ),
+            shot: "aplikasi/line/laptop-3",
+            alt: "Pesan foto martabak dan video hujan di fake chat LINE",
           },
           {
-            title: "Advanced per pesan",
+            title: "Voice note dan stiker besar",
             text: (
               <>
-                Tulisan <b>Dibaca</b> hanya muncul kalau statusnya Dibaca. Ada juga <b>Diedit</b>, <b>Membalas pesan</b>, reaksi, ukuran dan jumlah
-                halaman dokumen, dan <b>Dibatalkan</b> untuk pesan yang ditarik.
+                <b>Pesan suara</b> (voice note) cukup diisi durasinya. <b>Stiker</b> tinggal pilih gambarnya, dan tampil besar tanpa bubble, khas LINE.
               </>
             ),
+            shot: "aplikasi/line/laptop-4",
+            alt: "Voice note 0:09 dan stiker besar di fake chat LINE",
           },
           {
-            title: "Grup dan Pengumuman",
+            title: "Lokasi dan dokumen",
             text: (
               <>
-                Tambahkan orang lalu beri nama grupnya. Centang <b>Pengumuman</b> supaya pesannya menempel di atas chat. Di grup, kamu bisa mengatur
-                pesan sudah dibaca berapa orang. Chat bisa disematkan atau dibisukan.
+                <b>Lokasi</b>: tulis nama tempatnya, lalu centang <b>Live</b> kalau orangnya sedang di jalan. <b>Dokumen</b>: tulis nama filenya.
+                Ukuran dan jumlah halaman diisi di <b>Advanced</b>.
               </>
             ),
+            shot: "aplikasi/line/laptop-5",
+            alt: "Lokasi Live Kafe Teras Kemuning dan dokumen PDF 12 halaman di fake chat LINE",
+          },
+          {
+            title: "Lagu dan info sistem",
+            text: (
+              <>
+                <b>Lagu</b>: tulis judul dan artis, lalu pilih sampulnya. <b>Info sistem</b> adalah tulisan kecil di tengah chat, misalnya “Rere mengganti
+                latar chat”.
+              </>
+            ),
+            shot: "aplikasi/line/laptop-6",
+            alt: "Kartu lagu Lampu Kota dan info sistem di fake chat LINE",
+          },
+        ],
+      },
+      {
+        id: "pengaturan-pesan",
+        title: "Tulisan Dibaca, balasan, reaksi, dan pesan dibatalkan",
+        steps: [
+          {
+            title: "Pengaturan tiap pesan di Advanced",
+            text: (
+              <>
+                Pindah ke <b>Advanced</b>. Di bawah tiap pesan ada pengaturan tambahan:
+                <br />
+                <b>Status</b>: tulisan <b>Dibaca</b> di samping pesan pemilik HP hanya muncul kalau statusnya Dibaca. Pilih Terkirim supaya tulisannya
+                hilang.
+                <br />
+                <b>Membalas pesan</b>: pesan tampil dengan kutipan pesan yang dibalas.
+                <br />
+                <b>Reaksi</b>: klik ikon senyum dan pilih emoji.
+                <br />
+                <b>Diedit</b> untuk pesan yang sudah diubah, dan <b>Dibatalkan</b> untuk pesan yang ditarik: chat menampilkan keterangan pesan dibatalkan.
+              </>
+            ),
+            shot: "aplikasi/line/laptop-7",
+            alt: "Tab Advanced blok LINE: pesan tanpa tulisan Dibaca, balasan, reaksi tertawa, Diedit, dan pesan dibatalkan",
           },
         ],
       },
       {
         id: "video-call",
-        title: "Video call LINE",
+        title: "Fake video call LINE dan riwayatnya di chat",
         steps: [
           {
-            title: "Telepon dan riwayatnya",
+            title: "Bikin video call LINE",
             text: (
               <>
-                Tambah blok <b>Video call</b>, pilih penelepon dan penerimanya, lalu ganti aplikasinya jadi LINE. Ganti statusnya jadi <b>Selesai</b>{" "}
-                dan isi durasinya: riwayatnya langsung masuk ke chat.
+                Tambah blok <b>Video call</b> (atau <b>Telepon</b> untuk panggilan suara), pilih penelepon dan penerimanya, lalu ganti <b>Aplikasi</b>{" "}
+                jadi LINE. Atur statusnya, misalnya Selesai, dan isi durasinya. Dialog bisa ditambahkan sebagai teks di bawah layar.
               </>
             ),
-            tip: "Riwayat telepon muncul di chat pribadi, untuk panggilan yang selesai, tak terjawab, atau ditolak.",
+            shot: "aplikasi/line/laptop-8",
+            alt: "Layar video call LINE yang berakhir dengan Renata Wijaya, durasi 3:24",
+          },
+          {
+            title: "Riwayat panggilan di chat",
+            text: (
+              <>
+                Setelah blok video call, blok LINE berikutnya di chat yang sama otomatis menampilkan riwayatnya, misalnya “Panggilan video 3:24”.
+              </>
+            ),
+            tip: "Riwayat panggilan muncul di chat pribadi, untuk panggilan yang selesai, tak terjawab, atau ditolak.",
+            shot: "aplikasi/line/laptop-9",
+            alt: "Riwayat Panggilan video 3:24 di tengah fake chat LINE",
+          },
+        ],
+      },
+      {
+        id: "grup",
+        title: "Fake chat grup LINE dan Pengumuman",
+        steps: [
+          {
+            title: "Grup, Pengumuman, dan jumlah pembaca",
+            text: (
+              <>
+                Tambahkan dua orang atau lebih di <b>Peserta</b>, lalu isi nama grupnya. Di <b>Advanced</b>, centang <b>Pengumuman</b> di sebuah pesan,
+                dan pesan itu menempel di bilah atas chat. Di grup, isi <b>Dibaca</b> untuk mengatur pesan sudah dibaca berapa orang. Chat grup juga
+                bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
+              </>
+            ),
+            tip: "Kalau beberapa pesan dicentang Pengumuman, yang tampil pesan terakhir.",
+            shot: "aplikasi/line/laptop-10",
+            alt: "Fake chat grup LINE Anak Tower B dengan Pengumuman Jumat makan bareng di bilah atas",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Pengaturan di menu Karakter",
+        title: "Nama, pesan status, foto profil, dan latar chat LINE",
         steps: [
           {
-            title: "Nama, pesan status, foto, latar",
+            title: "Nama dan pesan status LINE",
             text: (
               <>
-                Di <b>Media sosial</b>, tambah akun LINE lalu isi nama dan pesan statusnya. Di <b>Profil</b>, pasang foto khusus LINE. Di{" "}
-                <b>Ponsel</b>, ganti latar chat.
+                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LINE. Isi <b>Nama tampilan</b> dan{" "}
+                <b>Bio</b> sebagai pesan status.
               </>
             ),
-            tip: "Nama di chat LINE mengikuti nama akun LINE, bukan nama kontak.",
+            tip: "Nama di chat LINE mengikuti nama tampilan akun LINE ini, bukan nama kontak di HP.",
+            shot: "aplikasi/line/laptop-11",
+            alt: "Akun LINE Renata Wijaya dengan nama tampilan Rere dan pesan status jangan ganggu, lagi deadline",
+          },
+          {
+            title: "Foto profil khusus LINE",
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → LINE.
+              </>
+            ),
+            shot: "aplikasi/line/laptop-12",
+            alt: "Foto profil per aplikasi: foto khusus LINE untuk Rere",
+          },
+          {
+            title: "Latar chat LINE",
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu di <b>Latar chat per aplikasi</b> pasang gambar untuk LINE.
+              </>
+            ),
+            tip: CHARACTER_NOTE,
+            shot: "aplikasi/line/laptop-13",
+            alt: "Latar chat per aplikasi di ponsel Kinan: gambar langit untuk LINE",
           },
         ],
+      },
+    ],
+    faq: [
+      {
+        q: "Apakah fake chat LINE ini terhubung ke LINE asli?",
+        a: "Tidak. AU Studio hanya membuat simulasi tampilan LINE untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun LINE yang dipakai.",
+      },
+      {
+        q: "Bisa bikin fake video call LINE?",
+        a: "Bisa. Tambah blok Video call, ganti aplikasinya jadi LINE, lalu atur penelepon, status, dan durasinya. Untuk panggilan suara, pakai blok Telepon.",
+      },
+      {
+        q: "Kenapa nama di chat LINE beda dengan nama kontak?",
+        a: "Seperti di LINE asli, nama di chat mengikuti nama tampilan akun LINE tokoh itu. Atur di menu Karakter → Media sosial → akun LINE.",
+      },
+      {
+        q: "Bisa bikin fake chat LINE dari HP?",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok LINE-nya sama dengan versi laptop, termasuk semua pengaturan Advanced.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake chat LINE jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
       },
     ],
   },
