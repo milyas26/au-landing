@@ -1418,6 +1418,39 @@ const DATING = [
 `,
 ].join("\n");
 
+/*
+ * Songs and playlists (fictional titles and artists), on Kinan's phone. Block order: 0 song playing with lyrics ·
+ * 1 a paused song, not saved · 2 shared playlist with a song playing · 3 Bagas's playlist.
+ */
+const MUSIC = [
+  pic("sampul", "covers/imgSongKinan.jpg", "cover"),
+  pic("sampul2", "covers/imgSongCover.jpg", "cover"),
+  pic("pl_kinan", "covers/imgPlaylistKinan.jpg", "cover"),
+  pic("pl_1208", "covers/imgPlaylist1208.jpg", "cover"),
+  `
+  const [kinan, bagas, rere] = pr.characters, ch = pr.chapters[0];
+  ch.title = 'Bab 13 · Lagu';
+  Object.assign(ch.scenes[0], { title: 'Lagu malam ini', summary: 'Lagu yang Kinan putar saat hujan.', location: 'Kemuning Tower B', povCharacterId: kinan.id, blocks: [] });
+  const T = (d, h, m) => '2026-12-' + d + 'T' + String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+  const song = (id, data) => ({ id, type: 'song', label: '', data: { listenerId: kinan.id, liked: true, playing: true, lyrics: [], ...data } });
+  const s = (id, title, artist, durationSec, extra = {}) => ({ id, title, artist, durationSec, explicit: false, ...extra });
+  ch.scenes[0].blocks.push(
+    song('blk_lagu', { title: 'Unit Sebelah', artist: 'Senja Lantai 12', album: 'Lampu Lorong', coverAssetId: 'ast_sampul', durationSec: 214, positionSec: 62, time: T(24, 22, 10), lyrics: ['dinding kita setipis kertas', 'tapi aku tak berani mengetuk', 'martabak salah alamat malam itu', 'jadi alasan pertama untuk bertemu'] }),
+    song('blk_lagu_jeda', { title: 'Hujan di Tebet', artist: 'Ruang Tunggu', album: 'Sore yang Panjang', coverAssetId: 'ast_sampul2', durationSec: 187, positionSec: 140, liked: false, playing: false, time: T(24, 22, 20) }),
+    { id: 'blk_playlist', type: 'playlist', label: '', data: { title: 'buat lembur 1207 & 1208', description: 'isi lagu kalian di sini, jangan yang galau', ownerId: kinan.id, collaboratorIds: [bagas.id, rere.id], coverAssetId: 'ast_pl_kinan', followers: 3, time: T(24, 22, 30), playingSongId: 'sg_2', songs: [
+      s('sg_1', 'Unit Sebelah', 'Senja Lantai 12', 214, { coverAssetId: 'ast_sampul' }),
+      s('sg_2', 'Hujan di Tebet', 'Ruang Tunggu', 187, { coverAssetId: 'ast_sampul2' }),
+      s('sg_3', 'Lift Mati Lagi', 'Bising Kota', 201, { explicit: true }),
+      s('sg_4', 'Pot Monstera', 'Senja Lantai 12', 176),
+    ] } },
+    { id: 'blk_playlist_bagas', type: 'playlist', label: '', data: { title: 'nyiram tanaman pagi', description: 'buat hari Minggu', ownerId: bagas.id, collaboratorIds: [], coverAssetId: 'ast_pl_1208', followers: 12, time: T(25, 7, 0), playingSongId: '', songs: [
+      s('sg_5', 'Pagi di Balkon', 'Ruang Tunggu', 195),
+      s('sg_6', 'Daun Pertama', 'Kebun Kecil', 222),
+    ] } },
+  );
+`,
+].join("\n");
+
 const appLessons = {
   async "fake-chat-telegram"() {
     const { ctx, p } = await studio("telegram", { story: TELEGRAM });
@@ -2401,6 +2434,41 @@ const appLessons = {
       await button(p, /^Bumble|^Tinder|^Bagas, 28/).first().click();
       await sleep(600);
       await S(6, { x: 290, y: 48, width: 740, height: 852 });
+    } finally {
+      await ctx.close();
+    }
+  },
+
+  async "lagu-dan-playlist"() {
+    const { ctx, p } = await studio("music", { story: MUSIC });
+    const S = (n, clip = EDITOR) => shot(p, `lagu-dan-playlist/laptop-${n}`, clip, "aplikasi");
+    try {
+      await menu(p, "Cerita").click();
+      await button(p, /^1 Lagu malam ini/).click();
+      await sleep(900);
+      const add = button(p, "Tambah blok").last();
+      await add.scrollIntoViewIfNeeded();
+      const addBox = await add.boundingBox();
+      await add.click();
+      await p.keyboard.type("lagu", { delay: 50 });
+      await sleep(500);
+      await S(1, await around(p, [addBox, p.getByRole("menu")], 16));
+      await p.keyboard.press("Escape");
+      const blocks = p.locator("[data-block-id]");
+      let previous = 0;
+      const show = async (n, advanced = false) => {
+        if (previous !== n) await block(p, previous, false);
+        previous = n;
+        await block(p, n);
+        const mode = blocks.nth(n).getByRole("button", { name: advanced ? "Advanced" : "Simple", exact: true });
+        if (await mode.count() && (await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+        await blocks.nth(n).evaluate((el) => el.scrollIntoView({ block: "start" }));
+        await sleep(1500);
+      };
+      for (const [index, n, advanced] of [[0, 2, true], [1, 3, true], [2, 4, true], [3, 5, true]]) {
+        await show(index, advanced);
+        await S(n);
+      }
     } finally {
       await ctx.close();
     }

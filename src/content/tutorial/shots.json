@@ -964,14 +964,22 @@
     "h": 852
   },
   "aplikasi/lagu-dan-playlist/laptop-1": {
-    "w": 1300,
-    "h": 852
+    "w": 380,
+    "h": 245
   },
   "aplikasi/lagu-dan-playlist/laptop-2": {
     "w": 1300,
     "h": 852
   },
   "aplikasi/lagu-dan-playlist/laptop-3": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/lagu-dan-playlist/laptop-4": {
+    "w": 1300,
+    "h": 852
+  },
+  "aplikasi/lagu-dan-playlist/laptop-5": {
     "w": 1300,
     "h": 852
   },

@@ -3223,54 +3223,108 @@ export const additionalAppTutorials: AppTutorial[] = [
     name: "Lagu & playlist",
     icons: ["music"],
     group: "Sehari-hari",
-    heading: "Cara bikin fake pemutar lagu dan playlist untuk AU",
-    description: "Cara bikin fake lagu dan playlist untuk AU: judul, artis, cover album, durasi, posisi putar, lirik, kolaborator dan daftar lagu karakter.",
-    keywords: ["fake spotify au", "fake lagu iphone", "fake playlist", "fake playlist spotify", "playlist au chat", "fake playlist maker", "fake playlist generator"],
-    summary: "Lagu diputar, lirik, playlist, cover, kolaborator dan status putar.",
-    intro: "Lagu dan playlist bisa menggambarkan suasana, aktivitas karakter atau pesan tersembunyi dalam AU. Buat tampilan lagu yang sedang diputar atau playlist berisi pilihan musik fiksi sendiri.",
+    // Keywords: Google id-ID autocomplete, Dec 2026 ("fake spotify", "fake spotify now playing", "fake spotify playlist",
+    // "fake spotify playlist maker", "fake spotify song template", "fake playlist maker").
+    heading: "Cara bikin fake Spotify now playing dan playlist untuk AU",
+    description:
+      "Cara bikin fake Spotify now playing untuk AU: lagu yang diputar dengan lirik berjalan, posisi putar, lagu disukai, plus fake Spotify playlist kolaborasi.",
+    keywords: ["fake spotify", "fake spotify now playing", "fake spotify playlist", "fake spotify playlist maker", "fake spotify song template", "fake playlist maker"],
+    summary: "Lagu yang sedang diputar dengan sampul, album, posisi, lirik, dan status disukai, plus playlist dengan kolaborator dan lagu yang diputar.",
+    intro:
+      "Fake Spotify now playing adalah simulasi lagu yang sedang diputar untuk cerita fiksi seperti AU: lagu yang menemani tokohmu saat hujan, lirik yang pas dengan adegan, atau playlist bersama yang diam-diam diisi gebetan. Di AU Studio, kamu menyusunnya dengan blok Lagu dan Playlist. Panduan ini membahas semua fiturnya. Pakai judul lagu dan nama artis fiktif.",
     blocks: ["song", "playlist"],
     sections: [
       {
         id: "song",
-        title: "Fake lagu yang sedang diputar",
+        title: "Cara bikin fake Spotify now playing",
         steps: [
           {
-            title: "Isi judul, artis dan cover",
-            text: (<>
-              Tambah <b>Lagu</b>, isi judul, artis, album, sampul, durasi serta posisi putar. Pilih karakter yang memutar lagu dan atur apakah sedang diputar atau dijeda. Lirik dapat diisi per baris di Advanced.
-            </>),
+            title: "Tambah blok Lagu",
+            text: (
+              <>
+                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “lagu”, lalu pilih <b>Lagu</b>. Blok <b>Playlist</b> ada di
+                bagian Media & dokumen yang sama.
+              </>
+            ),
             shot: "aplikasi/lagu-dan-playlist/laptop-1",
-            alt: "Isi judul, artis dan cover di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+            alt: "Menu Tambah blok dengan pencarian lagu: blok Lagu dan Playlist",
+          },
+          {
+            title: "Lagu yang sedang diputar dan lirik",
+            text: (
+              <>
+                Pasang <b>Sampul</b>, isi <b>Judul</b>, <b>Artis</b>, <b>Album</b> (tampil di “Diputar dari album”), <b>Durasi</b>, dan{" "}
+                <b>Posisi putar</b>. Pilih <b>Siapa yang memutar</b>: kalau pemilik ponsel, lagu juga tampil di layar kunci dan Dynamic Island. Tulis{" "}
+                <b>Lirik</b> satu baris per baris, dan liriknya berjalan saat lagu diputar.
+              </>
+            ),
+            tip: "Pakai judul lagu dan nama artis fiktif, dan tulis lirik karanganmu sendiri.",
+            shot: "aplikasi/lagu-dan-playlist/laptop-2",
+            alt: "Fake Spotify now playing lagu Unit Sebelah oleh Senja Lantai 12 dengan lirik berjalan",
+          },
+          {
+            title: "Dijeda dan belum disukai",
+            text: (
+              <>
+                Matikan <b>Sedang diputar</b> untuk lagu yang dijeda, dan matikan <b>Tersimpan di Lagu yang Disukai</b> supaya ikon centang hijau
+                berganti jadi tanda tambah.
+              </>
+            ),
+            shot: "aplikasi/lagu-dan-playlist/laptop-3",
+            alt: "Lagu Hujan di Tebet yang dijeda dan belum disimpan ke Lagu yang Disukai",
           },
         ],
       },
       {
         id: "playlist",
-        title: "Fake playlist karakter",
+        title: "Cara bikin fake Spotify playlist",
         steps: [
           {
-            title: "Susun daftar lagu",
-            text: (<>
-              Pilih <b>Playlist</b>, isi judul, pembuat, deskripsi dan sampul. Tambah lagu satu per satu, isi artis dan durasi, lalu tentukan lagu yang sedang diputar.
-            </>),
-            shot: "aplikasi/lagu-dan-playlist/laptop-2",
-            alt: "Susun daftar lagu di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+            title: "Playlist bersama",
+            text: (
+              <>
+                Tambah blok <b>Playlist</b>. Pasang <b>Sampul</b>, isi <b>Judul playlist</b>, <b>Deskripsi</b>, <b>Pembuat</b>, dan{" "}
+                <b>Disimpan (jumlah)</b>. Tambahkan <b>Kolaborator</b>: foto kecil mereka tampil di samping pembuat. Klik <b>Tambah lagu</b> untuk tiap
+                lagu: judul, artis, durasi, sampul, dan label <b>E</b> untuk lagu eksplisit. Tandai <b>Sedang diputar</b>, dan lagunya tampil hijau.
+              </>
+            ),
+            shot: "aplikasi/lagu-dan-playlist/laptop-4",
+            alt: "Fake Spotify playlist buat lembur 1207 & 1208 dengan kolaborator dan lagu yang sedang diputar",
           },
           {
-            title: "Kolaborator dan statistik playlist",
-            text: (<>
-              Tambahkan karakter sebagai kolaborator, isi jumlah simpan, tandai lagu eksplisit atau atur urutan daftar lagu untuk menyesuaikan cerita.
-            </>),
-            shot: "aplikasi/lagu-dan-playlist/laptop-3",
-            alt: "Kolaborator dan statistik playlist di editor AU Studio dan simulasi Lagu & playlist di HP preview",
+            title: "Playlist milik tokoh lain",
+            text: (
+              <>
+                Pilih tokoh lain di <b>Pembuat</b> untuk playlist yang ditemukan tokohmu di profil orang lain, misalnya playlist pagi milik Bagas.
+              </>
+            ),
+            shot: "aplikasi/lagu-dan-playlist/laptop-5",
+            alt: "Playlist nyiram tanaman pagi milik Bagas Mahendra",
           },
         ],
       },
     ],
     faq: [
-      { q: "Apakah lagu benar-benar diputar?", a: "Blok Lagu dan Playlist menampilkan simulasi pemutar musik berdasarkan judul, durasi, posisi putar, dan aset yang diisi." },
-      { q: "Bisa membuat Lagu & playlist untuk AU dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Lagu & playlist yang sesuai dengan adegan." },
-      { q: "Bagaimana cara mengunduh simulasi Lagu & playlist?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      {
+        q: "Bagaimana cara bikin fake Spotify now playing?",
+        a: "Tambah blok Lagu, isi judul, artis, sampul, dan posisi putarnya, lalu nyalakan Sedang diputar.",
+      },
+      {
+        q: "Bisa menampilkan lirik yang berjalan?",
+        a: "Bisa. Tulis lirik satu baris per baris di blok Lagu, dan liriknya berjalan saat lagu diputar. Pakai lirik karanganmu sendiri.",
+      },
+      {
+        q: "Bisa lagu tampil di layar kunci?",
+        a: "Bisa. Pilih pemilik ponsel di Siapa yang memutar, dan lagu tampil di layar kunci dan Dynamic Island.",
+      },
+      {
+        q: "Bisa bikin playlist bersama?",
+        a: "Bisa. Tambahkan kolaborator di blok Playlist, dan foto kecil mereka tampil di samping pembuat playlist.",
+      },
+      {
+        q: "Bagaimana cara menyimpan fake Spotify jadi gambar?",
+        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+      },
     ],
   },
   {
