@@ -1,5 +1,5 @@
 /*
- * The channel's tutorial videos (youtube.com/@hubbitcity/playlists), as uploaded on 20–21 Dec 2026:
+ * The channel's tutorial videos (youtube.com/@hubbitcity/playlists), as uploaded on 20–22 Dec 2026:
  * title, upload time and length, for the VideoObject data Google reads. Lessons and app pages refer to a
  * video by its id (the `youtube` field); add a video here when it is uploaded.
  */
@@ -48,6 +48,14 @@ export const videos: Record<string, Video> = {
   skBNFf6eNgo: { title: "Cara Bikin Fake Chat KakaoTalk | Semua Fitur Lengkap", uploaded: "2026-12-21T02:45:26-08:00", seconds: 229 },
   JZdf614K1wM: { title: "Cara Bikin Fake Chat Instagram di AU Studio | Semua Fitur Lengkap", uploaded: "2026-12-21T02:35:30-08:00", seconds: 328 },
   IUvOJ_A6MGM: { title: "Cara Bikin Fake Post X (Twitter) di AU Studio | Semua Fitur Lengkap", uploaded: "2026-12-21T03:01:03-08:00", seconds: 341 },
+  KHrBSOWZ6Ko: { title: "Cara Bikin Fake Chat TikTok | Semua Fitur Lengkap", uploaded: "2026-12-21T21:49:12-08:00", seconds: 295 },
+  "1D0tGBSGEME": { title: "Cara Bikin Fake Chat Telegram | Semua Fitur Lengkap", uploaded: "2026-12-22T02:56:57-08:00", seconds: 274 },
+  "R-TYzwQ1bD0": { title: "Cara Bikin Fake Call iPhone | Telepon & FaceTime Lengkap", uploaded: "2026-12-22T02:58:26-08:00", seconds: 223 },
+  "7YsJB-v7abI": { title: "Cara Bikin Fake Notif WhatsApp & Lock Screen iPhone", uploaded: "2026-12-22T02:59:37-08:00", seconds: 206 },
+  HPDXPTyniJE: { title: "Cara Bikin Fake Threads: Post, Balasan, Polling, DM", uploaded: "2026-12-22T03:06:57-08:00", seconds: 273 },
+  ns5tMUSw3kI: { title: "Cara Bikin Fake YouTube: Video, Shorts, Live, Super Chat", uploaded: "2026-12-22T03:25:52-08:00", seconds: 215 },
+  F9yLwzynF2U: { title: "Cara Bikin Fake Discord: Server, Voice Channel, DM & Grup", uploaded: "2026-12-22T03:31:44-08:00", seconds: 258 },
+  rJpiYLvDEaE: { title: "Cara Bikin Fake Bumble & Tinder: Match, Chat & Profil", uploaded: "2026-12-22T03:32:52-08:00", seconds: 242 },
 };
 
 /** The intro video (Ep 0), shown on the tutorial hub. */

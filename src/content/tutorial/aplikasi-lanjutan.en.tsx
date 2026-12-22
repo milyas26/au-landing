@@ -5,6 +5,7 @@ import type { AppTutorial } from "./types";
 export const additionalAppTutorials: AppTutorial[] = [
   {
     slug: "fake-chat-telegram",
+    youtube: "1D0tGBSGEME",
     name: "Telegram",
     icons: ["telegram"],
     group: "Chat",
@@ -230,6 +231,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-discord",
+    youtube: "F9yLwzynF2U",
     name: "Discord",
     icons: ["discord"],
     group: "Chat",
@@ -588,6 +590,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-tiktok",
+    youtube: "KHrBSOWZ6Ko",
     name: "TikToks",
     icons: ["tiktok"],
     group: "Social media",
@@ -755,6 +758,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-threads",
+    youtube: "HPDXPTyniJE",
     name: "Threads",
     icons: ["threads"],
     group: "Social media",
@@ -900,6 +904,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-youtube",
+    youtube: "ns5tMUSw3kI",
     name: "YouTube",
     icons: ["youtube"],
     group: "Social media",
@@ -1460,6 +1465,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-telepon-dan-video-call",
+    youtube: "R-TYzwQ1bD0",
     name: "Phone & video calls",
     icons: ["phone", "facetime"],
     group: "Phone apps",
@@ -1598,6 +1604,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-notifikasi-dan-layar-kunci",
+    youtube: "7YsJB-v7abI",
     name: "Notifications & lock screen",
     icons: ["notification", "lock"],
     group: "Phone apps",
@@ -2570,6 +2577,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-tinder-bumble",
+    youtube: "rJpiYLvDEaE",
     name: "Tinder / Bumble",
     icons: ["dating"],
     group: "Everyday life",

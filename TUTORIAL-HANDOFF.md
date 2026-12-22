@@ -1,6 +1,6 @@
 # Handoff: halaman tutorial di landing (hubbit.city/tutorial)
 
-Terakhir diupdate: 21 Desember 2026
+Terakhir diupdate: 22 Desember 2026
 
 Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan pekerjaan halaman tutorial. Baca sampai habis sebelum mengubah kode.
 
@@ -26,7 +26,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Seri aplikasi, halaman per aplikasi | **Lengkap** (adegan seed sendiri, satu langkah satu screenshot, 5 tanya jawab): WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, Telegram, Discord, Snapchat, TikTok, Threads, YouTube, Facebook (+ Messenger), LinkedIn, Pinterest, Telepon & video call, Notifikasi & layar kunci, Foto & Polaroid, Email & web, Catatan & memo suara, Kalender, pengingat & alarm, Lokasi, Gojek / Grab, Belanja online, Bukti pembayaran, Tinder / Bumble, Lagu & playlist, ChatGPT, Zoom. Semua 29 halaman sudah lengkap. Aplikasi baru: tambah resep seed + `appLessons["<slug>"]` di `scripts/tutorial/screenshots.cjs`, tulis entri di `aplikasi-lanjutan.tsx`, lalu commit, push, dan deploy. |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
 | Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: 100 screenshot untuk 6 aplikasi awal dan 77 screenshot untuk 23 kategori tambahan |
-| Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 6 video seri aplikasi. Data video di `src/content/tutorial/videos.ts` |
+| Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 14 video seri aplikasi (WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, TikTok, Telegram, Telepon & video call, Notifikasi & layar kunci, Threads, YouTube, Discord, Tinder / Bumble). Data video di `src/content/tutorial/videos.ts` |
 | Git | Di-merge ke `main` lewat PR milyas26/au-landing#1 dan sudah live (deploy 84ce3c8f, 21 Desember 2026) |
 
 ## Keputusan dari pemilik produk (jangan diubah tanpa tanya)
@@ -221,7 +221,7 @@ DUMP=/tmp/dump node scripts/tutorial/screenshots.cjs narasi  # simpan juga layar
 
 ### 2. Video baru
 
-Video YouTube sudah terpasang (diambil dari youtube.com/@hubbitcity/playlists, 21 Desember 2026). Untuk video yang diupload nanti:
+Video YouTube sudah terpasang (diambil dari youtube.com/@hubbitcity/playlists, terakhir dicek 22 Desember 2026). Untuk video yang diupload nanti:
 1. Tambahkan datanya ke `src/content/tutorial/videos.ts`: judul, waktu upload, dan durasi dalam detik. Data ini dipakai untuk `VideoObject` yang dibaca Google.
 2. Isi `youtube: "<id>"` di materi (`laptop` atau `hp`) atau di aplikasi yang bersangkutan.
 

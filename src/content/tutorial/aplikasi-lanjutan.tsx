@@ -5,6 +5,7 @@ import type { AppTutorial } from "./types";
 export const additionalAppTutorials: AppTutorial[] = [
   {
     slug: "fake-chat-telegram",
+    youtube: "1D0tGBSGEME",
     name: "Telegram",
     icons: ["telegram"],
     group: "Chat",
@@ -278,6 +279,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-discord",
+    youtube: "F9yLwzynF2U",
     name: "Discord",
     icons: ["discord"],
     group: "Chat",
@@ -719,6 +721,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-tiktok",
+    youtube: "KHrBSOWZ6Ko",
     name: "TikTok",
     icons: ["tiktok"],
     group: "Media sosial",
@@ -921,6 +924,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-threads",
+    youtube: "HPDXPTyniJE",
     name: "Threads",
     icons: ["threads"],
     group: "Media sosial",
@@ -1096,6 +1100,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-youtube",
+    youtube: "ns5tMUSw3kI",
     name: "YouTube",
     icons: ["youtube"],
     group: "Media sosial",
@@ -1767,6 +1772,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-telepon-dan-video-call",
+    youtube: "R-TYzwQ1bD0",
     name: "Telepon & video call",
     icons: ["phone", "facetime"],
     group: "Bawaan HP",
@@ -1935,6 +1941,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-notifikasi-dan-layar-kunci",
+    youtube: "7YsJB-v7abI",
     name: "Notifikasi & layar kunci",
     icons: ["notification", "lock"],
     group: "Bawaan HP",
@@ -3092,6 +3099,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-tinder-bumble",
+    youtube: "rJpiYLvDEaE",
     name: "Tinder / Bumble",
     icons: ["dating"],
     group: "Sehari-hari",
