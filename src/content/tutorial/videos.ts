@@ -1,5 +1,5 @@
 /*
- * The channel's tutorial videos (youtube.com/@hubbitcity/playlists), as uploaded on 20–22 Dec 2026:
+ * The channel's tutorial videos (youtube.com/@hubbitcity/playlists), as uploaded on 20–23 Dec 2026:
  * title, upload time and length, for the VideoObject data Google reads. Lessons and app pages refer to a
  * video by its id (the `youtube` field); add a video here when it is uploaded.
  */
@@ -65,6 +65,13 @@ export const videos: Record<string, Video> = {
   Uz82uAlwAWw: { title: "Cara Bikin Fake Snapchat: Chat, Snap & Streak 🔥", uploaded: "2026-12-22T19:34:58-08:00", seconds: 206 },
   "0s8bdr6hvA0": { title: "Cara Bikin Fake Facebook: Post, Grup & Messenger", uploaded: "2026-12-22T19:36:31-08:00", seconds: 237 },
   VX8fpjHo1Ww: { title: "Cara Bikin Fake LinkedIn: Post, Notifikasi & Pesan", uploaded: "2026-12-22T19:42:09-08:00", seconds: 191 },
+  sCvmK3PPnn8: { title: "Cara Bikin Fake Pinterest: Pin, Papan & Kotak Masuk", uploaded: "2026-12-23T07:13:50-08:00", seconds: 180 },
+  xY73PWFFIGg: { title: "Cara Bikin Fake Email, Pencarian Google & Artikel Berita", uploaded: "2026-12-23T07:14:56-08:00", seconds: 207 },
+  "6caLsPE79To": { title: "Cara Bikin Fake Notes & Rekaman Suara iPhone", uploaded: "2026-12-23T07:16:07-08:00", seconds: 169 },
+  MAZ29KypiVY: { title: "Cara Bikin Fake Kalender, Pengingat & Alarm iPhone", uploaded: "2026-12-23T07:17:24-08:00", seconds: 174 },
+  "-ywreu9sMFM": { title: "Cara Bikin Fake Lokasi & Live Location iPhone", uploaded: "2026-12-23T07:18:14-08:00", seconds: 134 },
+  // On YouTube this title ends in a stray "Ω"; left out here.
+  rVoQ5YGYgRM: { title: "Cara Bikin Fake Zoom Meeting, Lengkap Chat & Peserta", uploaded: "2026-12-23T07:18:57-08:00", seconds: 145 },
 };
 
 /** The intro video (Ep 0), shown on the tutorial hub. */

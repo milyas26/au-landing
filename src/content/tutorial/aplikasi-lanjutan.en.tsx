@@ -1338,6 +1338,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-pinterest",
+    youtube: "sCvmK3PPnn8",
     name: "Pinterest",
     icons: ["pinterest"],
     group: "Social media",
@@ -1849,6 +1850,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-email-dan-browser",
+    youtube: "xY73PWFFIGg",
     name: "Email & web",
     icons: ["gmail", "safari"],
     group: "Phone apps",
@@ -1973,6 +1975,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "catatan-dan-memo-suara",
+    youtube: "6caLsPE79To",
     name: "Notes & voice memos",
     icons: ["notes", "voicememos"],
     group: "Phone apps",
@@ -2073,6 +2076,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "kalender-pengingat-dan-alarm",
+    youtube: "MAZ29KypiVY",
     name: "Calendar, reminders & alarms",
     icons: ["calendar", "reminders", "clock"],
     group: "Phone apps",
@@ -2180,6 +2184,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-lokasi",
+    youtube: "-ywreu9sMFM",
     name: "Location",
     icons: ["maps"],
     group: "Phone apps",
@@ -2865,6 +2870,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-zoom-meeting",
+    youtube: "rVoQ5YGYgRM",
     name: "Zoom",
     icons: ["meet"],
     group: "Everyday life",

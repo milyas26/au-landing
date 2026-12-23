@@ -26,7 +26,7 @@ Dokumen ini buat siapa pun (orang atau Claude dari akun lain) yang melanjutkan p
 | Seri aplikasi, halaman per aplikasi | **Lengkap** (adegan seed sendiri, satu langkah satu screenshot, 5 tanya jawab): WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, Telegram, Discord, Snapchat, TikTok, Threads, YouTube, Facebook (+ Messenger), LinkedIn, Pinterest, Telepon & video call, Notifikasi & layar kunci, Foto & Polaroid, Email & web, Catatan & memo suara, Kalender, pengingat & alarm, Lokasi, Gojek / Grab, Belanja online, Bukti pembayaran, Tinder / Bumble, Lagu & playlist, ChatGPT, Zoom. Semua 29 halaman sudah lengkap. Aplikasi baru: tambah resep seed + `appLessons["<slug>"]` di `scripts/tutorial/screenshots.cjs`, tulis entri di `aplikasi-lanjutan.tsx`, lalu commit, push, dan deploy. |
 | `/panduan` dan `/en/guide` | Disembunyikan (lihat bawah) |
 | Screenshot | Seri dasar: 54 gambar (materi 1–8). Materi 9 (rangkuman) sengaja tanpa gambar. Seri aplikasi: 100 screenshot untuk 6 aplikasi awal dan 77 screenshot untuk 23 kategori tambahan |
-| Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 23 video seri aplikasi (WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, TikTok, Telegram, Telepon & video call, Notifikasi & layar kunci, Threads, YouTube, Discord, Tinder / Bumble, Lagu & playlist, Foto & Polaroid, Gojek / Grab, Belanja online, Bukti pembayaran, ChatGPT, Snapchat, Facebook, LinkedIn). Belum ada videonya: Pinterest, Email & web, Catatan & memo suara, Kalender, Lokasi, Zoom. Data video di `src/content/tutorial/videos.ts` |
+| Video YouTube | Terpasang: Ep 0 di hub, Ep 1–9 laptop dan HP di materi, 29 video seri aplikasi, lengkap (WhatsApp, iMessage, LINE, KakaoTalk, Instagram, X, TikTok, Telegram, Telepon & video call, Notifikasi & layar kunci, Threads, YouTube, Discord, Tinder / Bumble, Lagu & playlist, Foto & Polaroid, Gojek / Grab, Belanja online, Bukti pembayaran, ChatGPT, Snapchat, Facebook, LinkedIn, Pinterest, Email & web, Catatan & memo suara, Kalender, Lokasi, Zoom). Data video di `src/content/tutorial/videos.ts` |
 | Git | Di-merge ke `main` lewat PR milyas26/au-landing#1 dan sudah live (deploy 84ce3c8f, 21 Desember 2026) |
 
 ## Keputusan dari pemilik produk (jangan diubah tanpa tanya)
@@ -227,7 +227,7 @@ Video YouTube sudah terpasang (diambil dari youtube.com/@hubbitcity/playlists, t
 
 Kalau id-nya belum ada di `videos.ts`, build gagal. Ini disengaja, supaya data video tidak pernah kosong.
 
-Catatan: judul Laptop Ep 8 di YouTube berakhir dengan karakter nyasar "Ω" ("Download & PostingΩ"). Di `videos.ts` karakter itu sudah dibuang, tapi judul di YouTube-nya perlu dibetulkan oleh pemilik channel.
+Catatan: judul Laptop Ep 8 ("Download & PostingΩ") dan Zoom ("Chat & PesertaΩ") di YouTube berakhir dengan karakter nyasar "Ω". Di `videos.ts` karakter itu sudah dibuang, tapi judul di YouTube-nya perlu dibetulkan oleh pemilik channel.
 
 ### 3. Pemeliharaan seri aplikasi
 

@@ -1616,6 +1616,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-pinterest",
+    youtube: "sCvmK3PPnn8",
     name: "Pinterest",
     icons: ["pinterest"],
     group: "Media sosial",
@@ -2234,6 +2235,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-email-dan-browser",
+    youtube: "xY73PWFFIGg",
     name: "Email & web",
     icons: ["gmail", "safari"],
     group: "Bawaan HP",
@@ -2383,6 +2385,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "catatan-dan-memo-suara",
+    youtube: "6caLsPE79To",
     name: "Catatan & memo suara",
     icons: ["notes", "voicememos"],
     group: "Bawaan HP",
@@ -2502,6 +2505,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "kalender-pengingat-dan-alarm",
+    youtube: "MAZ29KypiVY",
     name: "Kalender, pengingat & alarm",
     icons: ["calendar", "reminders", "clock"],
     group: "Bawaan HP",
@@ -2628,6 +2632,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-lokasi",
+    youtube: "-ywreu9sMFM",
     name: "Lokasi",
     icons: ["maps"],
     group: "Bawaan HP",
@@ -3436,6 +3441,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-zoom-meeting",
+    youtube: "rVoQ5YGYgRM",
     name: "Zoom",
     icons: ["meet"],
     group: "Sehari-hari",
