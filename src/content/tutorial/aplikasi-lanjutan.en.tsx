@@ -409,6 +409,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-snapchat",
+    youtube: "Uz82uAlwAWw",
     name: "Snapchat",
     icons: ["snapchat"],
     group: "Chat",
@@ -1042,6 +1043,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-facebook",
+    youtube: "0s8bdr6hvA0",
     name: "Facebook",
     icons: ["facebook", "messenger"],
     group: "Social media",
@@ -1199,6 +1201,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-linkedin",
+    youtube: "VX8fpjHo1Ww",
     name: "LinkedIn",
     icons: ["linkedin"],
     group: "Social media",
@@ -1731,6 +1734,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "foto-dan-polaroid",
+    youtube: "iuoeWoWOIlc",
     name: "Photos & Polaroids",
     icons: ["photos", "polaroid"],
     group: "Phone apps",
@@ -2268,6 +2272,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-gojek-grab",
+    youtube: "rWAuX3DeBa0",
     name: "Gojek / Grab",
     icons: ["ride"],
     group: "Everyday life",
@@ -2383,6 +2388,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-belanja-online",
+    youtube: "E9yEF7r9w14",
     name: "Online shopping",
     icons: ["shop"],
     group: "Everyday life",
@@ -2491,6 +2497,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "simulasi-bukti-pembayaran",
+    youtube: "McSfdKAlDr4",
     name: "Proof of payment",
     icons: ["bca", "gopay"],
     group: "Everyday life",
@@ -2684,6 +2691,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "lagu-dan-playlist",
+    youtube: "9ellam8WeKM",
     name: "Music & playlists",
     icons: ["music"],
     group: "Everyday life",
@@ -2777,6 +2785,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-chatgpt",
+    youtube: "HAOLL9b3hDU",
     name: "ChatGPT",
     icons: ["assistant"],
     group: "Everyday life",

@@ -56,6 +56,15 @@ export const videos: Record<string, Video> = {
   ns5tMUSw3kI: { title: "Cara Bikin Fake YouTube: Video, Shorts, Live, Super Chat", uploaded: "2026-12-22T03:25:52-08:00", seconds: 215 },
   F9yLwzynF2U: { title: "Cara Bikin Fake Discord: Server, Voice Channel, DM & Grup", uploaded: "2026-12-22T03:31:44-08:00", seconds: 258 },
   rJpiYLvDEaE: { title: "Cara Bikin Fake Bumble & Tinder: Match, Chat & Profil", uploaded: "2026-12-22T03:32:52-08:00", seconds: 242 },
+  "9ellam8WeKM": { title: "Cara Bikin Fake Spotify: Lagu, Lirik & Playlist", uploaded: "2026-12-22T03:57:21-08:00", seconds: 204 },
+  iuoeWoWOIlc: { title: "Cara Bikin Fake Galeri iPhone & Polaroid Frame untuk Cerita", uploaded: "2026-12-22T05:55:04-08:00", seconds: 172 },
+  rWAuX3DeBa0: { title: "Cara Bikin Fake Gojek & Grab: Perjalanan, GoFood & Chat Ojol", uploaded: "2026-12-22T05:57:30-08:00", seconds: 228 },
+  E9yEF7r9w14: { title: "Cara Bikin Fake Shopee: Produk, Lacak Paket & Chat Penjual", uploaded: "2026-12-22T05:58:19-08:00", seconds: 258 },
+  McSfdKAlDr4: { title: "Cara Bikin Adegan Transfer buat Cerita: Simulasi BCA, GoPay & OVO", uploaded: "2026-12-22T05:59:58-08:00", seconds: 177 },
+  HAOLL9b3hDU: { title: "Cara Bikin Fake ChatGPT: Chat, Foto & Sedang Berpikir", uploaded: "2026-12-22T19:33:47-08:00", seconds: 163 },
+  Uz82uAlwAWw: { title: "Cara Bikin Fake Snapchat: Chat, Snap & Streak 🔥", uploaded: "2026-12-22T19:34:58-08:00", seconds: 206 },
+  "0s8bdr6hvA0": { title: "Cara Bikin Fake Facebook: Post, Grup & Messenger", uploaded: "2026-12-22T19:36:31-08:00", seconds: 237 },
+  VX8fpjHo1Ww: { title: "Cara Bikin Fake LinkedIn: Post, Notifikasi & Pesan", uploaded: "2026-12-22T19:42:09-08:00", seconds: 191 },
 };
 
 /** The intro video (Ep 0), shown on the tutorial hub. */

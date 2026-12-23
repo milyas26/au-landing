@@ -499,6 +499,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-snapchat",
+    youtube: "Uz82uAlwAWw",
     name: "Snapchat",
     icons: ["snapchat"],
     group: "Chat",
@@ -1265,6 +1266,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-facebook",
+    youtube: "0s8bdr6hvA0",
     name: "Facebook",
     icons: ["facebook", "messenger"],
     group: "Media sosial",
@@ -1452,6 +1454,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-linkedin",
+    youtube: "VX8fpjHo1Ww",
     name: "LinkedIn",
     icons: ["linkedin"],
     group: "Media sosial",
@@ -2094,6 +2097,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "foto-dan-polaroid",
+    youtube: "iuoeWoWOIlc",
     name: "Foto & Polaroid",
     icons: ["photos", "polaroid"],
     group: "Bawaan HP",
@@ -2730,6 +2734,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-gojek-grab",
+    youtube: "rWAuX3DeBa0",
     name: "Gojek / Grab",
     icons: ["ride"],
     group: "Sehari-hari",
@@ -2867,6 +2872,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-belanja-online",
+    youtube: "E9yEF7r9w14",
     name: "Belanja online",
     icons: ["shop"],
     group: "Sehari-hari",
@@ -2997,6 +3003,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "simulasi-bukti-pembayaran",
+    youtube: "McSfdKAlDr4",
     name: "Bukti pembayaran",
     icons: ["bca", "gopay"],
     group: "Sehari-hari",
@@ -3228,6 +3235,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "lagu-dan-playlist",
+    youtube: "9ellam8WeKM",
     name: "Lagu & playlist",
     icons: ["music"],
     group: "Sehari-hari",
@@ -3337,6 +3345,7 @@ export const additionalAppTutorials: AppTutorial[] = [
   },
   {
     slug: "fake-chat-chatgpt",
+    youtube: "HAOLL9b3hDU",
     name: "ChatGPT",
     icons: ["assistant"],
     group: "Sehari-hari",
