@@ -2,10 +2,14 @@ export type Lang = "id" | "en";
 
 export const APP_URL = "https://app.hubbit.city";
 
-/** The studio consumes lang on arrival. Only desktop uses the new-workspace shortcut. */
+/**
+ * The studio takes these parameters out of the address on arrival. "home" opens the workspace list,
+ * not the story that was open last; "start" also offers a new workspace to someone without one.
+ * On a phone, Lite's "/" is already the workspace list.
+ */
 export function studioUrl(lang: Lang, target: "home" | "start" | "pricing" = "home") {
   const path = target === "pricing" ? "/harga" : "/";
-  return `${APP_URL}${path}?${target === "start" ? "mulai&" : ""}lang=${lang}`;
+  return `${APP_URL}${path}?${{ home: "workspaces&", start: "mulai&", pricing: "" }[target]}lang=${lang}`;
 }
 
 export const routes = {
