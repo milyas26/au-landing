@@ -313,11 +313,11 @@ export const lessons: Lesson[] = [
           ),
         },
         {
-          title: "Scene and viewpoint info",
+          title: "Scene info and phone owner",
           shot: "dasar/bab-scene/hp-2",
-          alt: "phone scene info sheet: title, summary, location, story time, and point of view",
+          alt: "phone scene info sheet: title, summary, location, story time, and phone owner",
           text: (
-            <> Tap the three dots in Scene 1, then select <b>Scene info</b>. Fill in the title. Summary, location and time can be filled in later. In <b>Point of view</b>, select the character whose phone the reader sees, then tap <b>Save</b>. </>
+            <> Tap the three dots in Scene 1, then select <b>Title & scene info</b>. Fill in the title. Summary, location and time can be filled in later. In <b>Phone owner</b>, select the character whose phone the reader sees, then tap <b>Save</b>. </>
           ),
         },
         {
@@ -325,7 +325,7 @@ export const lessons: Lesson[] = [
           shot: "dasar/cek-cerita/hp-4",
           alt: "Sheet Moving scenes on phone: phone owner's choice and scene list",
           text: (
-            <> Tap the three dots in the previous chapter, then select <b>Add scene</b>. A new scene opens immediately. Tap the title above to select the owner of the phone. </>
+            <> Tap <b>New scene</b> below the chapter’s scenes. The new scene opens immediately. Tap the character’s photo at the top right to select the owner of the phone. </>
           ),
           tip: "Photos in each scene show whose phone is being used.",
         },
@@ -429,7 +429,7 @@ export const lessons: Lesson[] = [
           shot: "dasar/chat-pertama/hp-4",
           alt: "Preview fake LINE chat on mobile with size, Share and Download options",
           text: (
-            <> Tap the eye icon above to see the results, then <b>Edit</b> to return to writing. If so, tap <b>Finished</b> to save. </>
+            <> Tap the eye icon above to see the results, then <b>Edit</b> to return to writing. If so, tap <b>Done</b> to save. </>
           ),
         },
         {
@@ -502,14 +502,14 @@ export const lessons: Lesson[] = [
           shot: "dasar/narasi/hp-2",
           alt: "Mode Arrange the order in phone: three blocks with a handle on the right",
           text: (
-            <> New blocks always go at the bottom. Tap <b>Reorder</b>, drag the handle on the right of the blocks to the position you want, then tap <b>Finished</b>. </>
+            <> New blocks always go at the bottom. Tap <b>Reorder</b>, drag the handle on the right of the blocks to the position you want, then tap <b>Done</b>. </>
           ),
           tip: "The order of the blocks is the same as the order the reader sees.",
         },
         {
           title: "Time jump",
           text: (
-            <> Add more narration, change the style to <b>Time skip</b>, then write the text. Tap <b>Finished</b> to save. </>
+            <> Add more narration, change the style to <b>Time skip</b>, then write the text. Tap <b>Done</b> to save. </>
           ),
         },
       ],
@@ -579,7 +579,7 @@ export const lessons: Lesson[] = [
         {
           title: "Fix",
           text: (
-            <> Go back to <b>Write</b>, tap the block, then <b>Edit</b>. Correct the text, then tap <b>Finished</b>. </>
+            <> Go back to <b>Write</b>, tap the block. Correct the text, then tap <b>Done</b>. </>
           ),
         },
         {
@@ -707,7 +707,7 @@ export const lessons: Lesson[] = [
         {
           title: "Chapters and scenes",
           text: (
-            <> Rename the chapter, then go to <b>Scene info</b>. Fill in the title and select the character in <b>Point of view</b>. </>
+            <> Rename the chapter, then go to <b>Title & scene info</b>. Fill in the title and select the character in <b>Phone owner</b>. </>
           ),
         },
         { title: "Chat", text: <> Add a LINE block, select the person you are talking to, then write the messages one by one. </> },

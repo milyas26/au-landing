@@ -392,13 +392,13 @@ export const lessons: Lesson[] = [
           ),
         },
         {
-          title: "Info scene dan sudut pandang",
+          title: "Info scene dan pemilik HP",
           shot: "dasar/bab-scene/hp-2",
-          alt: "Lembar Info scene di HP: judul, ringkasan, lokasi, waktu cerita, dan Sudut pandang",
+          alt: "Lembar Info scene di HP: judul, ringkasan, lokasi, waktu cerita, dan pemilik HP",
           text: (
             <>
-              Ketuk titik tiga di Scene 1, lalu pilih <b>Info scene</b>. Isi judulnya. Ringkasan, lokasi, dan waktunya boleh diisi belakangan. Di{" "}
-              <b>Sudut pandang</b>, pilih tokoh yang HP-nya dilihat pembaca, lalu ketuk <b>Simpan</b>.
+              Ketuk titik tiga di Scene 1, lalu pilih <b>Judul & info scene</b>. Isi judulnya. Ringkasan, lokasi, dan waktunya boleh diisi belakangan. Di{" "}
+              <b>Pemilik HP</b>, pilih tokoh yang HP-nya dilihat pembaca, lalu ketuk <b>Simpan</b>.
             </>
           ),
         },
@@ -408,8 +408,8 @@ export const lessons: Lesson[] = [
           alt: "Lembar Pindah scene di HP: pilihan pemilik ponsel dan daftar scene",
           text: (
             <>
-              Ketuk titik tiga di bab tadi, lalu pilih <b>Tambah scene</b>. Scene baru langsung terbuka. Ketuk judulnya di atas untuk memilih pemilik
-              ponselnya.
+              Ketuk <b>Scene baru</b> di bawah daftar scene bab tadi. Scene baru langsung terbuka. Ketuk foto tokoh di kanan atas untuk memilih pemilik
+              HP-nya.
             </>
           ),
           tip: "Foto di tiap scene menunjukkan HP siapa yang dipakai.",
@@ -727,7 +727,7 @@ export const lessons: Lesson[] = [
           title: "Perbaiki",
           text: (
             <>
-              Kembali ke <b>Tulis</b>, ketuk bloknya, lalu <b>Edit</b>. Perbaiki teksnya, lalu ketuk <b>Selesai</b>.
+              Kembali ke <b>Tulis</b>, ketuk bloknya. Perbaiki teksnya, lalu ketuk <b>Selesai</b>.
             </>
           ),
         },
@@ -879,7 +879,7 @@ export const lessons: Lesson[] = [
           title: "Bab dan scene",
           text: (
             <>
-              Ganti nama babnya, lalu buka <b>Info scene</b>. Isi judulnya dan pilih tokoh di <b>Sudut pandang</b>.
+              Ganti nama babnya, lalu buka <b>Judul & info scene</b>. Isi judulnya dan pilih tokoh di <b>Pemilik HP</b>.
             </>
           ),
         },
