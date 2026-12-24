@@ -17,7 +17,7 @@ export default function TermsPage() {
       page="terms"
       lang="en"
       title="Terms & Conditions"
-      updated="21 December 2026"
+      updated="24 December 2026"
       intro={
         <p>These terms govern your use of AU Studio at hubbit.city and app.hubbit.city. Hubbit operates AU Studio. By signing in or using AU Studio, you agree to these terms.</p>
       }
@@ -29,8 +29,9 @@ export default function TermsPage() {
       <h2>2. Accounts</h2>
       <ul>
         <li>Sign in with your Google account. We create your AU Studio account automatically the first time you sign in.</li>
-        <li>Without signing in, you can explore the demo workspace in read-only mode.</li>
-        <li>Creating, importing or duplicating a workspace requires an account.</li>
+        <li>You can open the demo workspace without an account. It is read-only.</li>
+        <li>On the laptop version, you can also write without an account, up to one workspace with one chapter, one scene and five blocks. This workspace is stored only in the browser you use until you move it to your account.</li>
+        <li>To write beyond those limits, or to create a workspace on the phone version, you need to sign in.</li>
         <li>If you are under 18, use AU Studio with the knowledge and permission of a parent or guardian.</li>
         <li>Keep your Google account secure. We treat activity on your account as your own.</li>
       </ul>

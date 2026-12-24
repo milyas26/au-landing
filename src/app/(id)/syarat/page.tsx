@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage
       page="terms"
       title="Syarat & Ketentuan"
-      updated="21 Desember 2026"
+      updated="24 Desember 2026"
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
@@ -40,8 +40,12 @@ export default function TermsPage() {
       <h2>2. Akun</h2>
       <ul>
         <li>Kamu masuk dengan akun Google. Akun AU Studio dibuat otomatis saat pertama kali masuk.</li>
-        <li>Tanpa masuk, kamu bisa menjelajahi workspace demo. Workspace demo hanya bisa dilihat, tidak bisa diubah.</li>
-        <li>Membuat workspace baru, mengimpor, atau menduplikasi workspace memerlukan akun.</li>
+        <li>Workspace demo bisa dibuka tanpa akun. Isinya hanya bisa dilihat, tidak bisa diubah.</li>
+        <li>
+          Di versi laptop, kamu juga bisa menulis tanpa akun, dengan batas satu workspace berisi satu bab, satu scene, dan 5 blok. Workspace
+          ini hanya tersimpan di browser yang kamu pakai sampai kamu memindahkannya ke akun.
+        </li>
+        <li>Untuk menulis lebih dari batas itu, atau membuat workspace di versi HP, kamu perlu masuk dengan akun.</li>
         <li>Kalau kamu berusia di bawah 18 tahun, gunakan AU Studio dengan sepengetahuan dan izin orang tua atau wali.</li>
         <li>Jaga akses ke akun Google-mu. Aktivitas dari akunmu dianggap aktivitasmu.</li>
       </ul>
