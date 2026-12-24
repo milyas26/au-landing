@@ -12,7 +12,7 @@ import { videos } from "@/content/tutorial/videos";
 export const BASE = "https://hubbit.city";
 /** Date the tutorial text was written and last changed: bump it when a page's text changes. */
 export const TUTORIAL_PUBLISHED = "2026-12-21";
-export const TUTORIAL_UPDATED = "2026-12-22";
+export const TUTORIAL_UPDATED = "2026-12-24";
 
 const HUBBIT = { "@type": "Organization", name: "Hubbit", url: BASE, logo: `${BASE}/logomark.png` };
 

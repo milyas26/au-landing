@@ -31,7 +31,7 @@ export default function PrivacyPage() {
       </ul>
       <h3>Karyamu</h3>
       <ul>
-        <li>Workspace, bab, adegan, tokoh, blok, dan catatan yang kamu tulis.</li>
+        <li>Workspace, bab, scene, karakter, blok, dan catatan yang kamu tulis.</li>
         <li>Gambar yang kamu unggah ke workspace.</li>
       </ul>
       <h3>Paket dan pembayaran</h3>

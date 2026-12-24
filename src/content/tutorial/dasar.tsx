@@ -12,7 +12,7 @@ export const lessons: Lesson[] = [
     heading: "Cara mulai bikin AU chat: kenalan dengan tampilan AU Studio",
     description: "Langkah pertama bikin AU chat dan fake chat untuk AU: buka AU Studio di laptop atau HP, masuk dengan Google, lalu kenali menu, editor, dan HP preview-nya.",
     keywords: ["cara bikin au chat", "aplikasi untuk membuat au chat", "au studio", "fake chat untuk au"],
-    intro: "AU Studio adalah aplikasi untuk membuat AU chat langsung di browser: kamu menulis cerita lewat layar HP tokohnya, mulai dari chat WhatsApp, DM Instagram, sampai tweet. Di materi pertama ini, kamu membuka studionya, masuk dengan akun Google, dan mengenal bagian-bagian layarnya sebelum mulai menulis.",
+    intro: "AU Studio adalah aplikasi untuk membuat AU chat langsung di browser. Ceritanya kamu tulis lewat layar HP karaktermu: chat WhatsApp, DM Instagram, tweet, dan lainnya. Di materi pertama ini kita belum menulis dulu. Kamu buka studionya, masuk dengan Google, dan kenalan dengan bagian-bagian layarnya.",
     title: "Mulai dan kenalan dengan tampilannya",
     laptop: {
       youtube: "9zSQS0kmjvk",
@@ -46,7 +46,7 @@ export const lessons: Lesson[] = [
           alt: "Menu kiri berisi Workspace, Cerita, Karakter, Aset, dan Detail, di samping daftar bab dan scene",
           text: (
             <>
-              <b>Workspace</b> berisi daftar semua ceritamu. <b>Cerita</b> untuk menulis bab, scene, dan isinya. <b>Karakter</b> untuk daftar tokoh.{" "}
+              <b>Workspace</b> berisi daftar semua ceritamu. <b>Cerita</b> untuk menulis bab, scene, dan isinya. <b>Karakter</b> untuk orang-orang di ceritamu.{" "}
               <b>Aset</b> untuk gambar yang kamu pakai. <b>Detail</b> untuk judul, genre, sampai pengaturan HP di cerita.
             </>
           ),
@@ -56,21 +56,20 @@ export const lessons: Lesson[] = [
           shot: "dasar/kenalan/laptop-4",
           alt: "Studio AU Studio: daftar scene di kiri, blok chat LINE di tengah, dan HP preview yang menampilkan chat-nya di kanan",
           text: (
-            <>
-              Di menu <b>Cerita</b>, bagian tengah berisi daftar bab dan scene, juga tempat menulis isinya. Di kanan ada HP preview: semua yang kamu
-              tulis langsung tampil di situ. Di atas HP ada tombol putar untuk menjalankan cerita dan <b>Unduh PNG</b> untuk mengunduh gambarnya.
-            </>
-          ),
+              <>
+                Di menu <b>Cerita</b>, daftar bab dan scene ada di tengah, bersama tempat menulisnya. Di kanan ada HP preview, dan semua yang kamu tulis langsung tampil di situ. Tombol di atas HP dipakai untuk memutar cerita dan mengunduh gambarnya (<b>Unduh PNG</b>).
+              </>
+            ),
         },
         {
           title: "Ciutkan menu",
           shot: "dasar/kenalan/laptop-5",
           alt: "Studio dengan menu kiri yang sudah diciutkan jadi ikon, sehingga tempat menulis lebih lebar",
           text: (
-            <>
-              Supaya layar lebih lega waktu menulis, klik <b>Ciutkan menu</b> di kiri bawah. Menu tinggal ikon, dan tempat menulis jadi lebih lebar.
-            </>
-          ),
+              <>
+                Butuh tempat lebih lega waktu menulis? Klik <b>Ciutkan menu</b> di kiri bawah. Menunya mengecil jadi ikon saja.
+              </>
+            ),
         },
       ],
     },
@@ -129,9 +128,9 @@ export const lessons: Lesson[] = [
   {
     slug: "cara-bikin-workspace",
     heading: "Cara bikin workspace AU pertama di AU Studio",
-    description: "Satu cerita AU, satu workspace. Cara membuat workspace baru di AU Studio, dari nol atau dari template, lengkap dengan judul dan genre. Di laptop dan HP.",
+    description: "Satu cerita AU, satu workspace. Cara membuat workspace baru di AU Studio, dari nol atau dari template, lalu mengisi judul dan genrenya. Di laptop dan HP.",
     keywords: ["cara membuat au chat", "cara bikin au", "workspace au", "au studio"],
-    intro: "Sebelum menulis AU chat, siapkan dulu workspace-nya. Workspace adalah tempat satu cerita AU, lengkap dengan karakter, bab, dan scene-nya: satu judul AU, satu workspace. Kamu bisa mulai dari nol atau dari template yang sudah ada isinya.",
+    intro: "Sebelum menulis AU chat, siapkan dulu workspace-nya. Satu judul AU punya satu workspace, dan semua karakter, bab, dan scene-nya disimpan di situ. Kamu bisa mulai dari nol, atau dari template kalau mau lihat contohnya dulu.",
     title: "Bikin workspace pertama",
     laptop: {
       youtube: "MPJS3DzAmu8",
@@ -228,7 +227,7 @@ export const lessons: Lesson[] = [
     heading: "Cara bikin karakter untuk AU chat dan fake chat",
     description: "Cara membuat karakter AU di AU Studio: nama, foto profil, nama di chat, dan nomor fiktif. Cukup diisi sekali, langsung tampil di semua fake chat dan aplikasi.",
     keywords: ["cara bikin karakter au", "karakter au chat", "fake chat untuk au", "cara bikin au chat"],
-    intro: "Tokoh AU-mu cukup dibuat sekali. Nama, foto profil, dan nomor fiktif yang kamu isi di menu Karakter langsung dipakai di semua fake chat: WhatsApp, iMessage, LINE, Instagram, sampai notifikasi di layar kunci.",
+    intro: "Karakter cukup dibuat sekali. Nama, foto profil, dan nomor fiktif yang kamu isi di menu Karakter langsung dipakai di semua fake chat dan aplikasi lain, termasuk di notifikasi layar kunci. Jadi kamu tidak perlu mengisinya lagi tiap menambah chat baru.",
     title: "Bikin karakter",
     laptop: {
       youtube: "sDdtP0YxRZg",
@@ -263,12 +262,12 @@ export const lessons: Lesson[] = [
           text: <>Isi nomor teleponnya dengan nomor fiktif, jangan nomor orang sungguhan. Bio dan kepribadian boleh diisi belakangan.</>,
         },
         {
-          title: "Simpan, lalu tokoh berikutnya",
+          title: "Simpan, lalu karakter berikutnya",
           shot: "dasar/karakter/laptop-4",
           alt: "Daftar karakter berisi Kinanti, Bagas, Renata, dan Joko, dikelompokkan jadi tokoh utama dan pendukung",
           text: (
             <>
-              Klik <b>Simpan</b> di atas. Untuk karakter berikutnya, klik tombol <b>+</b> di daftar karakter. Ulangi untuk setiap tokoh yang akan chat
+              Klik <b>Simpan</b> di atas. Untuk karakter berikutnya, klik tombol <b>+</b> di daftar karakter. Ulangi untuk semua orang yang akan chat
               atau mengunggah sesuatu.
             </>
           ),
@@ -281,7 +280,7 @@ export const lessons: Lesson[] = [
         {
           title: "Karakter baru",
           shot: "dasar/karakter/hp-1",
-          alt: "Tab Karakter di HP dengan daftar tokoh dan tombol Karakter baru",
+          alt: "Tab Karakter di HP dengan daftar karakter dan tombol Karakter baru",
           text: (
             <>
               Buka workspace-nya, ketuk tab <b>Karakter</b> di bawah, lalu ketuk <b>Karakter baru</b>.
@@ -310,7 +309,7 @@ export const lessons: Lesson[] = [
           title: "Simpan",
           text: (
             <>
-              Ketuk <b>Karakter</b> di kiri atas untuk kembali, lalu ketuk <b>Simpan</b>. Tokoh berikutnya caranya sama: ketuk <b>Karakter baru</b>{" "}
+              Ketuk <b>Karakter</b> di kiri atas untuk kembali, lalu ketuk <b>Simpan</b>. Karakter berikutnya caranya sama: ketuk <b>Karakter baru</b>{" "}
               lagi di bawah daftar.
             </>
           ),
@@ -323,7 +322,7 @@ export const lessons: Lesson[] = [
     heading: "Cara menyusun bab, scene, dan POV HP di AU chat",
     description: "Cara mengatur bab dan scene AU di AU Studio, lalu memilih pemilik HP di tiap scene supaya pembaca tahu cerita dilihat dari HP siapa (POV).",
     keywords: ["cara bikin au chat", "pov au chat", "bab dan scene au", "cara membuat au"],
-    intro: "AU chat dibaca lewat HP satu tokoh. Di AU Studio, ceritamu dibagi jadi bab, dan tiap bab berisi scene (adegan). Tiap scene punya pemilik HP: dari HP dia pembaca melihat chat, dan pesannya selalu tampil di kanan.",
+    intro: "Waktu membaca AU chat, pembaca sebenarnya sedang mengintip HP seseorang. HP siapa? Itu yang kamu atur di materi ini. Ceritamu dibagi jadi bab, tiap bab berisi scene (adegan), dan tiap scene punya pemilik HP. Pesan si pemilik HP selalu tampil di kanan.",
     title: "Bab, scene, dan pemilik HP",
     laptop: {
       youtube: "SHl0hk6O0Kw",
@@ -347,10 +346,10 @@ export const lessons: Lesson[] = [
         {
           title: "Pilih pemilik ponsel",
           shot: "dasar/bab-scene/laptop-3",
-          alt: "Pilihan Pemilik ponsel terbuka dengan daftar tokoh: Kinanti, Bagas, Renata, Joko",
+          alt: "Pilihan Pemilik ponsel terbuka dengan daftar karakter: Kinanti, Bagas, Renata, Joko",
           text: (
             <>
-              Di <b>Pemilik ponsel</b>, pilih tokoh yang HP-nya dilihat pembaca. Di chat, pesannya tampil di kanan, dan pesan lawan bicaranya di kiri.
+              Di <b>Pemilik ponsel</b>, pilih karakter yang HP-nya dilihat pembaca. Di chat, pesannya tampil di kanan, dan pesan lawan bicaranya di kiri.
             </>
           ),
           tip: "Scene berikutnya ikut pemilik yang sama sampai kamu menggantinya.",
@@ -361,7 +360,7 @@ export const lessons: Lesson[] = [
           alt: "Scene kedua Tetangga 1208 dengan pemilik ponsel Bagas; HP preview berganti jadi HP Bagas",
           text: (
             <>
-              Klik <b>Tambah scene</b> untuk adegan berikutnya. Ganti pemilik ponselnya kalau perlu, dan HP di kanan langsung berganti. Foto kecil
+              Klik <b>Tambah scene</b> kalau ceritanya lanjut ke scene berikutnya. Ganti pemilik ponselnya kalau perlu, dan HP di kanan langsung berganti. Foto kecil
               di daftar kiri menunjukkan pemilik HP tiap scene.
             </>
           ),
@@ -398,7 +397,7 @@ export const lessons: Lesson[] = [
           text: (
             <>
               Ketuk titik tiga di Scene 1, lalu pilih <b>Judul & info scene</b>. Isi judulnya. Ringkasan, lokasi, dan waktunya boleh diisi belakangan. Di{" "}
-              <b>Pemilik HP</b>, pilih tokoh yang HP-nya dilihat pembaca, lalu ketuk <b>Simpan</b>.
+              <b>Pemilik HP</b>, pilih karakter yang HP-nya dilihat pembaca, lalu ketuk <b>Simpan</b>.
             </>
           ),
         },
@@ -408,7 +407,7 @@ export const lessons: Lesson[] = [
           alt: "Lembar Pindah scene di HP: pilihan pemilik ponsel dan daftar scene",
           text: (
             <>
-              Ketuk <b>Scene baru</b> di bawah daftar scene bab tadi. Scene baru langsung terbuka. Ketuk foto tokoh di kanan atas untuk memilih pemilik
+              Ketuk <b>Scene baru</b> di bawah daftar scene bab tadi. Scene baru langsung terbuka. Ketuk foto karakter di kanan atas untuk memilih pemilik
               HP-nya.
             </>
           ),
@@ -430,7 +429,7 @@ export const lessons: Lesson[] = [
     heading: "Cara bikin fake chat untuk AU: chat berdua dan chat grup",
     description: "Cara membuat fake chat untuk AU di AU Studio: tambah blok chat, pilih lawan bicara, tulis pesan, beri reaksi, lalu buat chat grup. Contohnya LINE dan Telegram.",
     keywords: ["cara bikin fake chat untuk au", "cara membuat fake chat au", "cara bikin au chat wa", "fake chat grup"],
-    intro: "Inilah inti AU chat: percakapan yang terlihat seperti di aplikasi aslinya. Di AU Studio, satu blok adalah satu layar HP. Kamu tinggal menambah blok chat, memilih lawan bicara, lalu mengetik pesannya, dan hasilnya langsung tampil di HP preview. Caranya sama untuk WhatsApp, iMessage, LINE, dan aplikasi chat lain.",
+    intro: "Sekarang bagian yang ditunggu: menulis fake chat. Di AU Studio, satu blok adalah satu layar HP. Tambahkan blok chat, pilih lawan bicaranya, lalu ketik pesannya. Contoh di sini memakai LINE dan Telegram, tapi caranya sama untuk WhatsApp, iMessage, dan aplikasi chat lain.",
     title: "Tulis chat pertama",
     laptop: {
       youtube: "_uObiw5eWB0",
@@ -453,7 +452,7 @@ export const lessons: Lesson[] = [
         {
           title: "Pilih lawan chat",
           shot: "dasar/chat-pertama/laptop-2",
-          alt: "Tombol Tambah peserta terbuka dengan daftar tokoh untuk dipilih",
+          alt: "Tombol Tambah peserta terbuka dengan daftar karakter untuk dipilih",
           text: (
             <>
               Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b>, lalu pilih lawan chatnya.
@@ -563,7 +562,7 @@ export const lessons: Lesson[] = [
     heading: "Cara menulis narasi AU di antara chat dan mengatur urutannya",
     description: "Cara menambahkan narasi di AU chat: teks pembuka, suasana, dan lompatan waktu di antara fake chat. Plus cara mengatur urutan blok sesuai urutan baca.",
     keywords: ["narasi au", "cara bikin au chat", "lompatan waktu au", "cara membuat au"],
-    intro: "AU chat jarang isinya chat saja. Narasi adalah teks di antara chat untuk menceritakan suasana, isi kepala tokoh, atau apa yang sedang terjadi. Di materi ini kamu menambahkan narasi, memberi lompatan waktu, dan mengatur urutan blok supaya ceritanya mengalir.",
+    intro: "Tidak semua hal bisa disampaikan lewat chat. Suasana, isi kepala karaktermu, atau kejadian di antara dua percakapan bisa kamu tulis sebagai narasi. Di materi ini kamu menambahkan narasi, memberi lompatan waktu, lalu mengatur urutan bloknya.",
     title: "Narasi dan urutan blok",
     laptop: {
       youtube: "9MU1nnXSzqo",
@@ -652,9 +651,9 @@ export const lessons: Lesson[] = [
   {
     slug: "putar-dan-cek-cerita",
     heading: "Cara cek AU chat sebelum diposting",
-    description: "Sebelum AU chat diposting, putar ceritanya dari awal: pesan muncul satu per satu lengkap dengan tanda mengetik. Cara mengecek dan memperbaiki di laptop dan HP.",
+    description: "Sebelum AU chat diposting, putar ceritanya dari awal dan lihat pesannya muncul satu per satu. Cara mengecek dan memperbaiki AU di laptop dan HP.",
     keywords: ["cara bikin au chat", "cek au sebelum posting", "au studio", "fake chat"],
-    intro: "Sebelum diunggah, baca dulu AU chat-mu seperti pembaca nanti membacanya. Di laptop, cerita bisa diputar dengan pesan yang muncul satu per satu. Di HP, mode Lihat menampilkan tiap layar persis seperti gambar yang akan diunduh.",
+    intro: "Sebelum diposting, coba baca AU chat-mu sebagai pembaca. Biasanya baru ketahuan ada jam yang terbalik atau pengirim yang salah. Di laptop, ceritanya bisa diputar dan pesannya muncul satu per satu. Di HP, pakai mode Lihat untuk mengecek tiap gambar sebelum diunduh.",
     title: "Putar dan cek ceritamu",
     laptop: {
       youtube: "nBlB6HMGKeY",
@@ -664,11 +663,10 @@ export const lessons: Lesson[] = [
           shot: "dasar/cek-cerita/laptop-1",
           alt: "HP preview sedang memutar cerita: pesan LINE muncul satu per satu",
           text: (
-            <>
-              Buka scene pertama dan lipat blok yang terbuka, lalu klik tombol putar di atas HP. Pesan muncul satu per satu lengkap dengan tanda sedang
-              mengetik. Setelah scene pertama, cerita lanjut ke scene berikutnya, dan HP ikut berganti kalau pemiliknya beda.
-            </>
-          ),
+              <>
+                Buka scene pertama dan lipat blok yang terbuka, lalu klik tombol putar di atas HP. Pesannya muncul satu per satu, dengan tanda sedang mengetik di antaranya. Setelah scene pertama selesai, cerita lanjut ke scene berikutnya, dan HP ikut berganti kalau pemiliknya beda.
+              </>
+            ),
         },
         {
           title: "Atur kecepatan",
@@ -717,11 +715,10 @@ export const lessons: Lesson[] = [
           shot: "dasar/cek-cerita/hp-2",
           alt: "Mode Lihat di HP: fake chat LINE tampil seperti gambar yang akan diunduh, dengan panah dan titik posisi",
           text: (
-            <>
-              Ketuk <b>Lihat</b>. Tiap blok tampil satu per satu, persis seperti gambar yang nanti diunduh. Ketuk panah kanan untuk blok berikutnya
-              dan panah kiri untuk kembali. Titik di tengah menunjukkan posisimu.
-            </>
-          ),
+              <>
+                Ketuk <b>Lihat</b>. Yang tampil sama dengan gambar yang nanti kamu unduh, satu blok sekali lihat. Ketuk panah kanan untuk blok berikutnya dan panah kiri untuk kembali. Titik di tengah menunjukkan posisimu.
+              </>
+            ),
         },
         {
           title: "Perbaiki",
@@ -745,7 +742,7 @@ export const lessons: Lesson[] = [
     heading: "Cara unduh AU chat dan posting ke X (Twitter), TikTok, atau Instagram",
     description: "Cara mengunduh AU chat dari AU Studio: satu layar atau satu bab dalam file ZIP, dengan ukuran untuk thread X (Twitter), TikTok, Story, dan feed Instagram.",
     keywords: ["cara bikin au di twitter", "cara bikin au di tiktok", "aplikasi untuk membuat au instagram", "unduh fake chat"],
-    intro: "AU chat yang sudah jadi tinggal diunduh sebagai gambar, lalu diunggah sebagai thread di X (Twitter), carousel TikTok, atau post Instagram. Pilih ukurannya sesuai tempat posting, lalu unduh satu layar atau satu bab sekaligus.",
+    intro: "AU chat-mu sudah jadi, tinggal diposting. Unduh gambarnya per layar atau sekaligus satu bab, lalu unggah sebagai thread di X (Twitter), carousel TikTok, atau post Instagram. Ukuran gambarnya beda-beda di tiap tempat, jadi pilih dulu yang sesuai.",
     title: "Unduh dan posting",
     laptop: {
       youtube: "8Bm8maUhQq8",
@@ -816,7 +813,7 @@ export const lessons: Lesson[] = [
     heading: "Cara membuat AU chat dari nol: satu bab utuh dalam 8 langkah",
     description: "Rangkuman cara bikin AU chat dari nol di AU Studio: workspace, karakter, bab dan scene, fake chat, narasi, cek cerita, sampai satu bab siap diposting.",
     keywords: ["cara membuat au chat", "cara bikin au chat", "cara bikin au", "fake chat untuk au"],
-    intro: "Ini rangkuman seluruh seri dasar: cara membuat AU chat dari workspace kosong sampai satu bab siap diunggah ke X, TikTok, atau Instagram. Kalau ada langkah yang terlewat, buka materinya dari daftar seri dasar.",
+    intro: "Ini rangkuman semua materi seri dasar. Kamu membuat AU chat dari workspace kosong sampai satu bab siap diunggah ke X, TikTok, atau Instagram. Kalau ada langkah yang masih bingung, buka lagi materinya di daftar seri dasar.",
     title: "Satu bab utuh dari nol",
     laptop: {
       youtube: "Q1xY3EH_Imk",
@@ -829,11 +826,11 @@ export const lessons: Lesson[] = [
             </>
           ),
         },
-        { title: "Karakter", text: <>Isi nama tiap tokoh, lalu pasang foto dan nomor fiktifnya.</> },
+        { title: "Karakter", text: <>Isi nama tiap karakter, lalu pasang foto dan nomor fiktifnya.</> },
         { title: "Bab dan scene", text: <>Beri judul bab dan scene pertama, lalu pilih pemilik ponselnya.</> },
         {
           title: "Chat",
-          text: <>Tambah blok chat, pilih lawan bicaranya, lalu tulis pesannya satu per satu. Hasilnya langsung muncul di HP sebelah kanan.</>,
+          text: <>Tambah blok chat, pilih lawan bicaranya, lalu tulis pesannya. Hasilnya langsung muncul di HP sebelah kanan.</>,
         },
         { title: "Narasi", text: <>Tambah narasi pembuka dan tarik ke paling atas. Di bawah chat, tambahkan lompatan waktu.</> },
         {
@@ -879,11 +876,11 @@ export const lessons: Lesson[] = [
           title: "Bab dan scene",
           text: (
             <>
-              Ganti nama babnya, lalu buka <b>Judul & info scene</b>. Isi judulnya dan pilih tokoh di <b>Pemilik HP</b>.
+              Ganti nama babnya, lalu buka <b>Judul & info scene</b>. Isi judulnya dan pilih karakter di <b>Pemilik HP</b>.
             </>
           ),
         },
-        { title: "Chat", text: <>Tambah blok LINE, pilih lawan bicaranya, lalu tulis pesannya satu per satu.</> },
+        { title: "Chat", text: <>Tambah blok LINE, pilih lawan bicaranya, lalu tulis pesannya.</> },
         {
           title: "Narasi",
           text: (
@@ -892,7 +889,7 @@ export const lessons: Lesson[] = [
             </>
           ),
         },
-        { title: "Scene kedua", text: <>Tambah scene dari HP tokoh lain, tulis chat grupnya, lalu tutup dengan narasi.</> },
+        { title: "Scene kedua", text: <>Tambah scene dari HP karakter lain, tulis chat grupnya, lalu tutup dengan narasi.</> },
         {
           title: "Cek ceritanya",
           text: (

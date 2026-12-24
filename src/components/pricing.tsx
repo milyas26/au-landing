@@ -21,32 +21,32 @@ const words = {
     title: "Masa prelaunch",
     price: "Rp0",
     all: "semua fitur",
-    sampleLabel: "Contoh aplikasi yang terbuka",
+    sampleLabel: "Beberapa aplikasi yang bisa dipakai",
     more: `dan ${more} lainnya`,
     included: [
       `Semua ${APP_COUNT} simulasi aplikasi, dari WhatsApp sampai myBCA`,
       "Sampai 5 workspace per akun",
-      "Mode Preview dan putar otomatis",
-      "Unduh PNG dalam berbagai ukuran, atau satu bab sekaligus sebagai ZIP",
+      "Mode Preview untuk memutar cerita",
+      "Unduh PNG per layar, atau satu bab sekaligus dalam file ZIP",
       "Ekspor dan impor workspace",
-      "Tersimpan di akun Google, bisa dibuka di perangkat lain",
+      "Cerita tersimpan di akunmu, bisa dibuka di HP dan laptop",
     ],
     cta: "Mulai menulis, gratis",
     notes: [
       {
         emoji: "🗓️",
         title: "Sampai kapan?",
-        text: "Sampai peluncuran resmi. Tanggalnya belum ditentukan. Setelah itu berlaku paket di bawah ini, dan paket Free tetap gratis selamanya.",
+        text: "Sampai peluncuran resmi, dan tanggalnya belum kami tentukan. Setelah itu harganya mengikuti paket di bawah. Paket Free tetap gratis selamanya.",
       },
       {
         emoji: "🔒",
-        title: "Ceritaku aman setelah prelaunch?",
-        text: "Aman. Semua workspace yang kamu tulis tetap tersimpan di akunmu dan tetap bisa dibuka, di-preview, dan diunduh.",
+        title: "Setelah prelaunch, ceritaku gimana?",
+        text: "Tetap ada di akunmu. Semua workspace masih bisa kamu buka, putar, dan unduh.",
       },
       {
         emoji: "🙋",
-        title: "Perlu kartu atau pembayaran?",
-        text: "Tidak. Kamu bahkan bisa mencoba tanpa akun; masuk dengan Google untuk menulis lebih banyak dan menyimpan cerita di akun.",
+        title: "Harus isi data kartu?",
+        text: "Nggak. Tanpa akun pun kamu sudah bisa mencoba. Masuk dengan Google kalau mau menulis lebih banyak dan menyimpan ceritamu.",
       },
     ],
   },
@@ -62,7 +62,7 @@ const words = {
       "Preview mode and autoplay",
       "PNG downloads in several sizes, or a whole chapter at once as a ZIP",
       "Workspace export and import",
-      "Saved to your Google account, open on any device",
+      "Stories saved to your account, open on your phone and laptop",
     ],
     cta: "Start writing, free",
     notes: [
@@ -79,7 +79,7 @@ const words = {
       {
         emoji: "🙋",
         title: "Do I need a card or a payment?",
-        text: "No. You can even try it without an account; sign in with Google to write more and keep your stories in your account.",
+        text: "No. You can try it without an account. Sign in with Google when you want to write more and keep your stories.",
       },
     ],
   },
@@ -137,7 +137,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     },
     {
       name: "Pro",
-      forWho: en ? "For transfers, dating, rides and shopping." : "Buat adegan transfer, kencan, ojol, dan belanja.",
+      forWho: en ? "For transfers, dating, rides and shopping." : "Buat scene transfer, kencan, ojol, dan belanja.",
       price: "Rp34.900",
       per: en ? "/ 30 days" : "/ 30 hari",
       note: en ? "One payment, no automatic renewal" : "Sekali bayar, tanpa perpanjang otomatis",
@@ -243,7 +243,7 @@ function LaunchPlans({ lang }: { lang: Lang }) {
         {en ? "Plans after" : "Paket setelah"} <Bubble tone="brand">prelaunch.</Bubble>
       </h3>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        {en ? "These prices apply at launch. Pay once, with no card required and no automatic renewal." : "Biar nggak kaget nanti: ini harganya setelah peluncuran resmi. Semua paket sekali bayar, tanpa kartu dan tanpa perpanjang otomatis."}
+        {en ? "These prices apply at launch. Pay once, with no card required and no automatic renewal." : "Biar nggak kaget nanti, ini harganya setelah peluncuran resmi. Semua paket dibayar sekali, nggak perlu kartu, dan nggak diperpanjang otomatis."}
       </p>
       <ul className="mt-12 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {getLaunchPlans(en).map((p) => (

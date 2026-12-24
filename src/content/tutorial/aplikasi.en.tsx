@@ -18,74 +18,86 @@ export const appTutorials: AppTutorial[] = [
     icons: ["whatsapp"],
     group: "Chat",
     blocks: ["whatsapp", "whatsapp-status"],
-    summary: "Private and group chats, photos, voice notes, blue ticks, deleted messages, WhatsApp status, video calls, even contact names and chat backgrounds.",
+    summary: "Private and group chats, photos, voice notes, blue ticks, deleted messages, statuses, video calls, contact names and chat backgrounds.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat wa", "fake chat whatsapp", "fake chat wa iphone",
     // "fake chat grup wa iphone", "fake chat whatsapp status", "fake status wa", "fake chat whatsapp pc", "template fake chat wa").
-    heading: "How to make a fake WhatsApp chat: private chat, group and status",
+    heading: "How to make a fake WhatsApp chat: private chats, groups and status",
     description:
-      "Make fake WhatsApp chats on iPhone in AU Studio, with private and group chats, photos, voice notes, blue checkmarks, deleted messages, statuses and video calls.",
+      "Make fake WhatsApp chats for your AU, with private and group chats, photos, voice notes, blue ticks, deleted messages, statuses and video calls.",
     keywords: ["fake WhatsApp chat", "fake chat whatsapp", "how to make a fake WhatsApp chat", "fake WhatsApp chat iphone", "fake wa group chat", "fake wa status", "fake WhatsApp chat au"],
     intro:
-      "Fake chat WhatsApp (fake WhatsApp chat) is a simulation of the WhatsApp chat display for fictional stories like AU. In AU Studio, you write the conversation from your laptop or phone, and the results immediately appear on the iPhone screen complete with blue ticks, photos, voice notes, and WhatsApp status. This guide covers all the features one by one, from private and group chats to deleted message tricks.",
+      "Most AUs have at least one WhatsApp chat: the family group, a late-night voice note, a message left on read. This page shows you how to write them in AU Studio. Start with a private chat, then pick what your scene needs, like blue ticks, a status, a group poll or a deleted message.",
     sections: [
       {
         id: "whatsapp",
-        title: "How to make a fake private WhatsApp chat",
+        title: "How to make a fake WhatsApp chat between two people",
         steps: [
           {
-            title: "Add WhatsApp block",
+            title: "Add a WhatsApp block",
             text: (
-              <> Open the scene seen on your character's phone, click <b>Add block</b>, type “whats”, then select <b>WhatsApp</b>. In the same menu there are also <b>WhatsApp status</b> and <b>Video call</b>. </>
+              <>
+                Open a scene on your character’s phone, click <b>Add block</b>, type “whats” and choose <b>WhatsApp</b>. You’ll find <b>WhatsApp status</b> and <b>Video call</b> in the same menu.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-1",
-            alt: "Menu Add block with whats search: block WhatsApp, WhatsApp Status, and Video call",
+            alt: "The Add block menu with “whats” typed in, showing WhatsApp, WhatsApp status and Video call",
           },
           {
-            title: "Select a chat partner and write the message",
+            title: "Choose who’s chatting and write",
             text: (
-              <> Phone owners have automatically participated. Click <b>Add participant</b> and select one person for private chat. Click <b>Add message</b>, select the sender, write the content, then set the date and time. The phone preview on the right immediately displays a fake WhatsApp chat on the iPhone, complete with the "Today" label and encryption notification. </>
+              <>
+                The phone owner is already in the chat. Click <b>Add participant</b> and choose one person. Then click <b>Add message</b>, choose who sends it, type the text and set the date and time. The chat shows up on the iPhone on the right, with the “Today” label and the encryption notice already in place.
+              </>
             ),
-            tip: "The next WhatsApp block in the scene automatically continues the same chat, so one long conversation can be split into several screens.",
+            tip: "The next WhatsApp block between the same people continues this chat, so you can split a long conversation over several screens.",
             shot: "aplikasi/whatsapp/laptop-2",
-            alt: "WhatsApp block containing three messages between Kinan and Bagas, appears as fake WhatsApp chat on iPhone",
+            alt: "A WhatsApp block with three messages between Kinan and Bagas, shown as a fake WhatsApp chat on an iPhone",
           },
         ],
       },
       {
         id: "jenis-pesan",
-        title: "Photos, videos, voice notes, stickers and other types of messages",
+        title: "Photos, videos, voice notes, stickers and more",
         steps: [
           {
             title: "Photos and albums",
             text: (
-              <> Change <b>Message type</b> to <b>Photos</b>, select the image, then write a description if necessary. Add the second to fourth photos to make an album. Fill in <b>Other photos</b> to display “+3” in the last photo, just like the original WhatsApp album. </>
+              <>
+                Change <b>Message type</b> to <b>Photos</b>, choose an image and add a caption if you like. Add two to four photos and they become an album. To get the “+3” on the last photo, fill in <b>Other photos</b>.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-3",
-            alt: "Order a martabak photo and an album of four photos with a +3 sign in the fake WhatsApp chat",
+            alt: "A photo of the martabak order and an album of four photos with a +3 in a fake WhatsApp chat",
           },
           {
             title: "Videos, voice notes and stickers",
             text: (
-              <> <b>Video</b> uses an image as a trailer, then fills in the duration. <b>Voice message</b> (voice note) just fill in the duration. <b>Sticker</b> just select the image, and it appears without chat balloons. </>
+              <>
+                For a <b>Video</b>, choose an image as the thumbnail and enter the length. A <b>Voice message</b> only needs a length. For a <b>Sticker</b>, choose an image, and it appears without a bubble.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-4",
-            alt: "Long video messages, voice notes 0:14, and stickers in fake WhatsApp chat",
+            alt: "A video, a 0:14 voice note and a sticker in a fake WhatsApp chat",
           },
           {
             title: "Locations and documents",
             text: (
-              <> <b>Location</b>: write the name of the place, then check <b>Live</b> for the current location being shared. <b>Document</b>: write the name of the file, for example "Menu martabak.pdf". The file size and number of pages are entered in <b>Advanced</b>. </>
+              <>
+                <b>Location</b>: type the name of the place, and check <b>Live</b> if the character is sharing where they are right now. <b>Document</b>: type a file name, for example “Martabak menu.pdf”. You can set the file size and page count in <b>Advanced</b>.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-5",
-            alt: "Current location of Kemuning Tower B and three-page PDF document in fake WhatsApp chat",
+            alt: "The live location of Kemuning Tower B and a three-page PDF in a fake WhatsApp chat",
           },
           {
             title: "Contacts, songs and system info",
             text: (
-              <> <b>Contacts</b>: select the person whose contacts are shared, and the Send message button appears. <b>Song</b>: write the title and artist, then choose the cover. <b>System info</b> is small text in the middle of the chat, for example "Good luck pinning messages". </>
+              <>
+                <b>Contacts</b>: choose whose contact is being shared, and the card gets a Message button. <b>Song</b>: type the title and artist, then choose a cover. <b>System info</b> is the small text in the middle of a chat, for example “Rere pinned a message”.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-6",
-            alt: "Joko Susilo contacts, song cards, and system info in the middle of fake WhatsApp chat",
+            alt: "A contact card for Joko Susilo, a song card and system info in a fake WhatsApp chat",
           },
         ],
       },
@@ -94,141 +106,167 @@ export const appTutorials: AppTutorial[] = [
         title: "Blue ticks, replies, reactions and forwarded messages",
         steps: [
           {
-            title: "Settings for each message in Advanced",
+            title: "Message settings in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. Below each message are additional settings: <br /> <b>Status</b>: Sent (clock icon), Sent (one tick), Received (two gray ticks), or Read (blue tick). <br /> <b>Replying to message</b>: the message appears with a quote from the message being replied to. <br /> <b>Reactions</b>: click the smile icon and select an emoji. <br /> <b>Edited</b>, <b>Forwarded</b>, and <b>View once</b> for photos or videos that can only be opened once. </>
+              <>
+                Open <b>Advanced</b> and you’ll see more settings under each message. <br /> <b>Status</b>: Sending (clock), Sent (one tick), Delivered (two gray ticks) or Read (blue ticks). <br /> <b>Replying to message</b> quotes the message being answered. <br /> <b>Reactions</b>: click the smiley and pick an emoji. <br /> There’s also <b>Edited</b>, <b>Forwarded</b> and <b>View once</b>, for photos or videos that can only be opened once.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-7",
-            alt: "Advanced tab blocks WhatsApp: tick status, replies, heart reactions, Edited labels, forwarded messages, and one-view photos",
+            alt: "The Advanced tab of a WhatsApp block with ticks, a reply, a heart reaction, an edited message, a forwarded message and a view-once photo",
           },
         ],
       },
       {
         id: "whatsapp-status",
-        title: "Fake WhatsApp status and status reply",
+        title: "Fake WhatsApp status and status replies",
         steps: [
           {
-            title: "Create WhatsApp status",
+            title: "Post a status",
             text: (
-              <> Add <b>WhatsApp status</b> block, then select the status maker and time. The type can be <b>Colored text</b> or <b>Photos</b>. For text, choose a background color and font (Sans, Serif, to handwritten), then drag the text directly on the phone. Fill in <b>Seen by</b> and <b>Views</b> for the list of those who have viewed. </>
+              <>
+                Add a <b>WhatsApp status</b> block, then choose who posts it and when. It can be <b>Colored text</b> or <b>Photos</b>. For text, pick a background color and a font, then drag the text around on the phone. Use <b>Seen by</b> and <b>Views</b> to decide who has seen it.
+              </>
             ),
-            tip: "The Viewed by list only appears on the status maker phone, the same as on WhatsApp.",
+            tip: "The Viewed by list only shows on the phone of whoever posted the status, just like in WhatsApp.",
             shot: "aplikasi/whatsapp/laptop-8",
-            alt: "WhatsApp Status Editor with green text and Serif font, appears as fake WhatsApp status on iPhone",
+            alt: "The WhatsApp status editor with serif text on green, shown as a fake status on an iPhone",
           },
           {
-            title: "Reply to status in chat",
+            title: "Reply to a status",
             text: (
-              <> Add a WhatsApp block, write the message, then in <b>Advanced</b> select the status in <b>Reply to status</b>. In chat, a message appears with a snippet of the status of the reply. </>
+              <>
+                Add a WhatsApp block and write the reply. In <b>Advanced</b>, choose the status under <b>Reply to status</b>. A small preview of the status appears above the message.
+              </>
             ),
-            tip: "Replying to status is only available in private chat, and only if the person you are chatting with already has a status in the story.",
+            tip: "This only works in private chats, and only if the other person already has a status earlier in the story.",
             shot: "aplikasi/whatsapp/laptop-9",
-            alt: "Status reply message in fake WhatsApp chat, with a snippet of Bagas' status above it",
+            alt: "A status reply in a fake WhatsApp chat, with a preview of Bagas’s status above the message",
           },
         ],
       },
       {
         id: "grup",
-        title: "Fake WA group chat and polls",
+        title: "Fake WhatsApp group chats and polls",
         steps: [
           {
-            title: "Create groups and polls",
+            title: "Make a group and a poll",
             text: (
-              <> Add two or more people to <b>Participants</b>, and the chat automatically becomes a group. Fill in the group name. For polls, change the message type to <b>Poll</b>, write the question, add options, then select who voted for each option. Turn on <b>Allow multiple selections</b> if necessary. Group chats can also be <b>Pinned</b> or <b>Muted</b>. </>
+              <>
+                If you add two or more people under <b>Participants</b>, the chat becomes a group. Give it a name. To run a poll, change the message type to <b>Poll</b>, write the question, add the options and choose who voted for what. Turn on <b>Allow multiple selections</b> if people can pick more than one. A group can also be <b>Pinned</b> or <b>Muted</b>.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-10",
-            alt: "Fake WA group chat for Tower B residents with this week's gallon joint venture poll",
+            alt: "A fake WhatsApp group for Tower B residents with a poll about sharing the cost of water this week",
           },
           {
-            title: "Only admins and members are logged out",
+            title: "Members who leave and admin-only groups",
             text: (
-              <> In <b>Advanced</b> → <b>Chat state</b>, select the member in <b>Left group</b>, and the chat displays that he/she is left. Turn on <b>Only admins can send messages</b> for announcement groups. </>
+              <>
+                In <b>Advanced</b> → <b>Chat state</b>, choose someone under <b>Left group</b> and the chat says they left. For an announcements-only group, turn on <b>Only admins can send messages</b>.
+              </>
             ),
-            tip: "Admin only notifications appear on other members' phone, not on the phone of the first person in the participant list (group creator).",
+            tip: "The admins-only notice appears on the other members’ phones. The first person in the participant list made the group, so they won’t see it.",
             shot: "aplikasi/whatsapp/laptop-11",
-            alt: "Group chat status settings: Pak Joko has left and only admins can send messages",
+            alt: "Group settings showing that Pak Joko has left and only admins can send messages",
           },
         ],
       },
       {
         id: "video-call",
-        title: "WhatsApp telephone and video calls",
+        title: "WhatsApp voice and video calls",
         steps: [
           {
-            title: "WA video calls and calls",
+            title: "Make a voice or video call",
             text: (
-              <> Add a <b>Video call</b> or <b>Phone</b> block, select the caller and recipient, then change the <b>Apps</b> to WhatsApp. Set the call status, for example Completed, and fill in the duration. Dialogue can be added as text at the bottom of the screen. After that, the call history also appears in the WhatsApp chat. </>
+              <>
+                Add a <b>Video call</b> or <b>Phone</b> block, choose who’s calling whom, then set <b>Apps</b> to WhatsApp. Set the call status, for example Finished, and enter the length. You can add what they say as captions at the bottom of the screen. Afterwards, the call is also listed in their WhatsApp chat.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-12",
-            alt: "Block Video call with WhatsApp application: video call screen ends from Mas Bagas 1208",
+            alt: "A Video call block set to WhatsApp, showing a finished call with Mas Bagas 1208",
           },
         ],
       },
       {
         id: "keadaan-chat",
-        title: "Deleted, typing, online, and temporary messages",
+        title: "Deleted messages, typing, online status and disappearing messages",
         steps: [
           {
-            title: "Message deleted and typing",
+            title: "Deleted messages and typing",
             text: (
-              <> Check <b>Cancelled</b> in a message, and the message changes to a deleted message. Select the character at the <b>Typing indicator at end</b> so that the typing dots appear below the chat. In <b>Subtitle below name</b>, select online or last seen at a specific time. </>
+              <>
+                Check <b>Cancelled</b> and the message turns into a deleted message. Under <b>Typing indicator at end</b>, choose who is typing below the chat. Under <b>Subtitle below name</b>, set them to online or last seen at a certain time.
+              </>
             ),
-            tip: "Story trick: the message is deleted and then the person in the chat immediately types it, making the reader curious.",
+            tip: "Try deleting a message and showing the same person typing right after it. Readers will wonder what it said.",
             shot: "aplikasi/whatsapp/laptop-13",
-            alt: "fake WhatsApp chat with deleted messages, 24 hour temporary messages, video call history, typing points, and drafts in the typing field",
+            alt: "A fake WhatsApp chat with a deleted message, a 24-hour timer, a past video call, a typing indicator and a draft",
           },
           {
-            title: "Temporary and draft messages",
+            title: "Disappearing messages and drafts",
             text: (
-              <> In <b>Chat state</b>, turn on <b>Disappearing messages</b> (24 hours, 7 days, or 90 days), and the notification appears in the chat. <b>Unsent draft</b> displays text that has been typed but not yet sent in the owner's phone type column. </>
+              <>
+                In <b>Chat state</b>, turn on <b>Disappearing messages</b> for 24 hours, 7 days or 90 days, and WhatsApp’s notice appears in the chat. <b>Unsent draft</b> puts text in the message field that the phone owner typed but never sent.
+              </>
             ),
           },
           {
-            title: "Block",
+            title: "Block someone",
             text: (
-              <> In <b>Block</b>, select who blocked whom, or turn on <b>Show the “Block?” prompt above the chat</b>for scenes that are still undecided. </>
+              <>
+                Under <b>Block</b>, choose who blocked whom. If your character is still making up their mind, turn on <b>Show the “Block?” prompt above the chat</b>.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-14",
-            alt: "Question Block Mas Bagas 1208 appears above the fake WhatsApp chat",
+            alt: "The question whether to block Mas Bagas 1208 above a fake WhatsApp chat",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Contact name, profile photo, info and WhatsApp chat background",
+        title: "Contact names, profile photos, info and chat backgrounds",
         steps: [
           {
-            title: "Contact name on the owner's phone",
+            title: "How a contact is saved on the phone",
             text: (
-              <> Open the <b>Characters</b> menu, select the phone owner, then the <b>Contacts</b> tab. Fill in the name of each character as stored on the phone, for example "Mas Bagas 1208". Turn off <b>Saved</b> so that the phone number appears. </>
+              <>
+                Open the <b>Characters</b> menu, choose the phone owner and go to the <b>Contacts</b> tab. Type each name the way it’s saved on that phone, for example “Mas Bagas 1208”. Turn off <b>Saved</b> to show the phone number instead.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-15",
-            alt: "Contacts tab on Kinan's phone: Bagas saved as Mas Bagas 1208",
+            alt: "The Contacts tab for Kinan’s phone, with Bagas saved as Mas Bagas 1208",
           },
           {
             title: "WhatsApp profile info",
             text: (
-              <> Select the character, go to <b>Social media</b> → <b>Add account</b> → WhatsApp, then fill in <b>Bio</b>. This text appears as info on the contact's profile. </>
+              <>
+                Choose the character, go to <b>Social media</b> → <b>Add account</b> → WhatsApp and fill in the <b>Bio</b>. This is the info text on their WhatsApp profile.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-16",
-            alt: "Bagas WhatsApp account with bio In the office until evening",
+            alt: "Bagas’s WhatsApp account with the bio In the office until evening",
           },
           {
-            title: "WhatsApp custom profile photo",
+            title: "A profile photo just for WhatsApp",
             text: (
-              <> In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → WhatsApp. This photo is only used on WhatsApp; other applications still use the main photo. </>
+              <>
+                In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → WhatsApp. Only WhatsApp uses this photo. The other apps keep the main one.
+              </>
             ),
             shot: "aplikasi/whatsapp/laptop-17",
-            alt: "Profile photos per app: special WhatsApp photos for Bagas",
+            alt: "Profile photos per app, with a separate WhatsApp photo for Bagas",
           },
           {
             title: "WhatsApp chat background",
             text: (
-              <> Select the owner of the phone, open the <b>Phone</b> tab, then in <b>Chat backgrounds by app</b> install the image for WhatsApp. </>
+              <>
+                Choose the phone owner, open the <b>Phone</b> tab and add an image for WhatsApp under <b>Chat backgrounds by app</b>.
+              </>
             ),
             tip: CHARACTER_NOTE,
             shot: "aplikasi/whatsapp/laptop-18",
-            alt: "Chat backgrounds per app on Kinan mobile: background images for WhatsApp",
+            alt: "Chat backgrounds per app for Kinan’s phone, with an image for WhatsApp",
           },
         ],
       },
@@ -236,23 +274,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Is this fake WhatsApp chat connected to real WhatsApp?",
-        a: "No. AU Studio only simulates the appearance of WhatsApp for works of fiction like AU. No messages were sent, and no WhatsApp account was used.",
+        a: "No. It only looks like WhatsApp, and it’s meant for fiction like AUs. Nothing is sent, and you don’t need a WhatsApp account.",
       },
       {
-        q: "Can you make a fake WhatsApp chat from your phone?",
-        a: "Yes. Open the phone version of AU Studio at go.hubbit.city. The WhatsApp block is the same as the laptop version, including all Advanced settings.",
+        q: "Can I make a fake WhatsApp chat on my phone?",
+        a: "Yes. Open go.hubbit.city on your phone. The WhatsApp block has the same settings there as on a laptop, including everything in Advanced.",
       },
       {
-        q: "How does WhatsApp look on iPhone or Android?",
-        a: "iPhone. The phone preview in AU Studio uses an iPhone display, so the fake WhatsApp chat follows the appearance of WhatsApp on iOS.",
+        q: "Does it look like WhatsApp on iPhone or on Android?",
+        a: "On iPhone. The phone in AU Studio is an iPhone, so chats look the way they do in WhatsApp for iOS.",
       },
       {
         q: "How do I save a fake WhatsApp chat as an image?",
-        a: "Click Download PNG above the phone preview and choose the size, for example 9:16 for TikTok or 4:5 for Instagram feed. For one chapter at a time, use Preview → Single chapter, then download as a ZIP file.",
+        a: "Click Download PNG above the phone and pick a size, for example 9:16 for TikTok or 4:5 for the Instagram feed. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
       {
-        q: "Can you create a fake WA group chat?",
-        a: "Yes. Add two or more people to Participants, fill in the group name, and you can add polls, outgoing members, to groups that can only be admins.",
+        q: "Can I make a fake WhatsApp group chat?",
+        a: "Yes. Add two or more people under Participants and name the group. You can also add polls, show someone leaving, or let only admins send messages.",
       },
     ],
   },
@@ -263,118 +301,136 @@ export const appTutorials: AppTutorial[] = [
     icons: ["messages"],
     group: "Chat",
     blocks: ["imessage"],
-    summary: "Large emojis, photos, voice notes, tapback, unsend, message effects, group polls, even green SMS bubbles.",
+    summary: "Big emojis, photos, voice notes, tapbacks, unsent messages, message effects, group polls and green SMS bubbles.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat imessage", "fake imessage", "fake imessage for au",
     // "fake chat iphone", "bikin fake chat iphone", "aplikasi fake chat iphone", "imessage group chat fake", "fake sms iphone").
-    heading: "How to make a fake iPhone iMessage chat: all features",
+    heading: "How to make a fake iMessage chat on iPhone",
     description:
-      "How to make a fake iMessage chat for AU: iPhone blue bubble, photo, voice note, tapback, cancel send, crash effect, group poll, to green SMS bubble.",
+      "Make a fake iMessage chat for your AU: blue bubbles, photos, voice notes, tapbacks, unsent messages, effects, group polls and green SMS bubbles.",
     keywords: ["fake chat imessage", "fake imessage", "fake imessage for au", "fake chat iphone", "make fake chat on iPhone", "fake chat group imessage", "fake sms iphone"],
     intro:
-      "Fake iMessage chat is a Message chat simulation on the iPhone for fictional stories such as AU: blue bubbles, read text, tapback, and message effects. In AU Studio, you write the conversation from your laptop or phone, and the results immediately appear on the iPhone screen. This guide discusses all of the iPhone's fake chat features one by one, from private chat to green SMS bubbles.",
+      "With iMessage, small details do a lot of the work: the word Read under a message, a heart tapback, a bubble that suddenly turns green. This page shows you how to add them to your story, along with photos, message effects and group polls.",
     sections: [
       {
         id: "imessage",
-        title: "How to make a private fake iMessage chat",
+        title: "How to make a fake iMessage chat between two people",
         steps: [
           {
-            title: "Add iMessage block",
+            title: "Add an iMessage block",
             text: (
-              <> Open the scene viewed on your character's phone, click <b>Add block</b>, type “imess”, then select <b>iMessage</b>. </>
+              <>
+                Open a scene on your character’s phone, click <b>Add block</b>, type “imess” and choose <b>iMessage</b>.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-1",
-            alt: "Add block menu with imess search and iMessage block options",
+            alt: "The Add block menu with “imess” typed in and the iMessage block",
           },
           {
-            title: "Select a chat partner and write the message",
+            title: "Choose who’s chatting and write",
             text: (
-              <> Phone owners have automatically participated. Click <b>Add participant</b> and select one person for private chat. Click <b>Add message</b>, select the sender, write the content, then set the date and time. The phone owner's message appears as a blue bubble on the right. </>
+              <>
+                The phone owner is already in the chat. Click <b>Add participant</b> and choose one person. Then click <b>Add message</b>, choose who sends it, type the text and set the date and time. The phone owner’s messages are the blue bubbles on the right.
+              </>
             ),
-            tip: "Messages containing just one to three emojis appear large without bubbles, like on the iPhone.",
+            tip: "A message with only one to three emojis is shown large and without a bubble, just like on an iPhone.",
             shot: "aplikasi/imessage/laptop-2",
-            alt: "Block iMessage containing three messages, appears as fake chat iMessage with big emoji on iPhone",
+            alt: "An iMessage block with three messages, shown as a fake iMessage chat with a large emoji on an iPhone",
           },
         ],
       },
       {
         id: "jenis-pesan",
-        title: "Photos, videos, voice notes, stickers and other types of messages",
+        title: "Photos, videos, voice notes, stickers and more",
         steps: [
           {
             title: "Photos and videos",
             text: (
-              <> Change <b>Message type</b> to <b>Photos</b>, select the image, then write a description if necessary. <b>Video</b> also uses images as footage, then fills in the duration. </>
+              <>
+                Change <b>Message type</b> to <b>Photos</b>, choose an image and add a caption if you like. For a <b>Video</b>, the image is used as the thumbnail, and you enter the length.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-3",
-            alt: "Message hallway photos and long rain videos in fake iMessage chat",
+            alt: "A photo of a hallway and a video of the rain in a fake iMessage chat",
           },
           {
             title: "Voice messages and stickers",
             text: (
-              <> <b>Voice message</b> (voice note) just fill in the duration. <b>Sticker</b> just select the image. </>
+              <>
+                A <b>Voice message</b> only needs a length. For a <b>Sticker</b>, just choose an image.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-4",
-            alt: "0:11 voice messages and stickers in fake chat iMessage",
+            alt: "A 0:11 voice message and a sticker in a fake iMessage chat",
           },
           {
             title: "Locations and documents",
             text: (
-              <> <b>Location</b>: write the name of the place, then check <b>Live</b> if the location is shared live. <b>Document</b>: write the file name. The size and number of pages are filled in <b>Advanced</b>. </>
+              <>
+                <b>Location</b>: type the name of the place, and check <b>Live</b> if it’s being shared live. <b>Document</b>: type a file name. You can set the size and page count in <b>Advanced</b>.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-5",
-            alt: "Location of Mas Bagas 1208 and PDF document Blackout schedule on fake iMessage chat",
+            alt: "The location of Mas Bagas 1208 and a PDF about a power cut in a fake iMessage chat",
           },
           {
             title: "Songs and system info",
             text: (
-              <> <b>Song</b>: write the title and artist, then choose the cover. <b>System info</b> is the small text in the middle of the chat. </>
+              <>
+                <b>Song</b>: type the title and artist, then choose a cover. <b>System info</b> is the small text in the middle of a chat.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-6",
-            alt: "City Lights song card and system info in fake chat iMessage",
+            alt: "A song card for City Lights and system info in a fake iMessage chat",
           },
         ],
       },
       {
         id: "pengaturan-pesan",
-        title: "Posts Read, tapback, reply, and unsend",
+        title: "Read receipts, tapbacks, replies and unsent messages",
         steps: [
           {
-            title: "Settings for each message in Advanced",
+            title: "Message settings in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. Below each message there are additional settings: <br /> <b>Status</b>: <b>Read</b> shows the time it was read, <b>Sent</b> says Sent, and <b>Not delivered</b> a red exclamation mark. <br /> <b>Replying to message</b>: the message appears as a reply to another message. <br /> <b>Tapback</b>: click the smile icon and select an emoji, for example a heart. <br /> <b>Edited</b> for messages that have been changed, and <b>Cancelled</b> for messages that have not been sent: all that is visible is the description. </>
+              <>
+                Open <b>Advanced</b> and you’ll see more settings under each message. <br /> <b>Status</b>: <b>Read</b> shows when the message was read, <b>Sent</b> shows Delivered, and <b>Not delivered</b> adds a red exclamation mark. <br /> <b>Replying to message</b> links it to an earlier message. <br /> <b>Tapback</b>: click the smiley and pick one, for example a heart. <br /> Check <b>Edited</b> for a message that was changed, or <b>Cancelled</b> for one that was unsent. Readers then only see the notice.
+              </>
             ),
-            tip: "Sent or Read posts only appear in the phone owner's last message, the same as on the iPhone.",
+            tip: "Delivered and Read only appear under the phone owner’s last message, just like on an iPhone.",
             shot: "aplikasi/imessage/laptop-7",
-            alt: "Advanced tab blocks iMessage: replies, heart tapbacks, Edited, canceled messages, and Unsent messages with red exclamation mark",
+            alt: "The Advanced tab of an iMessage block with a reply, a heart tapback, an edited message, an unsent message and a failed one with a red exclamation mark",
           },
         ],
       },
       {
         id: "efek-pesan",
-        title: "Message effects: Lacing, Hard, Soft and Invisible Ink",
+        title: "Message effects: Slam, Loud, Gentle and Invisible Ink",
         steps: [
           {
-            title: "Set message effects",
+            title: "Add an effect",
             text: (
-              <> In <b>Advanced</b>, select an effect below the message: <b>Slam</b>, <b>Loud</b>, or <b>Gentle</b>. Click <b>Replay</b> on the phone to see the animation. <b>Invisible Ink</b> suppresses the message until tapped. </>
+              <>
+                In <b>Advanced</b>, choose <b>Slam</b>, <b>Loud</b> or <b>Gentle</b> below the message. Click <b>Replay</b> on the phone to watch it again. <b>Invisible Ink</b> hides the message until someone taps it.
+              </>
             ),
-            tip: "SMS messages have no message effect and cannot be edited.",
+            tip: "SMS messages can’t have effects or be edited.",
             shot: "aplikasi/imessage/laptop-8",
-            alt: "Crashing Effect and Invisible Ink in fake iMessage chat, with Replay button",
+            alt: "The Slam effect and Invisible Ink in a fake iMessage chat, with a Replay button",
           },
         ],
       },
       {
         id: "keadaan-chat",
-        title: "Silence notifications, typing, and drafts",
+        title: "Silenced notifications, typing and drafts",
         steps: [
           {
-            title: "Chat status",
+            title: "Set what’s going on in the chat",
             text: (
-              <> In <b>Advanced</b>, bottom of the block: <br /> <b>Notifications silenced</b>: select a chat person, and the chat displays that he or she is silencing notifications, complete with a Keep Notified button. <br /> <b>Typing indicator at end</b>: typing dots appear below the chat. <br /> <b>Unsent draft</b>: text that has been typed but not yet sent appears in the type column. </>
+              <>
+                These are at the bottom of the block, in <b>Advanced</b>. <br /> <b>Notifications silenced</b>: choose who has silenced their notifications. The chat says so and shows a Notify Anyway button. <br /> <b>Typing indicator at end</b>: shows the typing dots below the chat. <br /> <b>Unsent draft</b>: text the phone owner typed but never sent.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-9",
-            alt: "Fake chat iMessage with caption Mas Bagas 1208 mute notifications, typing points and drafts in the typing field",
+            alt: "A fake iMessage chat saying Mas Bagas 1208 has notifications silenced, with a typing indicator and a draft",
           },
         ],
       },
@@ -383,58 +439,68 @@ export const appTutorials: AppTutorial[] = [
         title: "Fake iMessage group chats and polls",
         steps: [
           {
-            title: "Create groups and polls",
+            title: "Make a group and a poll",
             text: (
-              <> Add two or more people to <b>Participants</b>, then fill in the group name. For polls, change the message type to <b>Poll</b>, add options, then select who voted. Group chats can also be <b>Pinned</b> or <b>Muted</b>. </>
+              <>
+                Add two or more people under <b>Participants</b> and name the group. To run a poll, change the message type to <b>Poll</b>, add the options and choose who voted for what. A group can also be <b>Pinned</b> or <b>Muted</b>.
+              </>
             ),
-            tip: "The iMessage poll has no questions. Write the question as a regular message before the poll.",
+            tip: "Polls in iMessage don’t have a question. Write it as a normal message just before the poll.",
             shot: "aplikasi/imessage/laptop-10",
-            alt: "Fake iMessage group chat 12th Floor with poll Still in the unit and Already in the lobby",
+            alt: "A fake iMessage group called 12th Floor with a poll, Still in the unit or Already in the lobby",
           },
         ],
       },
       {
         id: "sms",
-        title: "Green bubble SMS",
+        title: "Green SMS bubbles",
         steps: [
           {
-            title: "Turn on SMS",
+            title: "Switch to SMS",
             text: (
-              <> For characters not using an iPhone, turn on <b>SMS (green)</b> in the Participants section. The phone owner's bubble changes from blue to green, and the typing column says Text Message · SMS. </>
+              <>
+                Is one of them not on an iPhone? Turn on <b>SMS (green)</b> under Participants. The phone owner’s bubbles go from blue to green, and the message field says Text Message · SMS.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-11",
-            alt: "Fake SMS iPhone: chat with Joko Susilo using green bubble",
+            alt: "A fake SMS chat with Joko Susilo in green bubbles on an iPhone",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Contact name, profile photo, and iMessage chat background",
+        title: "Contact names, profile photos and chat backgrounds",
         steps: [
           {
-            title: "Contact name on the owner's phone",
+            title: "How a contact is saved on the phone",
             text: (
-              <> Open the <b>Characters</b> menu, select the phone owner, then the <b>Contacts</b> tab. Fill in the name of each character as it is stored on the phone. This name appears in iMessage, WhatsApp, Phone, and FaceTime. </>
+              <>
+                Open the <b>Characters</b> menu, choose the phone owner and go to the <b>Contacts</b> tab. Type each name the way it’s saved on that phone. iMessage, WhatsApp, Phone and FaceTime all use this name.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-12",
-            alt: "Contacts tab on Kinan's phone: Bagas saved as Mas Bagas 1208",
+            alt: "The Contacts tab for Kinan’s phone, with Bagas saved as Mas Bagas 1208",
           },
           {
-            title: "Custom iMessage profile photos",
+            title: "A profile photo just for iMessage",
             text: (
-              <> Select the character, go to the <b>Profile</b> → <b>Profile pictures by app</b> → <b>Add photo</b> → Messages. </>
+              <>
+                Choose the character, then go to <b>Profile</b> → <b>Profile pictures by app</b> → <b>Add photo</b> → Messages.
+              </>
             ),
             shot: "aplikasi/imessage/laptop-13",
-            alt: "Profile photos per application: special photos Messages for Bagas",
+            alt: "Profile photos per app, with a separate Messages photo for Bagas",
           },
           {
             title: "iMessage chat background",
             text: (
-              <> Select the owner of the phone, open the <b>Phone</b> tab, then in <b>Chat backgrounds by app</b> install the image for iMessage. </>
+              <>
+                Choose the phone owner, open the <b>Phone</b> tab and add an image for iMessage under <b>Chat backgrounds by app</b>.
+              </>
             ),
             tip: CHARACTER_NOTE,
             shot: "aplikasi/imessage/laptop-14",
-            alt: "Chat backgrounds per app on Kinan mobile: background images for iMessage",
+            alt: "Chat backgrounds per app for Kinan’s phone, with an image for iMessage",
           },
         ],
       },
@@ -442,23 +508,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Is this fake iMessage chat connected to a real iMessage?",
-        a: "No. AU Studio only simulates the appearance of messages on the iPhone for works of fiction like AU. No message sent.",
+        a: "No. It only looks like Messages on an iPhone, and it’s meant for fiction like AUs. Nothing is sent.",
       },
       {
-        q: "Can you make a fake iMessage chat from an Android phone?",
-        a: "Yes. AU Studio runs in a browser, so it can be opened from an Android phone, iPhone or laptop. The phone version is at go.hubbit.city, and the iMessage block is the same.",
+        q: "Can I make a fake iMessage chat on an Android phone?",
+        a: "Yes. AU Studio runs in the browser, so it works on Android, iPhone and laptops. On a phone, open go.hubbit.city. The iMessage block is the same everywhere.",
       },
       {
-        q: "How to make green bubbles like SMS?",
-        a: "Turn on SMS (green) in the Participants section of the iMessage block. The phone owner's bubble turns green, like chatting with a phone that doesn't use iMessage.",
+        q: "How do I get green SMS bubbles?",
+        a: "Turn on SMS (green) under Participants in the iMessage block. The phone owner’s bubbles turn green, as if the other person doesn’t have iMessage.",
       },
       {
-        q: "Can you create a fake iMessage group chat?",
-        a: "Yes. Add two or more people in Participants and fill in the group name. iMessage groups can also be polled.",
+        q: "Can I make a fake iMessage group chat?",
+        a: "Yes. Add two or more people under Participants and name the group. You can also add a poll.",
       },
       {
         q: "How do I save a fake iMessage chat as an image?",
-        a: "Click Download PNG above the phone preview and choose the size, for example 9:16 for TikTok or 4:5 for Instagram feed. For one chapter at a time, use Preview → Single chapter, then download as a ZIP file.",
+        a: "Click Download PNG above the phone and pick a size, for example 9:16 for TikTok or 4:5 for the Instagram feed. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
     ],
   },
@@ -469,157 +535,183 @@ export const appTutorials: AppTutorial[] = [
     icons: ["line"],
     group: "Chat",
     blocks: ["line", "video-call"],
-    summary: "Large stickers, Read text, canceled messages, LINE video calls, even groups with Announcements.",
+    summary: "Big stickers, read labels, unsent messages, LINE video calls and groups with announcements.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat line", "aplikasi fake chat line", "fake line chat",
     // "fake line chat generator", "fake video call line", "fake line call", "fake line message").
-    heading: "How to make a fake LINE chat: chat, group and video call",
+    heading: "How to make a fake LINE chat: private chats, groups and video calls",
     description:
-      "How to make a fake LINE chat for AU: Read text, big sticker, cancel message, group announcement, fake LINE video call, even name and status message.",
+      "Make a fake LINE chat for your AU, with read labels, big stickers, unsent messages, group announcements, video calls, names and status messages.",
     keywords: ["fake chat line", "fake chat line application", "fake line chat", "fake chat line au", "fake video call line", "fake line call", "fake chat group line"],
     intro:
-      "Fake LINE chat is a simulation of the LINE chat appearance for fictional stories such as AU: Read text, big stickers, group announcements, and video call history. In AU Studio, you write the conversation from your laptop or phone, and the results immediately appear on the iPhone screen. This guide discusses all LINE fake chat features one by one, from private chats to names and LINE account status messages.",
+      "LINE is where your characters can answer with nothing but a giant sticker, or read a message and say nothing at all. This page walks you through writing a LINE chat, from the first message to video calls, group announcements and the status message on a character’s profile.",
     sections: [
       {
         id: "line",
-        title: "How to make a fake private LINE chat",
+        title: "How to make a fake LINE chat between two people",
         steps: [
           {
-            title: "Add LINE block",
+            title: "Add a LINE block",
             text: (
-              <> Open the scene viewed from your character's phone, click <b>Add block</b>, type “line”, then select <b>LINE</b>. </>
+              <>
+                Open a scene on your character’s phone, click <b>Add block</b>, type “line” and choose <b>LINE</b>.
+              </>
             ),
             shot: "aplikasi/line/laptop-1",
-            alt: "Add block menu with line search and LINE block options",
+            alt: "The Add block menu with “line” typed in and the LINE block",
           },
           {
-            title: "Select a chat partner and write the message",
+            title: "Choose who’s chatting and write",
             text: (
-              <> Phone owners have automatically participated. Click <b>Add participant</b> and select one person for private chat. Click <b>Add message</b>, select the sender, write the content, then set the date and time. The phone owner's message appears as a green bubble on the right, like on LINE. </>
+              <>
+                The phone owner is already in the chat. Click <b>Add participant</b> and choose one person. Then click <b>Add message</b>, choose who sends it, type the text and set the date and time. The phone owner’s messages are the green bubbles on the right.
+              </>
             ),
             shot: "aplikasi/line/laptop-2",
-            alt: "The LINE block contains three messages between Kinan and Rere, appearing as a fake LINE chat on iPhone",
+            alt: "A LINE block with three messages between Kinan and Rere, shown as a fake LINE chat on an iPhone",
           },
         ],
       },
       {
         id: "jenis-pesan",
-        title: "Photos, videos, voice notes, stickers and other types of messages",
+        title: "Photos, videos, voice notes, stickers and more",
         steps: [
           {
             title: "Photos and videos",
             text: (
-              <> Change <b>Message type</b> to <b>Photos</b>, select the image, then write a description if necessary. <b>Video</b> also uses images as footage, then fills in the duration. </>
+              <>
+                Change <b>Message type</b> to <b>Photos</b>, choose an image and add a caption if you like. For a <b>Video</b>, the image is used as the thumbnail, and you enter the length.
+              </>
             ),
             shot: "aplikasi/line/laptop-3",
-            alt: "Order martabak photos and rain videos on fake chat LINE",
+            alt: "A photo of the martabak order and a video of the rain in a fake LINE chat",
           },
           {
-            title: "Voice notes and large stickers",
+            title: "Voice notes and big stickers",
             text: (
-              <> <b>Voice message</b> (voice note) just fill in the duration. <b>Sticker</b> Just select the image, and they appear large without bubbles, typical of LINE. </>
+              <>
+                A <b>Voice message</b> only needs a length. For a <b>Sticker</b>, choose an image. It’s shown large and without a bubble, the way LINE does it.
+              </>
             ),
             shot: "aplikasi/line/laptop-4",
-            alt: "Voice note 0:09 and big sticker in fake chat LINE",
+            alt: "A 0:09 voice note and a large sticker in a fake LINE chat",
           },
           {
             title: "Locations and documents",
             text: (
-              <> <b>Location</b>: write the name of the place, then check <b>Live</b> if the person is on the road. <b>Document</b>: write the file name. The size and number of pages are filled in <b>Advanced</b>. </>
+              <>
+                <b>Location</b>: type the name of the place, and check <b>Live</b> if the character is on the move. <b>Document</b>: type a file name. You can set the size and page count in <b>Advanced</b>.
+              </>
             ),
             shot: "aplikasi/line/laptop-5",
-            alt: "Teras Kemuning Cafe Live Location and 12 page PDF document on fake chat LINE",
+            alt: "The live location of Teras Kemuning Cafe and a 12-page PDF in a fake LINE chat",
           },
           {
             title: "Songs and system info",
             text: (
-              <> <b>Song</b>: write the title and artist, then choose the cover. <b>System info</b> is small text in the middle of the chat, for example "Rere change chat background". </>
+              <>
+                <b>Song</b>: type the title and artist, then choose a cover. <b>System info</b> is the small text in the middle of a chat, for example “Rere changed the chat background”.
+              </>
             ),
             shot: "aplikasi/line/laptop-6",
-            alt: "City Lights song card and system info in fake chat LINE",
+            alt: "A song card for City Lights and system info in a fake LINE chat",
           },
         ],
       },
       {
         id: "pengaturan-pesan",
-        title: "Posts Read, replies, reactions, and canceled messages",
+        title: "Read labels, replies, reactions and unsent messages",
         steps: [
           {
-            title: "Settings for each message in Advanced",
+            title: "Message settings in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. Below each message there are additional settings: <br /> <b>Status</b>: the words <b>Read</b> next to the phone owner message only appear if the status is Read. Select Sent so that the text disappears. <br /> <b>Replying to message</b>: the message appears with a quote from the message being replied to. <br /> <b>Reactions</b>: click the smile icon and select an emoji. <br /> <b>Edited</b> for modified messages, and <b>Cancelled</b> for withdrawn messages: chat displays a description of the canceled message. </>
+              <>
+                Open <b>Advanced</b> and you’ll see more settings under each message. <br /> <b>Status</b>: the word <b>Read</b> only appears next to the phone owner’s message if the status is Read. Choose Sent to hide it. <br /> <b>Replying to message</b> quotes the message being answered. <br /> <b>Reactions</b>: click the smiley and pick an emoji. <br /> Check <b>Edited</b> for a message that was changed, or <b>Cancelled</b> for one that was unsent. The chat then shows a notice instead.
+              </>
             ),
             shot: "aplikasi/line/laptop-7",
-            alt: "Advanced tab blocks LINE: unwritten messages Read, replies, laugh reactions, Edited, and canceled messages",
+            alt: "The Advanced tab of a LINE block with an unread message, a reply, a laughing reaction, an edited message and an unsent one",
           },
         ],
       },
       {
         id: "video-call",
-        title: "Fake LINE video call and chat history",
+        title: "Fake LINE video calls and call history",
         steps: [
           {
             title: "Make a LINE video call",
             text: (
-              <> Add a <b>Video call</b> block (or <b>Phone</b> for voice calls), select the caller and recipient, then change <b>Apps</b> to LINE. Set the status, for example Completed, and fill in the duration. Dialogue can be added as text at the bottom of the screen. </>
+              <>
+                Add a <b>Video call</b> block, or <b>Phone</b> for a voice call. Choose who’s calling whom, then set <b>Apps</b> to LINE. Set the status, for example Finished, and enter the length. You can add what they say as captions at the bottom of the screen.
+              </>
             ),
             shot: "aplikasi/line/laptop-8",
-            alt: "LINE video call screen ending with Renata Wijaya, duration 3:24",
+            alt: "A finished LINE video call with Renata Wijaya that lasted 3:24",
           },
           {
-            title: "Call history in chat",
+            title: "The call in the chat",
             text: (
-              <> After a video call block, the next LINE block in the same chat automatically displays its history, for example “Video call 3:24”. </>
+              <>
+                The next LINE block between the same people shows the call in the chat, for example “Video call 3:24”. You don’t have to add it yourself.
+              </>
             ),
-            tip: "Call history appears in private chat, for completed, missed or rejected calls.",
+            tip: "This works in private chats, for calls that were finished, missed or rejected.",
             shot: "aplikasi/line/laptop-9",
-            alt: "Video Call History 3:24 in the middle of fake LINE chat",
+            alt: "A 3:24 video call listed in a fake LINE chat",
           },
         ],
       },
       {
         id: "grup",
-        title: "Fake LINE group chat and Announcements",
+        title: "Fake LINE group chats and announcements",
         steps: [
           {
-            title: "Groups, Announcements and readership",
+            title: "Make a group with an announcement",
             text: (
-              <> Add two or more people to <b>Participants</b>, then fill in the group name. In <b>Advanced</b>, check <b>Announcement</b> in a message, and it sticks to the top chat bar. In the group, fill in <b>Read</b> to set how many people the message has been read. Group chats can also be <b>Pinned</b> or <b>Muted</b>. </>
+              <>
+                Add two or more people under <b>Participants</b> and name the group. In <b>Advanced</b>, check <b>Announcement</b> on a message to stick it to the top of the chat. Under <b>Read</b>, enter how many members have read a message. A group can also be <b>Pinned</b> or <b>Muted</b>.
+              </>
             ),
-            tip: "If Announcement is checked for several messages, the last message will appear.",
+            tip: "If you check Announcement on several messages, the last one is shown.",
             shot: "aplikasi/line/laptop-10",
-            alt: "Fake LINE group chat Tower B Children with Friday meal together announcement in the top bar",
+            alt: "A fake LINE group called Tower B Children with Friday’s dinner announced at the top",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Name, status message, profile photo, and LINE chat background",
+        title: "Names, status messages, profile photos and chat backgrounds",
         steps: [
           {
-            title: "Name and LINE status message",
+            title: "LINE name and status message",
             text: (
-              <> Open the <b>Characters</b> menu, select the character, then <b>Social media</b> → <b>Add account</b> → LINE. Fill in <b>Display name</b> and <b>Bio</b> as a status message. </>
+              <>
+                Open the <b>Characters</b> menu, choose the character, then go to <b>Social media</b> → <b>Add account</b> → LINE. Fill in the <b>Display name</b>, and use <b>Bio</b> for the status message.
+              </>
             ),
-            tip: "The name in the LINE chat follows the display name of this LINE account, not the contact name on the phone.",
+            tip: "LINE chats use the display name of the LINE account, not the name saved in the phone’s contacts.",
             shot: "aplikasi/line/laptop-11",
-            alt: "Renata Wijaya's LINE account with the display name Rere and the status message do not disturb, there is a deadline",
+            alt: "Renata Wijaya’s LINE account with the display name Rere and a status message about a deadline",
           },
           {
-            title: "LINE custom profile photo",
+            title: "A profile photo just for LINE",
             text: (
-              <> In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → LINE. </>
+              <>
+                In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → LINE.
+              </>
             ),
             shot: "aplikasi/line/laptop-12",
-            alt: "Profile photos per app: LINE custom photos for Rere",
+            alt: "Profile photos per app, with a separate LINE photo for Rere",
           },
           {
             title: "LINE chat background",
             text: (
-              <> Select the owner of the phone, open the <b>Phone</b> tab, then in <b>Chat backgrounds by app</b> install the image for LINE. </>
+              <>
+                Choose the phone owner, open the <b>Phone</b> tab and add an image for LINE under <b>Chat backgrounds by app</b>.
+              </>
             ),
             tip: CHARACTER_NOTE,
             shot: "aplikasi/line/laptop-13",
-            alt: "Chat backgrounds per app on Kinan's phone: sky images for LINE",
+            alt: "Chat backgrounds per app for Kinan’s phone, with a photo of the sky for LINE",
           },
         ],
       },
@@ -627,23 +719,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Is this fake LINE chat connected to real LINE?",
-        a: "No. AU Studio only creates LINE display simulations for fictional works like AU. No messages were sent, and no LINE account was used.",
+        a: "No. It only looks like LINE, and it’s meant for fiction like AUs. Nothing is sent, and you don’t need a LINE account.",
       },
       {
-        q: "Can you make fake LINE video calls?",
-        a: "Yes. Add a Video call block, change the application to LINE, then set the caller, status and duration. For voice calls, use the Phone block.",
+        q: "Can I make a fake LINE video call?",
+        a: "Yes. Add a Video call block, set the app to LINE, then choose the caller, status and length. For a voice call, use the Phone block.",
       },
       {
-        q: "Why is the name in LINE chat different from the contact name?",
-        a: "Like in the original LINE, the name in the chat follows the display name of the character's LINE account. Set it in the Character menu → Social media → LINE account.",
+        q: "Why is the name in the LINE chat different from the contact name?",
+        a: "Because LINE uses the name on the account, not the one in your contacts. You can change it under Characters → Social media → LINE.",
       },
       {
-        q: "Can you make a fake LINE chat from your phone?",
-        a: "Yes. Open the phone version of AU Studio at go.hubbit.city. The LINE block is the same as the laptop version, including all Advanced settings.",
+        q: "Can I make a fake LINE chat on my phone?",
+        a: "Yes. Open go.hubbit.city on your phone. The LINE block has the same settings there as on a laptop, including everything in Advanced.",
       },
       {
         q: "How do I save a fake LINE chat as an image?",
-        a: "Click Download PNG above the phone preview and choose the size, for example 9:16 for TikTok or 4:5 for Instagram feed. For one chapter at a time, use Preview → Single chapter, then download as a ZIP file.",
+        a: "Click Download PNG above the phone and pick a size, for example 9:16 for TikTok or 4:5 for the Instagram feed. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
     ],
   },
@@ -654,132 +746,170 @@ export const appTutorials: AppTutorial[] = [
     icons: ["kakaotalk"],
     group: "Chat",
     blocks: ["kakaotalk", "phone-call", "video-call"],
-    summary: "Number 1 yellow, big sticker, typing indicator, telephone, video call, to groups with announcements.",
+    summary: "The yellow number 1, big stickers, typing indicators, voice and video calls, and groups with announcements.",
     // Google autocomplete Indonesia: fake chat kakaotalk, fake kakaotalk chat maker, generator, app, iOS.
-    heading: "How to make a fake KakaoTalk chat: chat, group, voice and video calls",
-    description: "Make fake KakaoTalk chats for AU with the yellow “1” indicator, stickers, voice notes, group announcements, voice and video calls, and chat backgrounds.",
+    heading: "How to make a fake KakaoTalk chat: private chats, groups and calls",
+    description: "Make fake KakaoTalk chats for your AU with the yellow “1”, big stickers, voice notes, group announcements, voice and video calls, and chat backgrounds.",
     keywords: ["fake chat kakaotalk", "fake kakaotalk chat maker", "fake kakaotalk chat generator", "fake kakaotalk chat app", "kakaotalk fake chat ios", "fake video call kakaotalk"],
-    intro: "KakaoTalk fake chat is a KakaoTalk conversation simulation for AU, complete with yellow numbers for unread messages, big stickers, and group Announcements. In AU Studio, you can write private or group chats, make telephone and video calls, and set character profiles from your laptop or phone.",
+    intro: "If you’ve watched enough K-dramas, you know the feeling of that little yellow 1 that won’t go away. It means the message still hasn’t been read. This page shows you how to use it in a KakaoTalk chat, plus stickers, calls, group announcements and character profiles.",
     sections: [
       {
         id: "kakaotalk",
-        title: "How to make a private fake KakaoTalk chat",
+        title: "How to make a fake KakaoTalk chat between two people",
         steps: [
           {
-            title: "Add KakaoTalk block",
+            title: "Add a KakaoTalk block",
             text: (
-              <> Open the scene viewed on your character's phone, click <b>Add block</b>, type “kakaotalk”, then select <b>KakaoTalk</b>. </>
+              <>
+                Open a scene on your character’s phone, click <b>Add block</b>, type “kakaotalk” and choose <b>KakaoTalk</b>.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-1",
-            alt: "Add block menu with kakaotalk search and KakaoTalk block options",
+            alt: "The Add block menu with “kakaotalk” typed in and the KakaoTalk block",
           },
           {
-            title: "Select a chat partner and write the message",
+            title: "Choose who’s chatting and write",
             text: (
-              <> Phone owners have automatically participated. Click <b>Add participant</b> and select one person for private chat. Click <b>Add message</b>, select the sender, write the content, then set the date and time. The phone owner's message appears in a yellow balloon on the right. </>
+              <>
+                The phone owner is already in the chat. Click <b>Add participant</b> and choose one person. Then click <b>Add message</b>, choose who sends it, type the text and set the date and time. The phone owner’s messages are the yellow bubbles on the right.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-2",
-            alt: "The KakaoTalk block contains three messages between Kinan and Rere, appearing as a fake KakaoTalk chat on iPhone",
+            alt: "A KakaoTalk block with three messages between Kinan and Rere, shown as a fake KakaoTalk chat on an iPhone",
           },
         ],
       },
       {
         id: "jenis-pesan",
-        title: "Photos, videos, voice notes, stickers and other types of messages",
+        title: "Photos, videos, voice notes, stickers and more",
         steps: [
           {
             title: "Photos and videos",
             text: (
-              <> Change <b>Message type</b> to <b>Photos</b>, select the image, then write a description if necessary. <b>Video</b> also uses images as footage, then fills in the duration. </>
+              <>
+                Change <b>Message type</b> to <b>Photos</b>, choose an image and add a caption if you like. For a <b>Video</b>, the image is used as the thumbnail, and you enter the length.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-3",
-            alt: "Order Myeongdong photos and videos on KakaoTalk fake chat",
+            alt: "A photo and a video of Myeongdong in a fake KakaoTalk chat",
           },
           {
-            title: "Voice notes and large stickers",
+            title: "Voice notes and big stickers",
             text: (
-              <> <b>Voice message</b> (voice note) just fill in the duration. <b>Sticker</b> just select the image, and they appear large without bubbles, typical of KakaoTalk. </>
+              <>
+                A <b>Voice message</b> only needs a length. For a <b>Sticker</b>, choose an image. It’s shown large and without a bubble.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-4",
-            alt: "Voice notes and large stickers in KakaoTalk fake chat",
+            alt: "A voice note and a large sticker in a fake KakaoTalk chat",
           },
           {
             title: "Locations and documents",
             text: (
-              <> <b>Location</b>: write the name of the place, then check <b>Live</b> if the person is on the road. <b>Document</b>: write the file name. The file size is entered in <b>Advanced</b>. </>
+              <>
+                <b>Location</b>: type the name of the place, and check <b>Live</b> if the character is on the move. <b>Document</b>: type a file name. You can set the size in <b>Advanced</b>.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-5",
-            alt: "Live Myeongdong, Seoul location and PDF document in KakaoTalk fake chat",
+            alt: "A live location in Myeongdong, Seoul and a PDF in a fake KakaoTalk chat",
           },
           {
             title: "Songs and system info",
             text: (
-              <> <b>Song</b>: write the title and artist, then choose the cover. <b>System info</b> is small text in the middle of the chat, for example "Rere changed profile photo". </>
+              <>
+                <b>Song</b>: type the title and artist, then choose a cover. <b>System info</b> is the small text in the middle of a chat, for example “Rere changed her profile photo”.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-6",
-            alt: "First Snow song card and system info in KakaoTalk fake chat",
+            alt: "A song card for First Snow and system info in a fake KakaoTalk chat",
           },
         ],
       },
       {
         id: "pengaturan-pesan",
-        title: "The number 1 is yellow, replies, reactions and messages are cancelled",
+        title: "The yellow 1, replies, reactions and deleted messages",
         steps: [
           {
-            title: "The number 1 is yellow and the message settings are in Advanced",
-            text: <> Move to <b>Advanced</b>. In the phone owner's message, select the status <b>Sent</b> so that the yellow number 1 appears. Select <b>Read</b> so that the numbers disappear. <br />Check <b>Edited</b> for changed messages, select <b>Replying to message</b> to reply to a specific message, or click the smile icon to react. <br />Check <b>Cancelled</b> to withdraw the contents of the message. The document file size can also be entered in Advanced. </>,
+            title: "Set the yellow 1 and more in Advanced",
+            text: (
+              <>
+                Open <b>Advanced</b>. Set a message from the phone owner to <b>Sent</b> and the yellow 1 appears next to it. Set it to <b>Read</b> and the 1 is gone. <br />You can also check <b>Edited</b>, choose what a message answers under <b>Replying to message</b>, or click the smiley to add a reaction. <br />Check <b>Cancelled</b> to delete a message. For documents, this is where you set the file size.
+              </>
+            ),
             shot: "aplikasi/kakaotalk/laptop-7",
-            alt: "Advanced and fake KakaoTalk chat settings with yellow numbers, replies, reactions, edited and canceled messages",
+            alt: "Advanced settings next to a fake KakaoTalk chat with yellow numbers, a reply, a reaction, an edited message and a deleted one",
           },
         ],
       },
       {
         id: "phone-call",
-        title: "Call KakaoTalk",
-        steps: [{ title: "Make a KakaoTalk voice call", text: <> Add <b>Phone</b> block, select the caller and recipient, change <b>Apps</b> to KakaoTalk, then set the status and duration. </>, shot: "aplikasi/kakaotalk/laptop-9", alt: "KakaoTalk voice call and phone screen editor" }],
+        title: "Fake KakaoTalk voice calls",
+        steps: [{ title: "Make a KakaoTalk voice call", text: (
+              <>
+                Add a <b>Phone</b> block, choose who’s calling whom, set <b>Apps</b> to KakaoTalk, then set the status and length.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-9", alt: "The editor for a KakaoTalk voice call next to the call screen" }],
       },
       {
         id: "video-call",
-        title: "Fake video call KakaoTalk",
-        steps: [{ title: "Make a KakaoTalk video call", text: <> Add a <b>Video call</b> block, select the caller and recipient, select KakaoTalk in <b>Apps</b>, then set the status and duration. </>, shot: "aplikasi/kakaotalk/laptop-8", alt: "KakaoTalk video call editor with video call screen" }],
+        title: "Fake KakaoTalk video calls",
+        steps: [{ title: "Make a KakaoTalk video call", text: (
+              <>
+                Add a <b>Video call</b> block, choose who’s calling whom, set <b>Apps</b> to KakaoTalk, then set the status and length.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-8", alt: "The editor for a KakaoTalk video call next to the call screen" }],
       },
       {
         id: "grup",
-        title: "Fake KakaoTalk group chat and Announcements",
+        title: "Fake KakaoTalk group chats and announcements",
         steps: [
-          { title: "Groups and Announcements", text: <> Select two or more people to chat with, then give the group a name. In <b>Advanced</b>, check <b>Announcement</b> in a message so it sticks to the top of the chat. The yellow number on the phone owner's message shows the number of other members who have not read it. Enable <b>Pinned</b> to move the chat to the top of the list. </>, shot: "aplikasi/kakaotalk/laptop-10", alt: "Fake KakaoTalk group chat Entrusted Seoul with Announcements and yellow numbers" },
-          { title: "Typing indicators", text: <> In <b>Advanced</b>, select a character in the <b>Typing indicator</b> to have dots appear in the current chat. </>, tip: "The indicator displays when the block is the last block being displayed.", shot: "aplikasi/kakaotalk/laptop-11", alt: "Rere typing indicator settings in KakaoTalk block" },
+          { title: "Make a group with an announcement", text: (
+              <>
+                Add two or more people and name the group. In <b>Advanced</b>, check <b>Announcement</b> on a message to stick it to the top of the chat. In a group, the yellow number shows how many members haven’t read the phone owner’s message yet. Turn on <b>Pinned</b> to keep the group at the top of the chat list.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-10", alt: "A fake KakaoTalk group with an announcement and yellow numbers" },
+          { title: "Typing indicators", text: (
+              <>
+                In <b>Advanced</b>, choose someone under <b>Typing indicator</b> and the typing dots appear in the chat.
+              </>
+            ), tip: "The dots only show while this is the last block on screen.", shot: "aplikasi/kakaotalk/laptop-11", alt: "The typing indicator set to Rere in a KakaoTalk block" },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Name, status message, profile photo, and KakaoTalk chat background",
+        title: "Names, status messages, profile photos and chat backgrounds",
         steps: [
           {
             title: "KakaoTalk name and status message",
             text: (
-              <> Open the <b>Characters</b> menu, select the character, then <b>Social media</b> → <b>Add account</b> → KakaoTalk. Fill in <b>Display name</b> and <b>Bio</b> as a status message. </>
+              <>
+                Open the <b>Characters</b> menu, choose the character, then go to <b>Social media</b> → <b>Add account</b> → KakaoTalk. Fill in the <b>Display name</b>, and use <b>Bio</b> for the status message.
+              </>
             ),
-            tip: "The name and status message of the KakaoTalk account are displayed on the character's profile.",
+            tip: "Both show up on the character’s KakaoTalk profile.",
             shot: "aplikasi/kakaotalk/laptop-12",
-            alt: "Renata Wijaya's KakaoTalk account with display name Rere and more status messages in Seoul",
+            alt: "Renata Wijaya’s KakaoTalk account with the display name Rere and a status message saying she’s in Seoul",
           },
           {
-            title: "KakaoTalk custom profile photo",
+            title: "A profile photo just for KakaoTalk",
             text: (
-              <> In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → KakaoTalk. </>
+              <>
+                In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → KakaoTalk.
+              </>
             ),
             shot: "aplikasi/kakaotalk/laptop-13",
-            alt: "Profile photo per app: KakaoTalk special photo for Rere",
+            alt: "Profile photos per app, with a separate KakaoTalk photo for Rere",
           },
           {
             title: "KakaoTalk chat background",
             text: (
-              <> Select the phone owner, open the <b>Phone</b> tab, then in <b>Chat backgrounds by app</b> install the image for KakaoTalk. </>
+              <>
+                Choose the phone owner, open the <b>Phone</b> tab and add an image for KakaoTalk under <b>Chat backgrounds by app</b>.
+              </>
             ),
             tip: CHARACTER_NOTE,
             shot: "aplikasi/kakaotalk/laptop-14",
-            alt: "Chat backgrounds per app on Kinan mobile: Seoul wallpapers for KakaoTalk",
+            alt: "Chat backgrounds per app for Kinan’s phone, with a photo of Seoul for KakaoTalk",
           },
         ],
       },
@@ -787,23 +917,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Is this fake KakaoTalk chat connected to real KakaoTalk?",
-        a: "No. AU Studio only creates KakaoTalk display simulations for fictional works like AU. No messages are sent, and no KakaoTalk account is used.",
+        a: "No. It only looks like KakaoTalk, and it’s meant for fiction like AUs. Nothing is sent, and you don’t need a KakaoTalk account.",
       },
       {
-        q: "Can you make fake KakaoTalk video calls?",
-        a: "Yes. Add a Video call block, change the application to KakaoTalk, then set the caller, status and duration. For voice calls, use the Phone block.",
+        q: "Can I make a fake KakaoTalk video call?",
+        a: "Yes. Add a Video call block, set the app to KakaoTalk, then choose the caller, status and length. For a voice call, use the Phone block.",
       },
       {
-        q: "What does the yellow number 1 mean in fake KakaoTalk chat?",
-        a: "The number 1 means that the chat opponent has not read the phone owner's message. In groups, the number indicates the number of other members who have not read. Select Read status to omit numbers.",
+        q: "What does the yellow 1 mean in KakaoTalk?",
+        a: "It means the other person hasn’t read the message yet. In a group, the number tells you how many members haven’t read it. To hide it, set the message to Read.",
       },
       {
-        q: "Can you make a fake KakaoTalk chat from your phone?",
-        a: "Yes. Open the phone version of AU Studio at go.hubbit.city. The KakaoTalk block is the same as the laptop version, including all Advanced settings.",
+        q: "Can I make a fake KakaoTalk chat on my phone?",
+        a: "Yes. Open go.hubbit.city on your phone. The KakaoTalk block has the same settings there as on a laptop, including everything in Advanced.",
       },
       {
         q: "How do I save a fake KakaoTalk chat as an image?",
-        a: "Click Download PNG above the phone preview and choose the size, for example 9:16 for TikTok or 4:5 for Instagram feed. For one chapter at a time, use Preview → Single chapter, then download as a ZIP file.",
+        a: "Click Download PNG above the phone and pick a size, for example 9:16 for TikTok or 4:5 for the Instagram feed. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
     ],
   },
@@ -814,146 +944,174 @@ export const appTutorials: AppTutorial[] = [
     icons: ["instagram"],
     group: "Social media",
     blocks: ["instagram-post", "social-comments", "direct-message", "instagram-note", "social-follow", "social-profile"],
-    summary: "Post, carousel, reel, story with stickers, comments, DM, notes, follow notifications, even profiles.",
+    summary: "Posts, carousels, reels, stories with stickers, comments, DMs, notes, follow notifications and profiles.",
     // Keywords: Google Indonesia autocomplete (fake Instagram post, chat, comment, story maker, fake chat Instagram iOS).
-    heading: "How to make a fake Instagram for AU: post, story, DM, and profile",
-    description: "How to make a fake Instagram for AU: fake chat DM, post feed, carousel, reel, story with polls, comments, notes, follow notifications, and profile.",
+    heading: "How to make a fake Instagram for your AU: posts, stories, DMs and profiles",
+    description: "Make fake Instagram posts, reels, stories with polls, DMs, comments, notes, follow notifications and profiles for the characters in your AU.",
     keywords: ["fake instagram", "fake instagram post", "fake chat instagram", "fake instagram chat maker", "fake instagram story maker", "fake instagram comments", "fake chat instagram ios", "fake instagram dm"],
-    intro: "Fake Instagram is a simulation of Instagram displays for fictional stories like AU. In AU Studio, you can create fake Instagram DM chats, post feeds, carousels, reels, stories with stickers, comments, notes, follow notifications and character profiles. Select the blocks you need and the results will immediately appear on the iPhone screen.",
+    intro: "A photo with a caption that’s clearly about someone, a story posted at 2 a.m., a DM request from a stranger. A lot can happen on Instagram in an AU. This page covers each part you can make: posts, reels, stories, comments, DMs, notes and profiles. You don’t have to use them all, so jump to the one your scene needs.",
     sections: [
       {
         id: "instagram-post",
         title: "How to make fake Instagram posts, carousels, reels and stories",
         steps: [
           {
-            title: "Add Instagram Post block",
+            title: "Add an Instagram post block",
             text: (
-              <> Open the scene, click <b>Add block</b>, search for “instagram”, then select <b>Instagram post</b>. Select a character in <b>Account</b>. </>
+              <>
+                Open the scene, click <b>Add block</b>, search for “instagram” and choose <b>Instagram post</b>. Under <b>Account</b>, choose who’s posting.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-1",
-            alt: "Add block menu with Instagram search and Instagram Post options",
+            alt: "The Add block menu with “instagram” typed in and the Instagram post block",
           },
           {
-            title: "Post feed and carousel",
+            title: "Feed posts and carousels",
             text: (
-              <> Select <b>Feed post</b> in <b>Type</b>, select an image, write <b>Caption</b>, then set the time. Add a second and subsequent images to appear as a carousel. </>
+              <>
+                Set <b>Type</b> to <b>Feed post</b>, choose an image, write the <b>Caption</b> and set the time. Add more images to turn it into a carousel.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-2",
-            alt: "Bagas post feed editor with two images and caption, as well as an Instagram preview",
+            alt: "The editor for a feed post by Bagas with two images and a caption, next to the Instagram preview",
           },
           {
-            title: "Photo sizes and post details in Advanced",
+            title: "Photo size and details in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. Choose 1:1, 4:5, or 3:2 sizes. Fill in the location, number of likes, comments, reposts and shares. Add songs, collaboration accounts, tagged people, names of likes and reposters. Enable <b>Close friends only</b> or <b>Hide like count</b> if necessary. </>
+              <>
+                In <b>Advanced</b>, crop the photo to 1:1, 4:5 or 3:2, and enter the location, likes, comments, reposts and shares. You can also add a song, a collaborator, tagged people, and the names of people who liked or reposted it. For something more private, turn on <b>Close friends only</b> or <b>Hide like count</b>.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-3",
-            alt: "Advanced Instagram post settings: ratio, location, statistics, songs and collaboration",
+            alt: "Advanced settings for an Instagram post: ratio, location, numbers, song and collaborator",
           },
           {
-            title: "Comments on post",
+            title: "Comments on a post",
             text: (
-              <> Click <b>Add comment</b>, select the author, and write a comment. Click <b>Reply</b> to make a reply, then enter the <b>Likes</b> for each comment. </>
+              <>
+                Click <b>Add comment</b>, choose who’s commenting and write it. Click <b>Reply</b> to answer a comment. You can set the <b>Likes</b> on each one.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-4",
-            alt: "Rere's comments and Bagas' replies on Instagram posts",
+            alt: "A comment by Rere and a reply from Bagas on an Instagram post",
           },
           {
             title: "Reels",
             text: (
-              <> Create an <b>Instagram post</b> block again, then change the <b>Type</b> to <b>Reel</b>. Select an image and fill in the caption. The results appear on the reel screen. </>
+              <>
+                Add another <b>Instagram post</b> block and set <b>Type</b> to <b>Reel</b>. Choose an image and write the caption.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-5",
-            alt: "Pak Joko Reel Editor and Instagram reel screen",
+            alt: "The editor for a reel by Pak Joko next to the reel on the phone",
           },
           {
-            title: "Instagram Stories",
+            title: "Instagram stories",
             text: (
-              <> Select <b>Story</b> in <b>Type</b>. Add images and write captions as text that appears in the story. </>
+              <>
+                Set <b>Type</b> to <b>Story</b> and choose an image. The caption becomes the text on the story.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-6",
-            alt: "Kinan Story Editor with martabak photos and text",
+            alt: "The editor for a story by Kinan with a martabak photo and text",
           },
           {
-            title: "Stickers and story settings",
+            title: "Stickers and other story settings",
             text: (
-              <> In <b>Advanced</b>, set the font, color, background, and text alignment. Select a character in <b>Mention people (@ sticker)</b>, fill in the song, create a <b>Poll sticker</b> with choices and voters. Stickers can be shifted on the phone preview screen. Set <b>Seen by</b> and <b>Viewer count</b>. Enable <b>Close friends only</b> for the green circle. </>
+              <>
+                In <b>Advanced</b>, change the font, color, background and alignment of the text. Use <b>Mention people (@ sticker)</b> to tag someone, add a song, or make a <b>Poll sticker</b> with options and voters. You can drag stickers around on the phone. <b>Seen by</b> and <b>Viewer count</b> control who has seen the story, and <b>Close friends only</b> adds the green ring.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-7",
-            alt: "Instagram Stories with Advanced settings and mention, music and poll stickers",
+            alt: "An Instagram story with a mention, a song and a poll, next to its Advanced settings",
           },
           {
-            title: "Answer questions in stories",
+            title: "Answer a question in a story",
             text: (
-              <> In <b>Answer a question</b>, fill in the title of the sticker and the question being answered. Write the answer in <b>Caption</b>. The pen name can be filled in for story notes. </>
+              <>
+                Under <b>Answer a question</b>, type the sticker title and the question. Write the answer in <b>Caption</b>. The name of the person who asked is optional. It’s only a note for you.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-8",
-            alt: "Story Rere with question cards and answers",
+            alt: "A story by Rere with a question sticker and her answer",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Fake Instagram comments that appeared recently",
+        title: "Instagram comments that come in later",
         steps: [
           {
-            title: "Comment Block",
+            title: "Add a Comments block",
             text: (
-              <> Add <b>Comments</b> block, select Instagram and the target post. Add comments and replies when they appear in the story. </>
+              <>
+                Want a comment to arrive later in the story? Add a <b>Comments</b> block, choose Instagram and the post, then write the comments and replies.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-9",
-            alt: "Comment Editor referring to Bagas' Instagram post",
+            alt: "The Comments block linked to Bagas’s Instagram post",
           },
         ],
       },
       {
         id: "direct-message",
-        title: "How to make a fake Instagram DM chat",
+        title: "How to make a fake Instagram DM",
         steps: [
           {
-            title: "Write a DM and select the message type",
+            title: "Write a DM",
             text: (
-              <> Add <b>Direct message</b> block, select Instagram, then select chat partner. Click <b>Add message</b>. Message types include text, photos, voice messages, stickers, and shared posts. Select the sender and set the message time. </>
+              <>
+                Add a <b>Direct message</b> block, choose Instagram and then who they’re talking to. Click <b>Add message</b>, choose the sender and set the time. A message can be text, a photo, a voice message, a sticker or a shared post.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-10",
-            alt: "Direct message editor with text and various types of Instagram messages",
+            alt: "The Direct message editor with text and other types of Instagram messages",
           },
           {
-            title: "Reply to stories and chat details in Advanced",
+            title: "Story replies and other details in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. In <b>Reply to story</b>, select the target story. Use <b>Replying to message</b> for quotes and the smile icon for reactions. Select the <b>Read</b> status to appear Viewed, check <b>Edited</b> or <b>Cancelled</b>, and select the character in the <b>Typing indicator</b>. </>
+              <>
+                Open <b>Advanced</b>. Under <b>Reply to story</b>, choose the story being answered. <b>Replying to message</b> quotes a message, and the smiley adds a reaction. Set the status to <b>Read</b> to show Seen. You can also check <b>Edited</b> or <b>Cancelled</b>, or choose who’s typing under <b>Typing indicator</b>.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-11",
-            alt: "Advanced Instagram DMs with replies, reactions, edited messages, and typing indicators",
+            alt: "An Instagram DM with a reply, a reaction, an edited message and a typing indicator, next to its Advanced settings",
           },
           {
-            title: "Fake Instagram group chat",
+            title: "Instagram group chats",
             text: (
-              <> Add two or more people to chat with, fill in the group name, then write the message. Chats can be <b>Pinned</b> or <b>Muted</b>. </>
+              <>
+                Add two or more people, name the group and write the messages. You can make the chat <b>Pinned</b> or <b>Muted</b>.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-12",
-            alt: "Tower B Children's Instagram DM group editor with three figures",
+            alt: "The editor for an Instagram group called Tower B Children with three members",
           },
           {
-            title: "Message request",
+            title: "Message requests",
             text: (
-              <> To create a chat from someone you don't know, activate <b>Message request</b> and select the sender. The recipient sees the request on Instagram. </>
+              <>
+                For a DM from someone your character doesn’t know, turn on <b>Message request</b> and choose the sender. It then arrives as a request.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-13",
-            alt: "Simulated Instagram message request from Pak Joko",
+            alt: "An Instagram message request from Pak Joko",
           },
         ],
       },
       {
         id: "instagram-note",
-        title: "Fake Instagram Notes",
+        title: "Fake Instagram notes",
         steps: [
           {
             title: "Notes with songs and close friends",
             text: (
-              <> Add the <b>Instagram Notes</b> block and select the author account. Fill in notes up to 60 characters. Add notes for other characters, enter song titles and artists, or activate <b>Close friends only</b>. </>
+              <>
+                Add an <b>Instagram Notes</b> block, choose the account and write up to 60 characters. You can add notes for other characters too. A note can have a song, or be for <b>Close friends only</b>.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-14",
-            alt: "Instagram Direct with Notes Kinan, Rere, and Bagas",
+            alt: "Instagram Direct with notes from Kinan, Rere and Bagas",
           },
         ],
       },
@@ -962,56 +1120,66 @@ export const appTutorials: AppTutorial[] = [
         title: "Instagram follow notifications",
         steps: [
           {
-            title: "Start following",
+            title: "Someone starts following",
             text: (
-              <> Add the <b>New follow</b> block, select Instagram, then select who follows and who to follow. Set the time. </>
+              <>
+                Add a <b>New follow</b> block, choose Instagram, then who follows whom. Set the time.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-15",
-            alt: "Instagram follow notification editor from Bagas to Kinan",
+            alt: "The follow notification editor for Bagas following Kinan on Instagram",
           },
         ],
       },
       {
         id: "social-profile",
-        title: "Fake Instagram profile",
+        title: "Fake Instagram profiles",
         steps: [
           {
-            title: "Go to profile and fill in the grid",
+            title: "Open a profile and fill the grid",
             text: (
-              <> Add <b>Open profile</b> block, select Instagram and the character whose profile you want to open. Click <b>Autofill</b> to fill in the character's old photo grid. </>
+              <>
+                Add an <b>Open profile</b> block, then choose Instagram and the character. Click <b>Autofill</b> to fill the grid with older photos.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-16",
-            alt: "Preview Bagas Instagram profile with photo grid",
+            alt: "Bagas’s Instagram profile with a photo grid",
           },
         ],
       },
       {
         id: "pengaturan-karakter",
-        title: "Instagram account, profile photo and story line",
+        title: "Accounts, profile photos and the story row",
         steps: [
           {
-            title: "Account name, bio, followers and blue ticks",
+            title: "Username, bio, followers and blue tick",
             text: (
-              <> In the <b>Characters</b> menu, select a character then go to <b>Social media</b> → <b>Add account</b> → Instagram. Fill in your handle, display name, bio, followers and followers. Enable <b>Verified</b> or <b>Private</b> according to the story. </>
+              <>
+                In the <b>Characters</b> menu, choose a character, then go to <b>Social media</b> → <b>Add account</b> → Instagram. Fill in the handle, display name, bio, followers and following. You can also make the account <b>Verified</b> or <b>Private</b>.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-17",
-            alt: "Bagas Instagram account settings with bio and blue tick",
+            alt: "Bagas’s Instagram account settings with a bio and a blue tick",
           },
           {
-            title: "Instagram custom profile photo",
+            title: "A profile photo just for Instagram",
             text: (
-              <> On the <b>Profile</b> tab, go to <b>Profile pictures by app</b>, click <b>Add photo</b>, select Instagram, then select an image. </>
+              <>
+                In the <b>Profile</b> tab, go to <b>Profile pictures by app</b>, click <b>Add photo</b>, choose Instagram and pick an image.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-18",
-            alt: "Special Instagram profile photo for Bagas",
+            alt: "A separate Instagram profile photo for Bagas",
           },
           {
-            title: "Fill in the row of stories on the homepage",
+            title: "Fill the story row on the home feed",
             text: (
-              <> Select the character who owns the phone then open <b>Social media</b> and their Instagram account. Fill in <b>Fill story row</b> to display other characters as stories that have been viewed. Click <b>Save</b> when finished. </>
+              <>
+                Choose the phone owner and open their Instagram account under <b>Social media</b>. <b>Fill story row</b> adds other characters to the top of the home feed as stories they’ve already watched. Click <b>Save</b> when you’re done.
+              </>
             ),
             shot: "aplikasi/instagram/laptop-19",
-            alt: "Settings Fill in a series of stories on Kinan's Instagram account",
+            alt: "The Fill story row setting in Kinan’s Instagram account",
           },
         ],
       },
@@ -1019,23 +1187,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Is the fake Instagram in AU Studio connected to the real Instagram?",
-        a: "No. All posts, stories, DMs and accounts are simulations for works of fiction such as AU. Nothing is sent to the original Instagram.",
+        a: "No. It only looks like Instagram, and it’s meant for fiction like AUs. Nothing you make here is posted or sent.",
       },
       {
-        q: "How to make a fake Instagram chat or fake DM?",
-        a: "Add a Direct message block, select Instagram and chat, then add a message. You can also create group chats, story replies, reactions, and typing indicators.",
+        q: "How do I make a fake Instagram DM?",
+        a: "Add a Direct message block, choose Instagram and who they’re talking to, then write the messages. Group chats, story replies, reactions and typing indicators work too.",
       },
       {
-        q: "Can you make a fake Instagram Story with a poll?",
-        a: "Yes. Select Story in the Instagram Post block then open Advanced to add polls, mentions, songs and viewer lists.",
+        q: "Can I make a fake Instagram story with a poll?",
+        a: "Yes. In the Instagram post block, set the type to Story and open Advanced. That’s also where you add mentions, songs and viewers.",
       },
       {
-        q: "Can you make fake Instagram from your phone?",
-        a: "Yes. Open AU Studio Lite at go.hubbit.city. Instagram blocks and settings are the same as the laptop version.",
+        q: "Can I make fake Instagram posts on my phone?",
+        a: "Yes. Open go.hubbit.city on your phone. The Instagram blocks have the same settings there as on a laptop.",
       },
       {
-        q: "How to download fake Instagram as an image?",
-        a: "Click Download PNG above the phone preview, select an appropriate image size, or use Preview → Single chapter to download the entire chapter in a ZIP file.",
+        q: "How do I save a fake Instagram post as an image?",
+        a: "Click Download PNG above the phone and pick a size. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
     ],
   },
@@ -1046,206 +1214,246 @@ export const appTutorials: AppTutorial[] = [
     icons: ["x"],
     group: "Social media",
     blocks: ["tweet", "social-comments", "x-trending", "social-follow", "direct-message", "social-profile"],
-    summary: "Posts with photos and statistics, threads, quotes, polls, trending, DMs, to profiles with ticks.",
+    summary: "Posts with photos and numbers, threads, quotes, polls, trends, DMs and profiles with ticks.",
     // Google autocomplete Indonesia: fake tweet iPhone, generator, web, fake Twitter untuk AU, post, chat.
-    heading: "How to make a fake tweet on X (Twitter) for AU: post, thread and DM",
-    description: "How to make a fake tweet on X (Twitter) for AU: post with photos, threads, quotes, polls, trending, fake chat DM, and profile with blue tick.",
+    heading: "How to make a fake tweet on X (Twitter) for your AU: posts, threads and DMs",
+    description: "Make a fake tweet on X (Twitter) for your AU, with photos, threads, quotes, polls, trends, DMs and profiles with a blue tick.",
     keywords: ["fake tweets", "fake tweet generator", "fake tweet iphone", "fake tweet web", "fake twitter for au", "fake twitter post", "fake twitter generator", "fake twitter chat", "fake tweets ios"],
-    intro: "Fake tweet is a simulation of X (Twitter) posts for fictional stories like AU. In AU Studio, you can create fake Twitter posts with photos, replies, threads, quotes, polls, trending lists, as well as fake DM chats and character profiles. Write the contents of the story in the editor and the results will immediately appear on the iPhone screen.",
+    intro: "AUs grew up on Twitter, so your characters probably have accounts there too. This page shows you how to write their tweets and everything around them: replies that pile up, a quote tweet with a bit of attitude, a trending topic, or a DM nobody else is supposed to see.",
     sections: [
       {
         id: "tweet",
         title: "How to make a fake tweet on X (Twitter)",
         steps: [
           {
-            title: "Add Tweet block",
+            title: "Add a Tweet block",
             text: (
-              <> Open the scene on your character's phone, click <b>Add block</b>, search for “tweet”, then select <b>Tweet</b>. </>
+              <>
+                Open a scene on your character’s phone, click <b>Add block</b>, search for “tweet” and choose <b>Tweet</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-1",
-            alt: "Add block menu with Tweet search and X block options",
+            alt: "The Add block menu with “tweet” typed in and the X blocks",
           },
           {
-            title: "Write a post with a photo",
+            title: "Write a tweet with photos",
             text: (
-              <> Select a character in <b>Account</b>, write a post and hashtag in <b>Content</b>, then set the time. Click the <b>Media</b> box and select an image. One post can have up to four photos. </>
+              <>
+                Under <b>Account</b>, choose who’s tweeting. Write the text and hashtags in <b>Content</b> and set the time. To add photos, click the <b>Media</b> box. A tweet can have up to four.
+              </>
             ),
             shot: "aplikasi/x/laptop-2",
-            alt: "Bagas Tweet Editor with two crop photos and post X view",
+            alt: "The editor for a tweet by Bagas with two plant photos, next to the post on X",
           },
           {
-            title: "Set statistics in Advanced",
+            title: "Set likes, reposts and views in Advanced",
             text: (
-              <> Move to <b>Advanced</b>. Fill in the number of <b>Replies</b>, <b>Reposts</b>, <b>Quotes</b>, <b>Like</b>, <b>Views</b>, and <b>Bookmarks</b>. Select a character in <b>Reposted by</b> to display reposts. </>
+              <>
+                In <b>Advanced</b>, enter the number of <b>Replies</b>, <b>Reposts</b>, <b>Quotes</b>, <b>Like</b>, <b>Views</b> and <b>Bookmarks</b>. To show that someone reposted it, choose them under <b>Reposted by</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-3",
-            alt: "Advanced Tweets with statistics and previews of X posts",
+            alt: "The numbers in Advanced next to a preview of the tweet",
           },
           {
-            title: "Permission to reply, community notes, and pin posts",
+            title: "Who can reply, community notes and pinned tweets",
             text: (
-              <> In <b>Who can reply</b>, select everyone, accounts the author follows, verified accounts, or mentioned accounts. Select <b>Liked by</b> to display notifications for the author. Fill in <b>Community note</b>, and activate <b>Pinned to profile</b> if the post must appear at the top. </>
+              <>
+                Under <b>Who can reply</b>, choose everyone, accounts the author follows, verified accounts or only people mentioned. <b>Liked by</b> sends the author a notification. You can also write a <b>Community note</b>, or turn on <b>Pinned to profile</b> to keep the tweet at the top of the profile.
+              </>
             ),
             shot: "aplikasi/x/laptop-4",
-            alt: "Advanced X settings for community notes, reply permissions, and pinned posts",
+            alt: "Advanced settings for a community note, who can reply and a pinned tweet",
           },
           {
-            title: "Add replies and reply to comments",
+            title: "Add replies",
             text: (
-              <> In the <b>Replies</b> section, click <b>Add reply</b>, select the author and enter the text. Set the date, time, statistics and photos for each reply. Click <b>Reply</b> to reply to a specific reply. On mobile, tap <b>Relevant</b> to sort replies. </>
+              <>
+                Under <b>Replies</b>, click <b>Add reply</b>, choose who’s replying and write the text. Each reply has its own date, time, numbers and photos. Click <b>Reply</b> to answer a specific one. On the phone, tap <b>Relevant</b> to change the order.
+              </>
             ),
             shot: "aplikasi/x/laptop-5",
-            alt: "Kinan's reply and Bagas' reply on fake tweet details",
+            alt: "A reply from Kinan and an answer from Bagas under a fake tweet",
           },
           {
-            title: "Posts longer than 280 characters",
+            title: "Tweets longer than 280 characters",
             text: (
-              <> Write long content in the Tweet block. When longer than 280 characters, on the homepage readers can tap <b>Show more</b> to read the full text. </>
+              <>
+                Just keep typing in the Tweet block. Past 280 characters, the timeline cuts the tweet off and readers can tap <b>Show more</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-6",
-            alt: "Fake tweet X contains a long story in the editor and homepage",
+            alt: "A long fake tweet in the editor and on the timeline",
           },
           {
-            title: "Video media",
+            title: "Videos",
             text: (
-              <> Select an image in <b>Media</b>, then fill in <b>Video duration (seconds)</b> to display it as a video simulation. Fill in zero for regular photos. </>
+              <>
+                Choose an image in <b>Media</b> and enter a <b>Video duration (seconds)</b> to make it look like a video. Set it to 0 for a normal photo.
+              </>
             ),
             shot: "aplikasi/x/laptop-7",
-            alt: "Tweet editor with single crop image and video duration",
+            alt: "The tweet editor with one plant photo and a video length",
           },
           {
-            title: "Create a thread or Twitter thread",
+            title: "Make a thread",
             text: (
-              <> Add another <b>Tweet</b> block from the same author account. In <b>Reply to post</b>, select the first post to appear as a thread. Select another author if you want to display replies from other people. </>
+              <>
+                Add another <b>Tweet</b> block from the same account and choose the first tweet under <b>Reply to post</b>. That makes it a thread. If the account is someone else’s, it’s a reply.
+              </>
             ),
             shot: "aplikasi/x/laptop-8",
-            alt: "Thread editor with Bagas Tweets replying to previous posts",
+            alt: "A thread by Bagas, with one tweet replying to his earlier one",
           },
           {
-            title: "Quote or delete tweets",
+            title: "Quote or delete a tweet",
             text: (
-              <> To create a quote tweet, write the contents of the new post then select <b>Quote post</b> in Advanced. Enable <b>Deleted by author</b> and set the time so that the post disappears at that time in the story. </>
+              <>
+                To quote a tweet, write the new one, then choose the original under <b>Quote post</b> in Advanced. To make a tweet disappear, turn on <b>Deleted by author</b> and set when it’s deleted in the story.
+              </>
             ),
             shot: "aplikasi/x/laptop-9",
-            alt: "Rere's tweet quote editor with quote and deletion settings",
+            alt: "The editor for a quote tweet by Rere with the delete settings",
           },
           {
-            title: "Create a Twitter poll",
+            title: "Make a poll",
             text: (
-              <> Write a question in <b>Content</b>, activate <b>Poll</b> in Advanced, then fill in two to four choices, the vote count, and the voters. One character can only choose one answer. Set the closing time in <b>Ends at</b>. </>
+              <>
+                Write the question in <b>Content</b> and turn on <b>Poll</b> in Advanced. Add two to four options, the number of votes and who voted. Each character gets one vote. Set when the poll closes under <b>Ends at</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-10",
-            alt: "Kinan's fake tweet poll with the choices of Bagas, Rere, and Pak Joko",
+            alt: "A poll tweeted by Kinan with votes from Bagas, Rere and Pak Joko",
           },
         ],
       },
       {
         id: "social-comments",
-        title: "Fake tweet replies that came later",
+        title: "Replies that come in later",
         steps: [
           {
-            title: "Comment Block",
+            title: "Add a Comments block",
             text: (
-              <> Add a <b>Comments</b> block to the next part of the story. Select X and the target post, then write a reply. </>
+              <>
+                To let replies arrive later in the story, add a <b>Comments</b> block. Choose X and the tweet, then write the reply.
+              </>
             ),
             shot: "aplikasi/x/laptop-11",
-            alt: "Comment Editor X referring to the Bagas plant tweet",
+            alt: "The Comments block linked to Bagas’s tweet about his plant",
           },
         ],
       },
       {
         id: "x-trending",
-        title: "Make fake trending X (Twitter)",
+        title: "Make a fake trends list on X (Twitter)",
         steps: [
           {
-            title: "Trending",
+            title: "Get a topic trending",
             text: (
-              <> Add <b>X trends</b> block. Fill in the location, time, topic name and category. In <b>Advanced</b>, fill in the number of posts and related trends. Add or move topics with the arrows to organize rankings. Tap a topic in the phone preview to see search results. </>
+              <>
+                Add an <b>X trends</b> block. Fill in the location, time, topics and categories. In <b>Advanced</b>, you can add the number of posts and related trends. Use the arrows to change the ranking. On the phone, tap a topic to see its search results.
+              </>
             ),
             shot: "aplikasi/x/laptop-12",
-            alt: "Trending X Editor and trending list of #Kemuning Plants in Indonesia",
+            alt: "The X trends editor and a list of trends in Indonesia with a plant hashtag",
           },
         ],
       },
       {
         id: "social-follow",
-        title: "Follower notifications on X",
+        title: "Follow notifications on X",
         steps: [
           {
-            title: "Start following",
+            title: "Someone starts following",
             text: (
-              <> Add a <b>New follow</b> block, select X, then select who follows and who to follow. Set the time. A notification appears on the phone of the character being followed. </>
+              <>
+                Add a <b>New follow</b> block, choose X, then who follows whom. Set the time. The person being followed gets the notification on their phone.
+              </>
             ),
             shot: "aplikasi/x/laptop-13",
-            alt: "Notification Bagas starts following Kinan on X",
+            alt: "A notification that Bagas followed Kinan on X",
           },
         ],
       },
       {
         id: "direct-message",
-        title: "How to make a fake chat DM X (Twitter)",
+        title: "How to make a fake DM on X (Twitter)",
         steps: [
           {
-            title: "Write a DM and share the post",
+            title: "Write a DM and share a tweet",
             text: (
-              <> Add a <b>Direct message</b> block, select participants, then select X in <b>Apps</b>. Click <b>Add message</b>, select the sender, fill in the message and the time. Select the <b>Post</b> type to share the tweet you have created. </>
+              <>
+                Add a <b>Direct message</b> block, choose the participants and set <b>Apps</b> to X. Click <b>Add message</b>, choose the sender, then write the message and set the time. To share one of your tweets, change the type to <b>Post</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-14",
-            alt: "DM X editor with private messages and shared tweets",
+            alt: "The X DM editor with private messages and a shared tweet",
           },
           {
             title: "Photos, videos, voice messages and stickers",
             text: (
-              <> Select the <b>Photos</b> type and image, fill in the description if necessary. For <b>Video</b>, select the preview image and its duration. <b>Voice message</b> is filled with duration. Select an image for <b>Sticker</b>. </>
+              <>
+                For <b>Photos</b>, choose an image and add a caption if you like. A <b>Video</b> needs a thumbnail and a length. A <b>Voice message</b> only needs a length, and a <b>Sticker</b> only needs an image.
+              </>
             ),
             shot: "aplikasi/x/laptop-15",
-            alt: "DM X contains crop photos, videos, voice messages and stickers",
+            alt: "An X DM with a plant photo, a video, a voice message and a sticker",
           },
           {
-            title: "Location, songs, documents and system info",
+            title: "Locations, songs, documents and system info",
             text: (
-              <> Select <b>Location</b> and enter the name of the place, or <b>Song</b> and enter the title and artist. For <b>Document</b>, fill in the file name, size and page in Advanced. Use <b>System info</b> for information such as missed calls. </>
+              <>
+                For a <b>Location</b>, type the name of the place. For a <b>Song</b>, type the title and artist. A <b>Document</b> needs a file name, and you can set its size and pages in Advanced. Use <b>System info</b> for things like a missed call.
+              </>
             ),
             shot: "aplikasi/x/laptop-16",
-            alt: "DM X with location, songs, documents and system info",
+            alt: "An X DM with a location, a song, a document and system info",
           },
           {
             title: "Replies, reactions, status and typing indicators",
             text: (
-              <> In <b>Advanced</b>, select the message to reply to, set the delivery status, check <b>Edited</b>, click the smile icon to react, or check <b>Cancelled</b> to withdraw the message. Select the character in <b>Typing indicator</b>. </>
+              <>
+                In <b>Advanced</b>, you can choose which message is being answered, set the message status, check <b>Edited</b>, or click the smiley to react. Check <b>Cancelled</b> to delete a message. To show someone typing, choose them under <b>Typing indicator</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-17",
-            alt: "Advanced DM X contains replies, reactions, edited messages and typing indicators",
+            alt: "An X DM with a reply, a reaction, an edited message and a typing indicator, next to its Advanced settings",
           },
           {
-            title: "Message request",
+            title: "Message requests",
             text: (
-              <> Enable <b>Message request</b> on chats from strangers. The recipient will see a message request before accepting the conversation. </>
+              <>
+                Turn on <b>Message request</b> for a DM from a stranger. Your character has to accept it before the chat starts.
+              </>
             ),
             shot: "aplikasi/x/laptop-18",
-            alt: "Simulation of a DM X message request from Pak Joko",
+            alt: "An X message request from Pak Joko",
           },
           {
-            title: "DM X Group",
+            title: "Group DMs",
             text: (
-              <> Add two or more people to chat with and name the group. Conversations can be <b>Pinned</b> or <b>Muted</b>. </>
+              <>
+                Add two or more people and name the group. You can make it <b>Pinned</b> or <b>Muted</b>.
+              </>
             ),
             shot: "aplikasi/x/laptop-19",
-            alt: "DM X Plant Guard group editor with three participants",
+            alt: "The editor for an X group chat with three members",
           },
         ],
       },
       {
         id: "social-profile",
-        title: "Fake profile X (Twitter)",
+        title: "Fake X (Twitter) profiles",
         steps: [
           {
-            title: "Open old profiles and posts",
+            title: "Open a profile and add older tweets",
             text: (
-              <> Add <b>Open profile</b> block, select X, then select character. Click <b>Autofill</b> to add old posts without a new block. Or upload a photo, select an asset, and use <b>Write in bulk</b> to create one post per line. </>
+              <>
+                Add an <b>Open profile</b> block, then choose X and the character. Click <b>Autofill</b> to add older tweets without making a block for each one. You can also upload photos, choose them from your assets, or use <b>Write in bulk</b> to type one tweet per line.
+              </>
             ),
             shot: "aplikasi/x/laptop-20",
-            alt: "X Bagas profile page and list of old posts in the editor",
+            alt: "Bagas’s X profile next to the list of older tweets in the editor",
           },
         ],
       },
@@ -1254,20 +1462,24 @@ export const appTutorials: AppTutorial[] = [
         title: "X account, blue tick and profile photo",
         steps: [
           {
-            title: "Account, verification check and cover",
+            title: "Account, tick and cover photo",
             text: (
-              <> Go to <b>Characters</b> → <b>Social media</b> → account X. Fill in the handle, display name, bio, number of followers and followed. Enable <b>Verified</b> and select the blue, gold, or gray tick, or enable <b>Private</b>. Fill in the cover photo, location, link, and month of joining. </>
+              <>
+                Go to <b>Characters</b> → <b>Social media</b> and open the X account. Fill in the handle, display name, bio, followers and following. Turn on <b>Verified</b> for a blue, gold or gray tick, or <b>Private</b> for a locked account. You can also set the cover photo, location, link and the month they joined.
+              </>
             ),
             shot: "aplikasi/x/laptop-21",
-            alt: "X Bagas account settings with blue tick, bio, followers and cover",
+            alt: "Bagas’s X account settings with a blue tick, bio, followers and cover photo",
           },
           {
-            title: "X custom profile photo",
+            title: "A profile photo just for X",
             text: (
-              <> In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → X and select an image. Click <b>Save</b> when finished. </>
+              <>
+                In the <b>Profile</b> tab, go to <b>Profile pictures by app</b> → <b>Add photo</b> → X and pick an image. Click <b>Save</b> when you’re done.
+              </>
             ),
             shot: "aplikasi/x/laptop-22",
-            alt: "Bagas special X profile photo settings",
+            alt: "A separate X profile photo for Bagas",
           },
         ],
       },
@@ -1275,23 +1487,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Are fake tweets in AU Studio connected to real X?",
-        a: "No. All posts, profiles and DMs are created as simulations for fictional stories such as AU. Nothing is posted to the original X.",
+        a: "No. They only look like posts on X, and they’re meant for fiction like AUs. Nothing is posted to X.",
       },
       {
-        q: "How to create a fake Twitter thread?",
-        a: "Create multiple blocks of Tweets with the same author account, then select the previous post in Reply to post. Posts will appear as threads.",
+        q: "How do I make a fake Twitter thread?",
+        a: "Add several Tweet blocks from the same account. In each one, choose the tweet before it under Reply to post.",
       },
       {
-        q: "Can you make fake tweets with photos and polls?",
-        a: "Yes. Add photos via Media, or enable Polling in Advanced to determine your vote, vote and end time.",
+        q: "Can I make a fake tweet with photos or a poll?",
+        a: "Yes. Add photos under Media. For a poll, turn on Poll in Advanced and fill in the options, votes and end time.",
       },
       {
-        q: "Can you make fake tweets from your phone?",
-        a: "Yes. Open AU Studio Lite at go.hubbit.city. Tweet blocks, Direct messages and X profile settings are the same as the laptop version.",
+        q: "Can I make a fake tweet on my phone?",
+        a: "Yes. Open go.hubbit.city on your phone. Tweets, DMs and X profiles have the same settings there as on a laptop.",
       },
       {
         q: "How do I save a fake tweet as an image?",
-        a: "Click Download PNG on the phone preview and select the image size. For entire chapters at once, use Preview → Single chapter and download as ZIP.",
+        a: "Click Download PNG above the phone and pick a size. To download a whole chapter as a ZIP, go to Preview → Whole chapter.",
       },
     ],
   },

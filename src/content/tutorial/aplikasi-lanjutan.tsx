@@ -12,8 +12,8 @@ export const additionalAppTutorials: AppTutorial[] = [
     heading: "Cara bikin fake chat Telegram untuk AU: chat, grup, channel dan call",
     description: "Cara bikin fake chat Telegram untuk AU: foto, video bulat, voice note, polling, centang, pesan tersemat, grup, channel, telepon dan profil.",
     keywords: ["fake chat telegram", "fake telegram chat", "fake chat telegram iphone", "fake chat telegram maker", "fake chat grup telegram", "fake telegram channel", "fake video call telegram", "fake telegram poll"],
-    summary: "Chat pribadi, grup, channel, semua jenis pesan, status, telepon, video call, profil dan latar chat.",
-    intro: "Fake chat Telegram adalah simulasi percakapan Telegram untuk karya fiksi seperti AU. Di AU Studio, kamu dapat membuat chat pribadi atau grup, siaran channel, polling, video bulat, voice note, centang, pesan yang diteruskan, panggilan serta profil karakter. Tulis percakapannya di editor laptop atau HP, lalu lihat hasilnya di layar iPhone simulasi.",
+    summary: "Chat pribadi, grup, channel, semua jenis pesan, telepon, video call, profil, dan latar chat.",
+    intro: "Di AU, Telegram biasanya dipakai untuk grup warga, channel gosip, atau chat yang tidak boleh ketahuan. Ketiganya bisa kamu bikin sebagai fake chat Telegram di AU Studio. Video bulat, polling, pesan tersemat, dan centang duanya juga ada. Tulis percakapannya di laptop atau HP, lalu cek hasilnya di layar iPhone.",
     blocks: ["telegram", "phone-call", "video-call", "notification"],
     sections: [
       {
@@ -22,17 +22,21 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Tambah blok Telegram",
-            text: (<>
-              Buka scene dari sudut pandang pemilik HP, klik <b>Tambah blok</b>, ketik “telegram”, lalu pilih <b>Telegram</b>.
-            </>),
+            text: (
+              <>
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “telegram”, lalu pilih <b>Telegram</b>.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-1",
             alt: "Pilihan Telegram pada menu Tambah blok",
           },
           {
             title: "Tulis percakapan pribadi",
-            text: (<>
-              Di <b>Peserta</b>, pilih satu lawan bicara. Pemilik HP otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirim dan jenis Teks, lalu isi pesan dan waktunya. Untuk memindahkan atau menghapus pesan, gunakan panah dan ikon sampah. Tekan ⌘/Ctrl + Enter di kolom pesan untuk menambah pesan berikutnya.
-            </>),
+            text: (
+              <>
+                Pilih satu lawan chat di <b>Peserta</b>. Pemilik HP sudah otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirimnya, lalu tulis isi dan waktunya. Pesan bisa digeser dengan tombol panah atau dihapus dengan ikon sampah. Biar cepat, tekan ⌘/Ctrl + Enter untuk langsung menambah pesan berikutnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-2",
             alt: "Editor Telegram berisi percakapan pribadi Kinan dan Rere",
           },
@@ -44,41 +48,51 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Foto dan video",
-            text: (<>
-              Di <b>Jenis pesan</b>, pilih <b>Foto</b> atau <b>Video</b>. Pilih gambar sebagai foto atau cuplikan video, isi keterangan jika perlu, dan atur durasi video dalam detik.
-            </>),
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi <b>Foto</b> atau <b>Video</b>, lalu pilih gambarnya. Untuk video, gambar itu jadi cuplikannya, dan durasinya kamu isi dalam detik. Keterangan boleh dikosongkan.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-3",
             alt: "Pesan foto martabak dan video di Telegram",
           },
           {
             title: "Video bulat dan voice note",
-            text: (<>
-              Pilih Video dan isi durasi, lalu di Advanced centang <b>Video bulat</b> untuk bentuk video message khas Telegram. Untuk <b>Pesan suara</b>, pilih pengirim dan isi durasi tanpa perlu mengunggah rekaman.
-            </>),
+            text: (
+              <>
+                Untuk video bulat khas Telegram, pilih jenis Video, isi durasinya, lalu centang <b>Video bulat</b> di Advanced. <b>Pesan suara</b> cukup diisi durasinya. Tidak perlu mengunggah rekaman.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-4",
             alt: "Video bulat dan pesan suara Telegram dengan durasi",
           },
           {
             title: "Stiker dan kartu lagu",
-            text: (<>
-              Pilih <b>Stiker</b>, unggah atau pilih gambar stiker dan isi teks bila perlu. Untuk <b>Lagu</b>, tulis judul dan artis dengan format judul — artis dan pilih gambar sampul.
-            </>),
+            text: (
+              <>
+                <b>Stiker</b>: unggah atau pilih gambarnya. <b>Lagu</b>: tulis dengan format judul - artis, lalu pilih gambar sampulnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-5",
             alt: "Stiker dan kartu lagu Lampu Kota di chat Telegram",
           },
           {
             title: "Dokumen dan kartu kontak",
-            text: (<>
-              Pilih <b>Dokumen</b>, tulis nama file, lalu di Advanced isi <b>Ukuran</b> serta <b>Halaman</b>. Untuk <b>Kontak</b>, pilih karakter yang akan dibagikan, atau isi nama kontak jika tidak memilih karakter.
-            </>),
+            text: (
+              <>
+                <b>Dokumen</b>: tulis nama filenya, lalu isi <b>Ukuran</b> dan <b>Halaman</b> di Advanced. <b>Kontak</b>: pilih karakter yang kontaknya dibagikan, atau ketik namanya kalau dia bukan karakter di ceritamu.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-6",
             alt: "Dokumen Daftar Titipan.pdf dan kontak Pak Joko di Telegram",
           },
           {
             title: "Lokasi biasa, lokasi live dan info sistem",
-            text: (<>
-              Pilih <b>Lokasi</b> dan isi nama tempat. Centang <b>Live</b> untuk menunjukkan lokasi sedang bergerak. Untuk pemberitahuan di tengah percakapan, pilih <b>Info sistem</b> dan tulis isinya.
-            </>),
+            text: (
+              <>
+                <b>Lokasi</b>: isi nama tempatnya, lalu centang <b>Live</b> kalau orangnya sedang bergerak. <b>Info sistem</b> adalah tulisan kecil di tengah chat.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-7",
             alt: "Kartu lokasi biasa, lokasi live dan info sistem di Telegram",
           },
@@ -90,49 +104,61 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Centang satu, centang dua dan pesan mengirim",
-            text: (<>
-              Pindah ke <b>Advanced</b>. Pada pesan pemilik HP, pilih <b>Mengirim (jam)</b>, <b>Terkirim (satu centang)</b>, atau <b>Dibaca (dua centang)</b>. Di Telegram, dua centang menunjukkan pesan sudah dibaca.
-            </>),
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih status pesan pemilik HP: <b>Mengirim (jam)</b>, <b>Terkirim (satu centang)</b>, atau <b>Dibaca (dua centang)</b>. Di Telegram, centang dua artinya pesannya sudah dibaca.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-8",
             alt: "Tiga status pesan Telegram: dibaca, terkirim dan mengirim",
           },
           {
             title: "Membalas pesan dan menambahkan reaksi",
-            text: (<>
-              Pada pesan kedua atau berikutnya, pilih pesan sebelumnya di <b>Membalas pesan</b>. Klik ikon tambah reaksi, pilih karakter dan emoji. Klik emoji yang telah ditambahkan untuk menghapusnya.
-            </>),
+            text: (
+              <>
+                Mulai dari pesan kedua, kamu bisa memilih pesan yang dibalas di <b>Membalas pesan</b>. Untuk reaksi, klik ikon tambah reaksi, lalu pilih siapa yang bereaksi dan emojinya. Salah pilih? Klik emojinya lagi untuk menghapus.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-9",
             alt: "Balasan Kinan dengan kutipan pesan dan reaksi emoji Telegram",
           },
           {
             title: "Teruskan dan sematkan pesan",
-            text: (<>
-              Centang <b>Diteruskan</b>, isi <b>Diteruskan dari</b> dengan nama orang atau channel. Centang <b>Disematkan</b> pada pesan penting supaya muncul di bilah di bawah judul chat; pesan terakhir yang disematkan tampil di sana.
-            </>),
+            text: (
+              <>
+                Centang <b>Diteruskan</b>, lalu isi nama orang atau channel asalnya di <b>Diteruskan dari</b>. Centang <b>Disematkan</b> supaya pesannya menempel di bilah bawah judul chat. Kalau yang disematkan lebih dari satu, yang tampil pesan terakhir.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-10",
             alt: "Pesan diteruskan dari Info Kemuning dan bilah Pesan Tersemat",
           },
           {
             title: "Pesan diedit dan dibatalkan",
-            text: (<>
-              Centang <b>Diedit</b> untuk menampilkan keterangan pesan yang sudah diubah. Centang <b>Dibatalkan</b> untuk menghapus pesan dari tampilan Telegram.
-            </>),
+            text: (
+              <>
+                Centang <b>Diedit</b> untuk pesan yang sudah diubah. Kalau kamu mencentang <b>Dibatalkan</b>, pesannya hilang dari chat, sama seperti di Telegram.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-11",
             alt: "Editor Telegram dengan pesan diedit dan dibatalkan; pesan yang ditarik tidak muncul pada preview",
           },
           {
             title: "Status online dan terakhir dilihat",
-            text: (<>
-              Di bawah daftar pesan, buka <b>Keterangan di bawah nama</b>. Pilih Otomatis, Online, Terakhir dilihat atau Terakhir dilihat baru-baru ini. Jika memilih waktu tertentu, isi <b>Terakhir dilihat pada</b>.
-            </>),
+            text: (
+              <>
+                Di bawah daftar pesan, buka <b>Keterangan di bawah nama</b>. Pilihannya Otomatis, Online, Terakhir dilihat, atau Terakhir dilihat baru-baru ini. Kalau mau jam tertentu, isi <b>Terakhir dilihat pada</b>.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-12",
             alt: "Pengaturan waktu terakhir dilihat Telegram di Advanced",
           },
           {
             title: "Indikator mengetik",
-            text: (<>
-              Pada <b>Indikator mengetik di akhir</b>, pilih karakter selain pemilik HP. Keterangan mengetik muncul ketika blok itu ditampilkan. Pilih Tidak ada bila tokoh berhenti mengetik.
-            </>),
+            text: (
+              <>
+                Di <b>Indikator mengetik di akhir</b>, pilih siapa yang sedang mengetik. Kalau tidak ada yang mengetik, pilih Tidak ada.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-13",
             alt: "Pengaturan indikator mengetik Rere pada blok Telegram",
           },
@@ -144,25 +170,31 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Buat grup dan beri nama",
-            text: (<>
-              Tambah blok Telegram, pilih minimal dua orang sebagai lawan chat, lalu isi <b>Nama grup</b>. Tulis pesan dari anggota yang berbeda; nama pengirim dan warna pembeda akan muncul di grup.
-            </>),
+            text: (
+              <>
+                Tambah blok Telegram, pilih dua orang atau lebih, lalu isi <b>Nama grup</b>. Di grup, nama tiap pengirim tampil dengan warna berbeda.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-14",
             alt: "Grup Telegram Warga Tower B dengan tiga peserta",
           },
           {
             title: "Buat polling dalam grup",
-            text: (<>
-              Pilih jenis <b>Polling</b>, isi pertanyaannya, lalu tambah pilihan serta tentukan siapa yang memilih masing-masing. Aktifkan <b>Boleh pilih lebih dari satu</b> agar tokoh bisa memilih beberapa jawaban; jika dimatikan satu orang hanya bisa memilih satu.
-            </>),
+            text: (
+              <>
+                Ganti jenis pesan jadi <b>Polling</b>, tulis pertanyaannya, tambah pilihan, lalu tentukan siapa memilih apa. Biasanya satu orang cuma bisa memilih satu. Kalau mau lebih, nyalakan <b>Boleh pilih lebih dari satu</b>.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-15",
             alt: "Polling Telegram grup dengan dua pilihan dan pemilih",
           },
           {
             title: "Sematkan dan bisukan obrolan",
-            text: (<>
-              Di bagian pengaturan peserta, aktifkan <b>Disematkan</b> supaya obrolan berada di atas daftar chat, atau <b>Bisu</b> untuk membisukan obrolan. Ketuk kembali di HP preview untuk melihat daftar obrolan.
-            </>),
+            text: (
+              <>
+                Nyalakan <b>Disematkan</b> supaya obrolannya ada di atas daftar chat, atau <b>Bisu</b> untuk membisukannya. Mau lihat hasilnya? Ketuk tombol kembali di HP preview untuk membuka daftar obrolan.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-16",
             alt: "Daftar obrolan Telegram dengan grup disematkan dan dibisukan",
           },
@@ -174,9 +206,11 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Channel dan postingan siaran",
-            text: (<>
-              Aktifkan <b>Channel (siaran satu arah)</b>, pilih pemilik channel sebagai peserta pertama dan anggota lainnya bila perlu. Isi Nama channel, Deskripsi channel, dan Jumlah pelanggan. Tulis pesan sebagai siaran; di Advanced isi <b>Jumlah dilihat</b> per post, reaksi atau pesan tersemat. Jika jumlah dilihat dikosongkan, simulator menghitungnya dari pelanggan.
-            </>),
+            text: (
+              <>
+                Nyalakan <b>Channel (siaran satu arah)</b>. Peserta pertama jadi pemilik channel. Isi Nama channel, Deskripsi channel, dan Jumlah pelanggan, lalu tulis pesannya. Di Advanced, kamu bisa mengisi <b>Jumlah dilihat</b> di tiap post, menambah reaksi, atau menyematkan pesan. Kalau jumlah dilihat dikosongkan, angkanya dihitung dari jumlah pelanggan.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-17",
             alt: "Channel Info Kemuning dengan pengumuman, pelanggan, tayangan dan reaksi",
           },
@@ -188,9 +222,11 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Panggilan suara Telegram",
-            text: (<>
-              Pilih <b>Telepon</b>, tentukan penelepon, penerima dan aplikasi Telegram. Pilih status masuk, keluar, berlangsung, selesai, tidak terjawab atau ditolak. Di Advanced, isi durasi detik serta dialog jika diperlukan.
-            </>),
+            text: (
+              <>
+                Tambah blok <b>Telepon</b>, pilih penelepon dan penerimanya, lalu pilih Telegram. Statusnya bisa masuk, keluar, berlangsung, selesai, tidak terjawab, atau ditolak. Durasi dan dialognya diisi di Advanced.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-18",
             alt: "Editor panggilan suara Telegram yang selesai",
           },
@@ -202,17 +238,21 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Bikin panggilan video",
-            text: (<>
-              Pilih <b>Video call</b>, tentukan penelepon dan penerima, pilih Telegram, lalu atur status dan waktu. Isi durasi dan baris <b>Dialog</b> untuk caption saat panggilan berlangsung.
-            </>),
+            text: (
+              <>
+                Tambah blok <b>Video call</b>, pilih penelepon dan penerimanya, lalu pilih Telegram. Atur status, waktu, dan durasinya. Kalimat yang kamu tulis di <b>Dialog</b> tampil sebagai caption selama panggilan berlangsung.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-19",
             alt: "Panggilan video Telegram dengan dialog caption",
           },
           {
             title: "Riwayat panggilan di chat",
-            text: (<>
-              Setelah panggilan selesai, ditolak atau tak terjawab, buka lagi chat yang sama. Panggilan yang sudah terjadi ditampilkan sebagai bagian dari riwayat chat jika melibatkan peserta itu. Ketuk tab Panggilan dari daftar obrolan untuk melihat riwayat panggilan.
-            </>),
+            text: (
+              <>
+                Panggilan yang selesai, ditolak, atau tak terjawab otomatis masuk ke chat Telegram dengan orang yang sama. Riwayat lengkapnya ada di tab Panggilan, di daftar obrolan.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-20",
             alt: "Riwayat panggilan Telegram dan percakapan lanjutan",
           },
@@ -224,33 +264,41 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Lihat info kontak dan media",
-            text: (<>
-              Di HP preview, ketuk nama lawan bicara di atas chat untuk melihat foto profil, nama, status, username, nomor fiktif, bio serta daftar media yang dibagikan. Untuk grup atau channel, layar info menampilkan detail anggota atau pelanggan dan deskripsi channel.
-            </>),
+            text: (
+              <>
+                Di HP preview, ketuk nama lawan chat di atas layar. Yang terbuka: foto profil, status, username, nomor fiktif, bio, dan media yang pernah dibagikan. Di grup atau channel, isinya daftar anggota atau pelanggan dan deskripsinya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-21",
             alt: "Layar info kontak Telegram Rere",
           },
           {
             title: "Atur akun Telegram dan bio",
-            text: (<>
-              Di menu <b>Karakter</b>, pilih tokohnya, buka <b>Media sosial</b>, klik Tambah akun dan pilih Telegram. Isi Handle, Nama tampilan dan Bio. Di Profil, isi nomor telepon fiktif bila dibutuhkan; gunakan nomor contoh seperti 0841.
-            </>),
+            text: (
+              <>
+                Di menu <b>Karakter</b>, pilih karakternya, buka <b>Media sosial</b>, klik Tambah akun, lalu pilih Telegram. Isi Handle, Nama tampilan, dan Bio. Nomor teleponnya ada di tab Profil. Pakai nomor fiktif, misalnya yang berawalan 0841.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-22",
             alt: "Pengaturan akun Telegram Rere di menu Karakter",
           },
           {
             title: "Foto khusus Telegram",
-            text: (<>
-              Di tab <b>Profil</b>, pilih Foto profil per aplikasi, klik Tambah foto, lalu Telegram dan pilih gambar. Foto ini dipakai khusus untuk Telegram.
-            </>),
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka Foto profil per aplikasi, klik Tambah foto, lalu pilih Telegram dan gambarnya. Aplikasi lain tetap memakai foto utama.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-23",
             alt: "Foto profil Telegram khusus Rere",
           },
           {
             title: "Latar chat Telegram",
-            text: (<>
-              Pilih tokoh pemilik HP, buka tab <b>Ponsel</b>, cari Latar chat per aplikasi dan pasang gambar Telegram. Pengaturan itu berlaku di semua percakapan Telegram pada HP milik tokoh tersebut. Klik <b>Simpan</b> jika sudah selesai.
-            </>),
+            text: (
+              <>
+                Pilih karakter pemilik HP, buka tab <b>Ponsel</b>, lalu pasang gambar untuk Telegram di Latar chat per aplikasi. Latarnya berlaku untuk semua chat Telegram di HP itu. Kalau sudah, klik <b>Simpan</b>.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-24",
             alt: "Pengaturan latar chat Telegram pada ponsel Kinan",
           },
@@ -262,7 +310,11 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Notifikasi pesan Telegram",
-            text: <>Tambah blok <b>Notifikasi</b>, pilih Telegram dan tipe Chat, lalu pilih pengirim serta isi pesan dan waktunya. Notifikasi juga dapat ditambahkan pada blok Lock screen untuk menampilkan beberapa pesan sekaligus.</>,
+            text: (
+              <>
+                Tambah blok <b>Notifikasi</b>, pilih Telegram dan tipe Chat, lalu isi pengirim, pesan, dan waktunya. Mau beberapa notifikasi sekaligus? Pakai blok Lock screen.
+              </>
+            ),
             shot: "aplikasi/fake-chat-telegram/laptop-25",
             alt: "Notifikasi chat Telegram dari Rere di HP preview",
           },
@@ -270,11 +322,11 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
     ],
     faq: [
-      { q: "Apakah fake chat Telegram di AU Studio terhubung ke Telegram asli?", a: "Tidak. Semua pesan, channel, panggilan dan profil adalah simulasi untuk cerita fiksi. Tidak ada pesan yang dikirim ke Telegram asli." },
-      { q: "Apa beda grup dan channel Telegram?", a: "Grup berisi beberapa peserta yang mengirim pesan. Channel merupakan siaran satu arah dengan jumlah pelanggan dan tayangan post yang dapat diisi." },
-      { q: "Bisa bikin video bulat, polling dan pesan tersemat Telegram?", a: "Bisa. Pilih jenis Video dan centang Video bulat di Advanced. Untuk polling, pilih Polling sebagai jenis pesan. Centang Disematkan pada pesan penting untuk menampilkan bilah pesan tersemat." },
-      { q: "Bisa membuat fake chat Telegram dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Pengaturan blok Telegram sama dengan versi laptop." },
-      { q: "Bagaimana cara mengunduh simulasi Telegram?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      { q: "Apakah fake chat Telegram di AU Studio terhubung ke Telegram asli?", a: "Tidak. Semua pesan, channel, panggilan, dan profilnya cuma simulasi untuk cerita fiksi, jadi tidak ada yang dikirim ke Telegram asli." },
+      { q: "Apa beda grup dan channel Telegram?", a: "Di grup, semua peserta bisa kirim pesan. Channel isinya siaran satu arah dari pemiliknya, dan kamu bisa mengisi jumlah pelanggan dan jumlah dilihat di tiap post." },
+      { q: "Bisa bikin video bulat, polling dan pesan tersemat Telegram?", a: "Bisa. Untuk video bulat, pilih jenis Video lalu centang Video bulat di Advanced. Polling dipilih di jenis pesan. Untuk pesan tersemat, centang Disematkan di pesannya." },
+      { q: "Bisa membuat fake chat Telegram dari HP?", a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok Telegram-nya sama dengan versi laptop." },
+      { q: "Bagaimana cara mengunduh simulasi Telegram?", a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP." },
     ],
   },
   {
@@ -286,8 +338,8 @@ export const additionalAppTutorials: AppTutorial[] = [
     heading: "Cara bikin fake chat Discord untuk AU: server, channel, voice dan DM",
     description: "Cara bikin fake chat Discord untuk AU: server teks dan suara, role warna, anggota, profil, DM, grup, foto, voice note, balasan dan reaksi.",
     keywords: ["fake chat discord", "fake discord dm", "fake discord message", "fake discord server", "fake chat discord maker", "fake discord chat editor", "fake discord voice channel", "fake discord profile"],
-    summary: "Server, channel teks dan suara, peran, status anggota, DM, jenis pesan, grup, profil dan notifikasi.",
-    intro: "Fake chat Discord adalah simulasi server dan percakapan Discord untuk AU, misalnya cerita mabar, komunitas atau teman online. AU Studio menyediakan pengaturan server, channel teks, voice channel, role berwarna, status anggota, profil, DM pribadi dan grup. Isi adegannya di editor, lalu lihat hasilnya langsung di HP preview.",
+    summary: "Server, channel teks dan suara, peran, status anggota, DM, grup, profil, dan notifikasi.",
+    intro: "Fake chat Discord pas buat AU anak mabar, komunitas, atau dua orang yang kenalnya cuma online. Di AU Studio, kamu bikin servernya dulu: channel teks, voice channel, dan role berwarna. Setelah itu baru tulis obrolannya. DM pribadi dan grup juga bisa.",
     blocks: ["discord-message", "discord", "notification"],
     sections: [
       {
@@ -296,25 +348,31 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Tambah server dan channel teks",
-            text: (<>
-              Buka <b>Detail</b>, gulir ke Server Discord, klik <b>Tambah server</b>, isi nama server, dan pilih ikon. Pada bagian Channel, klik tombol + Channel, pilih Teks dan beri nama seperti umum atau cari-tim. Gunakan ikon sampah untuk menghapus channel yang tidak diperlukan.
-            </>),
+            text: (
+              <>
+                Buka <b>Detail</b>, gulir ke Server Discord, lalu klik <b>Tambah server</b>. Isi namanya dan pilih ikonnya. Di bagian Channel, klik + Channel, pilih Teks, lalu beri nama, misalnya umum atau cari-tim. Channel yang tidak terpakai bisa dihapus dengan ikon sampah.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-1",
             alt: "Pengaturan server Markas Mabar beserta ikon dan channel teks",
           },
           {
             title: "Peran, warna dan status anggota",
-            text: (<>
-              Di bagian <b>Peran (warna nama)</b>, tambah peran seperti Admin atau Support, tentukan warna nama. Di <b>Anggota dan perannya</b>, pilih karakter, peran, status Online, Idle, Jangan ganggu atau Offline, serta <b>Status kustom</b>.
-            </>),
+            text: (
+              <>
+                Di <b>Peran (warna nama)</b>, tambahkan peran seperti Admin atau Support dan pilih warnanya. Lalu di <b>Anggota dan perannya</b>, masukkan karaktermu, pilih perannya, dan atur statusnya: Online, Idle, Jangan ganggu, atau Offline. <b>Status kustom</b> boleh diisi bebas.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-2",
             alt: "Pengaturan peran Discord dan anggota dengan status serta warna",
           },
           {
             title: "Voice channel Discord dan indikator berbicara",
-            text: (<>
-              Tambah Channel, pilih <b>Suara</b> dan beri nama. Pilih siapa yang ada di dalam voice channel, lalu di <b>Sedang bicara</b> pilih karakter yang aktif berbicara atau Tidak ada yang bicara. Ketuk channel suara di HP preview untuk melihat daftar peserta dan penanda hijau.
-            </>),
+            text: (
+              <>
+                Tambah Channel lagi, tapi kali ini pilih <b>Suara</b>. Pilih siapa saja yang ada di dalamnya, lalu di <b>Sedang bicara</b> pilih siapa yang bicara. Di HP preview, ketuk channel suara itu untuk melihat pesertanya. Yang sedang bicara diberi tanda hijau.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-3",
             alt: "Pengaturan voice channel, peserta dan karakter yang sedang berbicara",
           },
@@ -326,41 +384,51 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Pilih blok Chat channel Discord",
-            text: (<>
-              Buka scene dari sudut pandang tokoh, klik <b>Tambah blok</b>, cari “discord”, lalu pilih <b>Chat channel Discord</b>. Siapkan server dulu di Detail agar tersedia di pemilih.
-            </>),
+            text: (
+              <>
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, cari “discord”, lalu pilih <b>Chat channel Discord</b>. Servernya harus sudah dibuat di Detail supaya bisa dipilih.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-4",
             alt: "Menu Tambah blok menampilkan DM Discord dan Chat channel Discord",
           },
           {
             title: "Pilih server, channel dan tulis pesan",
-            text: (<>
-              Pilih Server dan Channel teks, lalu klik <b>Tambah pesan</b>. Pilih tokoh penulis, atur waktu serta isi pesan. Gunakan panah untuk mengubah urutan dan ikon sampah untuk menghapusnya. Tambahkan blok baru dengan channel sama ketika perlu melanjutkan percakapan pada waktu berbeda.
-            </>),
+            text: (
+              <>
+                Pilih Server dan Channel teksnya, lalu klik <b>Tambah pesan</b>. Pilih siapa yang menulis, atur waktunya, dan tulis isinya. Urutan pesan bisa diubah dengan tombol panah. Kalau obrolannya lanjut di waktu lain, tambah blok baru dengan channel yang sama.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-5",
             alt: "Pesan tiga anggota di channel teks umum Discord",
           },
           {
             title: "Balasan dan reaksi pada channel teks",
-            text: (<>
-              Buka <b>Advanced</b>, pilih pesan sebelumnya di <b>Membalas</b>. Di <b>Reaksi</b>, tuliskan emoji diikuti jumlah reaksi, misalnya 🔥3 😭1, pisahkan dengan spasi. Pesan menampilkan kutipan dan angka reaksi.
-            </>),
+            text: (
+              <>
+                Di <b>Advanced</b>, pilih pesan yang dibalas di <b>Membalas</b>. Untuk <b>Reaksi</b>, tulis emoji diikuti jumlahnya dan pisahkan dengan spasi, misalnya 🔥3 😭1.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-6",
             alt: "Advanced chat channel Discord dengan kutipan balasan serta jumlah reaksi",
           },
           {
             title: "Lihat daftar anggota server",
-            text: (<>
-              Ketuk ikon anggota pada header channel untuk menampilkan daftar anggota berdasarkan peran dan status. Anggota offline tampil terpisah.
-            </>),
+            text: (
+              <>
+                Di HP preview, ketuk ikon anggota di atas channel. Anggotanya dikelompokkan menurut peran, dan yang offline ada di bagian sendiri.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-7",
             alt: "Daftar anggota Discord dikelompokkan berdasarkan peran",
           },
           {
             title: "Buka profil anggota server",
-            text: (<>
-              Ketuk nama atau foto tokoh di channel atau daftar anggota untuk membuka profil. Nama, handle, bio, peran, warna, status dan foto mengikuti pengaturan server serta karakter.
-            </>),
+            text: (
+              <>
+                Ketuk nama atau foto seseorang di channel atau di daftar anggota. Nama, handle, bio, peran, dan statusnya diambil dari pengaturan server dan menu Karakter.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-8",
             alt: "Profil Discord Bagas dengan role Support Andalan dan status kustom",
           },
@@ -372,73 +440,91 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Pesan pribadi Discord",
-            text: (<>
-              Tambah blok <b>DM Discord</b>, pilih lawan bicara di Peserta. Pemilik HP otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirim dan waktu, lalu tulis teks. Kamu juga bisa menambah pesan dengan ⌘/Ctrl + Enter di kolom pesan.
-            </>),
+            text: (
+              <>
+                Tambah blok <b>DM Discord</b>, lalu pilih lawan chat di Peserta. Pemilik HP sudah otomatis ikut. Klik <b>Tambah pesan</b>, pilih pengirim dan waktunya, lalu tulis isinya. Tekan ⌘/Ctrl + Enter untuk langsung lanjut ke pesan berikutnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-9",
             alt: "Percakapan pribadi Discord Bagas dan Rere",
           },
           {
             title: "Foto dan video",
-            text: (<>
-              Pilih Foto atau Video pada <b>Jenis pesan</b>, pilih gambar dari aset, tambahkan keterangan. Untuk Video, atur durasi dalam detik supaya tampil sebagai simulasi klip.
-            </>),
+            text: (
+              <>
+                Ganti <b>Jenis pesan</b> jadi Foto atau Video, pilih gambarnya, lalu tambahkan keterangan kalau perlu. Untuk video, isi juga durasinya dalam detik.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-10",
             alt: "Pesan foto martabak dan video dalam DM Discord",
           },
           {
             title: "Pesan suara dan stiker",
-            text: (<>
-              Pilih <b>Pesan suara</b> dan isi durasi. Untuk <b>Stiker</b>, pilih gambar stiker atau isi teks jika dibutuhkan.
-            </>),
+            text: (
+              <>
+                <b>Pesan suara</b> cukup diisi durasinya. Untuk <b>Stiker</b>, pilih gambarnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-11",
             alt: "Pesan suara dan stiker dalam DM Discord",
           },
           {
             title: "Lokasi dan lagu",
-            text: (<>
-              Pilih <b>Lokasi</b>, isi nama tempat dan centang Live jika lokasi bergerak. Untuk <b>Lagu</b>, isi judul — artis dan pilih sampul.
-            </>),
+            text: (
+              <>
+                <b>Lokasi</b>: isi nama tempatnya, lalu centang Live kalau orangnya sedang bergerak. <b>Lagu</b>: tulis dengan format judul - artis, lalu pilih sampulnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-12",
             alt: "DM Discord berisi lokasi dan kartu lagu",
           },
           {
             title: "Dokumen dan info sistem",
-            text: (<>
-              Pilih <b>Dokumen</b>, isi nama file, ukuran dan jumlah halaman di Advanced. Pilih <b>Info sistem</b> untuk membuat keterangan peristiwa.
-            </>),
+            text: (
+              <>
+                <b>Dokumen</b>: isi nama filenya, lalu ukuran dan jumlah halamannya di Advanced. <b>Info sistem</b> dipakai untuk keterangan kecil di tengah chat.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-13",
             alt: "DM Discord dengan dokumen dan info sistem",
           },
           {
             title: "Balasan, reaksi, status dan pesan diubah",
-            text: (<>
-              Di <b>Advanced</b>, pilih Membalas pesan untuk mengutip pesan sebelumnya. Gunakan ikon tambah reaksi untuk memilih karakter dan emoji. Isi status pengiriman; Discord tidak menampilkan centang baca seperti WhatsApp. Centang Diedit atau Dibatalkan untuk mengubah keadaan pesan.
-            </>),
+            text: (
+              <>
+                Di <b>Advanced</b>, pakai Membalas pesan untuk mengutip pesan sebelumnya dan ikon tambah reaksi untuk memberi emoji. Diedit dan Dibatalkan juga ada di sini. Status pengiriman bisa diisi, tapi Discord memang tidak menampilkan centang seperti WhatsApp.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-14",
             alt: "Advanced DM Discord dengan balasan, reaksi dan pesan dibatalkan",
           },
           {
             title: "Indikator mengetik",
-            text: (<>
-              Pada <b>Indikator mengetik di akhir</b>, pilih lawan bicara yang sedang mengetik. Pilih Tidak ada untuk menghentikannya.
-            </>),
+            text: (
+              <>
+                Di <b>Indikator mengetik di akhir</b>, pilih siapa yang sedang mengetik. Kalau tidak ada, pilih Tidak ada.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-15",
             alt: "Pengaturan penulis indikator mengetik pada DM Discord",
           },
           {
             title: "Grup DM Discord",
-            text: (<>
-              Tambah blok DM Discord, pilih dua orang atau lebih sebagai lawan chat, beri nama grup dan susun percakapan dari masing-masing anggota. Aktifkan Disematkan dan Bisu sesuai alur cerita.
-            </>),
+            text: (
+              <>
+                Tambah blok DM Discord, pilih dua orang atau lebih, lalu beri nama grupnya. Tulis pesannya seperti biasa. Grupnya bisa Disematkan atau di-Bisu.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-16",
-            alt: "Grup Discord Tim Ranked dengan tiga tokoh",
+            alt: "Grup Discord Tim Ranked dengan tiga karakter",
           },
           {
             title: "Daftar pesan pribadi Discord",
-            text: (<>
-              Di HP preview, kembali ke daftar server lalu ketuk ikon Pesan langsung untuk melihat DM dan grup yang sudah dibuat.
-            </>),
+            text: (
+              <>
+                Di HP preview, kembali ke daftar server, lalu ketuk ikon Pesan langsung. Semua DM dan grup yang sudah kamu buat ada di sana.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-17",
             alt: "Daftar pesan pribadi dan grup DM Discord",
           },
@@ -450,9 +536,11 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Notifikasi pesan Discord",
-            text: (<>
-              Pilih blok <b>Notifikasi</b>, tentukan tipe Chat, aplikasi Discord, waktu, pengirim serta isi pesan. Untuk menampilkan beberapa notifikasi sekaligus, gunakan blok Lock screen.
-            </>),
+            text: (
+              <>
+                Tambah blok <b>Notifikasi</b>, pilih tipe Chat dan aplikasi Discord, lalu isi pengirim, pesan, dan waktunya. Mau beberapa notifikasi sekaligus? Pakai blok Lock screen.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-18",
             alt: "Notifikasi chat Discord dari Rere di HP preview",
           },
@@ -464,25 +552,31 @@ export const additionalAppTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Nama akun Discord dan bio",
-            text: (<>
-              Pilih menu <b>Karakter</b>, buka tokoh yang diinginkan, pilih Media sosial, klik Tambah akun dan pilih Discord. Isi Handle, Nama tampilan dan Bio untuk profilnya. Peran dan status Discord diatur pada server di menu Detail.
-            </>),
+            text: (
+              <>
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu di Media sosial klik Tambah akun dan pilih Discord. Isi Handle, Nama tampilan, dan Bio. Peran dan statusnya diatur di server, lewat menu Detail.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-19",
             alt: "Akun Discord Bagas dengan handle dan bio",
           },
           {
             title: "Foto khusus Discord",
-            text: (<>
-              Di tab <b>Profil</b>, bagian Foto profil per aplikasi, klik Tambah foto dan pilih Discord. Pilih foto karakter yang ingin ditampilkan di aplikasi tersebut.
-            </>),
+            text: (
+              <>
+                Di tab <b>Profil</b>, buka Foto profil per aplikasi, klik Tambah foto, lalu pilih Discord dan gambarnya.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-20",
             alt: "Foto profil khusus Discord di menu Karakter Bagas",
           },
           {
             title: "Latar chat Discord",
-            text: (<>
-              Pilih pemilik HP, buka tab <b>Ponsel</b>, bagian Latar chat per aplikasi, dan tambahkan gambar Discord. Klik Simpan untuk menyimpan perubahan.
-            </>),
+            text: (
+              <>
+                Pilih pemilik HP, buka tab <b>Ponsel</b>, lalu pasang gambar untuk Discord di Latar chat per aplikasi. Jangan lupa klik Simpan.
+              </>
+            ),
             shot: "aplikasi/fake-chat-discord/laptop-21",
             alt: "Pengaturan latar DM Discord pada ponsel Bagas",
           },
@@ -490,11 +584,11 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
     ],
     faq: [
-      { q: "Apakah fake Discord ini terhubung ke Discord asli?", a: "Tidak. Semua server, profil, channel dan pesan merupakan simulasi untuk cerita fiksi seperti AU." },
-      { q: "Bagaimana cara membuat server dan voice channel Discord untuk AU?", a: "Buka Detail, tambah server, lalu buat channel teks dan suara. Untuk voice channel, pilih peserta dan siapa yang sedang bicara." },
-      { q: "Apa beda Chat channel Discord dan DM Discord?", a: "Chat channel menampilkan pesan dalam channel teks di server, dengan role, status anggota, balasan dan jumlah reaksi. DM Discord digunakan untuk pesan pribadi atau grup." },
-      { q: "Bisa membuat fake chat Discord dari HP?", a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok Discord dan pengaturan yang tersedia sama dengan versi laptop." },
-      { q: "Bagaimana cara mengunduh fake Discord?", a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh satu bab, gunakan Preview → Satu bab dan simpan file ZIP." },
+      { q: "Apakah fake Discord ini terhubung ke Discord asli?", a: "Tidak. Server, profil, channel, dan pesannya cuma simulasi untuk cerita fiksi." },
+      { q: "Bagaimana cara membuat server dan voice channel Discord untuk AU?", a: "Buka Detail, tambah server, lalu buat channel teks dan suara. Di voice channel, pilih siapa saja yang ikut dan siapa yang sedang bicara." },
+      { q: "Apa beda Chat channel Discord dan DM Discord?", a: "Chat channel untuk obrolan di dalam server, jadi ada role dan status anggota. DM Discord untuk pesan pribadi atau grup kecil di luar server." },
+      { q: "Bisa membuat fake chat Discord dari HP?", a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok Discord-nya sama dengan versi laptop." },
+      { q: "Bagaimana cara mengunduh fake Discord?", a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP." },
     ],
   },
   {
@@ -507,11 +601,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake snapchat story", "fake snapchat screenshot", "snapchat fake group chat", "fake snapchat text caption").
     heading: "Cara bikin fake Snapchat: chat, streak, Snap, dan Story",
     description:
-      "Cara bikin fake Snapchat untuk AU: chat dengan streak 🔥 dan emoji teman, Snap foto dan video, tangkapan layar, Story dengan penonton, sampai chat grup.",
+      "Cara bikin fake Snapchat untuk AU: chat dengan streak 🔥 dan emoji teman, Snap foto dan video, tangkapan layar, Story dengan penonton, dan chat grup.",
     keywords: ["fake snapchat", "fake snapchat chat", "fake snapchat streak", "fake snapchat story", "fake snapchat screenshot", "snapchat fake group chat", "fake snapchat text caption"],
-    summary: "Chat dengan streak dan emoji teman, Snap foto dan video, tangkapan layar, Story, chat hilang, sampai grup.",
+    summary: "Chat dengan streak dan emoji teman, Snap foto dan video, tangkapan layar, Story, chat hilang, dan grup.",
     intro:
-      "Fake Snapchat adalah simulasi tampilan Snapchat untuk cerita fiksi seperti AU: chat yang hilang setelah dilihat, streak 🔥, emoji teman, Snap yang dibuka atau di-screenshot, sampai Story. Di AU Studio, kamu menulis semuanya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Snapchat satu per satu.",
+      "Yang bikin Snapchat menarik buat AU itu detail kecilnya: streak 🔥 yang hampir putus, Snap yang ketahuan di-screenshot, atau chat yang hilang sebelum sempat dibaca ulang. Semua itu bisa kamu bikin di fake Snapchat AU Studio, dari laptop atau HP. Kita mulai dari chat dengan streak, lalu Snap dan Story.",
     blocks: ["snapchat", "snap"],
     sections: [
       {
@@ -522,7 +616,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Chat Snapchat",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “snap”, lalu pilih <b>Chat Snapchat</b>. Blok <b>Snap</b> untuk
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “snap”, lalu pilih <b>Chat Snapchat</b>. Blok <b>Snap</b> untuk
                 foto dan video ada di menu yang sama.
               </>
             ),
@@ -605,7 +699,7 @@ export const additionalAppTutorials: AppTutorial[] = [
               <>
                 Selain teks, pesan di chat Snapchat bisa berupa foto, video, voice note, stiker, lokasi, lagu, atau dokumen. Di <b>Advanced</b>, centang{" "}
                 <b>Disimpan</b> supaya pesan tidak hilang, <b>Diedit</b> untuk pesan yang diubah, dan <b>Dibatalkan</b> untuk pesan yang dihapus:
-                chat menampilkan “Kamu menghapus Chat”. Pilih tokoh di <b>Indikator mengetik di akhir</b> untuk tanda sedang mengetik.
+                chat menampilkan “Kamu menghapus Chat”. Pilih karakter di <b>Indikator mengetik di akhir</b> untuk tanda sedang mengetik.
               </>
             ),
             shot: "aplikasi/fake-chat-snapchat/laptop-7",
@@ -666,7 +760,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun Snapchat",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Snapchat. Isi username (handle), nama
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Snapchat. Isi username (handle), nama
                 tampilan, dan <b>Snapscore</b>.
               </>
             ),
@@ -700,7 +794,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake Snapchat ini terhubung ke Snapchat asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan Snapchat untuk karya fiksi seperti AU. Tidak ada Snap atau chat yang dikirim.",
+        a: "Tidak. Ini cuma simulasi tampilan Snapchat untuk cerita fiksi, jadi tidak ada Snap atau chat yang dikirim.",
       },
       {
         q: "Bagaimana cara bikin fake streak Snapchat?",
@@ -716,7 +810,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake Snapchat jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -730,11 +824,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake tiktok comment section", "fake tiktok comment reply", "fake tiktok dm", "fake tiktok profile", "fake tiktok for au").
     heading: "Cara bikin fake TikTok: video, komentar, DM, dan profil",
     description:
-      "Cara bikin fake TikTok untuk AU: video FYP dengan like dan komentar, balasan komentar, mode foto, video balasan, DM TikTok, notifikasi follow, sampai profil.",
+      "Cara bikin fake TikTok untuk AU: video FYP dengan like dan komentar, balasan komentar, mode foto, video balasan, DM TikTok, notifikasi follow, dan profil.",
     keywords: ["fake tiktok", "fake tiktok video", "fake tiktok post", "fake tiktok comment", "fake tiktok dm", "fake tiktok profile", "fake tiktok for au"],
-    summary: "Video FYP dengan statistik, komentar dan balasan, mode foto, video balasan komentar, DM, notifikasi follow, sampai profil.",
+    summary: "Video FYP dengan statistik, komentar dan balasan, mode foto, video balasan komentar, DM, notifikasi follow, dan profil.",
     intro:
-      "Fake TikTok adalah simulasi tampilan TikTok untuk cerita fiksi seperti AU: video di For You lengkap dengan like, komentar, dan repost, sampai DM dan profil kreator. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake TikTok satu per satu, dari video pertama sampai halaman profil.",
+      "Di AU, TikTok sering jadi tempat rahasia ketahuan: video yang tiba-tiba lewat di FYP, atau satu komentar yang ditandai semua orang. Di sini kamu belajar bikin fake TikTok, dari video dengan like dan komentar sampai DM dan profil kreatornya. Bisa dikerjakan di laptop atau HP.",
     blocks: ["tiktok-video"],
     sections: [
       {
@@ -745,7 +839,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Video TikTok",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “tiktok”, lalu pilih <b>Video TikTok</b>. Di menu yang sama ada{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “tiktok”, lalu pilih <b>Video TikTok</b>. Di menu yang sama ada{" "}
                 <b>Direct message</b>, <b>Mulai mengikuti</b>, dan <b>Buka profil</b>.
               </>
             ),
@@ -756,8 +850,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Sampul, kreator, dan keterangan",
             text: (
               <>
-                Pilih <b>Sampul</b> (gambar videonya), <b>Kreator</b>, dan <b>Waktu</b>. Tulis <b>Keterangan</b> lengkap dengan #tagar dan @nama
-                pengguna. HP preview langsung menampilkan video di For You dengan nama kreator, keterangan, dan suaranya.
+                Pilih <b>Sampul</b> (gambar videonya), <b>Kreator</b>, dan <b>Waktu</b>, lalu tulis <b>Keterangan</b>. Tagar dan @nama pengguna bisa langsung diketik di situ. Videonya langsung tampil di For You.
               </>
             ),
             shot: "aplikasi/fake-tiktok/laptop-2",
@@ -768,7 +861,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Di <b>Advanced</b>, isi <b>Suara</b>, <b>Lokasi</b>, dan angka <b>Interaksi</b>: suka, komentar, favorit, dibagikan, dan tayangan.
-                Pilih tokoh di <b>Diposting ulang oleh</b> (tampil di atas nama kreator) dan <b>Disukai oleh</b> (kreatornya dapat notifikasi).
+                Pilih karakter di <b>Diposting ulang oleh</b> (tampil di atas nama kreator) dan <b>Disukai oleh</b> (kreatornya dapat notifikasi).
                 Nyalakan <b>Disematkan di profil</b> untuk video yang dipin.
               </>
             ),
@@ -818,8 +911,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Blok Komentar",
             text: (
               <>
-                Kalau komentar baru muncul di adegan berikutnya, tambah blok <b>Komentar</b>, pilih <b>TikTok</b> dan video yang dikomentari, lalu tulis
-                komentarnya. HP preview membuka lembar komentar video itu, lengkap dengan jumlah komentarnya.
+                Kalau komentarnya baru muncul di scene berikutnya, tambah blok <b>Komentar</b>, pilih <b>TikTok</b> dan videonya, lalu tulis komentarnya. HP preview langsung membuka kolom komentar video itu.
               </>
             ),
             shot: "aplikasi/fake-tiktok/laptop-7",
@@ -852,7 +944,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Mulai mengikuti",
             text: (
               <>
-                Tambah blok <b>Mulai mengikuti</b>, pilih TikTok, lalu tokoh yang mengikuti dan yang diikuti. Kalau yang diikuti pemilik HP, notifikasi
+                Tambah blok <b>Mulai mengikuti</b>, pilih TikTok, lalu karakter yang mengikuti dan yang diikuti. Kalau yang diikuti pemilik HP, notifikasi
                 “mulai mengikuti kamu” muncul di Kotak Masuk TikTok.
               </>
             ),
@@ -869,7 +961,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Buka profil",
             text: (
               <>
-                Tambah blok <b>Buka profil</b>, pilih TikTok dan tokohnya. Profil menampilkan jumlah mengikuti, pengikut, dan suka, bio, serta grid video.
+                Tambah blok <b>Buka profil</b>, pilih TikTok dan karakternya. Profil menampilkan jumlah mengikuti, pengikut, dan suka, bio, dan grid video.
                 Klik <b>Isi otomatis</b> atau <b>Unggah banyak foto</b> untuk mengisi video lama tanpa membuat blok baru.
               </>
             ),
@@ -880,7 +972,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun TikTok di menu Karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → TikTok. Isi handle, nama tampilan, bio,
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → TikTok. Isi handle, nama tampilan, bio,
                 tautan, jumlah pengikut, dan yang diikuti. Nyalakan <b>Terverifikasi</b> atau <b>Privat</b> kalau perlu.
               </>
             ),
@@ -903,7 +995,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake TikTok ini terhubung ke TikTok asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan TikTok untuk karya fiksi seperti AU. Tidak ada video yang diunggah ke TikTok.",
+        a: "Tidak. Ini cuma simulasi tampilan TikTok untuk cerita fiksi, jadi tidak ada video yang diunggah ke TikTok.",
       },
       {
         q: "Bagaimana cara bikin fake komentar TikTok?",
@@ -914,12 +1006,12 @@ export const additionalAppTutorials: AppTutorial[] = [
         a: "Bisa. Tambah blok Direct message dan ganti aplikasinya jadi TikTok. Pesannya bisa berupa teks, foto, atau video TikTok yang dibagikan.",
       },
       {
-        q: "Bisa bikin fake profil TikTok lengkap dengan video?",
-        a: "Bisa. Blok Buka profil menampilkan profil tokoh lengkap dengan grid videonya. Isi otomatis atau Unggah banyak foto menambahkan video lama tanpa membuat blok baru.",
+        q: "Bisa bikin fake profil TikTok yang ada videonya?",
+        a: "Bisa. Tambah blok Buka profil untuk menampilkan profil dan grid videonya. Kalau videonya masih sedikit, pakai Isi otomatis atau Unggah banyak foto, tanpa membuat blok baru.",
       },
       {
         q: "Bagaimana cara menyimpan fake TikTok jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -933,11 +1025,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake comment threads", "fake threads chat").
     heading: "Cara bikin fake Threads: post, utas balasan, polling, dan profil",
     description:
-      "Cara bikin fake Threads untuk AU: post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, sampai profil akun Threads.",
+      "Cara bikin fake Threads untuk AU: post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, dan profil akun Threads.",
     keywords: ["fake threads", "fake threads post", "fake threads post generator", "fake comment threads", "fake threads au", "threads au"],
-    summary: "Post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, sampai profil.",
+    summary: "Post dengan foto dan topik, utas balasan, polling, kutipan, repost, notifikasi Aktivitas, dan profil.",
     intro:
-      "Fake Threads adalah simulasi tampilan Threads untuk cerita fiksi seperti AU: post dengan foto, utas balasan yang bersambung, polling, sampai kutipan dan repost. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Threads satu per satu, dari post pertama sampai halaman profil.",
+      "Threads enak dipakai buat AU yang isinya curhat panjang dan balas-balasan. Di AU Studio, kamu bisa bikin fake Threads dengan foto, utas balasan, polling, kutipan, dan repost. Notifikasi Aktivitas dan profil akunnya juga ada. Tulis dari laptop atau HP, dan post-nya langsung tampil di layar iPhone.",
     blocks: ["threads-post"],
     sections: [
       {
@@ -948,7 +1040,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Post Threads",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “threads”, lalu pilih <b>Post Threads</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “threads”, lalu pilih <b>Post Threads</b>.
               </>
             ),
             shot: "aplikasi/fake-threads/laptop-1",
@@ -970,7 +1062,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Di <b>Advanced</b>, pilih <b>Topik</b> yang tampil di sebelah nama akun, misalnya “› Kehidupan Apartemen”, lalu isi angka suka, balasan,
-                repost, dan kutipan. Pilih tokoh di <b>Disukai oleh</b>. Di <b>Utas balasan</b>, klik <b>Tambah balasan</b>, lalu klik <b>Balas</b>{" "}
+                repost, dan kutipan. Pilih karakter di <b>Disukai oleh</b>. Di <b>Utas balasan</b>, klik <b>Tambah balasan</b>, lalu klik <b>Balas</b>{" "}
                 di sebuah balasan untuk balasan yang bersambung.
               </>
             ),
@@ -993,7 +1085,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Kutipan dan repost",
             text: (
               <>
-                Di <b>Mengutip post</b>, pilih post Threads lain di cerita, dan post itu tampil di dalam kutipan. Pilih tokoh di{" "}
+                Di <b>Mengutip post</b>, pilih post Threads lain di cerita, dan post itu tampil di dalam kutipan. Pilih karakter di{" "}
                 <b>Diposting ulang oleh</b> untuk keterangan “memposting ulang” di atas post.
               </>
             ),
@@ -1010,7 +1102,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Blok Komentar",
             text: (
               <>
-                Kalau balasan baru muncul di adegan berikutnya, tambah blok <b>Komentar</b>, pilih <b>Threads</b> dan post tujuannya, lalu tulis
+                Kalau balasan baru muncul di scene berikutnya, tambah blok <b>Komentar</b>, pilih <b>Threads</b> dan post tujuannya, lalu tulis
                 balasannya.
               </>
             ),
@@ -1027,7 +1119,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Mulai mengikuti dan Aktivitas",
             text: (
               <>
-                Tambah blok <b>Mulai mengikuti</b>, pilih Threads, lalu tokoh yang mengikuti dan yang diikuti. Tab <b>Aktivitas</b> di HP pemilik
+                Tambah blok <b>Mulai mengikuti</b>, pilih Threads, lalu karakter yang mengikuti dan yang diikuti. Tab <b>Aktivitas</b> di HP pemilik
                 mengumpulkan semuanya: yang mengikuti, mengutip, menyebut, dan membalas.
               </>
             ),
@@ -1044,7 +1136,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Buka profil",
             text: (
               <>
-                Tambah blok <b>Buka profil</b>, pilih Threads dan tokohnya. Profil menampilkan nama, handle, bio, jumlah pengikut, serta tab Threads,
+                Tambah blok <b>Buka profil</b>, pilih Threads dan karakternya. Profil menampilkan nama, handle, bio, jumlah pengikut, dan tab Threads,
                 Balasan, dan Repost. Klik <b>Isi otomatis</b>, <b>Unggah banyak foto</b>, atau <b>Tulis banyak</b> untuk mengisi post lama tanpa membuat
                 blok baru.
               </>
@@ -1056,7 +1148,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun Threads di menu Karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Threads. Isi handle, nama tampilan, bio, dan
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Threads. Isi handle, nama tampilan, bio, dan
                 jumlah pengikut. Nyalakan <b>Terverifikasi</b> atau <b>Privat</b> kalau perlu.
               </>
             ),
@@ -1079,7 +1171,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake Threads ini terhubung ke Threads asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan Threads untuk karya fiksi seperti AU. Tidak ada post yang diunggah ke Threads.",
+        a: "Tidak. Ini cuma simulasi tampilan Threads untuk cerita fiksi, jadi tidak ada post yang diunggah ke Threads.",
       },
       {
         q: "Bisa bikin utas balasan yang bersambung?",
@@ -1095,7 +1187,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake Threads jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk TikTok. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk TikTok. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1109,11 +1201,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake youtube channel", "fake youtube video", "fake youtube shorts", "fake youtube live chat").
     heading: "Cara bikin fake YouTube: video, Shorts, live chat, dan komentar",
     description:
-      "Cara bikin fake YouTube untuk AU: video dengan judul dan thumbnail, Shorts, siaran langsung dengan live chat dan Super Chat, komentar, sampai halaman kanal.",
+      "Cara bikin fake YouTube untuk AU: video dengan judul dan thumbnail, Shorts, siaran langsung dengan live chat dan Super Chat, komentar, dan halaman kanal.",
     keywords: ["fake youtube", "fake youtube comment", "fake youtube channel", "fake youtube video", "fake youtube shorts", "fake youtube live chat"],
-    summary: "Video, Shorts, siaran langsung dengan live chat dan Super Chat, komentar dan balasan, sampai halaman kanal.",
+    summary: "Video, Shorts, siaran langsung dengan live chat dan Super Chat, komentar dan balasan, dan halaman kanal.",
     intro:
-      "Fake YouTube adalah simulasi tampilan YouTube untuk cerita fiksi seperti AU: video dengan judul dan thumbnail, Shorts, siaran langsung dengan live chat, sampai halaman kanal. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake YouTube satu per satu.",
+      "Karaktermu YouTuber, idol yang lagi live, atau cuma tukang komentar? Fake YouTube di AU Studio bisa dipakai untuk video biasa, Shorts, dan siaran langsung dengan live chat. Halaman kanalnya juga bisa kamu isi sendiri, dari laptop atau HP.",
     blocks: ["youtube-video"],
     sections: [
       {
@@ -1124,7 +1216,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Video YouTube",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “youtube”, lalu pilih <b>Video YouTube</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “youtube”, lalu pilih <b>Video YouTube</b>.
               </>
             ),
             shot: "aplikasi/fake-youtube/laptop-1",
@@ -1134,8 +1226,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Thumbnail, kanal, judul, dan deskripsi",
             text: (
               <>
-                Pilih <b>Thumbnail</b>, <b>Kanal</b>, dan <b>Jenis</b> (Video, Shorts, atau Siaran langsung). Tulis <b>Judul</b>, <b>Waktu</b>, dan{" "}
-                <b>Deskripsi</b>. HP preview langsung menampilkan halaman video lengkap dengan tombol Subscribe dan jumlah subscriber kanal.
+                Pilih <b>Thumbnail</b>, <b>Kanal</b>, dan <b>Jenis</b> (Video, Shorts, atau Siaran langsung), lalu isi <b>Judul</b>, <b>Waktu</b>, dan <b>Deskripsi</b>. Halaman videonya langsung tampil di HP preview, dengan tombol Subscribe dan jumlah subscriber kanalnya.
               </>
             ),
             shot: "aplikasi/fake-youtube/laptop-2",
@@ -1152,7 +1243,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             ),
             tip: "Komentar yang datang belakangan di cerita ditambah lewat blok Komentar.",
             shot: "aplikasi/fake-youtube/laptop-3",
-            alt: "Komentar video YouTube dengan suka, balasan Bagas, serta centang Disukai kreator dan Disematkan",
+            alt: "Komentar video YouTube dengan suka, balasan Bagas, dan centang Disukai kreator dan Disematkan",
           },
         ],
       },
@@ -1221,7 +1312,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun YouTube di menu Karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → YouTube. Isi handle, nama tampilan, bio,{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → YouTube. Isi handle, nama tampilan, bio,{" "}
                 <b>Subscriber</b>, <b>Banner channel</b>, dan <b>Tautan</b>. Nyalakan <b>Terverifikasi</b> untuk tanda centang.
               </>
             ),
@@ -1244,7 +1335,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake YouTube ini terhubung ke YouTube asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan YouTube untuk karya fiksi seperti AU. Tidak ada video yang diunggah ke YouTube.",
+        a: "Tidak. Ini cuma simulasi tampilan YouTube untuk cerita fiksi, jadi tidak ada video yang diunggah ke YouTube.",
       },
       {
         q: "Bagaimana cara bikin fake komentar YouTube?",
@@ -1256,11 +1347,11 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bisa bikin fake channel YouTube?",
-        a: "Bisa. Isi akun YouTube tokohnya di menu Karakter (subscriber, bio, banner), lalu tambah blok Buka profil untuk menampilkan halaman kanalnya.",
+        a: "Bisa. Isi akun YouTube karakternya di menu Karakter (subscriber, bio, banner), lalu tambah blok Buka profil untuk menampilkan halaman kanalnya.",
       },
       {
         q: "Bagaimana cara menyimpan fake YouTube jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 16:9 untuk post gambar di X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 16:9 untuk post gambar di X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1274,11 +1365,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake facebook post for au", "fake facebook comment", "fake facebook group post", "fake facebook messenger chat", "fake fb post").
     heading: "Cara bikin fake post Facebook: grup, komentar, dan Messenger",
     description:
-      "Cara bikin fake post Facebook untuk AU: post dengan foto atau latar warna, grup, tanggapan, komentar bertingkat, permintaan pertemanan, sampai chat Messenger.",
+      "Cara bikin fake post Facebook untuk AU: post dengan foto atau latar warna, grup, tanggapan, komentar bertingkat, permintaan pertemanan, dan chat Messenger.",
     keywords: ["fake facebook post", "fake facebook post and comments", "fake facebook post for au", "fake facebook comment", "fake facebook group post", "fake facebook messenger chat", "fake fb post"],
-    summary: "Post dengan foto, tautan, atau latar warna, post di grup, tanggapan, komentar bertingkat, permintaan pertemanan, sampai Messenger.",
+    summary: "Post dengan foto, tautan, atau latar warna, post di grup, tanggapan, komentar bertingkat, permintaan pertemanan, dan Messenger.",
     intro:
-      "Fake post Facebook adalah simulasi tampilan Facebook untuk cerita fiksi seperti AU: post di profil atau grup warga, tanggapan Suka sampai Haha, komentar bertingkat, sampai chat Messenger. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Facebook satu per satu.",
+      "Grup warga, status berlatar warna, dan komentar tante yang tidak ada hubungannya: Facebook punya tempat sendiri di AU. Di tutorial ini kamu bikin fake post Facebook di profil atau grup, lalu mengisi tanggapan dan komentarnya. Permintaan pertemanan dan chat Messenger juga dibahas.",
     blocks: ["facebook-post"],
     sections: [
       {
@@ -1289,7 +1380,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Postingan Facebook",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “facebook”, lalu pilih <b>Postingan Facebook</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “facebook”, lalu pilih <b>Postingan Facebook</b>.
               </>
             ),
             shot: "aplikasi/fake-facebook/laptop-1",
@@ -1328,9 +1419,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Post di grup dengan foto dan tandai teman",
             text: (
               <>
-                Di <b>Tempat postingan</b>, pilih grupnya, misalnya Warga Kemuning Tower B. Tambahkan <b>Foto / album</b>, pilih tokoh di{" "}
-                <b>Tandai teman</b>, lalu isi <b>Lokasi</b> dan <b>Perasaan</b> (misalnya “🙏 merasa berterima kasih”). Di HP, nama penulis tampil
-                “bersama” teman yang ditandai, lengkap dengan lokasi dan nama grupnya.
+                Di <b>Tempat postingan</b>, pilih grupnya, misalnya Warga Kemuning Tower B. Tambahkan <b>Foto / album</b>, pilih karakter di <b>Tandai teman</b>, lalu isi <b>Lokasi</b> dan <b>Perasaan</b> (misalnya “🙏 merasa berterima kasih”). Di HP, tulisannya jadi nama penulis “bersama” teman yang ditandai, plus lokasi dan nama grupnya.
               </>
             ),
             tip: "Post di grup memakai privasi grupnya.",
@@ -1375,7 +1464,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Kirim permintaan pertemanan",
             text: (
               <>
-                Tambah blok <b>Mulai mengikuti</b> dan pilih <b>Facebook (permintaan pertemanan)</b>, lalu tokoh yang mengirim dan yang menerima. Kalau
+                Tambah blok <b>Mulai mengikuti</b> dan pilih <b>Facebook (permintaan pertemanan)</b>, lalu karakter yang mengirim dan yang menerima. Kalau
                 penerimanya pemilik HP, tab <b>Teman</b> dan <b>Notifikasi</b> di beranda Facebook menampilkan tanda baru.
               </>
             ),
@@ -1409,7 +1498,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun Facebook di menu Karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Facebook. Isi nama tampilan, bio,{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Facebook. Isi nama tampilan, bio,{" "}
                 <b>Foto sampul</b>, <b>Status hubungan</b>, <b>Bekerja di</b>, dan <b>Sekolah / kampus</b>.
               </>
             ),
@@ -1432,7 +1521,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake post Facebook ini terhubung ke Facebook asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan Facebook untuk karya fiksi seperti AU. Tidak ada post yang diunggah ke Facebook.",
+        a: "Tidak. Ini cuma simulasi tampilan Facebook untuk cerita fiksi, jadi tidak ada post yang diunggah ke Facebook.",
       },
       {
         q: "Bisa bikin fake post grup Facebook?",
@@ -1448,7 +1537,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake post Facebook jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 1:1 untuk feed Facebook. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 1:1 untuk feed Facebook. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1462,11 +1551,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake linkedin profile", "fake linkedin chat", "fake linkedin notification").
     heading: "Cara bikin fake LinkedIn: post, notifikasi, dan pesan",
     description:
-      "Cara bikin fake LinkedIn untuk AU: post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, sampai Pesan LinkedIn.",
+      "Cara bikin fake LinkedIn untuk AU: post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, dan Pesan LinkedIn.",
     keywords: ["fake linkedin", "fake linkedin post", "fake linkedin message", "fake linkedin profile", "fake linkedin chat", "fake linkedin notification"],
-    summary: "Post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, sampai Pesan LinkedIn.",
+    summary: "Post profesional dengan reaksi dan komentar, notifikasi melihat profil, kerja baru, bergabung, dan Pesan LinkedIn.",
     intro:
-      "Fake LinkedIn adalah simulasi tampilan LinkedIn untuk cerita fiksi seperti AU, terutama AU kantoran: post pengumuman kerja baru, notifikasi “melihat profil Anda”, sampai pesan dari rekruter. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake LinkedIn satu per satu.",
+      "AU kantoran belum lengkap tanpa LinkedIn: post “excited to announce”, notifikasi mantan yang “melihat profil Anda”, atau pesan dari rekruter di jam yang salah. Semuanya bisa kamu bikin di AU Studio, dari laptop atau HP. Kita mulai dari post-nya dulu.",
     blocks: ["linkedin", "linkedin-post", "linkedin-activity"],
     sections: [
       {
@@ -1477,7 +1566,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Post LinkedIn",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “linkedin”, lalu pilih <b>Post LinkedIn</b>. Di menu yang sama
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “linkedin”, lalu pilih <b>Post LinkedIn</b>. Di menu yang sama
                 ada <b>Pesan LinkedIn</b> dan <b>Aktivitas profil LinkedIn</b>.
               </>
             ),
@@ -1488,8 +1577,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Penulis, isi, dan gambar",
             text: (
               <>
-                Pilih <b>Penulis</b> dan <b>Waktu</b>, tulis <b>Isi post</b>, lalu tambahkan <b>Gambar (opsional)</b>. HP preview langsung menampilkan
-                post LinkedIn lengkap dengan nama dan foto penulisnya.
+                Pilih <b>Penulis</b> dan <b>Waktu</b>, tulis <b>Isi post</b>, lalu tambahkan <b>Gambar (opsional)</b>. Nama dan foto penulisnya otomatis ikut tampil.
               </>
             ),
             shot: "aplikasi/fake-linkedin/laptop-2",
@@ -1516,7 +1604,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Melihat profil Anda",
             text: (
               <>
-                Tambah blok <b>Aktivitas profil LinkedIn</b>, pilih <b>Jenis</b> = <b>Melihat profil</b>, lalu tokoh di <b>Siapa</b> dan{" "}
+                Tambah blok <b>Aktivitas profil LinkedIn</b>, pilih <b>Jenis</b> = <b>Melihat profil</b>, lalu karakter di <b>Siapa</b> dan{" "}
                 <b>Profil yang dilihat</b>. Kalau yang dilihat pemilik HP, notifikasi “melihat profil Anda” muncul di tab Notifikasi.
               </>
             ),
@@ -1527,8 +1615,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Kerja baru",
             text: (
               <>
-                Pilih <b>Jenis</b> = <b>Kerja baru</b>, lalu isi <b>Perusahaan</b> dan <b>Jabatan</b>. Notifikasinya mengajak mengucapkan selamat,
-                lengkap dengan tombol Beri selamat.
+                Pilih <b>Jenis</b> = <b>Kerja baru</b>, lalu isi <b>Perusahaan</b> dan <b>Jabatan</b>. Notifikasinya mengajak mengucapkan selamat, dan ada tombol Beri selamat di bawahnya.
               </>
             ),
             shot: "aplikasi/fake-linkedin/laptop-5",
@@ -1571,7 +1658,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun LinkedIn",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LinkedIn. Isi nama tampilan, bio,{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LinkedIn. Isi nama tampilan, bio,{" "}
                 <b>Headline</b>, <b>Perusahaan sekarang</b>, <b>Pendidikan</b>, dan <b>Riwayat kerja</b> (satu baris: Jabatan | Perusahaan | Tahun).
               </>
             ),
@@ -1594,7 +1681,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake LinkedIn ini terhubung ke LinkedIn asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan LinkedIn untuk karya fiksi seperti AU. Tidak ada post atau pesan yang dikirim.",
+        a: "Tidak. Ini cuma simulasi tampilan LinkedIn untuk cerita fiksi, jadi tidak ada post atau pesan yang dikirim.",
       },
       {
         q: "Bisa bikin notifikasi “melihat profil Anda” di LinkedIn?",
@@ -1602,15 +1689,15 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bisa bikin fake pesan LinkedIn dari rekruter?",
-        a: "Bisa. Tambah blok Pesan LinkedIn, pilih tokoh rekruternya sebagai peserta, lalu tulis pesannya seperti chat biasa.",
+        a: "Bisa. Tambah blok Pesan LinkedIn, pilih karakter rekruternya sebagai peserta, lalu tulis pesannya seperti chat biasa.",
       },
       {
         q: "Bisa bikin AU kantoran dengan LinkedIn?",
-        a: "Bisa. Gabungkan Post LinkedIn untuk pengumuman kerja baru, Aktivitas profil untuk notifikasi, dan Pesan LinkedIn untuk obrolan profesional antartokoh.",
+        a: "Bisa. Gabungkan Post LinkedIn untuk pengumuman kerja baru, Aktivitas profil untuk notifikasi, dan Pesan LinkedIn untuk obrolan profesional antarkarakter.",
       },
       {
         q: "Bagaimana cara menyimpan fake LinkedIn jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 16:9 untuk LinkedIn. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 16:9 untuk LinkedIn. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1628,7 +1715,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     keywords: ["fake pinterest", "fake pinterest post", "fake pinterest board", "fake pinterest board template", "fake pinterest account", "moodboard pinterest au"],
     summary: "Papan moodboard dengan bagian dan kolaborator, papan rahasia, Pin dengan simpan, hati, komentar, dan tautan situs.",
     intro:
-      "Fake Pinterest adalah simulasi tampilan Pinterest untuk cerita fiksi seperti AU: papan moodboard milik tokoh, Pin yang disimpan, sampai papan rahasia. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake Pinterest satu per satu.",
+      "Papan Pinterest bisa bercerita banyak soal seseorang: kamar impian, ide kado, atau papan rahasia yang isinya cuma satu orang. Di sini kamu belajar bikin fake Pinterest, dari papan moodboard dengan kolaborator sampai Pin dengan komentar. Bisa dari laptop atau HP.",
     blocks: ["pin", "pinterest-board"],
     sections: [
       {
@@ -1639,7 +1726,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Papan Pinterest",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “pinterest”, lalu pilih <b>Papan Pinterest</b>. Blok{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “pinterest”, lalu pilih <b>Papan Pinterest</b>. Blok{" "}
                 <b>Pin</b> ada di menu yang sama.
               </>
             ),
@@ -1662,7 +1749,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Bagian papan, kolaborator, dan papan privat",
             text: (
               <>
-                Di <b>Advanced</b>, klik <b>Tambah bagian</b> untuk kelompok di dalam papan, misalnya “Kamar” dan “Dapur”. Pilih tokoh di{" "}
+                Di <b>Advanced</b>, klik <b>Tambah bagian</b> untuk kelompok di dalam papan, misalnya “Kamar” dan “Dapur”. Pilih karakter di{" "}
                 <b>Kolaborator</b> untuk papan kelompok: mereka dapat undangan di Kotak Masuk. Nyalakan <b>Papan privat</b> supaya hanya pemilik dan
                 kolaborator yang bisa melihat. Isi juga <b>Deskripsi</b>.
               </>
@@ -1674,8 +1761,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Papan rahasia",
             text: (
               <>
-                Dengan <b>Papan privat</b> menyala, papan tampil dengan keterangan “Papan privat” di bawah namanya, cocok untuk adegan tokoh yang
-                diam-diam menyimpan sesuatu.
+                Kalau <b>Papan privat</b> menyala, ada keterangan “Papan privat” di bawah namanya. Pas buat karakter yang diam-diam menyimpan sesuatu.
               </>
             ),
             shot: "aplikasi/fake-pinterest/laptop-7",
@@ -1703,7 +1789,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Di <b>Advanced</b>, isi <b>Hati</b>, <b>Jumlah komentar</b>, dan <b>Jumlah simpan</b> (hanya terlihat oleh pembuatnya, sebagai
-                Performa Pin). <b>Tautan situs</b> memunculkan tombol Kunjungi situs. Pilih tokoh di <b>Disimpan oleh</b>: jadi pembaruan di Kotak
+                Performa Pin). <b>Tautan situs</b> memunculkan tombol Kunjungi situs. Pilih karakter di <b>Disimpan oleh</b>: jadi pembaruan di Kotak
                 Masuk pembuat. Tulis komentar di bagian <b>Komentar</b>.
               </>
             ),
@@ -1711,7 +1797,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             alt: "Pengaturan Pin: 45 hati, 8 komentar, 120 simpan, tautan situs, dan disimpan oleh Bagas",
           },
           {
-            title: "Pin milik tokoh lain",
+            title: "Pin milik karakter lain",
             text: (
               <>
                 Kalau pembuat Pin bukan pemilik HP, Pin tampil dengan tombol <b>Simpan</b> merah dan kolom “Apa pendapat Anda?”, seperti saat melihat
@@ -1731,7 +1817,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Akun Pinterest",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Pinterest. Isi handle, nama tampilan, bio,
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → Pinterest. Isi handle, nama tampilan, bio,
                 jumlah pengikut, dan yang diikuti.
               </>
             ),
@@ -1754,10 +1840,10 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake Pinterest ini terhubung ke Pinterest asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan Pinterest untuk karya fiksi seperti AU. Tidak ada Pin atau papan yang diunggah ke Pinterest.",
+        a: "Tidak. Ini cuma simulasi tampilan Pinterest untuk cerita fiksi, jadi tidak ada Pin atau papan yang diunggah ke Pinterest.",
       },
       {
-        q: "Bisa bikin fake papan Pinterest untuk moodboard tokoh?",
+        q: "Bisa bikin fake papan Pinterest untuk moodboard karakter?",
         a: "Bisa. Tambah blok Papan Pinterest, isi gambar-gambarnya, lalu kelompokkan ke bagian papan seperti Kamar atau Dapur.",
       },
       {
@@ -1766,11 +1852,11 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana Pin bisa muncul di papan?",
-        a: "Isi Disimpan ke papan di blok Pin dengan nama yang sama persis dengan nama papannya. Pin itu ikut tampil di papan tersebut.",
+        a: "Isi Disimpan ke papan di blok Pin dengan nama yang sama persis dengan nama papannya. Pin-nya otomatis ikut tampil di sana.",
       },
       {
         q: "Bagaimana cara menyimpan fake Pinterest jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 3:4 untuk grid Instagram atau 9:16 untuk TikTok. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 3:4 untuk grid Instagram atau 9:16 untuk TikTok. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1786,9 +1872,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake call iPhone untuk AU: telepon masuk, berdering, sedang berlangsung dengan dialog, tak terjawab, FaceTime, video call WhatsApp, dan notifikasi.",
     keywords: ["fake call iphone", "fake incoming call iphone", "fake video call", "fake facetime", "fake facetime call", "fake missed call iphone", "fake call au"],
-    summary: "Telepon masuk, memanggil, sedang berlangsung dengan dialog, tak terjawab, daftar Terbaru, FaceTime, video call aplikasi chat, dan notifikasi.",
+    summary: "Telepon masuk, memanggil, berlangsung dengan dialog, tak terjawab, daftar Terbaru, FaceTime, dan video call aplikasi chat.",
     intro:
-      "Fake call iPhone adalah simulasi layar telepon dan video call di iPhone untuk cerita fiksi seperti AU: telepon masuk yang berdering, panggilan yang sedang berlangsung lengkap dengan dialog, panggilan tak terjawab, sampai FaceTime. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua status panggilan satu per satu.",
+      "Kadang satu panggilan tak terjawab lebih ngena daripada sepuluh chat. Di AU Studio, kamu bisa bikin fake call iPhone untuk setiap keadaannya: baru berdering, sedang mengobrol dengan dialog, ditolak, atau tak terjawab. FaceTime dan video call WhatsApp, LINE, atau Telegram juga bisa.",
     blocks: ["phone-call", "video-call"],
     sections: [
       {
@@ -1799,7 +1885,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Telepon",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “call”, lalu pilih <b>Telepon</b> untuk panggilan suara atau{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “call”, lalu pilih <b>Telepon</b> untuk panggilan suara atau{" "}
                 <b>Video call</b> untuk panggilan video.
               </>
             ),
@@ -1810,8 +1896,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Telepon masuk",
             text: (
               <>
-                Pilih <b>Penelepon</b>, <b>Penerima</b>, dan <b>Aplikasi</b> (Telepon), lalu pilih <b>Status</b> = <b>Panggilan masuk (berdering)</b>.
-                Kalau penerimanya pemilik HP, layar telepon masuk iPhone tampil lengkap dengan tombol Tolak dan Terima.
+                Pilih <b>Penelepon</b>, <b>Penerima</b>, dan <b>Aplikasi</b> (Telepon), lalu pilih <b>Status</b> = <b>Panggilan masuk (berdering)</b>. Kalau penerimanya pemilik HP, yang tampil layar telepon masuk dengan tombol Tolak dan Terima.
               </>
             ),
             shot: "aplikasi/fake-telepon-dan-video-call/laptop-2",
@@ -1910,7 +1995,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Notifikasi panggilan",
             text: (
               <>
-                Tambah blok <b>Notifikasi</b>, pilih <b>Tipe</b> = <b>Panggilan</b> dan aplikasinya, lalu tokoh di <b>Dari</b>. Di <b>Panggilan</b>, pilih
+                Tambah blok <b>Notifikasi</b>, pilih <b>Tipe</b> = <b>Panggilan</b> dan aplikasinya, lalu karakter di <b>Dari</b>. Di <b>Panggilan</b>, pilih
                 Tak terjawab dan isi berapa kali. Kosongkan <b>Teks</b> supaya memakai kalimat bawaan aplikasinya.
               </>
             ),
@@ -1923,7 +2008,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake call ini benar-benar menelepon?",
-        a: "Tidak. AU Studio hanya membuat simulasi layar telepon iPhone untuk karya fiksi seperti AU. Tidak ada panggilan yang dilakukan.",
+        a: "Tidak. Ini cuma simulasi layar telepon iPhone untuk cerita fiksi, jadi tidak ada yang benar-benar ditelepon.",
       },
       {
         q: "Bagaimana cara bikin fake telepon masuk iPhone?",
@@ -1939,7 +2024,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake call jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1953,11 +2038,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake iphone lock screen notifications", "fake whatsapp notification iphone", "fake text message notification iphone", "fake lockscreen").
     heading: "Cara bikin fake notifikasi iPhone dan layar kunci",
     description:
-      "Cara bikin fake notifikasi iPhone untuk AU: banner chat WhatsApp, grup, email, isi tersembunyi, sampai fake lock screen iPhone dengan tumpukan notifikasi.",
+      "Cara bikin fake notifikasi iPhone untuk AU: banner chat WhatsApp, grup, email, isi tersembunyi, dan fake lock screen iPhone dengan tumpukan notifikasi.",
     keywords: ["fake iphone notification", "fake notification iphone", "fake lock screen iphone", "fake iphone lock screen notifications", "fake whatsapp notification iphone", "fake lockscreen"],
-    summary: "Banner notifikasi chat, grup, panggilan, dan aplikasi, isi tersembunyi, sampai layar kunci dengan tumpukan, daftar, atau jumlah notifikasi.",
+    summary: "Banner chat, grup, panggilan, dan aplikasi, isi tersembunyi, dan layar kunci dengan tumpukan, daftar, atau jumlah notifikasi.",
     intro:
-      "Fake notifikasi iPhone adalah simulasi banner notifikasi dan layar kunci iPhone untuk cerita fiksi seperti AU: pesan WhatsApp yang masuk, email penting, sampai layar kunci yang penuh notifikasi. Di AU Studio, kamu menyusunnya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur notifikasi dan fake lock screen iPhone.",
+      "Satu notifikasi di waktu yang salah bisa jadi awal masalah di ceritamu. Di sini kamu belajar bikin fake notifikasi iPhone, dari chat WhatsApp sampai email, dan fake lock screen iPhone yang penuh notifikasi. Isi pesannya juga bisa disembunyikan kalau pembaca belum boleh tahu.",
     blocks: ["notification", "lock-screen"],
     sections: [
       {
@@ -1968,7 +2053,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Notifikasi",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “notif”, lalu pilih <b>Notifikasi</b>. Blok <b>Lock screen</b>{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “notif”, lalu pilih <b>Notifikasi</b>. Blok <b>Lock screen</b>{" "}
                 ada di menu yang sama.
               </>
             ),
@@ -1979,8 +2064,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Notifikasi chat",
             text: (
               <>
-                Pilih <b>Tipe</b> = <b>Chat</b>, <b>Aplikasi</b>, dan <b>Waktu</b>. Di <b>Dari</b>, pilih chat atau karakter, atau ketik nama apa saja,
-                lalu tulis <b>Isi pesan</b>. Banner-nya muncul di atas layar HP, lengkap dengan foto pengirim.
+                Pilih <b>Tipe</b> = <b>Chat</b>, <b>Aplikasi</b>, dan <b>Waktu</b>. Di <b>Dari</b>, pilih chat atau karakter, atau ketik nama apa saja, lalu tulis <b>Isi pesan</b>. Banner-nya muncul di atas layar HP dengan foto pengirimnya.
               </>
             ),
             shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-2",
@@ -2012,8 +2096,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Sembunyikan isi",
             text: (
               <>
-                Nyalakan <b>Sembunyikan isi</b>, dan banner hanya menampilkan nama app dan “Pemberitahuan”, seperti iPhone yang mengatur pratinjau
-                notifikasi jadi tidak pernah. Cocok untuk pesan yang bikin penasaran.
+                Nyalakan <b>Sembunyikan isi</b>, dan banner-nya hanya menampilkan nama aplikasi dan “Pemberitahuan”, seperti iPhone yang pratinjau notifikasinya dimatikan. Pembaca tahu ada pesan masuk, tapi tidak tahu isinya.
               </>
             ),
             shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-5",
@@ -2052,19 +2135,18 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tampilan Jumlah",
             text: (
               <>
-                Dengan <b>Jumlah</b>, layar kunci hanya menampilkan angka notifikasi di bagian bawah, misalnya “8 Pemberitahuan”, untuk adegan HP yang
-                dibiarkan tanpa dibuka.
+                Kalau memilih <b>Jumlah</b>, layar kunci cuma menampilkan angka di bagian bawah, misalnya “8 Pemberitahuan”. Cukup untuk menunjukkan HP yang sudah lama tidak dibuka.
               </>
             ),
             shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-8",
             alt: "Layar kunci iPhone dengan tampilan Jumlah: 8 Pemberitahuan",
           },
           {
-            title: "Wallpaper bawaan tiap tokoh",
+            title: "Wallpaper bawaan tiap karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu tab <b>Ponsel</b>. Pasang <b>Layar kunci</b> dan <b>Layar utama</b>: wallpaper ini
-                dipakai di setiap scene yang memakai HP tokoh itu, kecuali blok Lock screen memilih wallpaper sendiri.
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu tab <b>Ponsel</b>. Pasang <b>Layar kunci</b> dan <b>Layar utama</b>: wallpaper ini
+                dipakai di setiap scene yang memakai HP karakter itu, kecuali blok Lock screen memilih wallpaper sendiri.
               </>
             ),
             shot: "aplikasi/fake-notifikasi-dan-layar-kunci/laptop-9",
@@ -2080,7 +2162,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bisa bikin fake lock screen iPhone dengan banyak notifikasi?",
-        a: "Bisa. Tambah blok Lock screen, atur jamnya, lalu tambahkan notifikasi satu per satu. Pilih tampilan Tumpukan, Daftar, atau Jumlah di Advanced.",
+        a: "Bisa. Tambah blok Lock screen, atur jamnya, lalu tambahkan notifikasinya. Pilih tampilan Tumpukan, Daftar, atau Jumlah di Advanced.",
       },
       {
         q: "Bagaimana supaya banner tidak hilang saat diunduh?",
@@ -2092,7 +2174,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake notifikasi jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2108,9 +2190,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin polaroid frame online untuk AU: 7 gaya bingkai, 1 atau 2 foto, judul, tanggal, selotip, latar, plus foto dan video di app Foto iPhone.",
     keywords: ["polaroid frame online", "polaroid frame aesthetic online", "polaroid template", "fake polaroid", "fake iphone photos app", "foto au"],
-    summary: "Polaroid dengan 7 gaya bingkai, 1 atau 2 foto, teks, latar, selotip, ornamen, plus foto dan video di app Foto iPhone.",
+    summary: "Polaroid dengan 7 gaya bingkai, teks, latar, selotip, dan ornamen, plus foto dan video di app Foto iPhone.",
     intro:
-      "Di AU Studio, foto bisa tampil dua cara: sebagai polaroid untuk momen spesial di cerita, atau sebagai foto di app Foto iPhone milik tokohmu. Polaroid frame online ini punya 7 gaya bingkai, bisa diisi satu atau dua foto, judul, dan tanggal. Panduan ini membahas semua fitur blok Polaroid dan blok Foto satu per satu, dari laptop atau HP.",
+      "Ada dua cara menampilkan foto di AU Studio. Kalau fotonya ada di galeri HP karaktermu, pakai blok Foto. Kalau fotonya momen spesial, pakai blok Polaroid: polaroid frame online dengan 7 gaya bingkai yang bisa kamu isi satu atau dua foto, judul, dan tanggal.",
     blocks: ["polaroid", "image"],
     sections: [
       {
@@ -2121,7 +2203,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Foto",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “foto”, lalu pilih <b>Foto</b>. Blok <b>Polaroid</b> ada di menu
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “foto”, lalu pilih <b>Foto</b>. Blok <b>Polaroid</b> ada di menu
                 yang sama.
               </>
             ),
@@ -2132,8 +2214,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Foto, keterangan, lokasi, dan favorit",
             text: (
               <>
-                Pilih fotonya, lalu isi <b>Keterangan</b>, <b>Diambil</b> (tanggal dan jam), dan <b>Lokasi</b>. Nyalakan <b>Favorit</b> untuk ikon hati
-                penuh. HP preview menampilkan foto itu di app Foto iPhone, lengkap dengan lokasi dan waktunya di bagian atas.
+                Pilih fotonya, lalu isi <b>Keterangan</b>, <b>Diambil</b> (tanggal dan jam), dan <b>Lokasi</b>. Nyalakan <b>Favorit</b> supaya ikon hatinya penuh. Fotonya tampil di app Foto iPhone, dengan lokasi dan waktunya di bagian atas.
               </>
             ),
             shot: "aplikasi/foto-dan-polaroid/laptop-2",
@@ -2155,7 +2236,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             text: (
               <>
                 Di <b>Disimpan di</b>, pilih <b>Tersembunyi (terkunci)</b> untuk foto rahasia, atau <b>Baru Dihapus</b> untuk foto yang sudah dihapus
-                tokohnya. Pilihan bawaan adalah Perpustakaan.
+                karakternya. Pilihan bawaan adalah Perpustakaan.
               </>
             ),
             shot: "aplikasi/foto-dan-polaroid/laptop-4",
@@ -2163,7 +2244,11 @@ export const additionalAppTutorials: AppTutorial[] = [
           },
           {
             title: "Foto yang baru dihapus",
-            text: <>Foto di Baru Dihapus cocok untuk adegan tokoh yang menyesal, atau bukti yang hampir hilang.</>,
+            text: (
+              <>
+                Foto di Baru Dihapus bisa jadi petunjuk: karaktermu menyesal, atau ada bukti yang hampir hilang.
+              </>
+            ),
             shot: "aplikasi/foto-dan-polaroid/laptop-5",
             alt: "Foto pintu unit 1208 di album Baru Dihapus",
           },
@@ -2229,7 +2314,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan polaroid jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk Story. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 4:5 untuk feed Instagram atau 9:16 untuk Story. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2245,9 +2330,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake email iPhone dan Gmail untuk AU: lampiran, kotak masuk, email terkirim, plus fake pencarian Google, halaman web, dan artikel berita.",
     keywords: ["fake email iphone", "fake iphone email screenshot", "fake gmail message", "fake email message generator", "fake news article generator", "fake berita"],
-    summary: "Email di Mail dan Gmail (lampiran, Cc, kotak masuk, terkirim), pencarian Google atau Bing, halaman web, dan artikel berita.",
+    summary: "Email di Mail dan Gmail, pencarian Google atau Bing, halaman web, dan artikel berita.",
     intro:
-      "Fake email iPhone adalah simulasi email di app Mail atau Gmail untuk cerita fiksi seperti AU: pengumuman, surat penting, atau balasan yang ditunggu tokohmu. Di AU Studio, kamu juga bisa membuat simulasi pencarian Google, halaman web di Safari, dan artikel berita. Panduan ini membahas semua fitur blok Email, Browser, dan Artikel berita satu per satu.",
+      "Tidak semua kabar penting datang lewat chat. Bisa saja email penerimaan kerja, hasil pencarian Google yang mencurigakan, atau berita yang menyebut nama karaktermu. Di sini kamu belajar bikin fake email iPhone dan Gmail, pencarian Google, halaman web, dan artikel berita.",
     blocks: ["email", "browser", "news-article"],
     sections: [
       {
@@ -2379,7 +2464,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake email jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2395,9 +2480,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake iPhone notes untuk AU: daftar centang, teks tebal, gambar, catatan terkunci, plus fake voice memo iPhone dengan transkrip yang berjalan.",
     keywords: ["fake iphone notes", "fake iphone notes app", "fake notes iphone", "iphone notes app aesthetic", "fake voice memo", "fake voice memo iphone"],
-    summary: "Catatan iPhone dengan daftar centang, format teks, gambar, folder, pin, dan kunci, plus memo suara dengan transkrip dan status merekam.",
+    summary: "Catatan iPhone dengan daftar centang, gambar, folder, dan kunci, plus memo suara dengan transkrip.",
     intro:
-      "Fake iPhone notes adalah simulasi app Catatan iPhone untuk cerita fiksi seperti AU: daftar belanja, curhat, atau rahasia yang dikunci tokohmu. Di AU Studio, kamu juga bisa membuat fake voice memo iPhone dengan transkrip yang berjalan saat rekaman diputar. Panduan ini membahas semua fitur blok Catatan dan Rekaman suara, dari laptop atau HP.",
+      "Catatan di HP sering lebih jujur daripada chat. Daftar belanja, surat yang tidak pernah dikirim, atau rahasia yang dikunci, semuanya bisa kamu tulis sebagai fake iPhone notes. Tutorial ini juga membahas fake voice memo iPhone, dengan transkrip yang ikut berjalan saat rekamannya diputar.",
     blocks: ["note", "voice-memo"],
     sections: [
       {
@@ -2408,7 +2493,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Catatan",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “catat”, lalu pilih <b>Catatan</b> di bagian Media & dokumen.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “catat”, lalu pilih <b>Catatan</b> di bagian Media & dokumen.
                 Blok <b>Rekaman suara</b> ada di bagian yang sama.
               </>
             ),
@@ -2442,7 +2527,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Catatan terkunci",
             text: (
               <>
-                Nyalakan <b>Terkunci</b>, dan HP preview hanya menampilkan “Catatan ini dikunci.” Cocok untuk rahasia yang belum boleh dibaca pembaca.
+                Nyalakan <b>Terkunci</b>, dan yang tampil cuma tulisan “Catatan ini dikunci.” Pakai ini kalau pembaca belum boleh tahu isinya.
               </>
             ),
             shot: "aplikasi/catatan-dan-memo-suara/laptop-4",
@@ -2499,7 +2584,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake notes jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2517,7 +2602,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     keywords: ["fake alarm iphone", "fake iphone alarm screen", "fake iphone alarm clock", "fake calendar events iphone", "iphone fake calendar app", "fake iphone reminder"],
     summary: "Acara kalender dan undangan, daftar pengingat dengan tenggat dan prioritas, alarm yang aktif atau sedang berbunyi.",
     intro:
-      "Fake alarm iPhone, acara kalender, dan pengingat adalah simulasi app bawaan iPhone untuk cerita fiksi seperti AU: jadwal kencan di Kalender, daftar tugas tokohmu, atau alarm yang berbunyi di pagi yang salah. Panduan ini membahas semua fitur blok Acara kalender, Pengingat, dan Alarm satu per satu, dari laptop atau HP.",
+      "Hal sepele di HP juga bisa bercerita: jadwal kencan di Kalender, tugas yang tidak pernah dicentang, atau alarm yang bunyi di hari yang salah. Di sini kamu belajar bikin fake alarm iPhone, acara kalender, dan pengingat, dari laptop atau HP.",
     blocks: ["calendar-event", "reminder", "alarm"],
     sections: [
       {
@@ -2528,7 +2613,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Acara kalender",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “kalender”, lalu pilih <b>Acara kalender</b>. Blok{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “kalender”, lalu pilih <b>Acara kalender</b>. Blok{" "}
                 <b>Pengingat</b> dan <b>Alarm</b> ada di bagian Telepon & sistem yang sama.
               </>
             ),
@@ -2626,7 +2711,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake alarm jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2642,9 +2727,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake share location untuk AU: lokasi terkini, fake share live location dengan rute dan perkiraan sampai, notifikasi tiba, dan desain peta.",
     keywords: ["fake share location", "fake share live location", "fake share my location", "cara fake share location", "fake google maps route", "fake location iphone"],
-    summary: "Lokasi terkini, lokasi live dengan rute, transportasi, jarak, dan perkiraan sampai, notifikasi sudah tiba, dan 6 desain peta.",
+    summary: "Lokasi terkini, lokasi live dengan rute dan perkiraan sampai, notifikasi sudah tiba, dan 6 desain peta.",
     intro:
-      "Fake share location adalah simulasi berbagi lokasi di peta untuk cerita fiksi seperti AU: tokohmu mengirim lokasi kafe, berbagi lokasi live saat menjemput, atau tiba di depan apartemen. Di AU Studio, semuanya disusun dengan blok Lokasi dan tampil di app peta di HP preview. Panduan ini membahas semua fiturnya satu per satu, dari laptop atau HP.",
+      "“Aku udah di jalan.” Yakin? Dengan fake share location, pembaca bisa lihat sendiri karaktermu ada di mana. Kamu bisa menampilkan lokasi terkini, live location dengan rute dan perkiraan sampai, atau notifikasi bahwa dia sudah tiba. Semuanya pakai satu blok, yaitu blok Lokasi.",
     blocks: ["location"],
     sections: [
       {
@@ -2655,7 +2740,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Lokasi",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “lokasi”, lalu pilih <b>Lokasi</b> di bagian Telepon & sistem.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “lokasi”, lalu pilih <b>Lokasi</b> di bagian Telepon & sistem.
               </>
             ),
             shot: "aplikasi/fake-lokasi/laptop-1",
@@ -2717,23 +2802,23 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Bagaimana cara bikin fake share location?",
-        a: "Tambah blok Lokasi, pilih tokohnya, lalu isi nama tempat dan alamatnya. Lokasinya tampil sebagai pin di peta HP preview.",
+        a: "Tambah blok Lokasi, pilih karakternya, lalu isi nama tempat dan alamatnya. Lokasinya tampil sebagai pin di peta HP preview.",
       },
       {
         q: "Bisa bikin fake share live location?",
         a: "Bisa. Nyalakan Lokasi live, lalu isi tujuan, perkiraan sampai, transportasi, dan jaraknya.",
       },
       {
-        q: "Bisa menampilkan notifikasi tokoh sudah tiba?",
-        a: "Bisa. Nyalakan Sudah tiba (notifikasi), dan notifikasi bahwa tokoh tiba di tempat itu muncul di atas peta.",
+        q: "Bisa menampilkan notifikasi karakter sudah tiba?",
+        a: "Bisa. Nyalakan Sudah tiba (notifikasi), dan notifikasi bahwa karakter tiba di tempat itu muncul di atas peta.",
       },
       {
         q: "Bisa memakai gambar peta sendiri?",
-        a: "Bisa. Di Desain peta, pilih Unggah sendiri. Gambar itu hanya dipakai di blok tersebut, sedangkan preset desain berlaku untuk semua peta di workspace.",
+        a: "Bisa. Di Desain peta, pilih Unggah sendiri. Gambar itu hanya dipakai di blok itu, sedangkan preset desain berlaku untuk semua peta di workspace.",
       },
       {
         q: "Bagaimana cara menyimpan fake lokasi jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2749,9 +2834,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake chat ojol dan fake Grab booking untuk AU: chat driver, status perjalanan motor atau mobil, rating, pembatalan, dan GoFood untuk orang lain.",
     keywords: ["fake chat ojol", "fake grab", "fake grab booking", "fake grab driver", "fake grab order", "ss orderan gojek"],
-    summary: "Chat driver, perjalanan motor atau mobil dengan status, tarif, tip, rating, dan pembatalan, GoFood untuk orang lain, tampilan Gojek atau Grab.",
+    summary: "Chat driver, perjalanan motor atau mobil, tarif, tip, rating, pembatalan, dan GoFood untuk orang lain. Bisa Gojek atau Grab.",
     intro:
-      "Fake chat ojol adalah simulasi chat dengan driver ojek online dan status perjalanannya untuk cerita fiksi seperti AU: driver yang menunggu di gerbang, perjalanan pulang yang canggung, atau makanan yang dikirim ke unit sebelah. Di AU Studio, tampilannya bisa Gojek atau Grab. Panduan ini membahas semua fitur chat driver, perjalanan, dan GoFood / GrabFood satu per satu.",
+      "Salah titik jemput dan makanan yang nyasar ke unit sebelah sudah cukup untuk memulai cerita. Di sini kamu belajar bikin fake chat ojol dengan driver, status perjalanannya, dan pesanan GoFood atau GrabFood. Tampilannya bisa kamu pilih, Gojek atau Grab.",
     blocks: ["ride", "ride-trip", "food-order"],
     sections: [
       {
@@ -2762,7 +2847,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tiga blok ojol",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “gojek”. Ada tiga blok: <b>Chat driver Gojek / Grab</b>,{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, lalu ketik “gojek”. Ada tiga blok: <b>Chat driver Gojek / Grab</b>,{" "}
                 <b>Perjalanan Gojek / Grab</b>, dan <b>GoFood / GrabFood</b>.
               </>
             ),
@@ -2773,7 +2858,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Chat dengan driver",
             text: (
               <>
-                Tambah blok <b>Chat driver Gojek / Grab</b>. Pilih driver di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu,
+                Tambah blok <b>Chat driver Gojek / Grab</b>. Pilih driver di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya,
                 termasuk foto, seperti di <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>. Balasan cepat driver tampil di bawah chat.
               </>
             ),
@@ -2855,7 +2940,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Bagaimana cara bikin fake chat ojol?",
-        a: "Tambah blok Chat driver Gojek / Grab, pilih driver dari daftar karakter, lalu tulis pesannya satu per satu.",
+        a: "Tambah blok Chat driver Gojek / Grab, pilih driver dari daftar karakter, lalu tulis pesannya.",
       },
       {
         q: "Bisa ganti tampilan dari Gojek ke Grab?",
@@ -2866,12 +2951,12 @@ export const additionalAppTutorials: AppTutorial[] = [
         a: "Bisa. Pilih status Dibatalkan, lalu pilih apakah dibatalkan oleh penumpang atau driver.",
       },
       {
-        q: "Bisa kirim GoFood untuk tokoh lain?",
+        q: "Bisa kirim GoFood untuk karakter lain?",
         a: "Bisa. Di blok GoFood / GrabFood, pilih penerima yang berbeda dari pemesan, dan makanan tampil dikirim untuk orang itu.",
       },
       {
         q: "Bagaimana cara menyimpan fake chat ojol jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -2887,9 +2972,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake chat Shopee untuk AU: chat penjual, halaman produk dengan ulasan, keranjang yang ketahuan, hadiah rahasia, dan lacak paket sampai tiba.",
     keywords: ["fake chat shopee", "fake shopee", "fake shopee chat", "fake shopee seller", "fake shopee delivery", "fake shopee review"],
-    summary: "Chat penjual, halaman produk dengan variasi dan ulasan, keranjang tokoh lain, rincian pesanan, hadiah rahasia, dan lacak paket.",
+    summary: "Chat penjual, halaman produk dengan ulasan, keranjang karakter lain, hadiah rahasia, dan lacak paket.",
     intro:
-      "Fake chat Shopee adalah simulasi belanja di marketplace untuk cerita fiksi seperti AU: tanya stok ke penjual, hadiah rahasia untuk gebetan, atau keranjang belanja yang ketahuan. Di AU Studio, semuanya disusun dengan blok Chat penjual, Produk, dan Pesanan & lacak paket. Panduan ini membahas semua fiturnya satu per satu, dari laptop atau HP.",
+      "Keranjang belanja yang ketahuan, hadiah rahasia buat gebetan, atau penjual yang jadi tempat curhat: belanja online bisa jadi cerita juga. Di sini kamu belajar bikin fake chat Shopee dengan penjual, halaman produk, dan pesanan yang bisa dilacak sampai paketnya tiba.",
     blocks: ["shop", "product", "shop-order"],
     sections: [
       {
@@ -2900,7 +2985,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tiga blok belanja online",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “shopee”. Ada tiga blok: <b>Chat penjual</b>,{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, lalu ketik “shopee”. Ada tiga blok: <b>Chat penjual</b>,{" "}
                 <b>Produk</b>, dan <b>Pesanan & lacak paket</b>.
               </>
             ),
@@ -2911,7 +2996,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Chat dengan penjual",
             text: (
               <>
-                Tambah blok <b>Chat penjual</b>. Pilih penjual di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya satu per satu, termasuk foto
+                Tambah blok <b>Chat penjual</b>. Pilih penjual di <b>Peserta</b> dari daftar karakter, lalu tulis pesannya, termasuk foto
                 produk, seperti di <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>.
               </>
             ),
@@ -2942,8 +3027,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Keranjang yang ketahuan",
             text: (
               <>
-                Di <b>Ada di keranjang</b>, pilih karakter yang menyimpan produk itu di keranjangnya. Cocok untuk adegan HP tokoh yang dipinjam dan
-                keranjangnya ketahuan.
+                Di <b>Ada di keranjang</b>, pilih siapa yang menyimpan produk itu. Misalnya HP-nya sedang dipinjam, lalu isi keranjangnya kelihatan.
               </>
             ),
             shot: "aplikasi/fake-belanja-online/laptop-4",
@@ -2986,7 +3070,7 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Bagaimana cara bikin fake chat Shopee?",
-        a: "Tambah blok Chat penjual, pilih penjual dari daftar karakter, lalu tulis pesannya satu per satu, termasuk foto produk.",
+        a: "Tambah blok Chat penjual, pilih penjual dari daftar karakter, lalu tulis pesannya, termasuk foto produk.",
       },
       {
         q: "Bisa bikin fake ulasan produk?",
@@ -3002,7 +3086,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat Shopee jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -3017,9 +3101,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara membuat simulasi bukti pembayaran untuk AU: transfer myBCA, bayar GoPay, transfer OVO, status berhasil, diproses, atau gagal, dengan watermark.",
     keywords: ["simulasi bukti pembayaran au", "simulasi transfer untuk au", "bukti transaksi fiksi", "simulasi gopay au", "simulasi bca au"],
-    summary: "Simulasi transfer atau pembayaran myBCA, GoPay, dan OVO dengan data fiktif, status, biaya admin, berita, dan watermark SIMULASI.",
+    summary: "Simulasi transfer dan pembayaran myBCA, GoPay, dan OVO, dengan status, biaya admin, berita, dan watermark SIMULASI.",
     intro:
-      "Simulasi bukti pembayaran adalah layar transaksi fiksi untuk adegan cerita AU: tokoh yang mengganti uang martabak, membayar kopi, atau transfer yang gagal di saat genting. Di AU Studio, layarnya meniru tampilan myBCA, GoPay, atau OVO, dan selalu diberi watermark SIMULASI serta cap “Bukan bukti transaksi asli”. Panduan ini membahas semua fitur blok Bukti pembayaran.",
+      "Mengganti uang martabak, membayar kopi, atau transfer yang gagal di saat genting: kadang cerita AU butuh bukti pembayaran. Di AU Studio, kamu bisa membuat simulasinya dengan tampilan myBCA, GoPay, atau OVO. Layarnya selalu diberi watermark SIMULASI dan cap “Bukan bukti transaksi asli”, supaya tidak disalahgunakan.",
     blocks: ["payment-receipt"],
     sections: [
       {
@@ -3030,7 +3114,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Bukti pembayaran",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “bukti”, lalu pilih <b>Bukti pembayaran</b> di bagian Telepon
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “bukti”, lalu pilih <b>Bukti pembayaran</b> di bagian Telepon
                 & sistem.
               </>
             ),
@@ -3038,7 +3122,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             alt: "Menu Tambah blok dengan pencarian bukti: blok Bukti pembayaran",
           },
           {
-            title: "Transfer myBCA ke tokoh lain",
+            title: "Transfer myBCA ke karakter lain",
             text: (
               <>
                 Pilih <b>Aplikasi</b> = myBCA dan <b>Jenis</b> = <b>Transfer ke orang</b>. Pilih <b>Pengirim</b> dan <b>Penerima (karakter)</b>, lalu isi{" "}
@@ -3076,8 +3160,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Transaksi gagal",
             text: (
               <>
-                Pilih <b>Status</b> = <b>Gagal</b> untuk adegan transfer yang tidak berhasil. Ketik nama penerima sendiri untuk penerima yang bukan
-                karakter, misalnya pengelola gedung.
+                Pilih <b>Status</b> = <b>Gagal</b> untuk transfer yang tidak berhasil. Kalau penerimanya bukan karakter, misalnya pengelola gedung, ketik saja namanya.
               </>
             ),
             shot: "aplikasi/simulasi-bukti-pembayaran/laptop-5",
@@ -3088,8 +3171,8 @@ export const additionalAppTutorials: AppTutorial[] = [
     ],
     faq: [
       {
-        q: "Apakah bukti pembayaran ini merupakan transaksi sungguhan?",
-        a: "Tidak. Bukti pembayaran adalah simulasi untuk cerita dan tidak memindahkan uang atau terhubung ke bank atau dompet digital.",
+        q: "Apakah bukti pembayaran ini transaksi sungguhan?",
+        a: "Bukan. Ini cuma simulasi untuk cerita. Tidak ada uang yang berpindah, dan layarnya tidak terhubung ke bank atau dompet digital mana pun.",
       },
       {
         q: "Kenapa ada watermark SIMULASI di layar bukti?",
@@ -3101,11 +3184,11 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bisa membuat bukti pembayaran untuk AU dari HP?",
-        a: "Bisa. Buka AU Studio Lite di go.hubbit.city, lalu gunakan blok Bukti pembayaran yang sesuai dengan adegan.",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city, lalu tambah blok Bukti pembayaran di scene-mu.",
       },
       {
         q: "Bagaimana cara mengunduh simulasi bukti pembayaran?",
-        a: "Klik Unduh PNG di HP preview dan pilih ukuran gambar. Untuk mengunduh semua layar dalam satu bab, gunakan Preview → Satu bab dan simpan file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -3121,9 +3204,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake Tinder chat dan fake Bumble chat untuk AU: profil kencan, suka dan SuperSwipe, layar It's a match, Opening Move, dan match kedaluwarsa.",
     keywords: ["fake tinder chat", "fake tinder chat maker", "fake tinder profile", "fake tinder match", "fake bumble chat", "fake bumble profile"],
-    summary: "Profil kencan per tokoh, suka dan SuperSwipe dengan pujian, layar match, Opening Move, chat, match kedaluwarsa, tampilan Bumble atau Tinder.",
+    summary: "Profil kencan, suka dan SuperSwipe, layar match, Opening Move, chat, dan match kedaluwarsa. Bisa Bumble atau Tinder.",
     intro:
-      "Fake Tinder chat adalah simulasi aplikasi kencan untuk cerita fiksi seperti AU: dua tokoh yang ternyata saling swipe, pujian yang bikin salah tingkah, atau match yang kedaluwarsa karena tidak ada yang menyapa. Di AU Studio, tampilannya bisa Bumble atau Tinder. Panduan ini membahas profil kencan, blok Match, dan blok Chat Bumble / Tinder satu per satu.",
+      "Dua karaktermu ternyata saling swipe. Lalu siapa yang menyapa duluan? Di sini kamu belajar bikin fake Bumble atau fake Tinder chat, dari profil kencan dan layar match sampai match yang kedaluwarsa karena tidak ada yang berani mulai. Tampilannya bisa kamu pilih, Bumble atau Tinder.",
     blocks: ["dating-match", "dating"],
     sections: [
       {
@@ -3131,10 +3214,10 @@ export const additionalAppTutorials: AppTutorial[] = [
         title: "Fake Tinder profile",
         steps: [
           {
-            title: "Profil kencan tokoh",
+            title: "Profil kencan karakter",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu tab <b>Media sosial</b>. Klik <b>Tambah akun</b> dan pilih <b>Bumble / Tinder</b>. Isi{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu tab <b>Media sosial</b>. Klik <b>Tambah akun</b> dan pilih <b>Bumble / Tinder</b>. Isi{" "}
                 <b>Nama tampilan</b>, <b>Bio</b>, <b>Umur</b>, <b>Jarak (km)</b>, <b>Mencari</b>, <b>Pekerjaan</b>, <b>Sekolah / kampus</b>,{" "}
                 <b>Tinggal di</b>, <b>Minat</b>, <b>Info dasar</b>, dan <b>Foto tambahan</b>. Klik <b>Tambah prompt</b> untuk pertanyaan dan jawaban
                 seperti “Kencan pertama yang ideal”.
@@ -3153,7 +3236,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Dua blok aplikasi kencan",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, lalu ketik “tinder”. Ada dua blok: <b>Chat Bumble / Tinder</b> dan{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, lalu ketik “tinder”. Ada dua blok: <b>Chat Bumble / Tinder</b> dan{" "}
                 <b>Match Bumble / Tinder</b>.
               </>
             ),
@@ -3193,7 +3276,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Chat dengan match",
             text: (
               <>
-                Tambah blok <b>Chat Bumble / Tinder</b>, pilih match-nya di <b>Peserta</b>, lalu tulis pesannya satu per satu, seperti di{" "}
+                Tambah blok <b>Chat Bumble / Tinder</b>, pilih match-nya di <b>Peserta</b>, lalu tulis pesannya, seperti di{" "}
                 <Link href="fake-chat-whatsapp">fake chat WhatsApp</Link>. Opening Move tampil di atas chat.
               </>
             ),
@@ -3218,11 +3301,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Bagaimana cara bikin fake Tinder chat?",
-        a: "Tambah blok Chat Bumble / Tinder, pilih match-nya, lalu tulis pesannya satu per satu. Pilih Tinder di Tampilan untuk tampilan Tinder.",
+        a: "Tambah blok Chat Bumble / Tinder, pilih match-nya, lalu tulis pesannya. Pilih Tinder di Tampilan untuk tampilan Tinder.",
       },
       {
         q: "Bisa bikin fake Tinder profile?",
-        a: "Bisa. Tambah akun Bumble / Tinder di tab Media sosial tokohnya, lalu isi bio, umur, pekerjaan, minat, foto, dan prompt.",
+        a: "Bisa. Tambah akun Bumble / Tinder di tab Media sosial karakternya, lalu isi bio, umur, pekerjaan, minat, foto, dan prompt.",
       },
       {
         q: "Bisa menampilkan layar It's a match?",
@@ -3234,7 +3317,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake Tinder chat jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -3250,9 +3333,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake Spotify now playing untuk AU: lagu yang diputar dengan lirik berjalan, posisi putar, lagu disukai, plus fake Spotify playlist kolaborasi.",
     keywords: ["fake spotify", "fake spotify now playing", "fake spotify playlist", "fake spotify playlist maker", "fake spotify song template", "fake playlist maker"],
-    summary: "Lagu yang sedang diputar dengan sampul, album, posisi, lirik, dan status disukai, plus playlist dengan kolaborator dan lagu yang diputar.",
+    summary: "Lagu yang sedang diputar dengan lirik, posisi putar, dan status disukai, plus playlist dengan kolaborator.",
     intro:
-      "Fake Spotify now playing adalah simulasi lagu yang sedang diputar untuk cerita fiksi seperti AU: lagu yang menemani tokohmu saat hujan, lirik yang pas dengan adegan, atau playlist bersama yang diam-diam diisi gebetan. Di AU Studio, kamu menyusunnya dengan blok Lagu dan Playlist. Panduan ini membahas semua fiturnya. Pakai judul lagu dan nama artis fiktif.",
+      "Lagu yang diputar karaktermu bisa bilang apa yang tidak dia tulis di chat. Dengan fake Spotify now playing, kamu bisa menampilkan lagunya, liriknya, dan sudah sampai menit berapa. Ada juga playlist bersama yang diam-diam diisi gebetan. Pakai judul lagu dan nama artis fiktif, ya.",
     blocks: ["song", "playlist"],
     sections: [
       {
@@ -3263,7 +3346,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Lagu",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “lagu”, lalu pilih <b>Lagu</b>. Blok <b>Playlist</b> ada di
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “lagu”, lalu pilih <b>Lagu</b>. Blok <b>Playlist</b> ada di
                 bagian Media & dokumen yang sama.
               </>
             ),
@@ -3274,9 +3357,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Lagu yang sedang diputar dan lirik",
             text: (
               <>
-                Pasang <b>Sampul</b>, isi <b>Judul</b>, <b>Artis</b>, <b>Album</b> (tampil di “Diputar dari album”), <b>Durasi</b>, dan{" "}
-                <b>Posisi putar</b>. Pilih <b>Siapa yang memutar</b>: kalau pemilik ponsel, lagu juga tampil di layar kunci dan Dynamic Island. Tulis{" "}
-                <b>Lirik</b> satu baris per baris, dan liriknya berjalan saat lagu diputar.
+                Pasang <b>Sampul</b>, lalu isi <b>Judul</b>, <b>Artis</b>, <b>Album</b> (tampil di “Diputar dari album”), <b>Durasi</b>, dan <b>Posisi putar</b>. Pilih <b>Siapa yang memutar</b>: kalau pemilik ponsel, lagunya juga tampil di layar kunci dan Dynamic Island. Tulis <b>Lirik</b> per baris, dan liriknya ikut berjalan saat lagunya diputar.
               </>
             ),
             tip: "Pakai judul lagu dan nama artis fiktif, dan tulis lirik karanganmu sendiri.",
@@ -3313,10 +3394,10 @@ export const additionalAppTutorials: AppTutorial[] = [
             alt: "Fake Spotify playlist buat lembur 1207 & 1208 dengan kolaborator dan lagu yang sedang diputar",
           },
           {
-            title: "Playlist milik tokoh lain",
+            title: "Playlist milik karakter lain",
             text: (
               <>
-                Pilih tokoh lain di <b>Pembuat</b> untuk playlist yang ditemukan tokohmu di profil orang lain, misalnya playlist pagi milik Bagas.
+                Pilih karakter lain di <b>Pembuat</b> untuk playlist yang ditemukan karaktermu di profil orang lain, misalnya playlist pagi milik Bagas.
               </>
             ),
             shot: "aplikasi/lagu-dan-playlist/laptop-5",
@@ -3344,7 +3425,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake Spotify jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -3358,11 +3439,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     // "fake chatgpt conversation generator", "fake chatgpt response", "fake chat gpt").
     heading: "Cara bikin fake chat ChatGPT untuk AU: simulasi percakapan AI",
     description:
-      "Cara bikin fake ChatGPT conversation untuk AU: pesan tokoh dengan foto, jawaban AI dengan teks tebal dan daftar, sedang berpikir, dan jawaban yang dihentikan.",
+      "Cara bikin fake ChatGPT conversation untuk AU: pertanyaan dengan foto, jawaban dengan teks tebal dan daftar, sampai AI yang masih berpikir atau gagal menjawab.",
     keywords: ["fake chatgpt conversation", "fake chatgpt chat maker", "fake chatgpt conversation generator", "fake chatgpt response", "fake chat gpt", "fake chat chatgpt"],
-    summary: "Obrolan tokoh dengan ChatGPT: foto, jawaban berformat, obrolan lanjutan, sedang berpikir, dihentikan, atau gagal.",
+    summary: "Obrolan dengan ChatGPT: foto, jawaban berformat, obrolan lanjutan, dan jawaban yang sedang berpikir, dihentikan, atau gagal.",
     intro:
-      "Fake ChatGPT conversation adalah simulasi obrolan tokoh dengan ChatGPT untuk cerita fiksi seperti AU: minta saran membalas kebaikan gebetan, curhat tengah malam, atau pertanyaan yang tak sempat dijawab. Semua pesan dan jawaban AI kamu tulis sendiri. Panduan ini membahas semua fitur blok ChatGPT satu per satu, dari laptop atau HP.",
+      "Jam dua pagi, karaktermu tidak tahu harus cerita ke siapa, jadi dia curhat ke ChatGPT. Obrolan seperti itu bisa kamu bikin di AU Studio sebagai fake ChatGPT conversation. Jawabannya bukan dari AI sungguhan. Kamu sendiri yang menulis semuanya, jadi alurnya tetap di tanganmu.",
     blocks: ["ai-chat"],
     sections: [
       {
@@ -3373,7 +3454,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok ChatGPT",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “chatgpt”, lalu pilih <b>ChatGPT</b> di bagian Aplikasi chat.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “chatgpt”, lalu pilih <b>ChatGPT</b> di bagian Aplikasi chat.
               </>
             ),
             shot: "aplikasi/fake-chat-chatgpt/laptop-1",
@@ -3396,8 +3477,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Obrolan lanjutan dan sedang berpikir",
             text: (
               <>
-                Blok dengan <b>Judul obrolan</b> yang sama melanjutkan obrolan yang sama di scene berikutnya. Pilih <b>Kondisi jawaban</b> ={" "}
-                <b>Sedang berpikir</b> untuk jawaban yang belum muncul, cocok untuk akhir bab yang menggantung.
+                Kalau <b>Judul obrolan</b>-nya sama, blok berikutnya melanjutkan obrolan itu, walaupun sudah beda scene. Pilih <b>Kondisi jawaban</b> = <b>Sedang berpikir</b> kalau jawabannya belum muncul. Enak dipakai buat menutup bab yang menggantung.
               </>
             ),
             shot: "aplikasi/fake-chat-chatgpt/laptop-3",
@@ -3419,11 +3499,11 @@ export const additionalAppTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Bagaimana cara bikin fake ChatGPT conversation?",
-        a: "Tambah blok ChatGPT, pilih tokoh yang bertanya, lalu tambahkan pesan tokoh dan jawaban AI satu per satu.",
+        a: "Tambah blok ChatGPT, pilih karakter yang bertanya, lalu tambahkan pesan karakter dan jawaban AI satu per satu.",
       },
       {
         q: "Apakah jawabannya dibuat oleh AI sungguhan?",
-        a: "Tidak. Semua jawaban kamu tulis sendiri, jadi isinya bisa disesuaikan dengan alur cerita.",
+        a: "Tidak. Semua jawabannya kamu tulis sendiri, sesuai alur ceritamu.",
       },
       {
         q: "Bisa menulis teks tebal dan daftar di jawaban AI?",
@@ -3435,7 +3515,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat ChatGPT jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -3451,9 +3531,9 @@ export const additionalAppTutorials: AppTutorial[] = [
     description:
       "Cara bikin fake Zoom meeting screen untuk AU: peserta dengan mik dan kamera, angkat tangan, reaksi, berbagi layar, merekam, chat rapat, dan ruang tunggu.",
     keywords: ["fake zoom meeting screen", "fake zoom call", "fake zoom meeting template", "fake zoom meeting screen phone", "fake zoom call screen", "fake zoom meeting camera off"],
-    summary: "Rapat Zoom dengan host, peserta, mik, kamera, angkat tangan, reaksi, tampilan galeri atau pembicara, berbagi layar, rekaman, chat, teks bicara, ruang tunggu.",
+    summary: "Rapat Zoom dengan peserta, mik dan kamera, angkat tangan, reaksi, berbagi layar, rekaman, chat, dan ruang tunggu.",
     intro:
-      "Fake Zoom meeting adalah simulasi rapat atau kelas online di HP untuk cerita fiksi seperti AU: rapat warga yang canggung, kelas pagi dengan kamera mati, atau chat pribadi yang terkirim saat orang lain berbagi layar. Panduan ini membahas semua fitur blok Rapat Zoom satu per satu, dari laptop atau HP.",
+      "Kelas pagi yang kameranya mati semua, rapat warga yang canggung, atau chat pribadi yang terkirim saat orang lain sedang berbagi layar. Pernah mengalami? Semua itu bisa jadi scene. Di sini kamu belajar bikin fake Zoom meeting di AU Studio, dari laptop atau HP.",
     blocks: ["meeting"],
     sections: [
       {
@@ -3464,7 +3544,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Tambah blok Rapat Zoom",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “zoom”, lalu pilih <b>Rapat Zoom</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “zoom”, lalu pilih <b>Rapat Zoom</b>.
               </>
             ),
             shot: "aplikasi/fake-zoom-meeting/laptop-1",
@@ -3492,7 +3572,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Pembicara aktif, berbagi layar, dan merekam",
             text: (
               <>
-                Pilih <b>Tampilan</b> = <b>Pembicara aktif</b> dan tokohnya di <b>Pembicara aktif</b>. Di <b>Berbagi layar</b>, pasang gambar layar
+                Pilih <b>Tampilan</b> = <b>Pembicara aktif</b> dan karakternya di <b>Pembicara aktif</b>. Di <b>Berbagi layar</b>, pasang gambar layar
                 dan pilih <b>Yang berbagi</b>. Nyalakan <b>Rapat sedang direkam</b> untuk tanda merah “Merekam” di atas.
               </>
             ),
@@ -3543,7 +3623,7 @@ export const additionalAppTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake Zoom meeting jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk Story dan TikTok atau ukuran asli untuk thread X. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },

@@ -47,7 +47,7 @@ const blocksEn: Pick<(typeof blocks)[number], "kind" | "label" | "screen">[] = [
 ];
 
 const words = {
-  id: { workspace: "Workspace demo · Unit Sebelah", chapter: "Bab 1 · Salah Alamat", list: "Blok di adegan ini", hint: "👆 Klik blok di atas. Di studio, apa pun yang kamu ketik di editor langsung muncul di ponsel, dan mode Preview memutarnya seperti ini.", replay: "↻ Putar ulang" },
+  id: { workspace: "Workspace demo · Unit Sebelah", chapter: "Bab 1 · Salah Alamat", list: "Blok di scene ini", hint: "👆 Klik blok di atas. Di studio, yang kamu ketik langsung muncul di ponsel. Mode Preview memutarnya seperti ini.", replay: "↻ Putar ulang" },
   en: { workspace: "Demo workspace · Unit Sebelah", chapter: "Chapter 1 · Salah Alamat", list: "Blocks in this scene", hint: "👆 Click a block above. In the studio, whatever you type in the editor shows up on the phone right away, and Preview mode plays it like this.", replay: "↻ Replay" },
 };
 

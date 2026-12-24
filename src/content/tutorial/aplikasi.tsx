@@ -18,15 +18,15 @@ export const appTutorials: AppTutorial[] = [
     icons: ["whatsapp"],
     group: "Chat",
     blocks: ["whatsapp", "whatsapp-status"],
-    summary: "Chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, status WA, video call, sampai nama kontak dan latar chat.",
+    summary: "Chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, status WA, video call, dan nama kontak dan latar chat.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat wa", "fake chat whatsapp", "fake chat wa iphone",
     // "fake chat grup wa iphone", "fake chat whatsapp status", "fake status wa", "fake chat whatsapp pc", "template fake chat wa").
     heading: "Cara bikin fake chat WhatsApp: chat pribadi, grup, dan status",
     description:
-      "Cara bikin fake chat WA di AU Studio: chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, fake status WA, sampai video call. Tampilan iPhone.",
+      "Cara bikin fake chat WA di AU Studio: chat pribadi dan grup, foto, voice note, centang biru, pesan dihapus, fake status WA, dan video call. Tampilan iPhone.",
     keywords: ["fake chat wa", "fake chat whatsapp", "cara bikin fake chat wa", "fake chat wa iphone", "fake chat grup wa", "fake status wa", "fake chat wa au"],
     intro:
-      "Fake chat WhatsApp (fake chat WA) adalah simulasi tampilan chat WhatsApp untuk cerita fiksi seperti AU. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone lengkap dengan centang biru, foto, voice note, sampai status WA. Panduan ini membahas semua fiturnya satu per satu, dari chat pribadi dan grup sampai trik pesan dihapus.",
+      "Mau bikin fake chat WhatsApp (fake chat WA) buat AU-mu? Di AU Studio, kamu tinggal mengetik percakapannya dan chat-nya langsung tampil di layar iPhone. Centang biru, voice note, pesan dihapus, dan status WA juga bisa kamu atur. Kalau baru pertama kali, mulai dari chat pribadi dulu. Chat grup, telepon, dan fitur lainnya ada di bawahnya.",
     sections: [
       {
         id: "whatsapp",
@@ -36,7 +36,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok WhatsApp",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “whats”, lalu pilih <b>WhatsApp</b>. Di menu yang sama ada juga{" "}
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “whats”, lalu pilih <b>WhatsApp</b>. Di menu yang sama ada juga{" "}
                 <b>Status WhatsApp</b> dan <b>Video call</b>.
               </>
             ),
@@ -47,9 +47,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Pilih lawan chat dan tulis pesannya",
             text: (
               <>
-                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih
-                pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. HP preview di kanan langsung menampilkan fake chat WA di iPhone, lengkap dengan
-                label “Hari ini” dan pemberitahuan enkripsi.
+                Pemilik HP sudah otomatis ikut. Klik <b>Tambah peserta</b> dan pilih satu orang untuk chat pribadi. Klik <b>Tambah pesan</b>, pilih pengirimnya, tulis isinya, lalu atur tanggal dan jamnya. Hasilnya langsung kelihatan di HP preview sebelah kanan. Label “Hari ini” dan pemberitahuan enkripsi muncul sendiri.
               </>
             ),
             tip: "Blok WhatsApp berikutnya di scene itu otomatis melanjutkan chat yang sama, jadi satu percakapan panjang bisa dipecah jadi beberapa layar.",
@@ -99,7 +97,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Kontak, lagu, dan info sistem",
             text: (
               <>
-                <b>Kontak</b>: pilih tokoh yang kontaknya dibagikan, dan muncul tombol Kirim pesan. <b>Lagu</b>: tulis judul dan artis, lalu pilih
+                <b>Kontak</b>: pilih karakter yang kontaknya dibagikan, dan muncul tombol Kirim pesan. <b>Lagu</b>: tulis judul dan artis, lalu pilih
                 sampulnya. <b>Info sistem</b> adalah tulisan kecil di tengah chat, misalnya “Bagas menyematkan pesan”.
               </>
             ),
@@ -219,12 +217,12 @@ export const appTutorials: AppTutorial[] = [
             title: "Pesan dihapus dan sedang mengetik",
             text: (
               <>
-                Centang <b>Dibatalkan</b> di sebuah pesan, dan pesannya berubah jadi pesan yang dihapus. Pilih tokoh di{" "}
+                Centang <b>Dibatalkan</b> di sebuah pesan, dan pesannya berubah jadi pesan yang dihapus. Pilih karakter di{" "}
                 <b>Indikator mengetik di akhir</b> supaya titik-titik mengetik muncul di bawah chat. Di <b>Keterangan di bawah nama</b>, pilih online
                 atau terakhir dilihat pada jam tertentu.
               </>
             ),
-            tip: "Trik cerita: pesan dihapus lalu lawan chat langsung mengetik bikin pembaca penasaran.",
+            tip: "Coba ini: hapus satu pesan, lalu buat lawan chat-nya langsung mengetik. Pembaca pasti penasaran apa isinya.",
             shot: "aplikasi/whatsapp/laptop-13",
             alt: "Fake chat WA dengan pesan dihapus, pesan sementara 24 jam, riwayat video call, titik mengetik, dan draf di kolom ketik",
           },
@@ -241,8 +239,8 @@ export const appTutorials: AppTutorial[] = [
             title: "Blokir",
             text: (
               <>
-                Di <b>Blokir</b>, pilih siapa yang memblokir siapa, atau nyalakan <b>Tampilkan pertanyaan “Blokir?” di atas chat</b> untuk adegan yang
-                masih ragu-ragu.
+                Di <b>Blokir</b>, pilih siapa yang memblokir siapa, atau nyalakan <b>Tampilkan pertanyaan “Blokir?” di atas chat</b> kalau karaktermu
+                masih ragu.
               </>
             ),
             shot: "aplikasi/whatsapp/laptop-14",
@@ -258,7 +256,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Nama kontak di HP pemilik",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap tokoh seperti tersimpan di HP itu, misalnya
+                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap karakter seperti tersimpan di HP itu, misalnya
                 “Mas Bagas 1208”. Matikan <b>Tersimpan</b> supaya yang tampil nomor teleponnya.
               </>
             ),
@@ -269,7 +267,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Info profil WhatsApp",
             text: (
               <>
-                Pilih tokohnya, buka <b>Media sosial</b> → <b>Tambah akun</b> → WhatsApp, lalu isi <b>Bio</b>. Teks ini tampil sebagai info di profil
+                Pilih karakternya, buka <b>Media sosial</b> → <b>Tambah akun</b> → WhatsApp, lalu isi <b>Bio</b>. Teks ini tampil sebagai info di profil
                 kontaknya.
               </>
             ),
@@ -304,7 +302,7 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake chat WhatsApp ini terhubung ke WhatsApp asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan WhatsApp untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun WhatsApp yang dipakai.",
+        a: "Tidak. Ini cuma simulasi tampilan WhatsApp untuk cerita fiksi, jadi tidak ada pesan yang dikirim, dan tidak ada akun WhatsApp yang dipakai.",
       },
       {
         q: "Bisa bikin fake chat WA dari HP?",
@@ -316,11 +314,11 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat WA jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
       {
         q: "Bisa bikin fake chat grup WA?",
-        a: "Bisa. Tambahkan dua orang atau lebih di Peserta, isi nama grupnya, dan kamu bisa menambah polling, anggota yang keluar, sampai grup yang hanya bisa diisi admin.",
+        a: "Bisa. Tambahkan dua orang atau lebih di Peserta, lalu isi nama grupnya. Di grup, kamu juga bisa bikin polling, menandai anggota yang sudah keluar, atau mengatur supaya cuma admin yang bisa kirim pesan.",
       },
     ],
   },
@@ -331,15 +329,15 @@ export const appTutorials: AppTutorial[] = [
     icons: ["messages"],
     group: "Chat",
     blocks: ["imessage"],
-    summary: "Emoji besar, foto, voice note, tapback, batal kirim, efek pesan, polling grup, sampai bubble hijau SMS.",
+    summary: "Bubble biru, tapback, batal kirim, efek pesan, polling grup, dan bubble hijau SMS.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat imessage", "fake imessage", "fake imessage for au",
     // "fake chat iphone", "bikin fake chat iphone", "aplikasi fake chat iphone", "imessage group chat fake", "fake sms iphone").
     heading: "Cara bikin fake chat iMessage iPhone: semua fitur lengkap",
     description:
-      "Cara bikin fake chat iMessage untuk AU: bubble biru iPhone, foto, voice note, tapback, batal kirim, efek Hantaman, polling grup, sampai SMS bubble hijau.",
+      "Cara bikin fake chat iMessage untuk AU: bubble biru iPhone, foto, voice note, tapback, batal kirim, efek Hantaman, polling grup, dan SMS bubble hijau.",
     keywords: ["fake chat imessage", "fake imessage", "fake imessage for au", "fake chat iphone", "bikin fake chat iphone", "fake chat imessage grup", "fake sms iphone"],
     intro:
-      "Fake chat iMessage adalah simulasi chat Pesan (Messages) di iPhone untuk cerita fiksi seperti AU: bubble biru, tulisan Dibaca, tapback, sampai efek pesan. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake chat iPhone ini satu per satu, dari chat pribadi sampai bubble hijau SMS.",
+      "Fake chat iMessage pas buat AU yang karakternya sama-sama pakai iPhone. Bubble biru, tulisan Dibaca, tapback, dan efek pesannya bisa kamu atur sendiri di AU Studio, dari laptop atau HP. Butuh chat dengan karakter yang tidak pakai iPhone? Bubble hijau SMS juga ada.",
     sections: [
       {
         id: "imessage",
@@ -349,7 +347,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok iMessage",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “imess”, lalu pilih <b>iMessage</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “imess”, lalu pilih <b>iMessage</b>.
               </>
             ),
             shot: "aplikasi/imessage/laptop-1",
@@ -470,7 +468,7 @@ export const appTutorials: AppTutorial[] = [
               <>
                 Di <b>Advanced</b>, bagian bawah blok:
                 <br />
-                <b>Mengheningkan pemberitahuan</b>: pilih lawan chat, dan chat menampilkan bahwa dia sedang membisukan pemberitahuan, lengkap dengan
+                <b>Mengheningkan pemberitahuan</b>: pilih lawan chat, dan chat menampilkan bahwa dia sedang membisukan pemberitahuan, dan ada
                 tombol Tetap Beri Tahu.
                 <br />
                 <b>Indikator mengetik di akhir</b>: titik-titik mengetik muncul di bawah chat.
@@ -509,7 +507,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Nyalakan SMS",
             text: (
               <>
-                Untuk tokoh yang tidak memakai iPhone, nyalakan <b>SMS (hijau)</b> di bagian Peserta. Bubble pemilik HP berubah dari biru jadi hijau,
+                Untuk karakter yang tidak memakai iPhone, nyalakan <b>SMS (hijau)</b> di bagian Peserta. Bubble pemilik HP berubah dari biru jadi hijau,
                 dan kolom ketiknya bertuliskan Pesan Teks · SMS.
               </>
             ),
@@ -526,7 +524,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Nama kontak di HP pemilik",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap tokoh seperti tersimpan di HP itu. Nama ini tampil di
+                Buka menu <b>Karakter</b>, pilih pemilik HP, lalu tab <b>Kontak</b>. Isi nama tiap karakter seperti tersimpan di HP itu. Nama ini tampil di
                 iMessage, WhatsApp, Telepon, dan FaceTime.
               </>
             ),
@@ -537,7 +535,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Foto profil khusus iMessage",
             text: (
               <>
-                Pilih tokohnya, buka tab <b>Profil</b> → <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Messages.
+                Pilih karakternya, buka tab <b>Profil</b> → <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Messages.
               </>
             ),
             shot: "aplikasi/imessage/laptop-13",
@@ -560,7 +558,7 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake chat iMessage ini terhubung ke iMessage asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan Pesan (Messages) di iPhone untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim.",
+        a: "Tidak. Ini cuma simulasi tampilan Pesan (Messages) di iPhone untuk cerita fiksi, jadi tidak ada pesan yang dikirim.",
       },
       {
         q: "Bisa bikin fake chat iMessage dari HP Android?",
@@ -576,7 +574,7 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat iMessage jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -587,15 +585,15 @@ export const appTutorials: AppTutorial[] = [
     icons: ["line"],
     group: "Chat",
     blocks: ["line", "video-call"],
-    summary: "Stiker besar, tulisan Dibaca, pesan dibatalkan, video call LINE, sampai grup dengan Pengumuman.",
+    summary: "Tulisan Dibaca, stiker besar, pesan dibatalkan, video call, dan grup dengan Pengumuman.",
     // Keywords: Google id-ID autocomplete, Dec 2026 ("fake chat line", "aplikasi fake chat line", "fake line chat",
     // "fake line chat generator", "fake video call line", "fake line call", "fake line message").
     heading: "Cara bikin fake chat LINE: chat, grup, dan video call",
     description:
-      "Cara bikin fake chat LINE untuk AU: tulisan Dibaca, stiker besar, pesan dibatalkan, Pengumuman grup, fake video call LINE, sampai nama dan pesan status.",
+      "Cara bikin fake chat LINE untuk AU: tulisan Dibaca, stiker besar, pesan dibatalkan, Pengumuman grup, fake video call LINE, dan nama dan pesan status.",
     keywords: ["fake chat line", "aplikasi fake chat line", "fake line chat", "fake chat line au", "fake video call line", "fake line call", "fake chat grup line"],
     intro:
-      "Fake chat LINE adalah simulasi tampilan chat LINE untuk cerita fiksi seperti AU: tulisan Dibaca, stiker besar, Pengumuman di grup, sampai riwayat video call. Di AU Studio, kamu menulis percakapannya dari laptop atau HP, dan hasilnya langsung tampil di layar iPhone. Panduan ini membahas semua fitur fake chat LINE satu per satu, dari chat pribadi sampai nama dan pesan status akun LINE.",
+      "Banyak AU yang ceritanya jalan di LINE, dari grup kelas sampai chat dengan gebetan. Di sini kamu belajar bikin fake chat LINE: tulisan Dibaca, stiker besar, pesan yang dibatalkan, Pengumuman di grup, dan video call. Tulis pesannya di laptop atau HP, dan chat-nya langsung tampil di layar iPhone.",
     sections: [
       {
         id: "line",
@@ -605,7 +603,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok LINE",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “line”, lalu pilih <b>LINE</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “line”, lalu pilih <b>LINE</b>.
               </>
             ),
             shot: "aplikasi/line/laptop-1",
@@ -753,7 +751,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Nama dan pesan status LINE",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LINE. Isi <b>Nama tampilan</b> dan{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → LINE. Isi <b>Nama tampilan</b> dan{" "}
                 <b>Bio</b> sebagai pesan status.
               </>
             ),
@@ -788,7 +786,7 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake chat LINE ini terhubung ke LINE asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan LINE untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun LINE yang dipakai.",
+        a: "Tidak. Ini cuma simulasi tampilan LINE untuk cerita fiksi, jadi tidak ada pesan yang dikirim, dan tidak ada akun LINE yang dipakai.",
       },
       {
         q: "Bisa bikin fake video call LINE?",
@@ -796,7 +794,7 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Kenapa nama di chat LINE beda dengan nama kontak?",
-        a: "Seperti di LINE asli, nama di chat mengikuti nama tampilan akun LINE tokoh itu. Atur di menu Karakter → Media sosial → akun LINE.",
+        a: "Seperti di LINE asli, nama di chat mengikuti nama tampilan akun LINE karakter itu. Atur di menu Karakter → Media sosial → akun LINE.",
       },
       {
         q: "Bisa bikin fake chat LINE dari HP?",
@@ -804,7 +802,7 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat LINE jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -815,12 +813,12 @@ export const appTutorials: AppTutorial[] = [
     icons: ["kakaotalk"],
     group: "Chat",
     blocks: ["kakaotalk", "phone-call", "video-call"],
-    summary: "Angka 1 kuning, stiker besar, indikator mengetik, telepon, video call, sampai grup dengan Pengumuman.",
+    summary: "Angka 1 kuning, stiker besar, indikator mengetik, telepon, video call, dan grup dengan Pengumuman.",
     // Google autocomplete Indonesia: fake chat kakaotalk, fake kakaotalk chat maker, generator, app, iOS.
     heading: "Cara bikin fake chat KakaoTalk: chat, grup, telepon, dan video call",
     description: "Cara bikin fake chat KakaoTalk untuk AU dengan angka 1 kuning, stiker, pesan suara, Pengumuman grup, telepon, video call, dan latar chat.",
     keywords: ["fake chat kakaotalk", "fake kakaotalk chat maker", "fake kakaotalk chat generator", "fake kakaotalk chat app", "kakaotalk fake chat ios", "fake video call kakaotalk"],
-    intro: "Fake chat KakaoTalk adalah simulasi percakapan KakaoTalk untuk AU, lengkap dengan angka kuning saat pesan belum dibaca, stiker besar, dan Pengumuman grup. Di AU Studio, kamu bisa menulis chat pribadi maupun grup, membuat telepon dan video call, serta mengatur profil karakter dari laptop atau HP.",
+    intro: "Kalau AU-mu berlatar Korea, chat-nya hampir pasti di KakaoTalk. Di AU Studio, kamu bisa bikin fake chat KakaoTalk dengan angka 1 kuning untuk pesan yang belum dibaca, stiker besar, dan Pengumuman grup. Telepon dan video call KakaoTalk juga bisa, dari laptop atau HP.",
     sections: [
       {
         id: "kakaotalk",
@@ -830,7 +828,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok KakaoTalk",
             text: (
               <>
-                Buka scene yang dilihat dari HP tokohmu, klik <b>Tambah blok</b>, ketik “kakaotalk”, lalu pilih <b>KakaoTalk</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, ketik “kakaotalk”, lalu pilih <b>KakaoTalk</b>.
               </>
             ),
             shot: "aplikasi/kakaotalk/laptop-1",
@@ -904,11 +902,11 @@ export const appTutorials: AppTutorial[] = [
         steps: [
           {
             title: "Angka 1 kuning dan pengaturan pesan di Advanced",
-            text: <>
-              Pindah ke <b>Advanced</b>. Pada pesan pemilik HP, pilih status <b>Terkirim</b> supaya angka 1 kuning muncul. Pilih <b>Dibaca</b> supaya angkanya hilang.
-              <br />Centang <b>Diedit</b> untuk pesan yang diubah, pilih <b>Membalas pesan</b> untuk membalas pesan tertentu, atau klik ikon senyum untuk memberi reaksi.
-              <br />Centang <b>Dibatalkan</b> untuk menarik isi pesan. Ukuran file dokumen juga dapat diisi di Advanced.
-            </>,
+            text: (
+              <>
+                Pindah ke <b>Advanced</b>. Di pesan pemilik HP, pilih status <b>Terkirim</b> supaya angka 1 kuning muncul. Kalau pesannya sudah dibaca, pilih <b>Dibaca</b> dan angkanya hilang.<br />Centang <b>Diedit</b> untuk pesan yang sudah diubah. Untuk membalas pesan tertentu, pilih pesannya di <b>Membalas pesan</b>. Reaksi ditambahkan lewat ikon senyum.<br />Centang <b>Dibatalkan</b> untuk pesan yang ditarik. Ukuran file dokumen juga diisi di sini.
+              </>
+            ),
             shot: "aplikasi/kakaotalk/laptop-7",
             alt: "Pengaturan Advanced dan fake chat KakaoTalk dengan angka kuning, balasan, reaksi, pesan diedit dan dibatalkan",
           },
@@ -917,19 +915,35 @@ export const appTutorials: AppTutorial[] = [
       {
         id: "phone-call",
         title: "Telepon KakaoTalk",
-        steps: [{ title: "Bikin panggilan suara KakaoTalk", text: <>Tambah blok <b>Telepon</b>, pilih penelepon dan penerima, ganti <b>Aplikasi</b> menjadi KakaoTalk, lalu atur status dan durasinya.</>, shot: "aplikasi/kakaotalk/laptop-9", alt: "Editor panggilan suara KakaoTalk dan layar telepon" }],
+        steps: [{ title: "Bikin panggilan suara KakaoTalk", text: (
+              <>
+                Tambah blok <b>Telepon</b>, pilih penelepon dan penerimanya, lalu ganti <b>Aplikasi</b> jadi KakaoTalk. Terakhir, atur status dan durasinya.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-9", alt: "Editor panggilan suara KakaoTalk dan layar telepon" }],
       },
       {
         id: "video-call",
         title: "Fake video call KakaoTalk",
-        steps: [{ title: "Bikin video call KakaoTalk", text: <>Tambah blok <b>Video call</b>, pilih penelepon dan penerima, pilih KakaoTalk di <b>Aplikasi</b>, lalu atur status dan durasinya.</>, shot: "aplikasi/kakaotalk/laptop-8", alt: "Editor video call KakaoTalk dengan layar panggilan video" }],
+        steps: [{ title: "Bikin video call KakaoTalk", text: (
+              <>
+                Tambah blok <b>Video call</b>, pilih penelepon dan penerimanya, lalu pilih KakaoTalk di <b>Aplikasi</b>. Status dan durasinya diatur di blok yang sama.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-8", alt: "Editor video call KakaoTalk dengan layar panggilan video" }],
       },
       {
         id: "grup",
         title: "Fake chat grup KakaoTalk dan Pengumuman",
         steps: [
-          { title: "Grup dan Pengumuman", text: <>Pilih dua orang atau lebih sebagai lawan chat, lalu beri nama grup. Di <b>Advanced</b>, centang <b>Pengumuman</b> di sebuah pesan agar menempel di atas chat. Angka kuning pada pesan pemilik HP menunjukkan jumlah anggota lain yang belum membaca. Aktifkan <b>Disematkan</b> untuk menaikkan chat ke atas daftar.</>, shot: "aplikasi/kakaotalk/laptop-10", alt: "Fake chat grup KakaoTalk Titipan Seoul dengan Pengumuman dan angka kuning" },
-          { title: "Indikator mengetik", text: <>Di <b>Advanced</b>, pilih tokoh di <b>Indikator mengetik</b> agar titik-titik muncul di chat yang sedang berlangsung.</>, tip: "Indikator tampil saat blok tersebut menjadi blok terakhir yang sedang ditampilkan.", shot: "aplikasi/kakaotalk/laptop-11", alt: "Pengaturan indikator mengetik Rere di blok KakaoTalk" },
+          { title: "Grup dan Pengumuman", text: (
+              <>
+                Pilih dua orang atau lebih sebagai lawan chat, lalu beri nama grupnya. Mau ada pesan yang menempel di atas chat? Centang <b>Pengumuman</b> di pesan itu lewat <b>Advanced</b>. Di grup, angka kuning di pesan pemilik HP menunjukkan berapa anggota yang belum membaca. Nyalakan <b>Disematkan</b> supaya grupnya ada di atas daftar chat.
+              </>
+            ), shot: "aplikasi/kakaotalk/laptop-10", alt: "Fake chat grup KakaoTalk Titipan Seoul dengan Pengumuman dan angka kuning" },
+          { title: "Indikator mengetik", text: (
+              <>
+                Di <b>Advanced</b>, pilih siapa yang sedang mengetik di <b>Indikator mengetik</b>. Titik-titiknya muncul di bawah chat.
+              </>
+            ), tip: "Tanda mengetik hanya muncul kalau blok ini yang terakhir ditampilkan.", shot: "aplikasi/kakaotalk/laptop-11", alt: "Pengaturan indikator mengetik Rere di blok KakaoTalk" },
         ],
       },
       {
@@ -940,11 +954,11 @@ export const appTutorials: AppTutorial[] = [
             title: "Nama dan pesan status KakaoTalk",
             text: (
               <>
-                Buka menu <b>Karakter</b>, pilih tokohnya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → KakaoTalk. Isi <b>Nama tampilan</b> dan{" "}
+                Buka menu <b>Karakter</b>, pilih karakternya, lalu <b>Media sosial</b> → <b>Tambah akun</b> → KakaoTalk. Isi <b>Nama tampilan</b> dan{" "}
                 <b>Bio</b> sebagai pesan status.
               </>
             ),
-            tip: "Nama dan pesan status akun KakaoTalk ditampilkan pada profil tokoh.",
+            tip: "Keduanya tampil di profil KakaoTalk karakter itu.",
             shot: "aplikasi/kakaotalk/laptop-12",
             alt: "Akun KakaoTalk Renata Wijaya dengan nama tampilan Rere dan pesan status lagi di Seoul",
           },
@@ -975,7 +989,7 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake chat KakaoTalk ini terhubung ke KakaoTalk asli?",
-        a: "Tidak. AU Studio hanya membuat simulasi tampilan KakaoTalk untuk karya fiksi seperti AU. Tidak ada pesan yang dikirim, dan tidak ada akun KakaoTalk yang dipakai.",
+        a: "Tidak. Ini cuma simulasi tampilan KakaoTalk untuk cerita fiksi, jadi tidak ada pesan yang dikirim, dan tidak ada akun KakaoTalk yang dipakai.",
       },
       {
         q: "Bisa bikin fake video call KakaoTalk?",
@@ -983,7 +997,7 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Apa arti angka 1 kuning di fake chat KakaoTalk?",
-        a: "Angka 1 berarti lawan chat belum membaca pesan pemilik HP. Di grup, angkanya menunjukkan jumlah anggota lain yang belum membaca. Pilih status Dibaca untuk menghilangkan angka.",
+        a: "Artinya lawan chat belum membaca pesan pemilik HP. Di grup, angkanya menunjukkan berapa anggota yang belum membaca. Kalau mau angkanya hilang, pilih status Dibaca.",
       },
       {
         q: "Bisa bikin fake chat KakaoTalk dari HP?",
@@ -991,7 +1005,7 @@ export const appTutorials: AppTutorial[] = [
       },
       {
         q: "Bagaimana cara menyimpan fake chat KakaoTalk jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview dan pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Untuk satu bab sekaligus, pakai Preview → Satu bab, lalu unduh sebagai file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya, misalnya 9:16 untuk TikTok atau 4:5 untuk feed Instagram. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1002,12 +1016,12 @@ export const appTutorials: AppTutorial[] = [
     icons: ["instagram"],
     group: "Media sosial",
     blocks: ["instagram-post", "social-comments", "direct-message", "instagram-note", "social-follow", "social-profile"],
-    summary: "Post, carousel, reel, story dengan stiker, komentar, DM, notes, notifikasi follow, sampai profil.",
+    summary: "Post, carousel, reel, story dengan stiker, komentar, DM, Notes, notifikasi follow, dan profil.",
     // Keywords: Google Indonesia autocomplete (fake Instagram post, chat, comment, story maker, fake chat Instagram iOS).
     heading: "Cara bikin fake Instagram untuk AU: post, story, DM, dan profil",
     description: "Cara bikin fake Instagram untuk AU: fake chat DM, post feed, carousel, reel, story dengan polling, komentar, Notes, notifikasi follow, dan profil.",
     keywords: ["fake instagram", "fake instagram post", "fake chat instagram", "fake instagram chat maker", "fake instagram story maker", "fake instagram comment", "fake chat instagram ios", "fake instagram dm"],
-    intro: "Fake Instagram adalah simulasi tampilan Instagram untuk cerita fiksi seperti AU. Di AU Studio, kamu bisa membuat fake chat DM Instagram, post feed, carousel, reel, story dengan stiker, komentar, Notes, notifikasi follow hingga profil karakter. Pilih blok yang kamu perlukan dan hasilnya langsung tampil di layar iPhone.",
+    intro: "AU jarang cuma chat. Ada post yang di-like jam dua pagi, story yang sengaja dibuat supaya dilihat satu orang, atau DM yang tidak dibalas. Di AU Studio, kamu bisa bikin fake Instagram untuk semua itu: post, reel, story, komentar, DM, Notes, dan profil karaktermu. Pilih bagian yang kamu butuhkan di bawah.",
     sections: [
       {
         id: "instagram-post",
@@ -1017,7 +1031,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok Post Instagram",
             text: (
               <>
-                Buka scene, klik <b>Tambah blok</b>, cari “instagram”, lalu pilih <b>Post Instagram</b>. Pilih tokoh di <b>Akun</b>.
+                Buka scene-nya, klik <b>Tambah blok</b>, cari “instagram”, lalu pilih <b>Post Instagram</b>. Pilih siapa yang mengunggah di <b>Akun</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-1",
@@ -1027,17 +1041,17 @@ export const appTutorials: AppTutorial[] = [
             title: "Post feed dan carousel",
             text: (
               <>
-                Pilih <b>Post feed</b> di <b>Jenis</b>, pilih gambar, tulis <b>Caption</b>, lalu atur waktu. Tambahkan gambar kedua dan seterusnya agar tampil sebagai carousel.
+                Di <b>Jenis</b>, pilih <b>Post feed</b>. Pilih gambarnya, tulis <b>Caption</b>, lalu atur waktunya. Kalau gambarnya lebih dari satu, post-nya otomatis jadi carousel.
               </>
             ),
             shot: "aplikasi/instagram/laptop-2",
-            alt: "Editor post feed Bagas dengan dua gambar dan caption, serta preview Instagram",
+            alt: "Editor post feed Bagas dengan dua gambar dan caption, dan preview Instagram",
           },
           {
             title: "Ukuran foto dan detail post di Advanced",
             text: (
               <>
-                Pindah ke <b>Advanced</b>. Pilih ukuran 1:1, 4:5, atau 3:2. Isi lokasi, jumlah suka, komentar, posting ulang, dan dibagikan. Tambahkan lagu, akun kolaborasi, orang yang ditandai, nama yang menyukai, dan yang memposting ulang. Aktifkan <b>Hanya teman dekat</b> atau <b>Sembunyikan jumlah suka</b> jika diperlukan.
+                Di <b>Advanced</b>, pilih ukuran fotonya: 1:1, 4:5, atau 3:2. Lokasi, jumlah suka, komentar, posting ulang, dan dibagikan juga diisi di sini. Kamu bisa menambahkan lagu, akun kolaborasi, dan orang yang ditandai, juga memilih siapa yang menyukai atau memposting ulang. Kalau perlu, nyalakan <b>Hanya teman dekat</b> atau <b>Sembunyikan jumlah suka</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-3",
@@ -1047,7 +1061,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Komentar di post",
             text: (
               <>
-                Klik <b>Tambah komentar</b>, pilih penulisnya, dan tulis komentar. Klik <b>Balas</b> untuk membuat balasan, lalu isi <b>Jumlah suka</b> masing-masing komentar.
+                Klik <b>Tambah komentar</b>, pilih penulisnya, lalu tulis isinya. Untuk membalas sebuah komentar, klik <b>Balas</b>. <b>Jumlah suka</b> bisa diisi di tiap komentar.
               </>
             ),
             shot: "aplikasi/instagram/laptop-4",
@@ -1057,7 +1071,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Reel",
             text: (
               <>
-                Buat blok <b>Post Instagram</b> lagi, lalu ganti <b>Jenis</b> menjadi <b>Reel</b>. Pilih gambar dan isi caption. Hasilnya tampil dalam layar reel.
+                Tambah blok <b>Post Instagram</b> lagi, lalu ganti <b>Jenis</b> jadi <b>Reel</b>. Pilih gambarnya dan isi caption. Di HP preview, reel-nya tampil satu layar penuh.
               </>
             ),
             shot: "aplikasi/instagram/laptop-5",
@@ -1067,7 +1081,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Story Instagram",
             text: (
               <>
-                Pilih <b>Story</b> di <b>Jenis</b>. Tambahkan gambar dan tulis caption sebagai teks yang muncul di story.
+                Pilih <b>Story</b> di <b>Jenis</b>, lalu tambahkan gambarnya. Caption yang kamu tulis muncul sebagai teks di atas story.
               </>
             ),
             shot: "aplikasi/instagram/laptop-6",
@@ -1077,7 +1091,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Stiker dan pengaturan story",
             text: (
               <>
-                Di <b>Advanced</b>, atur font, warna, latar, dan perataan teks. Pilih tokoh di <b>Sebut orang (stiker @)</b>, isi lagu, buat <b>Stiker polling</b> dengan pilihan dan pemilihnya. Stiker dapat digeser di layar HP preview. Atur <b>Dilihat oleh</b> dan <b>Jumlah penonton</b>. Aktifkan <b>Hanya teman dekat</b> untuk lingkaran hijau.
+                Font, warna, latar, dan perataan teks diatur di <b>Advanced</b>. Di situ juga ada stiker: pilih karakter di <b>Sebut orang (stiker @)</b>, isi lagunya, atau bikin <b>Stiker polling</b> dan tentukan siapa memilih apa. Geser stikernya langsung di HP preview. Isi <b>Dilihat oleh</b> dan <b>Jumlah penonton</b> untuk daftar penontonnya. Mau lingkaran hijau? Nyalakan <b>Hanya teman dekat</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-7",
@@ -1087,7 +1101,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Jawab pertanyaan di story",
             text: (
               <>
-                Pada <b>Jawab pertanyaan</b>, isi judul stiker dan pertanyaan yang dijawab. Tulis jawabannya di <b>Caption</b>. Nama penanya dapat diisi untuk catatan cerita.
+                Di <b>Jawab pertanyaan</b>, isi judul stiker dan pertanyaan yang masuk, lalu tulis jawabannya di <b>Caption</b>. Nama penanyanya boleh diisi sebagai catatan buat kamu sendiri.
               </>
             ),
             shot: "aplikasi/instagram/laptop-8",
@@ -1103,7 +1117,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Blok Komentar",
             text: (
               <>
-                Tambah blok <b>Komentar</b>, pilih Instagram dan post yang dituju. Tambahkan komentar serta balasan ketika komentar tersebut muncul dalam cerita.
+                Ada komentar yang baru muncul di tengah cerita? Tambah blok <b>Komentar</b> di titik itu, pilih Instagram dan post-nya, lalu tulis komentar dan balasannya.
               </>
             ),
             shot: "aplikasi/instagram/laptop-9",
@@ -1119,7 +1133,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tulis DM dan pilih jenis pesan",
             text: (
               <>
-                Tambah blok <b>Direct message</b>, pilih Instagram, lalu pilih lawan chat. Klik <b>Tambah pesan</b>. Jenis pesan mencakup teks, foto, pesan suara, stiker, dan postingan yang dibagikan. Pilih pengirim dan atur jam pesan.
+                Tambah blok <b>Direct message</b>, pilih Instagram, lalu pilih lawan chatnya. Klik <b>Tambah pesan</b>, tentukan pengirim dan jamnya. Pesannya bisa berupa teks, foto, pesan suara, stiker, atau postingan yang dibagikan.
               </>
             ),
             shot: "aplikasi/instagram/laptop-10",
@@ -1129,7 +1143,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Balas story dan detail chat di Advanced",
             text: (
               <>
-                Pindah ke <b>Advanced</b>. Di <b>Membalas story</b>, pilih story yang dituju. Pakai <b>Membalas pesan</b> untuk kutipan dan ikon senyum untuk reaksi. Pilih status <b>Dibaca</b> agar tampil Dilihat, centang <b>Diedit</b> atau <b>Dibatalkan</b>, dan pilih tokoh di <b>Indikator mengetik</b>.
+                Di <b>Advanced</b>, pilih story yang dibalas di <b>Membalas story</b>. Untuk membalas satu pesan, pakai <b>Membalas pesan</b>, dan untuk reaksi, klik ikon senyum. Status <b>Dibaca</b> menampilkan tulisan Dilihat. <b>Diedit</b>, <b>Dibatalkan</b>, dan <b>Indikator mengetik</b> juga ada di sini.
               </>
             ),
             shot: "aplikasi/instagram/laptop-11",
@@ -1139,17 +1153,17 @@ export const appTutorials: AppTutorial[] = [
             title: "Fake chat grup Instagram",
             text: (
               <>
-                Tambahkan dua orang atau lebih sebagai lawan chat, isi nama grup, lalu tulis pesannya. Chat dapat <b>Disematkan</b> atau di-<b>Bisu</b>.
+                Tambahkan dua orang atau lebih sebagai lawan chat, isi nama grupnya, lalu tulis pesannya. Grupnya bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-12",
-            alt: "Editor grup DM Instagram Anak Tower B dengan tiga tokoh",
+            alt: "Editor grup DM Instagram Anak Tower B dengan tiga karakter",
           },
           {
             title: "Permintaan pesan",
             text: (
               <>
-                Untuk membuat chat dari orang yang belum dikenal, aktifkan <b>Permintaan pesan</b> dan pilih tokoh pengirimnya. Penerima melihat permintaan di Instagram.
+                Untuk DM dari orang yang belum dikenal, nyalakan <b>Permintaan pesan</b> dan pilih pengirimnya. Di HP penerima, chat itu masuk sebagai permintaan.
               </>
             ),
             shot: "aplikasi/instagram/laptop-13",
@@ -1165,7 +1179,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Notes dengan lagu dan teman dekat",
             text: (
               <>
-                Tambah blok <b>Notes Instagram</b> dan pilih akun penulis. Isi catatan hingga 60 karakter. Tambah note untuk tokoh lain, masukkan judul dan artis lagu, atau aktifkan <b>Hanya teman dekat</b>.
+                Tambah blok <b>Notes Instagram</b> dan pilih akun yang menulisnya. Isinya paling panjang 60 karakter. Kamu bisa menambah note dari akun lain, memasang lagu, atau menyalakan <b>Hanya teman dekat</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-14",
@@ -1181,7 +1195,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Mulai mengikuti",
             text: (
               <>
-                Tambah blok <b>Mulai mengikuti</b>, pilih Instagram, lalu pilih siapa yang mengikuti dan siapa yang diikuti. Atur waktunya.
+                Tambah blok <b>Mulai mengikuti</b> dan pilih Instagram. Tentukan siapa yang mengikuti dan siapa yang diikuti, lalu atur waktunya.
               </>
             ),
             shot: "aplikasi/instagram/laptop-15",
@@ -1197,7 +1211,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Buka profil dan isi grid",
             text: (
               <>
-                Tambah blok <b>Buka profil</b>, pilih Instagram dan tokoh yang akan dibuka profilnya. Klik <b>Isi otomatis</b> untuk mengisi grid foto lama tokoh.
+                Tambah blok <b>Buka profil</b>, lalu pilih Instagram dan karakter yang profilnya dibuka. Grid-nya masih kosong? Klik <b>Isi otomatis</b> untuk mengisinya dengan foto-foto lama.
               </>
             ),
             shot: "aplikasi/instagram/laptop-16",
@@ -1213,7 +1227,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Nama akun, bio, pengikut, dan centang biru",
             text: (
               <>
-                Di menu <b>Karakter</b>, pilih tokoh lalu buka <b>Media sosial</b> → <b>Tambah akun</b> → Instagram. Isi handle, nama tampilan, bio, pengikut, dan diikuti. Aktifkan <b>Terverifikasi</b> atau <b>Privat</b> sesuai cerita.
+                Di menu <b>Karakter</b>, pilih karakternya, lalu buka <b>Media sosial</b> → <b>Tambah akun</b> → Instagram. Isi handle, nama tampilan, bio, serta jumlah pengikut dan yang diikuti. <b>Terverifikasi</b> memunculkan centang biru, dan <b>Privat</b> membuat akunnya terkunci.
               </>
             ),
             shot: "aplikasi/instagram/laptop-17",
@@ -1223,7 +1237,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Foto profil khusus Instagram",
             text: (
               <>
-                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b>, klik <b>Tambah foto</b>, pilih Instagram, lalu pilih gambar.
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → Instagram, lalu pilih gambarnya.
               </>
             ),
             shot: "aplikasi/instagram/laptop-18",
@@ -1233,7 +1247,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Isi deretan story di beranda",
             text: (
               <>
-                Pilih tokoh pemilik HP kemudian buka <b>Media sosial</b> dan akun Instagramnya. Isi <b>Isi deretan story</b> untuk menampilkan karakter lain sebagai story yang sudah dilihat. Klik <b>Simpan</b> setelah selesai.
+                Pilih karakter pemilik HP, lalu buka akun Instagram-nya di <b>Media sosial</b>. Lewat <b>Isi deretan story</b>, karakter lain tampil di deretan story sebagai story yang sudah dilihat. Jangan lupa klik <b>Simpan</b>.
               </>
             ),
             shot: "aplikasi/instagram/laptop-19",
@@ -1245,23 +1259,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake Instagram di AU Studio terhubung ke Instagram asli?",
-        a: "Tidak. Semua post, story, DM dan akun adalah simulasi untuk karya fiksi seperti AU. Tidak ada yang dikirim ke Instagram asli.",
+        a: "Tidak. Semua post, story, DM, dan akunnya cuma simulasi untuk cerita fiksi, jadi tidak ada yang dikirim ke Instagram asli.",
       },
       {
         q: "Bagaimana cara bikin fake chat Instagram atau fake DM?",
-        a: "Tambah blok Direct message, pilih Instagram dan lawan chat, lalu tambah pesan. Kamu juga bisa membuat chat grup, balasan story, reaksi, dan indikator mengetik.",
+        a: "Tambah blok Direct message, pilih Instagram dan lawan chatnya, lalu tulis pesannya. Chat grup, balasan story, reaksi, dan tanda sedang mengetik juga bisa.",
       },
       {
         q: "Bisa membuat fake Instagram Story dengan polling?",
-        a: "Bisa. Pilih Story di blok Post Instagram kemudian buka Advanced untuk menambah polling, mention, lagu, dan daftar penonton.",
+        a: "Bisa. Pilih Story di blok Post Instagram, lalu buka Advanced. Polling, mention, lagu, dan daftar penonton ada di situ.",
       },
       {
         q: "Bisa bikin fake Instagram dari HP?",
-        a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok dan pengaturan Instagram sama dengan versi laptop.",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok dan pengaturan Instagram-nya sama dengan versi laptop.",
       },
       {
         q: "Bagaimana cara mengunduh fake Instagram jadi gambar?",
-        a: "Klik Unduh PNG di atas HP preview, pilih ukuran gambar yang sesuai, atau gunakan Preview → Satu bab untuk mengunduh seluruh bab dalam file ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },
@@ -1272,12 +1286,12 @@ export const appTutorials: AppTutorial[] = [
     icons: ["x"],
     group: "Media sosial",
     blocks: ["tweet", "social-comments", "x-trending", "social-follow", "direct-message", "social-profile"],
-    summary: "Post dengan foto dan statistik, utas, kutipan, polling, trending, DM, sampai profil dengan centang.",
+    summary: "Post dengan foto dan statistik, utas, kutipan, polling, trending, DM, dan profil dengan centang.",
     // Google autocomplete Indonesia: fake tweet iPhone, generator, web, fake Twitter untuk AU, post, chat.
     heading: "Cara bikin fake tweet X (Twitter) untuk AU: post, thread, dan DM",
     description: "Cara bikin fake tweet X atau Twitter untuk AU: post dengan foto, thread, kutipan, polling, trending, fake chat DM, dan profil dengan centang biru.",
     keywords: ["fake tweet", "fake tweet generator", "fake tweet iphone", "fake tweet web", "fake twitter untuk au", "fake twitter post", "fake twitter generator", "fake twitter chat", "fake tweet ios"],
-    intro: "Fake tweet adalah simulasi postingan X (Twitter) untuk cerita fiksi seperti AU. Di AU Studio, kamu bisa membuat fake Twitter post dengan foto, balasan, thread, kutipan, polling, daftar trending, serta fake chat DM dan profil tokoh. Tulis isi ceritanya di editor dan hasilnya langsung tampil di layar iPhone.",
+    intro: "Fake tweet sering jadi pembuka AU: satu cuitan, balasan yang makin ramai, lalu semua orang ikut komentar. Di AU Studio, kamu bisa bikin fake Twitter post dengan foto, thread, quote, polling, dan trending. Fake chat DM dan profil X karaktermu juga bisa. Tulis di editor, dan hasilnya langsung tampil di layar iPhone.",
     sections: [
       {
         id: "tweet",
@@ -1287,7 +1301,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah blok Tweet",
             text: (
               <>
-                Buka scene di HP tokohmu, klik <b>Tambah blok</b>, cari “tweet”, lalu pilih <b>Tweet</b>.
+                Buka scene yang memakai HP karaktermu, klik <b>Tambah blok</b>, cari “tweet”, lalu pilih <b>Tweet</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-1",
@@ -1297,7 +1311,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tulis post dengan foto",
             text: (
               <>
-                Pilih tokoh di <b>Akun</b>, tulis postingan dan tagar di <b>Isi</b>, lalu atur waktunya. Klik kotak <b>Media</b> dan pilih gambar. Satu postingan bisa memiliki sampai empat foto.
+                Pilih siapa yang menulis di <b>Akun</b>, tulis cuitan dan tagarnya di <b>Isi</b>, lalu atur waktunya. Untuk foto, klik kotak <b>Media</b> dan pilih gambarnya. Satu post bisa memuat sampai empat foto.
               </>
             ),
             shot: "aplikasi/x/laptop-2",
@@ -1307,7 +1321,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Atur statistik di Advanced",
             text: (
               <>
-                Pindah ke <b>Advanced</b>. Isi jumlah <b>Balasan</b>, <b>Repost</b>, <b>Kutipan</b>, <b>Suka</b>, <b>Dilihat</b>, dan <b>Markah</b>. Pilih tokoh di <b>Di-repost oleh</b> untuk menampilkan repost.
+                Di <b>Advanced</b>, isi jumlah <b>Balasan</b>, <b>Repost</b>, <b>Kutipan</b>, <b>Suka</b>, <b>Dilihat</b>, dan <b>Markah</b>. Kalau ada karakter yang me-repost, pilih namanya di <b>Di-repost oleh</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-3",
@@ -1317,7 +1331,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Izin membalas, catatan komunitas, dan sematkan post",
             text: (
               <>
-                Di <b>Yang bisa membalas</b>, pilih semua orang, akun yang diikuti penulis, akun terverifikasi, atau akun yang disebut. Pilih <b>Disukai oleh</b> untuk memunculkan notifikasi bagi penulisnya. Isi <b>Catatan komunitas</b>, dan aktifkan <b>Disematkan di profil</b> jika post harus muncul paling atas.
+                Di <b>Yang bisa membalas</b>, pilih semua orang, akun yang diikuti penulis, akun terverifikasi, atau akun yang disebut. Karakter yang kamu pilih di <b>Disukai oleh</b> muncul di notifikasi penulisnya. Mau ada koreksi dari pembaca lain? Isi <b>Catatan komunitas</b>. Supaya post-nya ada di paling atas profil, nyalakan <b>Disematkan di profil</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-4",
@@ -1327,7 +1341,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tambah balasan dan balas komentar",
             text: (
               <>
-                Di bagian <b>Balasan</b>, klik <b>Tambah balasan</b>, pilih penulisnya dan isi teks. Atur tanggal, jam, statistik, dan foto tiap balasan. Klik <b>Balas</b> untuk membalas balasan tertentu. Di HP, ketuk <b>Relevan</b> untuk mengurutkan balasan.
+                Di bagian <b>Balasan</b>, klik <b>Tambah balasan</b>, pilih penulisnya, lalu tulis isinya. Tanggal, jam, statistik, dan fotonya bisa diatur di tiap balasan. Klik <b>Balas</b> untuk membalas balasan tertentu. Di HP preview, ketuk <b>Relevan</b> untuk mengurutkannya.
               </>
             ),
             shot: "aplikasi/x/laptop-5",
@@ -1337,7 +1351,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Post panjang lebih dari 280 karakter",
             text: (
               <>
-                Tulis isi panjang di blok Tweet. Saat lebih dari 280 karakter, di beranda pembaca dapat mengetuk <b>Tampilkan lebih banyak</b> untuk membaca teks selengkapnya.
+                Tulis saja langsung di blok Tweet. Kalau lewat dari 280 karakter, di beranda teksnya terpotong dan ada tombol <b>Tampilkan lebih banyak</b> untuk membaca sisanya.
               </>
             ),
             shot: "aplikasi/x/laptop-6",
@@ -1347,7 +1361,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Media video",
             text: (
               <>
-                Pilih satu gambar pada <b>Media</b>, lalu isi <b>Durasi video (detik)</b> untuk menampilkannya sebagai simulasi video. Isi nol untuk foto biasa.
+                Pilih satu gambar di <b>Media</b>, lalu isi <b>Durasi video (detik)</b>. Gambarnya tampil seperti video. Untuk foto biasa, biarkan durasinya nol.
               </>
             ),
             shot: "aplikasi/x/laptop-7",
@@ -1357,7 +1371,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Bikin thread atau utas Twitter",
             text: (
               <>
-                Tambah blok <b>Tweet</b> lagi dari akun penulis yang sama. Di <b>Membalas postingan</b>, pilih postingan pertama agar tampil sebagai utas. Pilih penulis lain jika ingin menampilkan balasan dari orang lain.
+                Tambah blok <b>Tweet</b> lagi dari akun yang sama, lalu pilih post pertamanya di <b>Membalas postingan</b>. Dua post itu tampil sebagai utas. Kalau penulisnya orang lain, post-nya tampil sebagai balasan biasa.
               </>
             ),
             shot: "aplikasi/x/laptop-8",
@@ -1367,7 +1381,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Kutip atau hapus tweet",
             text: (
               <>
-                Untuk membuat quote tweet, tulis isi postingan baru lalu pilih <b>Mengutip postingan</b> di Advanced. Aktifkan <b>Dihapus penulisnya</b> dan atur waktunya agar post menghilang pada waktu tersebut dalam cerita.
+                Untuk quote tweet, tulis post baru lalu pilih post yang dikutip di <b>Mengutip postingan</b> (ada di Advanced). Untuk tweet yang dihapus, nyalakan <b>Dihapus penulisnya</b> dan atur waktunya. Setelah jam itu, post-nya hilang dari cerita.
               </>
             ),
             shot: "aplikasi/x/laptop-9",
@@ -1377,7 +1391,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Bikin polling Twitter",
             text: (
               <>
-                Tulis pertanyaan di <b>Isi</b>, aktifkan <b>Polling</b> di Advanced, lalu isi dua hingga empat pilihan, jumlah suara, dan pemilihnya. Satu karakter hanya dapat memilih satu jawaban. Atur waktu penutupan di <b>Berakhir pada</b>.
+                Tulis pertanyaannya di <b>Isi</b>, nyalakan <b>Polling</b> di Advanced, lalu isi dua sampai empat pilihan. Jumlah suara dan siapa memilih apa juga kamu yang tentukan. Satu karakter cuma bisa memilih satu jawaban. Waktu tutupnya diisi di <b>Berakhir pada</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-10",
@@ -1393,7 +1407,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Blok Komentar",
             text: (
               <>
-                Tambah blok <b>Komentar</b> pada bagian cerita berikutnya. Pilih X dan postingan yang dituju, lalu tulis balasan.
+                Kalau balasannya baru datang belakangan, tambah blok <b>Komentar</b> di bagian cerita itu. Pilih X dan post yang dibalas, lalu tulis balasannya.
               </>
             ),
             shot: "aplikasi/x/laptop-11",
@@ -1409,7 +1423,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Trending X",
             text: (
               <>
-                Tambah blok <b>Trending X</b>. Isi lokasi, waktu, nama topik, dan kategori. Di <b>Advanced</b>, isi jumlah post dan tren terkait. Tambah atau pindahkan topik dengan panah untuk mengatur peringkat. Ketuk topik di HP preview untuk melihat hasil pencarian.
+                Tambah blok <b>Trending X</b>, lalu isi lokasi, waktu, nama topik, dan kategorinya. Jumlah post dan tren terkait diisi di <b>Advanced</b>. Urutan peringkatnya bisa diubah dengan tombol panah. Di HP preview, ketuk salah satu topik untuk melihat hasil pencariannya.
               </>
             ),
             shot: "aplikasi/x/laptop-12",
@@ -1425,7 +1439,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Mulai mengikuti",
             text: (
               <>
-                Tambah blok <b>Mulai mengikuti</b>, pilih X, lalu pilih siapa yang mengikuti dan siapa yang diikuti. Atur waktu. Notifikasi muncul di HP tokoh yang diikuti.
+                Tambah blok <b>Mulai mengikuti</b> dan pilih X. Tentukan siapa yang mengikuti dan siapa yang diikuti, lalu atur waktunya. Notifikasinya masuk ke HP karakter yang diikuti.
               </>
             ),
             shot: "aplikasi/x/laptop-13",
@@ -1441,7 +1455,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Tulis DM dan bagikan post",
             text: (
               <>
-                Tambah blok <b>Direct message</b>, pilih peserta, lalu pilih X di <b>Aplikasi</b>. Klik <b>Tambah pesan</b>, pilih pengirim, isi pesan dan jamnya. Pilih jenis <b>Postingan</b> untuk membagikan tweet yang sudah dibuat.
+                Tambah blok <b>Direct message</b>, pilih pesertanya, lalu pilih X di <b>Aplikasi</b>. Klik <b>Tambah pesan</b>, pilih pengirimnya, dan tulis pesannya. Mau membagikan tweet yang sudah kamu buat? Ganti jenis pesannya jadi <b>Postingan</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-14",
@@ -1451,7 +1465,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Foto, video, pesan suara, dan stiker",
             text: (
               <>
-                Pilih jenis <b>Foto</b> dan gambarnya, isi keterangan bila perlu. Untuk <b>Video</b>, pilih gambar pratinjau dan durasinya. <b>Pesan suara</b> diisi durasi. Pilih gambar untuk <b>Stiker</b>.
+                Untuk <b>Foto</b>, pilih gambarnya dan isi keterangan kalau perlu. <b>Video</b> memakai gambar sebagai cuplikan, lalu isi durasinya. <b>Pesan suara</b> cukup diisi durasi, dan <b>Stiker</b> cukup dipilih gambarnya.
               </>
             ),
             shot: "aplikasi/x/laptop-15",
@@ -1461,7 +1475,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Lokasi, lagu, dokumen, dan info sistem",
             text: (
               <>
-                Pilih <b>Lokasi</b> dan isi nama tempat, atau <b>Lagu</b> dan tulis judul serta artis. Untuk <b>Dokumen</b>, isi nama file, ukuran dan halaman di Advanced. Pakai <b>Info sistem</b> untuk keterangan seperti panggilan tak terjawab.
+                <b>Lokasi</b>: isi nama tempatnya. <b>Lagu</b>: tulis judul dan artisnya. <b>Dokumen</b>: isi nama filenya, sedangkan ukuran dan jumlah halamannya diisi di Advanced. <b>Info sistem</b> dipakai untuk keterangan seperti panggilan tak terjawab.
               </>
             ),
             shot: "aplikasi/x/laptop-16",
@@ -1471,7 +1485,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Balasan, reaksi, status, dan indikator mengetik",
             text: (
               <>
-                Di <b>Advanced</b>, pilih pesan yang dibalas, atur status pengiriman, centang <b>Diedit</b>, klik ikon senyum untuk memberi reaksi, atau centang <b>Dibatalkan</b> untuk menarik pesan. Pilih tokoh pada <b>Indikator mengetik</b>.
+                Di <b>Advanced</b>, kamu bisa memilih pesan yang dibalas, mengatur status pengiriman, dan memberi reaksi lewat ikon senyum. Centang <b>Diedit</b> untuk pesan yang diubah atau <b>Dibatalkan</b> untuk pesan yang ditarik. Siapa yang sedang mengetik dipilih di <b>Indikator mengetik</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-17",
@@ -1481,7 +1495,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Permintaan pesan",
             text: (
               <>
-                Aktifkan <b>Permintaan pesan</b> pada chat dari orang asing. Penerima akan melihat permintaan pesan sebelum menerima percakapan.
+                Nyalakan <b>Permintaan pesan</b> untuk DM dari orang asing. Penerimanya melihat permintaan dulu sebelum chat-nya diterima.
               </>
             ),
             shot: "aplikasi/x/laptop-18",
@@ -1491,7 +1505,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Grup DM X",
             text: (
               <>
-                Tambahkan dua orang atau lebih sebagai lawan chat dan beri nama grup. Percakapan bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
+                Tambahkan dua orang atau lebih sebagai lawan chat, lalu beri nama grupnya. Grupnya bisa <b>Disematkan</b> atau di-<b>Bisu</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-19",
@@ -1507,7 +1521,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Buka profil dan postingan lama",
             text: (
               <>
-                Tambah blok <b>Buka profil</b>, pilih X, lalu pilih tokoh. Klik <b>Isi otomatis</b> untuk menambah postingan lama tanpa blok baru. Atau unggah foto, pilih aset, dan gunakan <b>Tulis banyak</b> untuk membuat satu post per baris.
+                Tambah blok <b>Buka profil</b>, lalu pilih X dan karakternya. Supaya profilnya tidak kosong, klik <b>Isi otomatis</b> untuk menambahkan post lama tanpa membuat blok baru. Kamu juga bisa mengunggah foto, memilih dari aset, atau memakai <b>Tulis banyak</b>: satu baris jadi satu post.
               </>
             ),
             shot: "aplikasi/x/laptop-20",
@@ -1523,7 +1537,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Akun, centang verifikasi, dan sampul",
             text: (
               <>
-                Buka <b>Karakter</b> → <b>Media sosial</b> → akun X. Isi handle, nama tampilan, bio, jumlah pengikut dan diikuti. Aktifkan <b>Terverifikasi</b> dan pilih centang biru, emas, atau abu-abu, atau aktifkan <b>Privat</b>. Isi foto sampul, lokasi, tautan, serta bulan bergabung.
+                Buka <b>Karakter</b> → <b>Media sosial</b> → akun X. Isi handle, nama tampilan, bio, dan jumlah pengikutnya. Kalau akunnya terverifikasi, nyalakan <b>Terverifikasi</b> dan pilih centang biru, emas, atau abu-abu. Untuk akun gembok, nyalakan <b>Privat</b>. Foto sampul, lokasi, tautan, dan bulan bergabung juga bisa diisi.
               </>
             ),
             shot: "aplikasi/x/laptop-21",
@@ -1533,7 +1547,7 @@ export const appTutorials: AppTutorial[] = [
             title: "Foto profil khusus X",
             text: (
               <>
-                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → X dan pilih gambar. Klik <b>Simpan</b> setelah selesai.
+                Di tab <b>Profil</b>, buka <b>Foto profil per aplikasi</b> → <b>Tambah foto</b> → X, lalu pilih gambarnya. Jangan lupa klik <b>Simpan</b>.
               </>
             ),
             shot: "aplikasi/x/laptop-22",
@@ -1545,23 +1559,23 @@ export const appTutorials: AppTutorial[] = [
     faq: [
       {
         q: "Apakah fake tweet di AU Studio terhubung ke X asli?",
-        a: "Tidak. Semua postingan, profil dan DM dibuat sebagai simulasi untuk cerita fiksi seperti AU. Tidak ada yang diposting ke X asli.",
+        a: "Tidak. Semua post, profil, dan DM-nya cuma simulasi untuk cerita fiksi, jadi tidak ada yang diposting ke X asli.",
       },
       {
         q: "Bagaimana cara membuat fake Twitter thread atau utas?",
-        a: "Buat beberapa blok Tweet dengan akun penulis yang sama, lalu pilih postingan sebelumnya di Membalas postingan. Post akan tampil sebagai utas.",
+        a: "Buat beberapa blok Tweet dari akun yang sama, lalu pilih post sebelumnya di Membalas postingan. Semuanya tampil sebagai satu utas.",
       },
       {
         q: "Bisa bikin fake tweet dengan foto dan polling?",
-        a: "Bisa. Tambahkan foto melalui Media, atau aktifkan Polling di Advanced untuk menentukan pilihan, suara, dan waktu berakhir.",
+        a: "Bisa. Foto ditambahkan lewat Media. Untuk polling, nyalakan Polling di Advanced, lalu isi pilihan, jumlah suara, dan waktu tutupnya.",
       },
       {
         q: "Bisa membuat fake tweet dari HP?",
-        a: "Bisa. Buka AU Studio Lite di go.hubbit.city. Blok Tweet, Direct message dan pengaturan profil X sama dengan versi laptop.",
+        a: "Bisa. Buka AU Studio versi HP di go.hubbit.city. Blok Tweet, Direct message, dan pengaturan profil X-nya sama dengan versi laptop.",
       },
       {
         q: "Bagaimana cara menyimpan fake tweet jadi gambar?",
-        a: "Klik Unduh PNG pada HP preview dan pilih ukuran gambar. Untuk seluruh bab sekaligus, gunakan Preview → Satu bab dan unduh sebagai ZIP.",
+        a: "Klik Unduh PNG di atas HP preview, lalu pilih ukurannya. Mau sekalian satu bab? Buka Preview, pilih Satu bab, dan semua gambarnya terunduh dalam satu file ZIP.",
       },
     ],
   },

@@ -1,14 +1,14 @@
 # AU Studio by Hubbit
 
-> AU Studio adalah aplikasi web untuk menulis AU (alternate universe) yang diceritakan lewat layar ponsel tokohnya. Di laptop, editor cerita dan simulator iPhone tampil berdampingan. Penulis bisa membuat chat WhatsApp, iMessage, DM Instagram, tweet, komentar Facebook, telepon, notifikasi, dan layar kunci, siap diunduh sebagai PNG untuk thread X atau TikTok.
+> AU Studio adalah aplikasi web untuk menulis AU (alternate universe) yang diceritakan lewat layar ponsel karakternya. Di laptop, editor cerita dan simulator iPhone tampil berdampingan. Penulis bisa membuat chat WhatsApp, iMessage, DM Instagram, tweet, komentar Facebook, telepon, notifikasi, dan layar kunci, lalu mengunduhnya sebagai PNG untuk thread X atau TikTok.
 
 Fakta utama:
 
 - Menu tersedia dalam bahasa Indonesia dan Inggris di laptop dan HP. Tombol EN atau ID mengganti bahasa editor tanpa mengubah teks cerita atau bahasa ponsel simulasi.
 - Jalan di browser, di laptop maupun HP. Laptop: https://app.hubbit.city. HP (bisa dipasang di layar utama sebagai aplikasi AU Studio): https://go.hubbit.city, dengan mode Tulis/Lihat dan unduh PNG per blok; cerita tersinkron lewat akun Google yang sama.
 - Lebih dari 30 simulasi aplikasi, termasuk WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Gojek/Grab, Bumble/Tinder, dan aplikasi bawaan iPhone.
-- Tokoh dibuat sekali (nama, foto, nomor, akun per platform) dan dipakai di semua aplikasi. Cerita disusun per workspace, bab, adegan, dan blok.
-- Mode Preview memutar cerita blok demi blok. Gambar bisa diunduh dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita. Workspace bisa diekspor dan diimpor sebagai JSON.
+- Karakter dibuat sekali (nama, foto, nomor, akun per platform) dan dipakai di semua aplikasi. Cerita disusun per workspace, bab, scene, dan blok.
+- Mode Preview memutar cerita blok demi blok. Gambar bisa diunduh dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita. Workspace bisa diekspor dan diimpor sebagai file .hubbit.
 - Masa prelaunch: semua aplikasi dan fitur gratis untuk semua akun, maksimal 5 workspace per akun, sampai peluncuran resmi (tanggalnya belum ditentukan).
 - Masuk dengan akun Google. Workspace demo "Unit Sebelah" bisa dilihat tanpa login.
 - Dibuat oleh Hubbit, Karet, Setiabudi, Jakarta Selatan. Kontak: hubbit.city@gmail.com, telepon/WhatsApp +62 815-9335-715

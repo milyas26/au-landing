@@ -26,8 +26,8 @@ export default function TermsPage() {
     >
       <h2>1. Apa itu AU Studio</h2>
       <p>
-        AU Studio adalah studio menulis untuk cerita AU (alternate universe) yang diceritakan lewat layar ponsel. Kamu menyusun tokoh, bab,
-        adegan, dan blok, lalu simulator iPhone menampilkannya sebagai chat, unggahan media sosial, telepon, notifikasi, dan layar lain yang
+        AU Studio adalah studio menulis untuk cerita AU (alternate universe) yang diceritakan lewat layar ponsel. Kamu menyusun karakter, bab,
+        scene, dan blok, lalu simulator iPhone menampilkannya sebagai chat, unggahan media sosial, telepon, notifikasi, dan layar lain yang
         bisa diunduh sebagai gambar.
       </p>
       <p>
@@ -48,7 +48,7 @@ export default function TermsPage() {
 
       <h2>3. Karyamu</h2>
       <ul>
-        <li>Cerita, tokoh, teks, dan gambar yang kamu buat atau unggah tetap milikmu.</li>
+        <li>Cerita, karakter, teks, dan gambar yang kamu buat atau unggah tetap milikmu.</li>
         <li>
           Kamu memberi kami izin terbatas untuk menyimpan, memproses, dan menampilkan karyamu kepadamu, hanya sejauh yang diperlukan agar AU
           Studio berjalan (misalnya menyinkronkan workspace antar perangkat dan membuat gambar unduhan).
@@ -70,7 +70,7 @@ export default function TermsPage() {
         <li>mengganggu, membebani, atau mencoba membobol layanan.</li>
       </ul>
       <p>
-        Kalau tokohmu terinspirasi dari orang nyata, tulis dengan jelas bahwa ceritamu adalah fiksi saat membagikannya. Kami dapat menangguhkan
+        Kalau karaktermu terinspirasi dari orang nyata, tulis dengan jelas bahwa ceritamu adalah fiksi saat membagikannya. Kami dapat menangguhkan
         akun yang melanggar bagian ini.
       </p>
 

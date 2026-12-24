@@ -64,7 +64,7 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
         {en ? "Learn how to make " : "Tutorial cara bikin "}<Bubble>AU chat.</Bubble>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
-        {en ? "Learn how to create AU chats and fake chats for your AU in AU Studio, on a laptop or phone. New to AU Studio? Follow the basic series from an empty workspace to a chapter ready to post on X (Twitter), TikTok or Instagram. Already know the basics? Explore the app series for WhatsApp, iMessage, LINE, Instagram and more." : "Belajar membuat AU chat dan fake chat untuk AU di AU Studio, dari laptop atau HP. Baru mulai? Ikuti seri dasar dari atas: dari workspace kosong sampai satu bab siap diposting ke X (Twitter), TikTok, atau Instagram. Sudah bisa dasarnya? Buka seri aplikasi untuk cara bikin fake chat WhatsApp, iMessage, LINE, Instagram, dan aplikasi lain."}
+        {en ? "Learn how to create AU chats and fake chats for your AU in AU Studio, on a laptop or phone. New to AU Studio? Follow the basic series from an empty workspace to a chapter ready to post on X (Twitter), TikTok or Instagram. Already know the basics? Explore the app series for WhatsApp, iMessage, LINE, Instagram and more." : "Di sini kamu belajar membuat AU chat dan fake chat untuk AU di AU Studio, dari laptop atau HP. Kalau baru pertama kali, ikuti seri dasar dulu sampai satu bab ceritamu siap diposting ke X (Twitter), TikTok, atau Instagram. Kalau sudah bisa dasarnya, langsung saja ke seri aplikasi dan pilih yang kamu butuhkan, misalnya WhatsApp, iMessage, LINE, atau Instagram."}
       </p>
 
       <div className="mt-10 max-w-3xl">
@@ -78,7 +78,7 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
             {en ? "Basic series: AU chat from scratch" : "Seri dasar: AU chat dari nol"}
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            {en ? "Get to know the interface and build your new workspace, from characters, chapters and scenes to your first chat, narration and chapter downloads." : "Kenalan dengan tampilannya, lalu isi workspace barumu: karakter, bab dan scene, chat pertama, narasi, sampai mengunduh satu bab."}
+            {en ? "Get to know the interface and build your new workspace, from characters, chapters and scenes to your first chat, narration and chapter downloads." : "Kenalan dulu dengan tampilannya, lalu bikin karakter, scene, dan chat pertamamu. Di akhir seri, satu bab ceritamu sudah siap diunduh."}
           </p>
           <div className="mt-auto pt-8">
             <Link href={tutorialHref(lessonPath(lessons[0].slug), lang)} className={button}>
@@ -93,7 +93,7 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
             {en ? "App series: fake chats for every app" : "Seri aplikasi: fake chat tiap aplikasi"}
           </h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
-            {en ? "Explore every app’s features, from message types to Advanced settings, including checkmarks, reactions, statuses, groups, profiles and storytelling tricks." : "Semua fitur tiap aplikasi, dari jenis pesan sampai pengaturan Advanced: centang, reaksi, status, grup, profil, dan trik cerita."}
+            {en ? "One page per app. Open one when you want to know how checkmarks, reactions, groups or profiles work in that app." : "Satu halaman untuk satu aplikasi. Buka kalau kamu mau tahu cara mengatur centang, reaksi, grup, atau profil di aplikasi tertentu."}
           </p>
           <ul className="mt-6 flex flex-wrap gap-2.5" aria-label={en ? "App tutorials" : "Daftar tutorial aplikasi"}>
             {readyApps.map((app) => (

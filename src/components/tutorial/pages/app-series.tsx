@@ -9,7 +9,7 @@ import { tutorialHref } from "@/content/tutorial";
 import type { Lang } from "@/lib/i18n";
 
 const TITLE = "Seri aplikasi: semua fitur fake chat tiap aplikasi";
-const DESCRIPTION = "Cara bikin fake chat, post media sosial, notifikasi, pesanan, telepon dan berbagai simulasi di AU Studio. Panduan tiap aplikasi lengkap dengan gambar.";
+const DESCRIPTION = "Cara bikin fake chat, post media sosial, notifikasi, telepon, dan pesanan online untuk AU di AU Studio. Satu tutorial bergambar untuk tiap aplikasi.";
 export const metadata: Metadata = tutorialMetadata({ title: TITLE, description: DESCRIPTION, path: "/tutorial/aplikasi", keywords: ["tutorial fake chat", "aplikasi untuk membuat AU", "fake chat iphone", "simulasi AU Studio"], type: "website" });
 
 function Icons({ app }: { app: AppTutorial }) {
@@ -41,7 +41,7 @@ export function AppSeriesPage({ lang }: { lang: Lang }) {
         {en ? "App series, " : "Seri aplikasi, "}<Bubble>{en ? "every feature." : "semua fiturnya."}</Bubble>
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
-        {en ? "One tutorial for each app, covering message types, Advanced settings and character settings. The steps are shown on a laptop, and the blocks work the same way on phones. New to AU Studio? Start with the " : "Satu tutorial untuk tiap aplikasi: jenis pesan, pengaturan Advanced, sampai pengaturan di menu Karakter. Langkahnya dari versi laptop, dan di HP bloknya sama. Belum bisa dasarnya? Mulai dari "}<Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">{en ? "basic series" : "seri dasar"}</Link>.
+        {en ? "One tutorial for each app, covering message types, Advanced settings and character settings. The steps are shown on a laptop, and the blocks work the same way on phones. New to AU Studio? Start with the " : "Pilih aplikasi yang mau kamu pakai di ceritamu. Tiap tutorial membahas jenis pesan, pengaturan Advanced, dan pengaturan di menu Karakter. Gambarnya diambil dari versi laptop, tapi bloknya sama di HP. Kalau belum pernah memakai AU Studio, mulai dari "}<Link href={tutorialHref("/tutorial/dasar", lang)} className="font-semibold text-brand underline underline-offset-2">{en ? "basic series" : "seri dasar"}</Link>.
       </p>
 
       {appGroupsOrder.map((group) => (

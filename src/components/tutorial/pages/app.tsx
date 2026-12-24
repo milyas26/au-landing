@@ -103,7 +103,7 @@ export function AppView({ slug, lang }: { slug: string; lang: Lang }) {
           </p>
         )}
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {app.intro ?? `${app.summary} Langkahnya dari versi laptop. Di HP, bloknya sama.`} {en ? "New to adding blocks? Start with the" : "Belum pernah menambah blok? Lihat dulu"}{" "}
+          {app.intro ?? `${app.summary} Langkahnya dari versi laptop. Di HP, bloknya sama.`} {en ? "New to adding blocks? Start with the" : "Belum pernah menambah blok? Baca dulu"}{" "}
           <Link href={tutorialHref(lessonPath("cara-bikin-chat-pertama"), lang)} className="font-semibold text-brand underline underline-offset-2">
             {en ? "first chat lesson" : "materi chat pertama"}
           </Link>
