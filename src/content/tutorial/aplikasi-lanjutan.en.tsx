@@ -370,7 +370,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Voice channels and who’s speaking",
             text: (
               <>
-                Add another channel and set it to voice, which the menu calls <b>Votes</b>. Name it and choose who’s in it. Under <b>Speaking</b>, choose who’s talking, or leave it on No one speaking. On the phone, tap the voice channel to see everyone in it. Whoever is talking has a green ring.
+                Add another channel and set it to <b>Voice</b>. Name it and choose who’s in it. Under <b>Speaking</b>, choose who’s talking, or leave it on No one speaking. On the phone, tap the voice channel to see everyone in it. Whoever is talking has a green ring.
               </>
             ),
             shot: "aplikasi/fake-chat-discord/laptop-3",
@@ -844,7 +844,7 @@ export const additionalAppTutorials: AppTutorial[] = [
             title: "Likes, reposts and views",
             text: (
               <>
-                In <b>Advanced</b>, fill in the sound, the <b>Location</b> and the numbers under <b>Interactions</b>. Choose who reposted it under <b>Reposted by</b>, and their name appears above the creator’s. Anyone under <b>Liked by</b> shows up in the creator’s notifications. Turn on <b>Pinned to profile</b> to pin the video.
+                In <b>Advanced</b>, fill in the <b>Sound</b>, the <b>Location</b> and the numbers under <b>Interactions</b>. Choose who reposted it under <b>Reposted by</b>, and their name appears above the creator’s. Anyone under <b>Liked by</b> shows up in the creator’s notifications. Turn on <b>Pinned to profile</b> to pin the video.
               </>
             ),
             tip: "Leave comments at 0 to use the number of comments you’ve written. Leave views at 0 and they’re worked out from the likes.",
