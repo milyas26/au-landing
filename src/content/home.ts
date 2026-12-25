@@ -343,9 +343,9 @@ export const homeCopy: Record<Lang, HomeCopy> = {
         title: "Chapters & scenes",
         body: "Reorder them by drag and drop. Every scene has a POV, a location and the weather.",
         list: [
-          ["Chapter 1", "Salah Alamat", "Martabak jam sebelas · Tetangga 1208 · Profil darurat"],
-          ["Chapter 2", "Hari Pertama", "Senin, kickoff · Pemain bernama bgsm"],
-          ["Chapter 3", "Lampu Padam", "Hadiah tanpa nama · Lampu padam · Unit sebelah"],
+          ["Chapter 1", "Wrong Address", "Eleven o’clock Martabak · The Neighbour in 1208 · Emergency Profile"],
+          ["Chapter 2", "First Day", "Monday, Kickoff · A Player Called bgsm"],
+          ["Chapter 3", "Lights Out", "A Gift with No Name · Lights Out · The Unit Next Door"],
         ],
       },
       characters: { title: "Characters", body: "Enter a name, username, photo and made-up number once. Every app uses them." },
