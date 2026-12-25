@@ -29,7 +29,7 @@ export function TutorialFrame({
         page="home"
         lang={lang}
         home="page"
-        languageHref={tutorialHref(path, en ? "id" : "en")}
+        languageHrefs={{ id: tutorialHref(path, "id"), en: tutorialHref(path, "en") }}
         links={en ? [[HOME.en, "Home"], [tutorialHref(TUTORIAL, "en"), "Tutorial"]] : [[HOME.id, "Beranda"], [TUTORIAL, "Tutorial"]]}
       />
       <div className="mx-auto max-w-7xl px-5 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">

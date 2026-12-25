@@ -142,9 +142,9 @@ for (const path of tutorial) {
   assert.ok(html.includes(`rel="canonical" href="${base}${translatedPath}"`), translatedPath + " canonical");
   assert.doesNotMatch(html, /Indonesian for now|Daftar isi tutorial|Seri dasar · Materi/i, translatedPath + " old Indonesian copy");
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
-  const languageLink = (page, target) => [...page.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${target}"`) && tag.includes('aria-label="View in Indonesian"'));
+  const languageLink = (page, target) => [...page.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${target}"`) && tag.includes('hrefLang="id"'));
   assert.ok(languageLink(html, path), translatedPath + " language switch");
-  assert.ok([...original.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${translatedPath}"`) && tag.includes('aria-label="Beralih ke bahasa Inggris"')), path + " language switch");
+  assert.ok([...original.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${translatedPath}"`) && tag.includes('hrefLang="en"')), path + " language switch");
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "en", "/en" + path + " → " + href);
     if (href.startsWith("/") && href !== path) assert.ok(englishTutorials.includes(href) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
