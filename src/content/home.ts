@@ -212,7 +212,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Cara ganti bahasa AU Studio gimana?",
-        a: "Buka menu bahasa bergambar bendera di bagian atas studio, lalu pilih Indonesia atau English. Di HP, menu ini ada di beranda dan di tab Lainnya. Pilihanmu diingat oleh browser. Teks ceritamu nggak ikut berubah, dan bahasa ponsel karaktermu bisa diatur sendiri.",
+        a: "Buka menu bahasa bergambar bendera di bagian atas studio, lalu pilih Indonesia atau English. Di HP, menu ini ada di beranda dan di halaman Profil. Pilihanmu diingat oleh browser. Teks ceritamu nggak ikut berubah, dan bahasa ponsel karaktermu bisa diatur sendiri.",
       },
       {
         q: "Cara pasang AU Studio di HP Android?",
@@ -392,7 +392,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Is the studio in English?",
-        a: "Yes. Open the language menu with the flag at the top of the studio and choose English or Indonesia. On your phone, the menu is on the home screen and under More (Lainnya). Your browser remembers your choice. You can set the simulated phone’s language separately. Your story text stays as you wrote it.",
+        a: "Yes. Open the language menu with the flag at the top of the studio and choose English or Indonesia. On your phone, the menu is on the home screen and on your Profile page. Your browser remembers your choice. You can set the simulated phone’s language separately. Your story text stays as you wrote it.",
       },
       {
         q: "How do I install AU Studio on Android?",
