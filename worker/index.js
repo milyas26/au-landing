@@ -1,13 +1,34 @@
 /*
- * Serves byte ranges for the home page's clip (public/sorotan). Cloudflare's static assets always
- * answer with the whole file, and Safari won't play a video without ranges.
- * Only the paths in `run_worker_first` (wrangler.jsonc) come through here.
+ * Runs before the static files, except /_next/* (run_worker_first in wrangler.jsonc):
+ * - http:// and www. go to https://hubbit.city with a 301, so search engines see one address.
+ * - Cloudflare's own 307s (/tutorial/ or /tutorial.html to /tutorial) become 301s.
+ * - The home page's clip (public/sorotan) gets byte ranges: static assets always answer with the
+ *   whole file, and Safari won't play a video without ranges.
  */
+const HOST = "hubbit.city";
+
+/** The https://hubbit.city address for a request on http:// or www., otherwise null. Try it locally with `wrangler dev --host localhost`: wrangler dev poses as hubbit.city over http. */
+function canonicalUrl(request) {
+  const url = new URL(request.url);
+  if (url.hostname !== HOST && url.hostname !== `www.${HOST}`) return null;
+  if (url.hostname === HOST && url.protocol === "https:") return null;
+  url.protocol = "https:";
+  url.hostname = HOST;
+  url.port = "";
+  // Without the slash here, /en/ would take two redirects.
+  url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  return url.href;
+}
+
 const worker = {
   async fetch(request, env) {
+    const canonical = canonicalUrl(request);
+    if (canonical) return Response.redirect(canonical, 301);
+
     const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") ?? "");
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 200) return asset;
+    if (asset.status === 307) return new Response(null, { status: 301, headers: asset.headers });
+    if (asset.status !== 200 || !/^\/sorotan\/.+\.mp4$/.test(new URL(request.url).pathname)) return asset;
     const headers = new Headers(asset.headers);
     headers.set("Accept-Ranges", "bytes");
     if (request.method !== "GET" || !range || (!range[1] && !range[2])) return new Response(asset.body, { headers });
