@@ -253,7 +253,7 @@ export const lessons: Lesson[] = [
           alt: "The character list with Kinanti, Bagas, Renata and Joko, grouped into main and supporting characters",
           text: (
               <>
-                Click <b>Save</b> at the top. To add someone else, click the <b>+</b> button in the character list. Do this for everyone who will chat or post in your story.
+                Click <b>Save</b> at the top. To add someone else, click <b>Add character</b> under Lead or Supporting character. Do this for everyone who will chat or post in your story.
               </>
             ),
         },

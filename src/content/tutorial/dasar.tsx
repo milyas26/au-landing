@@ -267,7 +267,7 @@ export const lessons: Lesson[] = [
           alt: "Daftar karakter berisi Kinanti, Bagas, Renata, dan Joko, dikelompokkan jadi tokoh utama dan pendukung",
           text: (
             <>
-              Klik <b>Simpan</b> di atas. Untuk karakter berikutnya, klik tombol <b>+</b> di daftar karakter. Ulangi untuk semua orang yang akan chat
+              Klik <b>Simpan</b> di atas. Untuk karakter berikutnya, klik <b>Tambah karakter</b> di bawah kelompok Tokoh utama atau Tokoh pendukung. Ulangi untuk semua orang yang akan chat
               atau mengunggah sesuatu.
             </>
           ),
