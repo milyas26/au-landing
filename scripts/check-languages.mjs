@@ -17,7 +17,9 @@ const pairs = [
   ["/refund", "/en/refund"],
 ];
 const sitemap = read("sitemap.xml").split("<url>").slice(1);
-assert.equal(sitemap.length, (pairs.length + tutorial.length) * 2);
+// English only (src/lib/smau.ts): no Indonesian counterpart, so no language alternates.
+const englishOnly = ["/en/smau-maker", "/en/how-to-make-a-smau"];
+assert.equal(sitemap.length, (pairs.length + tutorial.length) * 2 + englishOnly.length);
 assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar") && tutorial.includes("/tutorial/aplikasi"), "tutorial pages in sitemap");
 // The old step guide (removed) answers with a permanent redirect to /tutorial (public/_redirects, applied by Cloudflare).
 const redirects = read("_redirects");
@@ -54,7 +56,7 @@ for (const [id, en] of pairs) {
     for (const target of local) assert.ok(links.includes(target), path + " missing " + target);
     if (lang === "id") assert.ok(links.includes("/tutorial"), path + " missing /tutorial");
     for (const href of links) {
-      const tutorialLink = lang === "id" ? tutorial.includes(href) : englishTutorials.includes(href);
+      const tutorialLink = lang === "id" ? tutorial.includes(href) : englishTutorials.includes(href) || englishOnly.includes(href);
       if (href.startsWith("/")) assert.ok(local.includes(href) || href === other || tutorialLink, path + " → " + href);
       if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
     }
@@ -116,7 +118,9 @@ for (const path of tutorial) {
   assert.ok(description.length >= 100 && description.length <= 160, translatedPath + " description length " + description.length);
   for (const tag of ["h2", "h3", "dt", "dd"]) {
     const pattern = new RegExp(`<${tag}\\b`, "g");
-    assert.equal(html.match(pattern)?.length ?? 0, original.match(pattern)?.length ?? 0, translatedPath + " " + tag + " count");
+    // The English tutorial hub has one more section: the SMAU guide, which exists in English only.
+    const extra = path === "/tutorial" && tag === "h2" ? 1 : 0;
+    assert.equal(html.match(pattern)?.length ?? 0, (original.match(pattern)?.length ?? 0) + extra, translatedPath + " " + tag + " count");
   }
   const title = html.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1];
   assert.ok(title && title !== original.match(/<h1\b[^>]*>(.*?)<\/h1>/)?.[1], translatedPath + " translated heading");
@@ -147,10 +151,31 @@ for (const path of tutorial) {
   assert.ok([...original.matchAll(/<a\b[^>]*>/g)].some(([tag]) => tag.includes(`href="${translatedPath}"`) && tag.includes('hrefLang="en"')), path + " language switch");
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "en", "/en" + path + " → " + href);
-    if (href.startsWith("/") && href !== path) assert.ok(englishTutorials.includes(href) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
+    if (href.startsWith("/") && href !== path) assert.ok(englishTutorials.includes(href) || englishOnly.includes(href) || pairs.some((pair) => pair[1] === href), "/en" + path + " → " + href);
     if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), translatedPath + href);
   }
 }
+
+for (const path of englishOnly) {
+  const exported = read(path.slice(1) + ".html");
+  const html = exported.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+  const description = exported.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+  assert.ok(description.length >= 100 && description.length <= 160, `${path} description is ${description.length} characters`);
+  assert.equal(html.match(/<h1\b/g)?.length, 1, path + " h1");
+  assert.ok(html.includes('<html lang="en"') && html.includes(`rel="canonical" href="${base}${path}"`), path + " language and canonical");
+  assert.doesNotMatch(html, /<link rel="alternate" hrefLang/i, path + " has no other language");
+  assert.ok(sitemap.some((item) => item.includes(`<loc>${base}${path}</loc>`)), path + " sitemap");
+  for (const [, href] of html.matchAll(/<a\b[^>]* href="([^"]*)"/g)) {
+    if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "en", path + " → " + href);
+    if (href.startsWith("/")) assert.ok([...englishTutorials, ...englishOnly, ...tutorial, ...pairs.flat()].includes(href), path + " → " + href);
+    if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
+  }
+  for (const [, src] of html.matchAll(/<img\b[^>]* src="(\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + src, import.meta.url)), path + " " + src);
+}
+
+assert.ok(read("en.html").includes('href="/en/smau-maker"'), "/en links to the SMAU maker");
+assert.ok(read("en/tutorial.html").includes('href="/en/how-to-make-a-smau"'), "/en/tutorial links to the SMAU guide");
+for (const page of ["index.html", "tutorial.html"]) assert.ok(!read(page).includes("smau"), page + " has no English-only links");
 
 for (const old of ["panduan.html", "en/guide.html"]) assert.ok(!existsSync(new URL("../out/" + old, import.meta.url)), old + " should be gone");
 console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages (and their English-site copies), and the redirects.`);

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { routes, type Page } from "@/lib/i18n";
 import { tutorialPaths, tutorialHref } from "@/content/tutorial";
+import { SMAU_PAGES, SMAU_UPDATED } from "@/lib/smau";
 import { TUTORIAL_UPDATED } from "@/lib/tutorial-seo";
 
 export const dynamic = "force-static";
@@ -30,5 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { id, en, "x-default": en } },
     }));
   });
-  return [...bilingual, ...tutorial];
+  // English only, so no language alternates.
+  const smau = SMAU_PAGES.map((path) => ({ url: BASE + path, lastModified: SMAU_UPDATED, changeFrequency: "monthly" as const, priority: 0.8 }));
+  return [...bilingual, ...tutorial, ...smau];
 }

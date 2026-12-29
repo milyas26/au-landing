@@ -275,7 +275,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     demoCaption: [
       "A preview of the sample workspace ",
       "“Unit Sebelah” (The Unit Next Door)",
-      ", which opens the first time you visit the studio. The sample story is written in Indonesian.",
+      ", which opens the first time you visit the studio. This preview is in Indonesian; in the studio, you can read the story in English.",
     ],
     recording: {
       heading: ["How to ", "write a scene."],

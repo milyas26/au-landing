@@ -9,6 +9,7 @@ import { TutorialFrame } from "@/components/tutorial/tutorial-frame";
 import { appPath, tutorialLessons, lessonPath, tutorialApps } from "@/content/tutorial";
 import { tutorialHref } from "@/content/tutorial";
 import type { Lang } from "@/lib/i18n";
+import { SMAU_GUIDE } from "@/lib/smau";
 
 const TITLE = "Tutorial cara bikin AU chat dan fake chat untuk AU";
 const DESCRIPTION =
@@ -111,6 +112,21 @@ export function TutorialHubPage({ lang }: { lang: Lang }) {
           </div>
         </section>
       </div>
+
+      {/* The SMAU guide exists in English only. */}
+      {en && (
+        <section aria-labelledby="smau" className="mt-6 flex flex-col gap-6 rounded-[28px] border border-border bg-surface p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl">
+            <h2 id="smau" className="text-2xl font-extrabold tracking-tight sm:text-3xl">How to make a SMAU</h2>
+            <p className="mt-3 leading-relaxed">
+              This one is about the writing: finding the problem that starts the story, giving each character their own way of texting, and pacing the thread.
+            </p>
+          </div>
+          <Link href={SMAU_GUIDE} className={`${button} shrink-0`}>
+            Read the guide
+          </Link>
+        </section>
+      )}
     </TutorialFrame>
   );
 }

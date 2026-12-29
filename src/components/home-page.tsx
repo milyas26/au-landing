@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
@@ -12,6 +13,7 @@ import { homeCopy, type HomeCopy } from "@/content/home";
 import { allApps, APP_COUNT, appGroups } from "@/lib/app-catalog";
 import { APP_URL, studioUrl, catalogName, HOME, pageAlternates, type Lang } from "@/lib/i18n";
 import { OG_IMAGE } from "@/lib/og";
+import { SMAU_MAKER } from "@/lib/smau";
 
 /* The apps most stories lean on, shown large; the rest show as a wall of small icons. */
 const featuredIds: AppIconId[] = ["whatsapp", "instagram", "x", "messages", "tiktok", "phone", "lock", "bca"];
@@ -338,6 +340,17 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </ul>
           </div>
+
+          {/* The SMAU pages exist in English only. */}
+          {lang === "en" && (
+            <p className="mt-8 text-lg leading-relaxed">
+              Writing a social media AU?{" "}
+              <Link href={SMAU_MAKER} className="font-semibold text-brand underline underline-offset-4">
+                See how AU Studio works as a SMAU maker
+              </Link>
+              .
+            </p>
+          )}
         </section>
 
         {/* How a story is organised, each part shown with the demo project's own content. */}
