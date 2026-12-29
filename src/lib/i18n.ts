@@ -27,7 +27,8 @@ export const HOME = routes.home;
 
 export function pageAlternates(page: Page, lang: Lang) {
   const paths = routes[page];
-  return { canonical: paths[lang], languages: { ...paths, "x-default": paths.id } };
+  // Readers of any other language get the English page.
+  return { canonical: paths[lang], languages: { ...paths, "x-default": paths.en } };
 }
 
 /* English names for the catalog's Indonesian app names and group titles (src/lib/app-catalog.json). */

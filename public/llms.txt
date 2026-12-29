@@ -1,25 +1,35 @@
 # AU Studio by Hubbit
 
-> AU Studio adalah aplikasi web untuk menulis AU (alternate universe) yang diceritakan lewat layar ponsel karakternya. Di laptop, editor cerita dan simulator iPhone tampil berdampingan. Penulis bisa membuat chat WhatsApp, iMessage, DM Instagram, tweet, komentar Facebook, telepon, notifikasi, dan layar kunci, lalu mengunduhnya sebagai PNG untuk thread X atau TikTok.
+> AU Studio is a web app for writing AUs (alternate universe stories), also called social media AUs, SMAUs or chat fics, told through the characters' phone screens. Writers create fictional WhatsApp chats, iMessages, Instagram DMs, tweets, Facebook comments, calls, notifications and lock screens, then download them as PNG images for an X thread, Instagram or TikTok. On a laptop, the story editor and an iPhone simulator sit side by side.
 
-Fakta utama:
+Key facts:
 
-- Menu tersedia dalam bahasa Indonesia dan Inggris di laptop dan HP. Tombol EN atau ID mengganti bahasa editor tanpa mengubah teks cerita atau bahasa ponsel simulasi.
-- Jalan di browser, di laptop maupun HP. Laptop: https://app.hubbit.city. HP (bisa dipasang di layar utama sebagai aplikasi AU Studio): https://go.hubbit.city, dengan mode Tulis/Lihat dan unduh PNG per blok; cerita tersinkron lewat akun Google yang sama.
-- Lebih dari 30 simulasi aplikasi, termasuk WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Gojek/Grab, Bumble/Tinder, dan aplikasi bawaan iPhone.
-- Karakter dibuat sekali (nama, foto, nomor, akun per platform) dan dipakai di semua aplikasi. Cerita disusun per workspace, bab, scene, dan blok.
-- Mode Preview memutar cerita blok demi blok. Gambar bisa diunduh dalam ukuran untuk X, Instagram, TikTok, dan YouTube, dengan nama file sesuai urutan cerita. Workspace bisa diekspor dan diimpor sebagai file .hubbit.
-- Masa prelaunch: semua aplikasi dan fitur gratis untuk semua akun, maksimal 5 workspace per akun, sampai peluncuran resmi (tanggalnya belum ditentukan).
-- Masuk dengan akun Google. Workspace demo "Unit Sebelah" bisa dilihat tanpa login.
-- Dibuat oleh Hubbit, Karet, Setiabudi, Jakarta Selatan. Kontak: hubbit.city@gmail.com, telepon/WhatsApp +62 815-9335-715
+- Menus are available in English and Indonesian, on laptops and phones. The EN/ID switch changes the editor's language without changing the story's text or the language of the simulated phone.
+- Runs in the browser. Laptop: https://app.hubbit.city. Phone: https://go.hubbit.city, which can be added to the home screen. Stories sync through the same Google account.
+- More than 30 simulated apps, including WhatsApp, iMessage, LINE, Telegram, KakaoTalk, Discord, Snapchat, Instagram, X, TikTok, Threads, Facebook, YouTube, Spotify, Bumble/Tinder, Gojek/Grab and the iPhone's built-in apps.
+- Characters are created once (name, photo, number, account on each platform) and used in every app. A story is organized into a workspace, chapters, scenes and blocks.
+- Preview plays the story block by block. Images can be downloaded in sizes for X, Instagram, TikTok and YouTube, with file names in story order. A workspace can be exported and imported as a .hubbit file.
+- Prelaunch: every app and feature is free for every account, up to 5 workspaces per account, until the official launch (no date set yet).
+- Sign-in is with a Google account. The sample story "Unit Sebelah" can be viewed without signing in.
+- Made by Hubbit in Jakarta, Indonesia. Contact: hubbit.city@gmail.com, phone/WhatsApp +62 815-9335-715
 
-## Halaman
+## Pages
 
-- [Beranda](https://hubbit.city/): demo, daftar aplikasi, info prelaunch, dan tanya jawab
-- [Tutorial](https://hubbit.city/tutorial): seri dasar (dari tampilan studio sampai mengunduh satu bab) dan seri aplikasi (semua fitur tiap aplikasi), versi laptop dan HP
+- [Home](https://hubbit.city/en): demo, list of apps, prelaunch details and FAQ
+- [Tutorials](https://hubbit.city/en/tutorial): the basics, from a first story to a finished chapter, and a guide for every app, for laptop and phone
 
-## Kebijakan
+## Policies
 
+- [Terms](https://hubbit.city/en/terms)
+- [Privacy](https://hubbit.city/en/privacy)
+- [Refunds](https://hubbit.city/en/refund)
+
+## Bahasa Indonesia
+
+AU Studio adalah aplikasi web untuk menulis AU (alternate universe) lewat layar ponsel karakternya. Menu tersedia dalam bahasa Indonesia dan Inggris.
+
+- [Beranda](https://hubbit.city/)
+- [Tutorial](https://hubbit.city/tutorial)
 - [Syarat & Ketentuan](https://hubbit.city/syarat)
 - [Kebijakan Privasi](https://hubbit.city/privasi)
 - [Kebijakan Refund](https://hubbit.city/refund)

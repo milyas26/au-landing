@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url,
       changeFrequency: page === "home" ? "weekly" : legal ? "yearly" : "monthly",
       priority: page === "home" ? 1 : legal ? 0.2 : 0.8,
-      alternates: { languages: { id, en, "x-default": id } },
+      alternates: { languages: { id, en, "x-default": en } },
     }));
   });
   const tutorial = tutorialPaths().flatMap((path) => {
@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: TUTORIAL_UPDATED,
       changeFrequency: "monthly" as const,
       priority: path === "/tutorial" || path === "/tutorial/dasar" ? 0.8 : 0.7,
-      alternates: { languages: { id, en, "x-default": id } },
+      alternates: { languages: { id, en, "x-default": en } },
     }));
   });
   return [...bilingual, ...tutorial];

@@ -37,7 +37,7 @@ for (const [id, en] of pairs) {
     assert.ok(html.includes(`<html lang="${lang}"`), path);
     assert.ok(normalized.includes(`rel="canonical" href="${base}${path}"`), path);
     assert.ok(!html.includes("localhost:"), path);
-    for (const [code, target] of Object.entries({ id, en, "x-default": id })) {
+    for (const [code, target] of Object.entries({ id, en, "x-default": en })) {
       const alternate = `hreflang="${code}" href="${base}${target}"`;
       assert.ok(entry.includes(alternate) && normalized.toLowerCase().includes(alternate), path + " " + code);
     }
@@ -125,7 +125,7 @@ for (const path of tutorial) {
   for (const target of [path, translatedPath]) {
     const entry = sitemap.find(item => item.includes(`<loc>${base}${target}</loc>`));
     assert.ok(entry, target + " sitemap");
-    for (const [lang, href] of [["id", path], ["en", translatedPath], ["x-default", path]]) {
+    for (const [lang, href] of [["id", path], ["en", translatedPath], ["x-default", translatedPath]]) {
       const alternate = `hreflang="${lang}" href="${base}${href}"`;
       assert.ok(entry.includes(alternate) && html.replaceAll("hrefLang", "hreflang").includes(alternate), target + " " + lang);
     }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { studioUrl, HOME, routes, type Page, type Lang } from "@/lib/i18n";
+import { EnglishHint } from "./english-hint";
 import { LanguageMenu } from "./language-menu";
 
 const words = {
@@ -26,7 +27,9 @@ export function SiteHeader({
   languageHrefs?: Record<Lang, string>;
 }) {
   const w = words[lang];
+  const hrefs = languageHrefs ?? routes[page];
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-black/[0.08] bg-[oklch(0.982_0.012_85/0.72)] backdrop-blur-xl backdrop-saturate-150">
       <nav aria-label={w.nav} className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href={home === "top" ? "#" : HOME[lang]} aria-label={home === "top" ? w.top : w.home} className="flex min-h-11 items-center gap-2">
@@ -43,7 +46,7 @@ export function SiteHeader({
               {label}
             </Link>
           ))}
-          <LanguageMenu lang={lang} hrefs={languageHrefs ?? routes[page]} />
+          <LanguageMenu lang={lang} hrefs={hrefs} />
           <a href={studioUrl(lang)} className="group flex min-h-11 items-center">
             <span className="rounded-full bg-brand px-3.5 max-[359px]:px-2.5 py-1.5 text-[13px] font-semibold whitespace-nowrap text-brand-foreground transition-colors group-hover:bg-[oklch(0.47_0.2_268)]">
               {w.open}
@@ -52,5 +55,7 @@ export function SiteHeader({
         </div>
       </nav>
     </header>
+    {lang === "id" && <EnglishHint href={hrefs.en} />}
+    </>
   );
 }

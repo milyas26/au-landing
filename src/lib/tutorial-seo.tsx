@@ -44,7 +44,7 @@ export function tutorialMetadata({
     title: `${title} · AU Studio`,
     description,
     keywords,
-    alternates: { canonical: tutorialHref(path, lang), languages: { id: path, en: tutorialHref(path, "en"), "x-default": path } },
+    alternates: { canonical: tutorialHref(path, lang), languages: { id: path, en: tutorialHref(path, "en"), "x-default": tutorialHref(path, "en") } },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
     openGraph: {
       type,
