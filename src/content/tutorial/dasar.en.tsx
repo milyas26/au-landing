@@ -187,17 +187,17 @@ export const lessons: Lesson[] = [
           alt: "An empty Scene 1 on a phone with the Add first block button",
           text: (
               <>
-                You’ll go straight to Scene 1. To rename the workspace, tap the back arrow, open the workspace card, then go to <b>More</b> → <b>Name</b>. Type the title and tap <b>Save</b>.
+                Type your <b>AU title</b> and tap <b>Create workspace</b>. A template already comes with a title, and you can change it. You’ll go straight to Scene 1. You can still rename the story later under <b>More</b> → <b>Name</b>.
               </>
             ),
         },
         {
-          title: "Save your changes",
+          title: "Find it on the home page",
           shot: "dasar/workspace/hp-3",
           alt: "The phone home page with the new workspace under Continue",
           text: (
               <>
-                When you go back to the home page, you’ll be asked <b>Save changes?</b> Tap <b>Save</b>. Your story is now listed under <b>Continue</b>.
+                Go back to the home page and you’ll see your story under <b>Continue</b>. If you’ve already changed something, you’ll be asked <b>Save changes?</b> Tap <b>Save</b>.
               </>
             ),
           tip: "The workspace is saved to your account, so you can open it on your laptop with the same Google account.",
@@ -864,7 +864,7 @@ export const lessons: Lesson[] = [
           title: "Workspace",
           text: (
               <>
-                Tap <b>New workspace</b>, choose <b>Blank workspace</b>, then rename it in the <b>More</b> tab.
+                Tap <b>New workspace</b>, choose <b>Blank workspace</b>, type a title, then tap <b>Create workspace</b>.
               </>
             ),
         },

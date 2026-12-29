@@ -202,19 +202,19 @@ export const lessons: Lesson[] = [
           alt: "Scene 1 yang masih kosong di HP, dengan tombol Tambah blok pertama",
           text: (
             <>
-              Kamu langsung dibawa ke Scene 1. Untuk mengganti nama workspace, ketuk panah kembali, buka kartu workspace-nya, lalu buka tab{" "}
-              <b>Lainnya</b> → <b>Nama</b>. Isi judulnya, lalu ketuk <b>Simpan</b>.
+              Isi <b>Judul AU</b>, lalu ketuk <b>Buat workspace</b>. Kalau memakai template, judulnya sudah terisi dan boleh kamu ganti. Setelah itu
+              kamu langsung dibawa ke Scene 1. Judulnya masih bisa diubah nanti di tab <b>Lainnya</b> → <b>Nama</b>.
             </>
           ),
         },
         {
-          title: "Simpan perubahannya",
+          title: "Lihat di Beranda",
           shot: "dasar/workspace/hp-3",
           alt: "Beranda HP dengan workspace baru di bagian Lanjutkan",
           text: (
             <>
-              Waktu kembali ke Beranda, muncul pertanyaan <b>Simpan perubahan?</b>. Ketuk <b>Simpan</b>. Ceritamu sekarang ada di bagian{" "}
-              <b>Lanjutkan</b>.
+              Kembali ke Beranda, dan ceritamu sekarang ada di bagian <b>Lanjutkan</b>. Kalau tadi sudah ada yang kamu ubah, muncul pertanyaan{" "}
+              <b>Simpan perubahan?</b>. Ketuk <b>Simpan</b>.
             </>
           ),
           tip: "Workspace ini tersimpan di akunmu, jadi bisa dilanjutkan di laptop dengan akun Google yang sama.",
@@ -860,7 +860,7 @@ export const lessons: Lesson[] = [
           title: "Workspace",
           text: (
             <>
-              Ketuk <b>Workspace baru</b>, pilih <b>Workspace kosong</b>, lalu ganti namanya di tab <b>Lainnya</b>.
+              Ketuk <b>Workspace baru</b>, pilih <b>Workspace kosong</b>, isi judulnya, lalu ketuk <b>Buat workspace</b>.
             </>
           ),
         },
