@@ -15,7 +15,7 @@
   --brand: #3a57cf; /* logo blue */
   --brand-foreground: oklch(0.99 0 0);
   --brand-soft: oklch(0.94 0.04 268);
-  --coral: oklch(0.6 0.19 28);
+  --coral: oklch(0.575 0.19 28); /* 4.5:1 or more with white text, and as text on the cream */
   --coral-soft: oklch(0.95 0.035 35);
   --bubble-in: oklch(0.94 0.01 270);
   --shadow-card: 0 1px 2px oklch(0.3 0.05 275 / 0.06), 0 10px 30px oklch(0.3 0.05 275 / 0.08);

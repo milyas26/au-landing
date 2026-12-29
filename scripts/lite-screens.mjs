@@ -31,6 +31,8 @@ async function shot(name) {
   await sleep(800);
   const png = await page.screenshot({ animations: "disabled", caret: "hide" });
   await sharp(png).resize({ width: 780 }).webp({ quality: 86 }).toFile(`${OUT}/${name}.webp`);
+  // Smaller copies for the srcset in src/components/home-page.tsx.
+  for (const width of [360, 540]) await sharp(png).resize({ width }).webp({ quality: 86 }).toFile(`${OUT}/${name}-${width}.webp`);
   console.log(`saved ${name}.webp`);
 }
 

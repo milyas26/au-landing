@@ -108,7 +108,7 @@ export function StudioDemo({ lang = "id" }: { lang?: Lang }) {
       <div className="flex min-w-0 flex-col">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
-          <img src="/demo/cover.jpg" alt="" className="size-11 rounded-xl object-cover" />
+          <img src="/demo/cover-264.webp" alt="" width={44} height={44} className="size-11 rounded-xl object-cover" />
           <div className="min-w-0">
             <p className="text-xs font-medium text-muted-foreground">{w.workspace}</p>
             <p className="font-bold">{w.chapter}</p>

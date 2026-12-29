@@ -4,7 +4,7 @@ export function Logo() {
     <span className="flex items-center gap-2">
       {/* Plain <img>: static export has no image optimiser, and the PNG is already sized. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logomark.png" alt="" width={32} height={32} className="size-8" />
+      <img src="/logomark-144.webp" alt="" width={32} height={32} className="size-8" />
       <span className="leading-none">
         <span className="block text-[17px] font-extrabold tracking-tight">
           <span className="text-brand">AU</span> <span className="text-foreground">Studio</span>

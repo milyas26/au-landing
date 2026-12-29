@@ -19,7 +19,7 @@ export default function GlobalNotFound() {
       <body className="grid min-h-screen place-items-center px-5">
         <main className="max-w-md text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, the PNG is already sized */}
-          <img src="/logomark.png" alt="" width={48} height={48} className="mx-auto size-12" />
+          <img src="/logomark-144.webp" alt="" width={48} height={48} className="mx-auto size-12" />
           <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Halaman tidak ditemukan</h1>
           <p className="mt-3 text-muted-foreground">Alamatnya mungkin salah ketik, atau halamannya sudah pindah.</p>
           <p lang="en" className="mt-6 font-bold">

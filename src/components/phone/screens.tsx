@@ -177,7 +177,7 @@ export function DriverChat({ shown, typing }: { shown: number; typing: boolean }
         {typing && (
           <li className="mt-2 flex items-end gap-2">
             <Avatar src="/demo/avJoko.jpg" size={28} />
-            <span className="flex gap-1 rounded-[18px] bg-white px-3 py-[10px]" aria-label="sedang mengetik">
+            <span className="flex gap-1 rounded-[18px] bg-white px-3 py-[10px]" role="img" aria-label="sedang mengetik">
               {[0, 1, 2].map((d) => (
                 <span key={d} className="typing-dot size-[7px] rounded-full bg-black/50" style={{ animationDelay: `${d * 150}ms` }} />
               ))}
@@ -225,13 +225,13 @@ function DriverBubble({ m, out }: { m: DriverMessage; out: boolean }) {
     return (
       <span className="block w-[220px] overflow-hidden" style={style}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
-        <img src={m.src} alt="Martabak di depan pintu 1208" className="block max-h-[300px] w-full object-cover" />
+        <img src={m.src} alt="Martabak di depan pintu 1208" width={304} height={566} className="block max-h-[300px] w-full object-cover" />
         <span className="block px-3 py-2 text-[15px] leading-[20px]">{m.text}</span>
       </span>
     );
   if (m.kind === "voice")
     return (
-      <span className="flex items-center gap-[10px] px-3 py-2" style={style} aria-label={`Pesan suara ${m.seconds} detik`}>
+      <span className="flex items-center gap-[10px] px-3 py-2" style={style} role="img" aria-label={`Pesan suara ${m.seconds} detik`}>
         <svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor" aria-hidden>
           <path d="M1 1.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 1 1.5Z" />
         </svg>
@@ -561,7 +561,7 @@ export function WhatsAppChat({ shown, typing }: { shown: number; typing: boolean
         })}
         {typing && (
           <li className="mt-[6px] flex">
-            <span className="relative rounded-[18px] px-[14px] py-[10px]" style={{ background: WA.in }} aria-label="sedang mengetik">
+            <span className="relative rounded-[18px] px-[14px] py-[10px]" style={{ background: WA.in }} role="img" aria-label="sedang mengetik">
               <WaTail out={false} />
               <span className="flex gap-1">
                 {[0, 1, 2].map((d) => (
@@ -625,7 +625,7 @@ function WaBubble({ m, out, last }: { m: WaMessage; out: boolean; last: boolean 
     content = (
       <div className="relative overflow-hidden rounded-[18px]">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
-        <img src={m.src} alt="Tanaman dalam pot dengan kartu tulisan tangan" className="block max-h-[320px] w-[250px] object-cover" />
+        <img src={m.src} alt="Tanaman dalam pot dengan kartu tulisan tangan" width={510} height={640} className="block max-h-[320px] w-[250px] object-cover" />
         <div className="w-[250px] px-[12px] pt-[6px] pb-[7px]">
           <p className="relative text-[16px] leading-[21px]">
             {m.text}
@@ -636,7 +636,7 @@ function WaBubble({ m, out, last }: { m: WaMessage; out: boolean; last: boolean 
     );
   } else if (m.kind === "voice") {
     content = (
-      <div className="flex w-[264px] items-center gap-[11px] pt-[3px]" aria-label={`Pesan suara ${m.seconds} detik`}>
+      <div className="flex w-[264px] items-center gap-[11px] pt-[3px]" role="img" aria-label={`Pesan suara ${m.seconds} detik`}>
         <span className="flex w-[22px] shrink-0 justify-center" style={{ color: LABEL2 }}>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
             <path d="M6 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L7.5 3.64A1 1 0 0 0 6 4.5Z" />
@@ -752,7 +752,7 @@ export function SpotifyNowPlaying({ position }: { position: number }) {
           <span className="block truncate text-[22px] leading-[27px] font-bold">{d.title}</span>
           <span className="block truncate text-[16px] text-white/70">{d.artist}</span>
         </span>
-        <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full" style={{ background: SPOTIFY_GREEN }} aria-label="Tersimpan">
+        <span className="flex size-[26px] shrink-0 items-center justify-center rounded-full" style={{ background: SPOTIFY_GREEN }} role="img" aria-label="Tersimpan">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 6 9 17l-5-5" />
           </svg>

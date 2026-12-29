@@ -31,7 +31,7 @@ export function SiteHeader({
       <nav aria-label={w.nav} className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href={home === "top" ? "#" : HOME[lang]} aria-label={home === "top" ? w.top : w.home} className="flex min-h-11 items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- static export, the PNG is already sized */}
-          <img src="/logomark.png" alt="" width={24} height={24} className="size-6" />
+          <img src="/logomark-144.webp" alt="" width={24} height={24} className="size-6" />
           <span className="text-[15px] font-bold tracking-tight whitespace-nowrap">
             <span className="text-brand">AU</span> Studio {/* Hidden on the narrowest phones, so the language switch and the studio button fit on one line. */}
             <span className="font-medium text-muted-foreground max-[420px]:hidden">by Hubbit</span>

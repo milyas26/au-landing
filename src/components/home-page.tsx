@@ -16,7 +16,9 @@ import { OG_IMAGE } from "@/lib/og";
 /* The apps most stories lean on, shown large; the rest show as a wall of small icons. */
 const featuredIds: AppIconId[] = ["whatsapp", "instagram", "x", "messages", "tiktok", "phone", "lock", "bca"];
 /* AU Studio on a phone (Lite), captured by scripts/lite-screens.mjs from the live site's demo "Unit Sebelah". */
-const liteScreens = ["/hp/beranda.webp", "/hp/tulis.webp", "/hp/pratinjau.webp"];
+/** Each also comes 360 and 540 px wide (scripts/lite-screens.mjs). */
+const liteScreens = ["/hp/beranda", "/hp/tulis", "/hp/pratinjau"];
+const COVER_SIZES = "/demo/cover-640.webp 640w, /demo/cover-900.webp 900w";
 
 const otherApps = allApps.filter((a) => !featuredIds.includes(a.id));
 const featuredName = (id: AppIconId) => allApps.find((a) => a.id === id)?.name ?? id;
@@ -152,7 +154,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </p>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted-foreground">{t.studioNote}</p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label={t.hero.iconsLabel}>
+          <div role="group" className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label={t.hero.iconsLabel}>
             {(["whatsapp", "instagram", "x", "tiktok", "messages", "line", "threads", "telegram", "facetime", "dating"] as AppIconId[]).map(
               (id, i) => (
                 <span key={id} className="pop-in" style={{ animationDelay: `${i * 60}ms` }}>
@@ -238,7 +240,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                       <div className="@container">
                       <div className="overflow-hidden rounded-[14cqw] border-[length:3.2cqw] border-[oklch(0.23_0.035_275)] bg-surface shadow-float">
                         {/* eslint-disable-next-line @next/next/no-img-element -- static export, screenshot is pre-sized */}
-                        <img src={src} alt={t.phone.screens[i].alt} width={780} height={1688} loading="lazy" className="block aspect-[390/844] w-full object-cover" />
+                        <img src={`${src}.webp`} srcSet={`${src}-360.webp 360w, ${src}-540.webp 540w, ${src}.webp 780w`} sizes={i === 1 ? "(min-width: 640px) 240px, 38vw" : "(min-width: 640px) 200px, 31vw"} alt={t.phone.screens[i].alt} width={780} height={1688} loading="lazy" className="block aspect-[390/844] w-full object-cover" />
                       </div>
                       </div>
                       <figcaption className="mt-3 text-center text-xs leading-tight font-bold text-balance sm:text-sm sm:whitespace-nowrap">{t.phone.screens[i].label}</figcaption>
@@ -358,7 +360,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <p className="mt-2 text-lg leading-snug font-semibold">{t.structure.workspace.body}</p>
                 <div className="mt-6 overflow-hidden rounded-2xl bg-surface shadow-card md:mt-auto">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
-                  <img src="/demo/cover.jpg" alt={t.structure.workspace.coverAlt} className="aspect-[16/9] w-full object-cover" />
+                  <img src="/demo/cover-900.webp" srcSet={COVER_SIZES} sizes="(min-width: 768px) 520px, 85vw" alt={t.structure.workspace.coverAlt} width={900} height={600} loading="lazy" className="aspect-[16/9] w-full object-cover" />
                   <div className="p-4">
                     <p className="font-serif text-2xl italic">Unit Sebelah</p>
                     <p className="text-xs text-muted-foreground">Romcom · Office AU · Neighbours</p>
@@ -469,7 +471,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </summary>
                 <div className="mt-2 flex max-w-[90%] items-end gap-2">
                   <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-surface shadow-card">
-                    <Image unoptimized src="/logomark.png" alt="" width={20} height={20} className="size-5" />
+                    <Image unoptimized src="/logomark-144.webp" alt="" width={20} height={20} className="size-5" />
                   </span>
                   <p className="rounded-3xl rounded-bl-md bg-surface px-5 py-3 leading-relaxed shadow-card">{f.a}</p>
                 </div>
@@ -493,7 +495,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
-            <img src="/demo/cover.jpg" alt="" className="h-64 w-full object-cover md:h-full" />
+            <img src="/demo/cover-900.webp" srcSet={COVER_SIZES} sizes="(min-width: 768px) 670px, 100vw" alt="" width={900} height={600} loading="lazy" className="h-64 w-full object-cover md:h-full" />
           </div>
         </section>
       </main>
