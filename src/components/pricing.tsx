@@ -45,7 +45,7 @@ const words = {
       },
       {
         emoji: "🙋",
-        title: "Harus isi data kartu?",
+        title: "Harus bayar dulu?",
         text: "Nggak. Tanpa akun pun kamu sudah bisa mencoba. Masuk dengan Google kalau mau menulis lebih banyak dan menyimpan ceritamu.",
       },
     ],
@@ -78,7 +78,7 @@ const words = {
       },
       {
         emoji: "🙋",
-        title: "Do I need a card or a payment?",
+        title: "Do I have to pay first?",
         text: "No. You can try it without an account. Sign in with Google when you want to write more and keep your stories.",
       },
     ],
@@ -243,7 +243,7 @@ function LaunchPlans({ lang }: { lang: Lang }) {
         {en ? "Plans after" : "Paket setelah"} <Bubble tone="brand">prelaunch.</Bubble>
       </h3>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        {en ? "These prices apply at launch. Pay once, with no card required and no automatic renewal." : "Biar nggak kaget nanti, ini harganya setelah peluncuran resmi. Semua paket dibayar sekali, nggak perlu kartu, dan nggak diperpanjang otomatis."}
+        {en ? "These prices apply at launch. Pay once, with no automatic renewal." : "Biar nggak kaget nanti, ini harganya setelah peluncuran resmi. Semua paket dibayar sekali dan nggak diperpanjang otomatis."}
       </p>
       <ul className="mt-12 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {getLaunchPlans(en).map((p) => (
