@@ -16,7 +16,7 @@ export default function TermsPage() {
     <LegalPage
       page="terms"
       title="Syarat & Ketentuan"
-      updated="24 Desember 2026"
+      updated="31 Desember 2026"
       intro={
         <p>
           Halaman ini mengatur pemakaian AU Studio di hubbit.city dan app.hubbit.city. AU Studio diselenggarakan oleh{" "}
@@ -95,7 +95,7 @@ export default function TermsPage() {
         <li>Akun baru mendapat masa coba Pro selama 7 hari tanpa kartu.</li>
         <li>
           Paket berbayar dibayar sekali untuk masa tertentu dan <b>tidak diperpanjang otomatis</b>. Harga dan isi paket tertera di halaman
-          Harga di dalam app saat kamu membeli. Diskon bulan pertama berlaku untuk pembelian pertama Plus dan pembelian pertama Pro di tiap akun.
+          Harga di dalam app saat kamu membeli. Harga promo berlaku untuk pembelian pertama tiap paket (Plus, Pro, dan Tahunan) di tiap akun. Pembelian berikutnya memakai harga normal.
         </li>
         <li>Pembayaran diproses oleh mitra pembayaran resmi. AU Studio tidak menyimpan data kartu atau rekeningmu.</li>
         <li>

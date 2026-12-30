@@ -200,7 +200,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Gratis nggak?",
-        a: "Gratis. Selama masa prelaunch, semua akun bisa memakai semua aplikasi dan fitur tanpa bayar, dengan maksimal 5 workspace per akun. Tanggal peluncuran resminya belum ditentukan. Setelah itu paket Free tetap gratis, dan paket berbayar mulai dari Rp19.900 per 30 hari.",
+        a: "Gratis. Selama masa prelaunch, semua akun bisa memakai semua aplikasi dan fitur tanpa bayar, dengan maksimal 5 workspace per akun. Tanggal peluncuran resminya belum ditentukan. Setelah itu paket Free tetap gratis, dan paket berbayar mulai dari Rp9.900 untuk 30 hari pertama, lalu Rp19.900.",
       },
       {
         q: "Kalau prelaunch selesai, ceritaku hilang?",
@@ -380,7 +380,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       },
       {
         q: "Is it free?",
-        a: "Yes. AU Studio is in prelaunch: every app and feature is free for every account, with up to 5 workspaces per account, until the official launch. The launch date hasn’t been set. After launch, Free stays free and paid plans start at Rp19.900 per 30 days.",
+        a: "Yes. AU Studio is in prelaunch: every app and feature is free for every account, with up to 5 workspaces per account, until the official launch. The launch date hasn’t been set. After launch, Free stays free and paid plans start at $2.99 for your first 30 days, then $4.99.",
       },
       {
         q: "Will my stories disappear when prelaunch ends?",

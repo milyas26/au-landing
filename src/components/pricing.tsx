@@ -8,8 +8,8 @@ import { APP_COUNT } from "@/lib/app-catalog";
  * Prelaunch (decided 2026-12-14, PRELAUNCH in app/src/features/account/plans.ts and api/src/contracts/plans.ts):
  * every account gets every app and feature, with up to 5 workspaces (PRELAUNCH_PROJECT_LIMIT), until launch. Since 2026-12-18 the
  * post-launch plans and prices are shown too (PRICES_PUBLIC in the app), so nobody is surprised at launch.
- * Prices mirror PLANS in app/src/features/account/plans.ts: change both together. The first-purchase
- * prices (FIRST_MONTH_DISCOUNT) stay off this page until prelaunch ends (decided 2026-12-18).
+ * Prices mirror PLANS in app/src/features/account/plans.ts: change both together. `price` is the first purchase of a
+ * plan (FIRST_PURCHASE_DISCOUNT), `full` the normal one; English shows dollars (USD_PRICES) (user, 2026-12-31).
  */
 
 const sample: AppIconId[] = ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "ride", "dating", "music", "bca"];
@@ -90,6 +90,8 @@ interface LaunchPlan {
   /** Who the plan is for, in the landing's serif aside voice. */
   forWho: string;
   price: string;
+  /** The normal price, struck through beside the first-purchase one. */
+  full?: string;
   per?: string;
   note: string;
   more?: string;
@@ -107,7 +109,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     {
       name: "Free",
       forWho: en ? "For experimenting and writing WhatsApp stories." : "Buat coba-coba dan cerita chat WhatsApp.",
-      price: "Rp0",
+      price: en ? "$0" : "Rp0",
       note: en ? "Free forever" : "Gratis selamanya",
       features: [
         en ? "WhatsApp and Phone" : "WhatsApp dan Telepon",
@@ -122,7 +124,8 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     {
       name: "Plus",
       forWho: en ? "For stories on Instagram, X, TikTok or LINE." : "Buat cerita yang mampir ke Instagram, X, TikTok, atau LINE.",
-      price: "Rp19.900",
+      price: en ? "$2.99" : "Rp9.900",
+      full: en ? "$4.99" : "Rp19.900",
       per: en ? "/ 30 days" : "/ 30 hari",
       note: en ? "One payment, no automatic renewal" : "Sekali bayar, tanpa perpanjang otomatis",
       more: en ? "Everything in Free, plus:" : "Semua isi Free, ditambah:",
@@ -138,7 +141,8 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     {
       name: "Pro",
       forWho: en ? "For transfers, dating, rides and shopping." : "Buat scene transfer, kencan, ojol, dan belanja.",
-      price: "Rp34.900",
+      price: en ? "$4.99" : "Rp19.900",
+      full: en ? "$7.99" : "Rp34.900",
       per: en ? "/ 30 days" : "/ 30 hari",
       note: en ? "One payment, no automatic renewal" : "Sekali bayar, tanpa perpanjang otomatis",
       more: en ? "Everything in Plus, plus:" : "Semua isi Plus, ditambah:",
@@ -155,9 +159,10 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     {
       name: en ? "Annual" : "Tahunan",
       forWho: en ? "For writers who create AUs all year." : "Buat yang nulis AU sepanjang tahun.",
-      price: "Rp299.000",
+      price: en ? "$29.99" : "Rp199.000",
+      full: en ? "$59.99" : "Rp299.000",
       per: en ? "/ 365 days" : "/ 365 hari",
-      note: en ? "Equivalent to Rp24.900 per month" : "Setara Rp24.900 per bulan",
+      note: en ? "Equivalent to $2.50 per month" : "Setara Rp16.600 per bulan",
       more: en ? "Everything in Pro for a full year:" : "Semua isi Pro, setahun penuh:",
       features: [
         en ? `All ${APP_COUNT} app simulations` : `Semua ${APP_COUNT} simulasi aplikasi`,
@@ -170,9 +175,6 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
     },
   ];
 }
-
-/** Twelve months of Pro bought monthly, minus the annual pass: Rp34.900 × 12 − Rp299.000. */
-const ANNUAL_SAVING = "Rp119.800";
 
 function PlanCard({ p, en }: { p: LaunchPlan; en: boolean }) {
   const dark = p.featured;
@@ -192,17 +194,22 @@ function PlanCard({ p, en }: { p: LaunchPlan; en: boolean }) {
       </h4>
       <p className={`mt-3 font-serif lg:min-h-12 text-[15px] leading-snug italic ${dark ? "text-white/75" : "text-foreground/70"}`}>{p.forWho}</p>
 
-      <p className="mt-4 flex flex-wrap items-baseline gap-x-1.5">
+      {p.full && (
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1">
+          <s className={`text-lg font-semibold tabular-nums ${dark ? "text-white/65" : "text-muted-foreground"}`}>
+            <span className="sr-only">{en ? "Regular price" : "Harga normal"} </span>
+            {p.full}
+          </s>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${dark ? "bg-white/12 ring-1 ring-white/15" : "bg-brand-soft text-brand"}`}>
+            {en ? "First purchase" : "Pembelian pertama"}
+          </span>
+        </p>
+      )}
+      <p className={`flex flex-wrap items-baseline gap-x-1.5 ${p.full ? "mt-1" : "mt-4"}`}>
         <span className="text-[34px] leading-tight font-extrabold tracking-tight tabular-nums">{p.price}</span>
         {p.per && <span className={`text-sm ${dark ? "text-white/65" : "text-muted-foreground"}`}>{p.per}</span>}
       </p>
       <p className={`mt-1 text-sm ${dark ? "text-white/75" : "text-muted-foreground"}`}>{p.note}</p>
-      {dark && (
-        <p className="mt-3 inline-flex self-start rounded-full bg-white/12 px-3 py-1 text-xs font-semibold ring-1 ring-white/15">
-          {en ? "Save" : "Hemat"} {ANNUAL_SAVING} {en ? "per year" : "per tahun"}
-        </p>
-      )}
-
       <div className={`mt-5 border-t pt-5 ${dark ? "border-white/15" : "border-border"}`}>
         {p.more && <p className="mb-2.5 text-sm font-semibold">{p.more}</p>}
         <ul className="grid gap-2.5 text-sm">
@@ -243,7 +250,7 @@ function LaunchPlans({ lang }: { lang: Lang }) {
         {en ? "Plans after" : "Paket setelah"} <Bubble tone="brand">prelaunch.</Bubble>
       </h3>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        {en ? "These prices apply at launch. Pay once, with no automatic renewal." : "Biar nggak kaget nanti, ini harganya setelah peluncuran resmi. Semua paket dibayar sekali dan nggak diperpanjang otomatis."}
+        {en ? "These prices apply at launch. The promo price is for your first purchase of each plan, then the regular price applies. Pay once, with no automatic renewal." : "Biar nggak kaget nanti, ini harganya setelah peluncuran resmi. Harga promo berlaku untuk pembelian pertama tiap paket, berikutnya harga normal. Semua paket dibayar sekali dan nggak diperpanjang otomatis."}
       </p>
       <ul className="mt-12 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {getLaunchPlans(en).map((p) => (

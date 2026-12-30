@@ -17,7 +17,7 @@ export default function TermsPage() {
       page="terms"
       lang="en"
       title="Terms & Conditions"
-      updated="24 December 2026"
+      updated="31 December 2026"
       intro={
         <p>These terms govern your use of AU Studio at hubbit.city and app.hubbit.city. Hubbit operates AU Studio. By signing in or using AU Studio, you agree to these terms.</p>
       }
@@ -61,7 +61,7 @@ export default function TermsPage() {
         <li>The Free plan is free forever. It includes WhatsApp, notifications, the lock screen and basic iPhone apps such as Phone, Photos, Notes and Calendar. It limits the number of workspaces and adds a small watermark to downloaded images.</li>
         <li>Plus allows up to 10 workspaces. Pro and Annual have no limit for normal use. To prevent abuse, each account can store at most 200 workspaces.</li>
         <li>New accounts get a seven-day Pro trial without a card.</li>
-        <li>You pay once for a fixed term. Paid plans <b>do not renew automatically</b>. The in-app pricing page shows prices and plan features at purchase. The first-month discount applies to each account’s first Plus purchase and first Pro purchase.</li>
+        <li>You pay once for a fixed term. Paid plans <b>do not renew automatically</b>. The in-app pricing page shows prices and plan features at purchase. The promo price applies to each account’s first purchase of each plan (Plus, Pro and Annual). After that the regular price applies.</li>
         <li>Our official payment partners process payments. AU Studio does not store your card or bank account details.</li>
         <li>Your workspaces remain available after your plan expires. You can still view and download blocks from apps outside your current plan, but you cannot edit them.</li>
         <li>The rules on the in-app Referral page govern creator codes and referral bonuses.</li>
