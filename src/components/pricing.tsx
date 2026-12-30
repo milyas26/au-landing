@@ -126,7 +126,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
       forWho: en ? "For stories on Instagram, X, TikTok or LINE." : "Buat cerita yang mampir ke Instagram, X, TikTok, atau LINE.",
       price: en ? "$2.99" : "Rp9.900",
       full: en ? "$4.99" : "Rp19.900",
-      per: en ? "/ 30 days" : "/ 30 hari",
+      per: en ? "/ month" : "/ bulan",
       note: en ? "One payment, no automatic renewal" : "Sekali bayar, tanpa perpanjang otomatis",
       more: en ? "Everything in Free, plus:" : "Semua isi Free, ditambah:",
       features: [
@@ -143,7 +143,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
       forWho: en ? "For transfers, dating, rides and shopping." : "Buat scene transfer, kencan, ojol, dan belanja.",
       price: en ? "$4.99" : "Rp19.900",
       full: en ? "$7.99" : "Rp34.900",
-      per: en ? "/ 30 days" : "/ 30 hari",
+      per: en ? "/ month" : "/ bulan",
       note: en ? "One payment, no automatic renewal" : "Sekali bayar, tanpa perpanjang otomatis",
       more: en ? "Everything in Plus, plus:" : "Semua isi Plus, ditambah:",
       features: [
@@ -161,7 +161,7 @@ function getLaunchPlans(en: boolean): LaunchPlan[] {
       forWho: en ? "For writers who create AUs all year." : "Buat yang nulis AU sepanjang tahun.",
       price: en ? "$29.99" : "Rp199.000",
       full: en ? "$59.99" : "Rp299.000",
-      per: en ? "/ 365 days" : "/ 365 hari",
+      per: en ? "/ year" : "/ tahun",
       note: en ? "Equivalent to $2.50 per month" : "Setara Rp16.600 per bulan",
       more: en ? "Everything in Pro for a full year:" : "Semua isi Pro, setahun penuh:",
       features: [
