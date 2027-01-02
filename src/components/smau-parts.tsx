@@ -14,7 +14,7 @@ export function SmauFrame({ path, idHref, children }: { path: string; idHref: st
       >
         Skip to content
       </a>
-      <SiteHeader home="page" lang="en" languageHrefs={{ id: idHref, en: path }} links={[["/en", "Home"], ["/en/tutorial", "Tutorial"]]} />
+      <SiteHeader home="page" lang="en" languageHrefs={{ id: idHref, en: path }} links={[["/", "Home"], ["/en/tutorial", "Tutorial"]]} />
       <main id="isi">{children}</main>
       <SiteFooter lang="en" />
     </>

@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
 
-export const VIEW = { width: 1280, height: 800 };
+export const VIEW = { width: 1536, height: 960 };
 const FPS = 30;
 const CAMERA_MS = 700;
 const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
@@ -39,7 +39,7 @@ export const isApiError = (e, code) => e instanceof ApiError && (!code || e.code
 const day = 86400000;
 const iso = (ms) => new Date(Date.now() + ms).toISOString();
 const session = {
-  account: { id: "tutorial", name: "Rara Putri", email: "rara@example.com", avatarUrl: null, createdAt: iso(0), referralCode: "RARA", referralCodeRenamed: false, referredBy: null },
+  account: { id: "tutorial", name: "Alex Morgan", email: "alex@example.com", avatarUrl: null, createdAt: iso(0), referralCode: "ALEX", referralCodeRenamed: false, referredBy: null },
   passes: [{ id: "trial", tier: "pro", source: "trial", plan: null, startsAt: iso(-60000), endsAt: iso(7 * day) }],
   payments: [], referrals: [], unseenBonuses: [],
 };
@@ -97,8 +97,8 @@ export async function openStudio(appUrl, { headless = true } = {}) {
   });
   const context = await browser.newContext({
     viewport: null,
-    locale: "id-ID",
-    timezoneId: "Asia/Jakarta",
+    locale: "en-US",
+    timezoneId: "America/New_York",
     colorScheme: "light",
     acceptDownloads: true,
   });

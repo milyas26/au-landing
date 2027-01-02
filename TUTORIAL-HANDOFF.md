@@ -294,3 +294,7 @@ Sejak 22 Des 2026 semua halaman tutorial juga ada di `/en/tutorial/...` dengan h
 Screenshot tutorial bisa diklik untuk dibuka di spotlight (`src/components/tutorial/shot-spotlight.tsx`, `<dialog>` modal). Klik gambar di dalam spotlight untuk zoom ke resolusi penuh di titik yang diklik, lalu klik lagi untuk kembali. Tutup dengan Esc, tombol ×, atau klik latar. Gambar besarnya baru dirender saat spotlight dibuka. Judul, subjudul, nomor langkah, dan teks di semua halaman tutorial punya ukuran khusus mobile (`text-[1.75rem]`/`text-[2rem]` lalu naik di `sm:` dan `lg:`). Di HP, ikon aplikasi pindah ke atas judul.
 
 Artikel `/au-adalah`, `/rekomendasi-aplikasi-bikin-au`, dan versi Inggrisnya dihapus (nanti dipindah ke blog). Alamat lamanya di-302 ke beranda (`public/_redirects`); arahkan ke postingan blog kalau sudah ada.
+
+## Inggris jadi bahasa default (2 Jan 2027)
+
+Beranda Inggris sekarang di `/`, beranda Indonesia di `/id`, dan `/en` dialihkan (301) ke `/`. Alamat halaman tutorial tidak berubah: `/tutorial/...` tetap Indonesia, `/en/tutorial/...` tetap Inggris. Halaman Inggris ada di `src/app/(en)/`. Catatan di atas yang menyebut beranda `/en` sudah tidak berlaku.

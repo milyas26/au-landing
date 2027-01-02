@@ -1,3 +1,8 @@
+# English became the default (2 Jan 2027): its home page moved from /en to /, the Indonesian one from / to /id.
+# Every other address stayed. Never redirect / to /en: browsers remember this 301, so that would loop.
+/en / 301
+/en/ / 301
+
 # The old step guide moved to /tutorial (21 Dec 2026). Permanent, so search engines carry its ranking over.
 # The guide's clips (/panduan/*.mp4) are not redirected: the Worker serves them (run_worker_first).
 /panduan /tutorial 301
@@ -7,10 +12,10 @@
 
 # The AU glossary and the app comparison were taken down (22 Dec 2026) to come back on the blog.
 # Temporary (302) so the old addresses can point at the blog posts once they exist.
-/au-adalah / 302
-/rekomendasi-aplikasi-bikin-au / 302
-/en/what-is-an-au /en 302
-/en/au-writing-apps /en 302
+/au-adalah /id 302
+/rekomendasi-aplikasi-bikin-au /id 302
+/en/what-is-an-au / 302
+/en/au-writing-apps / 302
 
 # English tutorial URLs moved to English slugs. Preserve links shared before the migration.
 /en/tutorial/dasar /en/tutorial/basics 301

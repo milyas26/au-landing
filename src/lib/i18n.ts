@@ -12,8 +12,9 @@ export function studioUrl(lang: Lang, target: "home" | "start" | "pricing" = "ho
   return `${APP_URL}${path}?${{ home: "workspaces&", start: "mulai&", pricing: "" }[target]}lang=${lang}`;
 }
 
+/** English is the default: its home page is "/". Only the home page moved (2 Jan 2027); "/en" redirects to it (public/_redirects). */
 export const routes = {
-  home: { id: "/", en: "/en" },
+  home: { id: "/id", en: "/" },
   terms: { id: "/syarat", en: "/en/terms" },
   privacy: { id: "/privasi", en: "/en/privacy" },
   refund: { id: "/refund", en: "/en/refund" },

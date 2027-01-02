@@ -5,7 +5,7 @@ import { StudioLinkByDevice } from "@/components/studio-link-by-device";
 import { fontVariables } from "@/lib/fonts";
 import "../globals.css";
 
-/* Root layout of the English pages: the same shell as the Indonesian one, with <html lang="en">. */
+/* Root layout of the English pages ("/" and /en/...): the same shell as the Indonesian one, with <html lang="en">. */
 export const metadata: Metadata = {
   metadataBase: new URL("https://hubbit.city"),
   applicationName: "AU Studio",

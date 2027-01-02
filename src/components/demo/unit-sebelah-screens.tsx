@@ -1,6 +1,6 @@
 import { AppIcon } from "@/components/app-icon/AppIcon";
 import type { AppIconId } from "@/components/app-icon/app-icon-ids";
-import { Avatar, DEVICE, HomeBar, StatusBar } from "./iphone";
+import { Avatar, DEVICE, HomeBar, StatusBar } from "@/components/phone/iphone";
 
 /*
  * Six screens from the demo project "Unit Sebelah" (app/src/lib/demo/demo-project.ts),
@@ -499,7 +499,7 @@ function WaMic({ size }: { size: number }) {
 export function WhatsAppChat({ shown, typing }: { shown: number; typing: boolean }) {
   const visible = waChat.slice(0, shown);
   return (
-    <div className="absolute inset-0 flex flex-col" style={{ background: "url(/demo/bgWaKinan.jpg) center / cover #f5f1eb", color: LABEL }}>
+    <div className="absolute inset-0 flex flex-col" style={{ background: "url(/demo/chat-leaves.jpg) center / cover #f5f1eb", color: LABEL }}>
       <StatusBar tone="dark" left="19:10" />
       {/* Floating glass header; messages fade and blur as they pass under it. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-2 px-[14px] pb-3" style={{ paddingTop: DEVICE.statusBarHeight }}>

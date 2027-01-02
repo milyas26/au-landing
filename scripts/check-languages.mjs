@@ -11,7 +11,7 @@ const englishTutorials = Object.values(localizedTutorials);
 assert.deepEqual(new Set(Object.keys(localizedTutorials)), new Set(tutorial), "every tutorial has a localized route");
 assert.equal(new Set(englishTutorials).size, tutorial.length, "English routes are unique");
 const pairs = [
-  ["/", "/en"],
+  ["/id", "/"],
   ["/syarat", "/en/terms"],
   ["/privasi", "/en/privacy"],
   ["/refund", "/en/refund"],
@@ -25,6 +25,10 @@ assert.ok(tutorial.includes("/tutorial") && tutorial.includes("/tutorial/dasar")
 const redirects = read("_redirects");
 assert.match(redirects, /^\/panduan \/tutorial 301$/m, "/panduan redirect");
 assert.match(redirects, /^\/en\/guide \/en\/tutorial 301$/m, "/en/guide redirect");
+// English is the default: /en moved to "/", the Indonesian home page to /id. Nothing may send "/" anywhere (loop).
+for (const from of ["/en", "/en/"]) assert.ok(redirects.split("\n").includes(`${from} / 301`), from + " redirect");
+assert.doesNotMatch(redirects, /^\/ /m, "/ is a page");
+assert.ok(!existsSync(new URL("../out/en.html", import.meta.url)), "/en is only a redirect");
 assert.match(read("llms.txt"), /bahasa Indonesia dan Inggris/i);
 
 for (const [id, en] of pairs) {
@@ -47,7 +51,7 @@ for (const [id, en] of pairs) {
     const studio = links.filter((href) => href.startsWith("https://app.hubbit.city")).map((href) => new URL(href.replaceAll("&amp;", "&")));
     assert.ok(studio.length, path + " missing studio link");
     for (const url of studio) assert.equal(url.searchParams.get("lang"), lang, path + " → " + url.href);
-    if (id === "/") {
+    if (id === "/id") {
       assert.ok(studio.some((url) => url.searchParams.has("mulai")));
       assert.ok(studio.some((url) => url.pathname === "/harga"));
     }
@@ -97,7 +101,7 @@ for (const path of tutorial) {
   const links = [...html.matchAll(/<a\b[^>]* href="([^"]*)"/g)].map((match) => match[1]);
   for (const href of links) {
     if (href.startsWith("https://app.hubbit.city")) assert.equal(new URL(href.replaceAll("&amp;", "&")).searchParams.get("lang"), "id", path + " → " + href);
-    if (href.startsWith("/") && href !== "/en" && href !== localizedTutorials[path]) assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
+    if (href.startsWith("/") && href !== localizedTutorials[path]) assert.ok(tutorial.includes(href) || pairs.some((pair) => pair[0] === href), path + " → " + href);
     if (href.startsWith("#") && href.length > 1) assert.ok(html.includes(`id="${href.slice(1)}"`), path + href);
   }
   for (const img of html.matchAll(/<img\b[^>]* src="(\/tutorial\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + img[1], import.meta.url)), path + " " + img[1]);
@@ -173,9 +177,9 @@ for (const path of englishOnly) {
   for (const [, src] of html.matchAll(/<img\b[^>]* src="(\/[^"]+)"/g)) assert.ok(existsSync(new URL("../out" + src, import.meta.url)), path + " " + src);
 }
 
-assert.ok(read("en.html").includes('href="/en/smau-maker"'), "/en links to the SMAU maker");
+assert.ok(read("index.html").includes('href="/en/smau-maker"'), "/ links to the SMAU maker");
 assert.ok(read("en/tutorial.html").includes('href="/en/how-to-make-a-smau"'), "/en/tutorial links to the SMAU guide");
-for (const page of ["index.html", "tutorial.html"]) assert.ok(!read(page).includes("smau"), page + " has no English-only links");
+for (const page of ["id.html", "tutorial.html"]) assert.ok(!read(page).includes("smau"), page + " has no English-only links");
 
 for (const old of ["panduan.html", "en/guide.html"]) assert.ok(!existsSync(new URL("../out/" + old, import.meta.url)), old + " should be gone");
 console.log(`Verified both languages for ${pairs.length} pages, ${tutorial.length} tutorial pages (and their English-site copies), and the redirects.`);

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { QuietLink, Screen, SmauFrame, StartButton } from "@/components/smau-parts";
 import { slugify } from "@/lib/slug";
-import { SMAU_GUIDE, SMAU_MAKER, SMAU_UPDATED, smauCrumbs, smauMetadata } from "@/lib/smau";
+import { SMAU_GUIDE, SMAU_MAKER, SMAU_PUBLISHED, SMAU_UPDATED, smauCrumbs, smauMetadata } from "@/lib/smau";
 import { BASE, JsonLd } from "@/lib/tutorial-seo";
 
 const title = "How to Make a SMAU (Social Media AU), Step by Step";
@@ -17,15 +17,15 @@ const steps: Step[] = [
   {
     title: "Start with one small problem",
     body: [
-      "A SMAU moves fast, so the first few screens need something to go wrong. It can be tiny. In our sample story, Kinan types 1208 instead of 1207 and her dinner goes to the neighbour who just moved in.",
+      "A SMAU moves fast, so the first few screens need something to go wrong. It can be tiny. In our sample story, Nora’s boss sends round her slides as his own, and her typo is still on slide nine. She writes back to tell him so, and the whole office gets it.",
       "Write that problem down in one sentence. If you can’t, the thread will probably wander.",
     ],
-    screen: { name: "driver-chat", caption: "The problem, in one chat.", alt: "A fake GoFood driver chat: the driver left the order at 1208 and Kinan replies SIR I’M 1207" },
+    screen: { name: "email", caption: "The problem, in one email.", alt: "A fake email from Nora to everyone at Fernway: Slide 9 still says stragety. That’s my typo. It’s my deck." },
   },
   {
     title: "Decide whose phone we’re looking at",
     body: [
-      "Readers only know what’s on the screen in front of them. On Kinan’s phone, the neighbour is a scary man in a lift. On his, he’s still unpacking, and a stranger’s martabak has just turned up at his door.",
+      "Readers only know what’s on the screen in front of them. On Nora’s phone, Daniel is a stranger from another team who texts at 11 p.m. On his, he’s been sitting on the same proof for two years, and somebody has finally hit Reply All.",
       "Stay on one phone for a while before you switch. Changing it every two screens makes people lose track of who is texting.",
     ],
     studio: "In AU Studio, set the Phone owner of each scene. Their messages go on the right.",
@@ -45,7 +45,7 @@ const steps: Step[] = [
       "Try writing the chat first, then ask what this person would tweet ten minutes later.",
     ],
     studio: "In AU Studio, click Add block and search for the app, for example iMessage or X.",
-    screen: { name: "tweet", caption: "What she tells everyone else.", alt: "A fake tweet by @kinanpw about hearing her neighbour play a rain song on guitar" },
+    screen: { name: "tweet", caption: "What she tells everyone else.", alt: "A fake tweet by @norahayes: some people steal lunches from the office fridge. some people aim higher" },
   },
   {
     title: "Use narration where a phone can’t help",
@@ -54,14 +54,14 @@ const steps: Step[] = [
       "Some writers use no prose at all, and that works too, as long as the reader can follow what happened between two chats.",
     ],
     studio: "In AU Studio, add a Narration block. Change its style to Time skip to jump ahead.",
-    screen: { name: "time-skip", caption: "A time skip between two scenes.", alt: "A time skip screen that says: Friday night. The martabak is gone, the embarrassment isn’t." },
+    screen: { name: "time-skip", caption: "A time skip between two scenes.", alt: "A time skip screen that says: Friday, 8:40 AM. Nobody in the elevator says good morning." },
   },
   {
     title: "Read it like a stranger would",
     body: [
       "Go through the chapter from the first screen without stopping to edit. Check the times on the messages, because a reply sent before the question is the mistake readers notice first. Then look for any screen you could remove without anyone missing it.",
     ],
-    studio: "With AU Studio on a laptop, press play above the phone and the messages arrive one by one. On a phone, use View.",
+    studio: "With AU Studio on a laptop, press play above the phone and the messages arrive one by one. On a phone, tap the eye on a block to check its screen.",
   },
   {
     title: "Download the images and post the thread",
@@ -91,7 +91,7 @@ export default function SmauGuidePage() {
             headline: title,
             description,
             inLanguage: "en",
-            datePublished: SMAU_UPDATED,
+            datePublished: SMAU_PUBLISHED,
             dateModified: SMAU_UPDATED,
             image: `${BASE}/smau/share.jpg`,
             author: { "@type": "Organization", name: "Hubbit", url: BASE },
@@ -111,7 +111,7 @@ export default function SmauGuidePage() {
         <header className="max-w-3xl">
           <h1 className="text-4xl leading-[1.12] font-extrabold tracking-tight text-balance sm:text-6xl">How to make a SMAU</h1>
           <p className="mt-4 text-sm font-medium text-muted-foreground">
-            Last updated <time dateTime={SMAU_UPDATED}>December 29, 2026</time>
+            Last updated <time dateTime={SMAU_UPDATED}>January 2, 2027</time>
           </p>
           <p className="mt-6 text-lg leading-relaxed sm:text-xl">
             A SMAU, or social media AU, tells a story through the things characters post and text. You don’t need to draw or write long chapters. You do need a cast that sounds like different people, and an order that makes readers tap the next image.

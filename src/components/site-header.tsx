@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { studioUrl, HOME, routes, type Page, type Lang } from "@/lib/i18n";
-import { EnglishHint } from "./english-hint";
+import { LanguageHint } from "./language-hint";
 import { LanguageMenu } from "./language-menu";
 
 const words = {
@@ -55,7 +55,9 @@ export function SiteHeader({
         </div>
       </nav>
     </header>
-    {lang === "id" && <EnglishHint href={hrefs.en} />}
+    {lang === "id" && <LanguageHint to="en" href={hrefs.en} />}
+    {/* "/" is English for everyone, and links to it from before 2027 were shared with Indonesian readers. */}
+    {lang === "en" && home === "top" && <LanguageHint to="id" href={hrefs.id} />}
     </>
   );
 }

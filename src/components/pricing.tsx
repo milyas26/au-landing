@@ -12,9 +12,12 @@ import { APP_COUNT } from "@/lib/app-catalog";
  * plan (FIRST_PURCHASE_DISCOUNT), `full` the normal one; English shows dollars (USD_PRICES) (user, 2026-12-31).
  */
 
-const sample: AppIconId[] = ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "ride", "dating", "music", "bca"];
+const sample: Record<Lang, AppIconId[]> = {
+  id: ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "ride", "dating", "music", "bca"],
+  en: ["whatsapp", "messages", "instagram", "x", "tiktok", "line", "telegram", "facebook", "discord", "dating", "music", "linkedin"],
+};
 
-const more = APP_COUNT - sample.length;
+const more = APP_COUNT - sample.en.length;
 
 const words = {
   id: {
@@ -57,7 +60,7 @@ const words = {
     sampleLabel: "Some of the apps included",
     more: `and ${more} more`,
     included: [
-      `All ${APP_COUNT} app simulations, from WhatsApp to myBCA`,
+      `All ${APP_COUNT} app simulations, from WhatsApp to LinkedIn`,
       "Up to 5 workspaces per account",
       "Preview mode and autoplay",
       "PNG downloads in several sizes, or a whole chapter at once as a ZIP",
@@ -295,7 +298,7 @@ function PrelaunchOffer({ lang = "id" }: { lang?: Lang }) {
           <span className="text-2xl font-extrabold text-[oklch(0.48_0.17_28)]">{w.all}</span>
         </p>
         <ul className="mt-6 flex flex-wrap items-center gap-2" aria-label={w.sampleLabel}>
-          {sample.map((id) => (
+          {sample[lang].map((id) => (
             <li key={id}>
               <AppIcon app={id} size={40} />
             </li>

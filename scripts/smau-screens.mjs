@@ -1,43 +1,38 @@
 /*
  * Captures the pictures on /en/smau-maker and /en/how-to-make-a-smau into public/smau: screens of the
- * English sample story "Unit Sebelah", taken from the studio's own Preview (what a writer downloads),
- * one picture of the editor, and the share image. A fresh browser on the live site, not signed in.
+ * sample story "Reply All" (scripts/reply-all), taken from the studio's own Preview (what a writer
+ * downloads), one picture of the editor, and the share image. Needs the app's dev server:
  *
- *   node scripts/smau-screens.mjs
+ *   STUDIO_URL=http://localhost:3000 node scripts/smau-screens.mjs
  */
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
+import { loadStory } from "./reply-all/story.mjs";
 
-const STUDIO = process.env.STUDIO_URL ?? "https://app.hubbit.city";
+const STUDIO = process.env.STUDIO_URL ?? "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../public/smau", import.meta.url));
 
-/** Scene → screens to keep: their position in the scene's Preview (from 1) and the file name. */
-const SCENES = {
-  "Eleven o’clock Martabak": { 2: "lock-screen", 7: "driver-chat", 13: "imessage" },
-  "Emergency Profile": { 1: "time-skip", 10: "tweet" },
-  "The Unit Next Door": { 7: "instagram-dm" },
-};
+/** Screens of the first scene to keep: position in its Preview (from 1) and file name. */
+const PICKS = { 1: "lock-screen", 2: "whatsapp", 3: "email", 6: "tweet", 8: "imessage", 9: "time-skip" };
 
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 
-async function open(scene, deviceScaleFactor = 1) {
+async function open(deviceScaleFactor = 1) {
   const context = await browser.newContext({ locale: "en-US", timezoneId: "America/New_York", viewport: { width: 1440, height: 900 }, deviceScaleFactor });
   await context.route(/analytics\.bikin\.site/, (route) => route.abort());
   const page = await context.newPage();
-  await page.goto(`${STUDIO}/?lang=en`);
-  await page.getByText("Choose a scene", { exact: true }).waitFor();
-  await page.getByText(scene, { exact: true }).first().click();
+  await loadStory(page, `${STUDIO}/?lang=en`, { studio: true });
   return page;
 }
 
-async function captureScene([scene, picks]) {
-  const page = await open(scene);
+async function captureScene() {
+  const page = await open();
   await page.getByRole("button", { name: /^Preview/ }).first().click();
   await page.getByText("This scene only").click();
-  for (const [position, name] of Object.entries(picks)) {
+  for (const [position, name] of Object.entries(PICKS)) {
     const img = page.getByAltText(`Screenshot ${position}`, { exact: true });
     await img.waitFor({ state: "attached", timeout: 60_000 });
     const bytes = await img.evaluate(async (el) => [...new Uint8Array(await (await fetch(el.src)).arrayBuffer())]);
@@ -50,9 +45,9 @@ async function captureScene([scene, picks]) {
 }
 
 async function captureEditor() {
-  const page = await open("Eleven o’clock Martabak", 2);
+  const page = await open(2);
   await page.getByText("Collapse menu").click();
-  await page.getByText("LINE: Rere says order the martabak").click();
+  await page.getByText("Daniel has the file").click();
   await page.waitForTimeout(2500);
   const png = await page.screenshot({ animations: "disabled", caret: "hide" });
   await sharp(png).resize({ width: 1600 }).webp({ quality: 86 }).toFile(`${OUT}/editor.webp`);
@@ -63,7 +58,7 @@ async function captureEditor() {
 /** 1200×630: four screens side by side on the site's cream, running off the bottom edge. */
 async function shareImage() {
   const phones = await Promise.all(
-    ["lock-screen", "imessage", "tweet", "instagram-dm"].map(async (name, i) => {
+    ["lock-screen", "whatsapp", "tweet", "imessage"].map(async (name, i) => {
       const width = 240;
       const height = 520;
       const mask = Buffer.from(`<svg width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="30"/></svg>`);
@@ -78,7 +73,7 @@ async function shareImage() {
 }
 
 try {
-  await Promise.all([...Object.entries(SCENES).map(captureScene), captureEditor()]);
+  await Promise.all([captureScene(), captureEditor()]);
   await shareImage();
 } finally {
   await browser.close();

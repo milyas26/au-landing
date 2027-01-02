@@ -7,7 +7,6 @@ import { Bubble } from "@/components/bubble";
 import { Pricing } from "@/components/pricing";
 import { CONTACT, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { StudioDemo } from "@/components/studio-demo";
 import { TutorialClip } from "@/components/tutorial-clip";
 import { homeCopy, type HomeCopy } from "@/content/home";
 import { allApps, APP_COUNT, appGroups } from "@/lib/app-catalog";
@@ -15,23 +14,65 @@ import { APP_URL, studioUrl, catalogName, HOME, pageAlternates, type Lang } from
 import { OG_IMAGE } from "@/lib/og";
 import { SMAU_MAKER } from "@/lib/smau";
 
-/* The apps most stories lean on, shown large; the rest show as a wall of small icons. */
-const featuredIds: AppIconId[] = ["whatsapp", "instagram", "x", "messages", "tiktok", "phone", "lock", "bca"];
-/* AU Studio on a phone (Lite), captured by scripts/lite-screens.mjs from the live site's demo "Unit Sebelah". */
-/** Each also comes 360 and 540 px wide (scripts/lite-screens.mjs). */
-const liteScreens = ["/hp/beranda", "/hp/tulis", "/hp/pratinjau"];
-const COVER_SIZES = "/demo/cover-640.webp 640w, /demo/cover-900.webp 900w";
+/* Each language shows its own sample story: "Reply All" in English, "Unit Sebelah" in Indonesian. */
+type Floating = { app: AppIconId; avatar?: string; className: string; delay: number };
+type Story = {
+  title: string;
+  genre: string;
+  /** Path without size: -640.webp and -900.webp exist. */
+  cover: string;
+  characters: { photo: string; name: string; handle: string }[];
+  /** AU Studio on a phone (Lite), from scripts/lite-screens.mjs. Each also comes 360 and 540 px wide. */
+  liteScreens: string[];
+  /** Recording in public/sorotan. */
+  clip: string;
+  /** The apps most stories lean on, shown large; the rest show as a wall of small icons. */
+  featured: AppIconId[];
+  /** Decorative notifications around the hero demo, lines from the story (text in the copy). */
+  floating: Floating[];
+};
 
-const otherApps = allApps.filter((a) => !featuredIds.includes(a.id));
+const commonApps: AppIconId[] = ["whatsapp", "instagram", "x", "messages", "tiktok", "phone", "lock"];
+const stories: Record<Lang, Story> = {
+  en: {
+    title: "Reply All",
+    genre: "Office drama · Slow burn",
+    cover: "/demo/office",
+    characters: [
+      { photo: "/demo/nora.jpg", name: "Nora Hayes", handle: "@norahayes" },
+      { photo: "/demo/daniel.jpg", name: "Daniel Reed", handle: "@danielreed" },
+    ],
+    liteScreens: ["/hp/beranda", "/hp/tulis", "/hp/pratinjau"],
+    clip: "demo-blok",
+    featured: [...commonApps, "discord"],
+    floating: [
+      { app: "instagram", avatar: "/demo/daniel.jpg", className: "-left-60 top-20 -rotate-3", delay: 300 },
+      { app: "mail", className: "-left-64 bottom-36 rotate-2", delay: 700 },
+      { app: "phone", avatar: "/demo/grant.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
+      { app: "threads", avatar: "/demo/priya.jpg", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
+    ],
+  },
+  id: {
+    title: "Unit Sebelah",
+    genre: "Romcom · Office AU · Neighbours",
+    cover: "/demo/cover",
+    characters: [
+      { photo: "/demo/avKinan.jpg", name: "Kinanti Prameswari", handle: "@kinanprameswari" },
+      { photo: "/demo/avBagas.jpg", name: "Bagas Mahendra", handle: "@bagasmahendra" },
+    ],
+    liteScreens: ["/hp/id/beranda", "/hp/id/tulis", "/hp/id/pratinjau"],
+    clip: "demo-blok-id",
+    featured: [...commonApps, "bca"],
+    floating: [
+      { app: "instagram", avatar: "/demo/avBagas.jpg", className: "-left-60 top-20 -rotate-3", delay: 300 },
+      { app: "calendar", className: "-left-64 bottom-36 rotate-2", delay: 700 },
+      { app: "dating", avatar: "/demo/avBagas.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
+      { app: "threads", avatar: "/demo/avRere.jpg", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
+    ],
+  },
+};
+
 const featuredName = (id: AppIconId) => allApps.find((a) => a.id === id)?.name ?? id;
-
-/* Decorative notifications around the hero demo, lines from the demo story (text in the copy). */
-const floating: { app: AppIconId; avatar?: string; className: string; delay: number }[] = [
-  { app: "instagram", avatar: "/demo/avBagas.jpg", className: "-left-60 top-20 -rotate-3", delay: 300 },
-  { app: "calendar", className: "-left-64 bottom-36 rotate-2", delay: 700 },
-  { app: "dating", avatar: "/demo/avBagas.jpg", className: "-right-60 top-12 rotate-3", delay: 500 },
-  { app: "threads", avatar: "/demo/avRere.jpg", className: "-right-64 bottom-44 -rotate-2", delay: 900 },
-];
 
 /* A heading whose key phrase sits in a chat bubble. */
 function Title({ parts, tone }: { parts: HomeCopy["hero"]["heading"]; tone?: "coral" }) {
@@ -110,8 +151,12 @@ function structuredData(t: HomeCopy) {
   };
 }
 
-export function HomePage({ lang }: { lang: Lang }) {
+/** `demo` comes from the page, so each language only loads its own story. */
+export function HomePage({ lang, demo }: { lang: Lang; demo: React.ReactNode }) {
   const t = homeCopy[lang];
+  const story = stories[lang];
+  const otherApps = allApps.filter((a) => !story.featured.includes(a.id));
+  const coverSizes = `${story.cover}-640.webp 640w, ${story.cover}-900.webp 900w`;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(t)).replace(/</g, "\\u003c") }} />
@@ -175,7 +220,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           />
           <div className="relative mx-auto max-w-4xl pb-20">
             <div aria-hidden className="hidden min-[1400px]:block">
-              {floating.map((n, i) => (
+              {story.floating.map((n, i) => (
                 <div
                   key={n.app}
                   className={`pop-in absolute z-10 flex w-56 items-center gap-3 rounded-2xl border border-border bg-surface/95 p-3 text-left shadow-float ${n.className}`}
@@ -199,7 +244,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 </div>
               ))}
             </div>
-            <StudioDemo lang={lang} />
+            {demo}
             <p className="mt-4 text-center text-sm font-medium text-muted-foreground">
               {t.demoCaption[0]}
               <b className="text-foreground">{t.demoCaption[1]}</b>
@@ -235,7 +280,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <div className="relative">
               <div aria-hidden className="absolute inset-x-6 top-10 bottom-0 -z-10 rounded-[36px] bg-brand-soft" />
               <ul className="flex items-end justify-center gap-3 px-2 pb-8 sm:gap-5">
-                {liteScreens.map((src, i) => (
+                {story.liteScreens.map((src, i) => (
                   <li key={src} className={i === 1 ? "w-[38%] max-w-60 shrink-0" : "w-[31%] max-w-50 shrink-0 max-sm:translate-y-0 sm:-translate-y-6"}>
                     <figure>
                       {/* Bezel and corners in container units: the same shape as an iPhone at any width (about 14% corner, 3% bezel). */}
@@ -266,7 +311,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <article className="mt-10 overflow-hidden rounded-[28px] border border-border bg-surface p-3 shadow-card">
             <div className="overflow-hidden rounded-[20px] border border-border">
-              <TutorialClip dir="sorotan" name="demo-blok" lang={lang} label={t.recording.clipLabel} />
+              <TutorialClip dir="sorotan" name={story.clip} lang={lang} label={t.recording.clipLabel} />
             </div>
             <div className="grid gap-5 px-3 pt-4 pb-2 md:grid-cols-[1fr_1.4fr] md:items-start">
               <div>
@@ -303,7 +348,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
 
           <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {featuredIds.map((id) => (
+            {story.featured.map((id) => (
               <li key={id} className="group flex flex-col gap-3 rounded-3xl border border-border bg-surface p-4 shadow-card sm:p-5">
                 <span className="transition-transform group-hover:-translate-y-1">
                   <AppIcon app={id} size={52} />
@@ -353,7 +398,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           )}
         </section>
 
-        {/* How a story is organised, each part shown with the demo project's own content. */}
+        {/* How a story is organised, each part shown with the sample story's own content. */}
         <section className="bg-surface py-24">
           <div className="mx-auto max-w-6xl px-5">
             <div className="max-w-3xl">
@@ -373,10 +418,10 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <p className="mt-2 text-lg leading-snug font-semibold">{t.structure.workspace.body}</p>
                 <div className="mt-6 overflow-hidden rounded-2xl bg-surface shadow-card md:mt-auto">
                   {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
-                  <img src="/demo/cover-900.webp" srcSet={COVER_SIZES} sizes="(min-width: 768px) 520px, 85vw" alt={t.structure.workspace.coverAlt} width={900} height={600} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                  <img src={`${story.cover}-900.webp`} srcSet={coverSizes} sizes="(min-width: 768px) 520px, 85vw" alt={t.structure.workspace.coverAlt} width={900} height={600} loading="lazy" className="aspect-[16/9] w-full object-cover" />
                   <div className="p-4">
-                    <p className="font-serif text-2xl italic">Unit Sebelah</p>
-                    <p className="text-xs text-muted-foreground">Romcom · Office AU · Neighbours</p>
+                    <p className="font-serif text-2xl italic">{story.title}</p>
+                    <p className="text-xs text-muted-foreground">{story.genre}</p>
                     <p className="mt-3 flex flex-wrap gap-1.5 text-xs font-bold">
                       {t.structure.workspace.stats.map((stat) => (
                         <span key={stat} className="rounded-full bg-brand-soft px-2.5 py-1 text-brand">
@@ -408,10 +453,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                 <h3 className="text-sm font-bold text-brand">{t.structure.characters.title}</h3>
                 <p className="mt-2 font-semibold leading-snug">{t.structure.characters.body}</p>
                 <ul className="mt-5 flex flex-col gap-2">
-                  {[
-                    { photo: "/demo/avKinan.jpg", name: "Kinanti Prameswari", handle: "@kinanprameswari" },
-                    { photo: "/demo/avBagas.jpg", name: "Bagas Mahendra", handle: "@bagasmahendra" },
-                  ].map((c) => (
+                  {story.characters.map((c) => (
                     <li key={c.handle} className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 shadow-card">
                       {/* eslint-disable-next-line @next/next/no-img-element -- static export, photo is pre-sized */}
                       <img src={c.photo} alt="" className="size-9 rounded-full object-cover" />
@@ -508,7 +550,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               </a>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export, cover is pre-sized */}
-            <img src="/demo/cover-900.webp" srcSet={COVER_SIZES} sizes="(min-width: 768px) 670px, 100vw" alt="" width={900} height={600} loading="lazy" className="h-64 w-full object-cover md:h-full" />
+            <img src={`${story.cover}-900.webp`} srcSet={coverSizes} sizes="(min-width: 768px) 670px, 100vw" alt="" width={900} height={600} loading="lazy" className="h-64 w-full object-cover md:h-full" />
           </div>
         </section>
       </main>

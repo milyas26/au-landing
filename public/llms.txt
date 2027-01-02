@@ -15,7 +15,7 @@ Key facts:
 
 ## Pages
 
-- [Home](https://hubbit.city/en): demo, list of apps, prelaunch details and FAQ
+- [Home](https://hubbit.city/): demo, list of apps, prelaunch details and FAQ
 - [Tutorials](https://hubbit.city/en/tutorial): the basics, from a first story to a finished chapter, and a guide for every app, for laptop and phone
 - [SMAU maker](https://hubbit.city/en/smau-maker): what AU Studio does for social media AUs, with sample screens and when a simpler tool is enough
 - [How to make a SMAU](https://hubbit.city/en/how-to-make-a-smau): planning, writing, pacing and posting a social media AU, step by step
@@ -30,7 +30,7 @@ Key facts:
 
 AU Studio adalah aplikasi web untuk menulis AU (alternate universe) lewat layar ponsel karakternya. Menu tersedia dalam bahasa Indonesia dan Inggris.
 
-- [Beranda](https://hubbit.city/)
+- [Beranda](https://hubbit.city/id)
 - [Tutorial](https://hubbit.city/tutorial)
 - [Syarat & Ketentuan](https://hubbit.city/syarat)
 - [Kebijakan Privasi](https://hubbit.city/privasi)

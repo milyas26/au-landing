@@ -14,11 +14,11 @@ const description =
 export const metadata: Metadata = smauMetadata({ title, description, path: SMAU_MAKER, type: "website" });
 
 const screens = [
-  { name: "lock-screen", caption: "Her best friend checks in", alt: "A fake iPhone lock screen at 22:41 on a rainy night, with a LINE message from Rere that says HAVE YOU EATEN YET" },
-  { name: "driver-chat", caption: "Dinner goes to the wrong door", alt: "A fake GoFood driver chat: the driver left the order at 1208 and Kinan replies SIR I’M 1207" },
-  { name: "imessage", caption: "Her brother is no help", alt: "A fake iMessage chat where Kinan tells her brother that her martabak ended up at the new neighbour’s" },
-  { name: "tweet", caption: "She tweets about it anyway", alt: "A fake tweet by @kinanpw about hearing her neighbour play a rain song on guitar" },
-  { name: "instagram-dm", caption: "Nine days later", alt: "A fake Instagram DM between Bagas and Kinan about the caption on his post" },
+  { name: "lock-screen", caption: "Her boss has news", alt: "A fake iPhone lock screen at 6:42 PM with an email from Grant Cole about the Halden campaign and a WhatsApp message from Priya" },
+  { name: "whatsapp", caption: "It’s her deck, typo and all", alt: "A fake WhatsApp chat where Nora tells Priya the slides are hers because her boss left her typo in" },
+  { name: "email", caption: "She hits Reply All", alt: "A fake email from Nora to everyone at Fernway: Slide 9 still says stragety. That’s my typo. It’s my deck." },
+  { name: "tweet", caption: "She tweets about it anyway", alt: "A fake tweet by @norahayes: some people steal lunches from the office fridge. some people aim higher" },
+  { name: "imessage", caption: "Someone kept the receipts", alt: "A fake iMessage chat where Daniel tells Nora he has the version history with her name on all 41 edits" },
 ];
 
 const features = [
@@ -65,7 +65,7 @@ const faqs = [
 
 export default function SmauMakerPage() {
   return (
-    <SmauFrame path={SMAU_MAKER} idHref="/">
+    <SmauFrame path={SMAU_MAKER} idHref="/id">
       <JsonLd
         graph={[
           smauCrumbs("SMAU maker", SMAU_MAKER),
@@ -100,9 +100,9 @@ export default function SmauMakerPage() {
 
       <section aria-labelledby="sample" className="bg-brand-soft pt-14 pb-6">
         <div className="mx-auto max-w-3xl px-5 pb-8 text-center">
-          <h2 id="sample" className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">One wrong door number, five screens</h2>
+          <h2 id="sample" className="text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">One typo, five screens</h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            These come from Unit Sebelah (The Unit Next Door), the sample story in the studio. Kinan orders martabak, a stuffed pancake, and it lands at her new neighbour’s door.
+            These come from Reply All, an office drama we wrote in AU Studio. Nora’s boss takes credit for her campaign, and he forgets to fix her typo on slide nine.
           </p>
         </div>
         <ScreenRow label="Five screens from the sample story" screens={screens} />
@@ -127,7 +127,7 @@ export default function SmauMakerPage() {
             width={1600}
             height={1000}
             loading="lazy"
-            alt="The AU Studio editor: chapters and scenes on the left, a LINE chat being written in the middle, and the finished chat on an iPhone on the right"
+            alt="The AU Studio editor: chapters and scenes on the left, an iMessage chat being written in the middle, and the finished chat on an iPhone on the right"
             className="h-auto w-full rounded-2xl border border-border shadow-float"
           />
           <figcaption className="mt-4 text-sm text-muted-foreground">Write on the left and the phone on the right follows along.</figcaption>
