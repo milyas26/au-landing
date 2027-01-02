@@ -151,7 +151,7 @@ export const lessons: Lesson[] = [
           alt: "The workspace Details page with cover, title, genre, status and description",
           text: (
               <>
-                You’ll land on the <b>Details</b> page of your new workspace. Come back here any time to change the cover, title, genre or description.
+                Your new workspace shows up in the list. Click its card to open it, then go to the <b>Details</b> menu. Come back here any time to change the cover, title, genre or description.
               </>
             ),
         },
@@ -187,7 +187,7 @@ export const lessons: Lesson[] = [
           alt: "An empty Scene 1 on a phone with the Add first block button",
           text: (
               <>
-                Type your <b>AU title</b> and tap <b>Create workspace</b>. A template already comes with a title, and you can change it. You’ll go straight to Scene 1. You can still rename the story later under <b>More</b> → <b>Name</b>.
+                Type your <b>AU title</b> and tap <b>Create workspace</b>. A template already comes with a title, and you can change it. Your workspace then shows up on the home page. Tap it to open it, then tap <b>Scene 1</b> to start writing. You can still rename the story later under <b>More</b> → <b>Name</b>.
               </>
             ),
         },
@@ -351,7 +351,7 @@ export const lessons: Lesson[] = [
           alt: "The second scene, Tetangga 1208, with Bagas as phone owner and his phone in the preview",
           text: (
               <>
-                Click <b>Add scene</b> when the story moves on. If you change the phone owner, the phone on the right changes too. The small photos in the list on the left show who owns the phone in each scene.
+                Click <b>Add scene</b> when the story moves on, then click the new scene in the list. If you change the phone owner, the phone on the right changes too. The small photos in the list on the left show who owns the phone in each scene.
               </>
             ),
         },
@@ -359,7 +359,7 @@ export const lessons: Lesson[] = [
           title: "Change the order",
           text: (
               <>
-                Drag scenes up or down to reorder them. To add a chapter, click the <b>+</b> button above the list. Click <b>Save</b> when you’re done.
+                Drag scenes up or down to reorder them. To add a chapter, click the <b>+</b> button above the list. The new chapter appears at the bottom. Click <b>Save</b> when you’re done.
               </>
             ),
         },
@@ -394,7 +394,7 @@ export const lessons: Lesson[] = [
           alt: "The scene switcher on a phone with the phone owner choices and the scene list",
           text: (
               <>
-                Tap <b>New scene</b> below the chapter’s scenes, and the new scene opens. Tap the character’s photo at the top right to choose the phone owner.
+                Tap <b>New scene</b> below the chapter’s scenes. The new scene appears in the list; tap it to open it. Tap the character’s photo at the top right to choose the phone owner.
               </>
             ),
           tip: "The photo on each scene shows whose phone it is.",

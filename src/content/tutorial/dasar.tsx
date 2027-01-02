@@ -163,8 +163,8 @@ export const lessons: Lesson[] = [
           alt: "Halaman Detail workspace: sampul, judul, genre, status, dan deskripsi",
           text: (
             <>
-              Workspace langsung jadi, dan kamu dibawa ke halaman <b>Detail</b>. Sampul, judul, genre, dan deskripsinya bisa diubah kapan saja di
-              sini.
+              Workspace baru muncul di daftar. Klik kartunya untuk membuka, lalu pilih menu <b>Detail</b>. Sampul, judul, genre, dan deskripsinya
+              bisa diubah kapan saja di sini.
             </>
           ),
         },
@@ -203,7 +203,7 @@ export const lessons: Lesson[] = [
           text: (
             <>
               Isi <b>Judul AU</b>, lalu ketuk <b>Buat workspace</b>. Kalau memakai template, judulnya sudah terisi dan boleh kamu ganti. Setelah itu
-              kamu langsung dibawa ke Scene 1. Judulnya masih bisa diubah nanti di tab <b>Lainnya</b> → <b>Nama</b>.
+              workspace-nya muncul di Beranda. Ketuk untuk membukanya, lalu ketuk <b>Scene 1</b> untuk mulai menulis. Judulnya masih bisa diubah nanti di tab <b>Lainnya</b> → <b>Nama</b>.
             </>
           ),
         },
@@ -360,7 +360,7 @@ export const lessons: Lesson[] = [
           alt: "Scene kedua Tetangga 1208 dengan pemilik ponsel Bagas; HP preview berganti jadi HP Bagas",
           text: (
             <>
-              Klik <b>Tambah scene</b> kalau ceritanya lanjut ke scene berikutnya. Ganti pemilik ponselnya kalau perlu, dan HP di kanan langsung berganti. Foto kecil
+              Klik <b>Tambah scene</b> kalau ceritanya lanjut ke scene berikutnya, lalu klik scene barunya di daftar. Ganti pemilik ponselnya kalau perlu, dan HP di kanan langsung berganti. Foto kecil
               di daftar kiri menunjukkan pemilik HP tiap scene.
             </>
           ),
@@ -369,7 +369,7 @@ export const lessons: Lesson[] = [
           title: "Atur urutan",
           text: (
             <>
-              Tarik scene ke atas atau ke bawah untuk mengubah urutannya. Untuk bab baru, klik tombol <b>+</b> di atas daftar. Kalau sudah pas, klik{" "}
+              Tarik scene ke atas atau ke bawah untuk mengubah urutannya. Untuk bab baru, klik tombol <b>+</b> di atas daftar. Bab barunya muncul di paling bawah. Kalau sudah pas, klik{" "}
               <b>Simpan</b>.
             </>
           ),
@@ -407,7 +407,7 @@ export const lessons: Lesson[] = [
           alt: "Lembar Pindah scene di HP: pilihan pemilik ponsel dan daftar scene",
           text: (
             <>
-              Ketuk <b>Scene baru</b> di bawah daftar scene bab tadi. Scene baru langsung terbuka. Ketuk foto karakter di kanan atas untuk memilih pemilik
+              Ketuk <b>Scene baru</b> di bawah daftar scene bab tadi. Scene barunya muncul di daftar, ketuk untuk membukanya. Ketuk foto karakter di kanan atas untuk memilih pemilik
               HP-nya.
             </>
           ),
